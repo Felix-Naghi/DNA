@@ -1,0 +1,90 @@
+{
+ "rows": [
+  {
+   "arm": "base",
+   "acc_draw_and_pool_averaged": 0.9244901315789474,
+   "sd_over_draws": 0.0038158320097447483,
+   "sem_over_draws": 0.0015578068946755803,
+   "ctrl": 0.3497313596491228,
+   "delta_vs_base": 0.0,
+   "draws_clearing_0.90": 6
+  },
+  {
+   "arm": "d +50% COHERENT",
+   "acc_draw_and_pool_averaged": 0.9490625,
+   "sd_over_draws": 0.003602161434664548,
+   "sem_over_draws": 0.001470576247676658,
+   "ctrl": 0.3583717105263157,
+   "delta_vs_base": 0.024572368421052593,
+   "draws_clearing_0.90": 6
+  },
+  {
+   "arm": "d -50% COHERENT",
+   "acc_draw_and_pool_averaged": 0.845657894736842,
+   "sd_over_draws": 0.008297823697593455,
+   "sem_over_draws": 0.003387572339113059,
+   "ctrl": 0.33430372807017544,
+   "delta_vs_base": -0.07883223684210539,
+   "draws_clearing_0.90": 0
+  },
+  {
+   "arm": "L +50% COHERENT",
+   "acc_draw_and_pool_averaged": 0.9491228070175439,
+   "sd_over_draws": 0.001428202448721382,
+   "sem_over_draws": 0.0005830612081268073,
+   "ctrl": 0.3519298245614035,
+   "delta_vs_base": 0.024632675438596485,
+   "draws_clearing_0.90": 6
+  },
+  {
+   "arm": "L -50% COHERENT",
+   "acc_draw_and_pool_averaged": 0.8764857456140351,
+   "sd_over_draws": 0.007811303001559947,
+   "sem_over_draws": 0.0031889510966820905,
+   "ctrl": 0.3885964912280702,
+   "delta_vs_base": -0.0480043859649123,
+   "draws_clearing_0.90": 0
+  },
+  {
+   "arm": "C +50% COHERENT",
+   "acc_draw_and_pool_averaged": 0.9391008771929824,
+   "sd_over_draws": 0.0027370845877735745,
+   "sem_over_draws": 0.001117410103813549,
+   "ctrl": 0.3522258771929825,
+   "delta_vs_base": 0.01461074561403497,
+   "draws_clearing_0.90": 6
+  },
+  {
+   "arm": "C -50% COHERENT",
+   "acc_draw_and_pool_averaged": 0.8865186403508772,
+   "sd_over_draws": 0.004020453714754611,
+   "sem_over_draws": 0.0016413433559376576,
+   "ctrl": 0.3413267543859649,
+   "delta_vs_base": -0.0379714912280702,
+   "draws_clearing_0.90": 0
+  },
+  {
+   "arm": "boost +50% COHERENT",
+   "acc_draw_and_pool_averaged": 0.9452302631578947,
+   "sd_over_draws": 0.0042434465523509615,
+   "sem_over_draws": 0.0017323798006720537,
+   "ctrl": 0.35596491228070176,
+   "delta_vs_base": 0.020740131578947274,
+   "draws_clearing_0.90": 6
+  },
+  {
+   "arm": "boost -50% COHERENT",
+   "acc_draw_and_pool_averaged": 0.8577796052631578,
+   "sd_over_draws": 0.006980655341430655,
+   "sem_over_draws": 0.0028498406094564993,
+   "ctrl": 0.3334813596491228,
+   "delta_vs_base": -0.06671052631578966,
+   "draws_clearing_0.90": 0
+  }
+ ],
+ "base_acc": 0.9244901315789474,
+ "sign_flips_vs_OAT": [],
+ "n_sign_flips": 0,
+ "why_this_is_the_real_one": "changing the pore diameter changes the conductance, the open current, the carrier count (hence the 1/f corner), the blocked level spread and the decoder window TOGETHER. Only the coherent version corresponds to a pore anyone could build, and it is the one the BOM must be ranked on.",
+ "reading": "d +50% COHERENT: +0.0246; d -50% COHERENT: -0.0788; L +50% COHERENT: +0.0246; L -50% COHERENT: -0.0480; C +50% COHERENT: +0.0146; C -50% COHERENT: -0.0380; boost +50% COHERENT: +0.0207; boost -50% COHERENT: -0.0667"
+}

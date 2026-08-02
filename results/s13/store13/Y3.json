@@ -1,0 +1,19 @@
+{
+ "rows": [
+  {
+   "w": 3,
+   "L_eff_nm": 1.02,
+   "acc": 0.88383056640625,
+   "ctrl": 0.3553304036458333,
+   "margin_in_combined_sd": 73.08627109336535,
+   "verdict": "OK"
+  }
+ ],
+ "combined_sd": 0.00723118247591637,
+ "threshold_multiples": 3.0,
+ "n_rows": 1,
+ "n_artefact": 0,
+ "artefact_lengths_nm": [],
+ "frac_passing": 1.0,
+ "reading": "1/1 Y2 rows separate from their shuffled control by at least 3x the combined sd of 0.00723; no row is an artefact"
+}

@@ -1,0 +1,143 @@
+{
+ "id": "A3",
+ "block": "A",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.0,
+ "control": 0.0,
+ "verdict": "MEASURED",
+ "note": "1 alternative mechanisms fit the published salt sweep as well as Hooge; 0 of those behave differently under an AC bias or a reference channel",
+ "hypothesis": "The salt sweep is a confounded axis. Construct alternative noise mechanisms that also produce apparent 1/N_c scaling.",
+ "prediction": "fit each alternative to a Hooge-generated salt sweep over 1e-3 to 1.6 M and report the residual. An alternative that fits as well AND behaves differently at 1-2 nm or under AC means the literature does not constrain our question. If none fits, say so.",
+ "param_marks": {
+  "alpha_hooge": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4); range in A4 is EXTERNAL EVIDENCE (UNVERIFIED)",
+  "N_c": "DERIVED from geometry and concentration; geometry ASSUMED",
+  "pore_geometry": "ASSUMED (1-2 nm sequencing pore vs 10-20 nm published)",
+  "conductivity": "EXTERNAL EVIDENCE (KCl molar conductivity, standard tables)",
+  "tia_noise": "ASSUMED (cheap-part datasheet-class values, A6)",
+  "mult_frac": "DERIVED in A6 from the modelled additive/multiplicative split",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0010013580322265625,
+ "t": "2026-07-26 10:16:20",
+ "detail": {
+  "n_models_fitting_the_salt_sweep": 1,
+  "n_of_those_that_AC_can_defeat": 0,
+  "rows": [
+   {
+    "model": "hooge_channel_volume",
+    "rms_log_residual_vs_hooge": 1.6663704229186144e-15,
+    "fits_the_salt_sweep": true,
+    "noise_power_ratio_2nm_over_15nm": 225.00000000000003,
+    "ac_behaviour": "conductance -> rides carrier",
+    "defeated_by_lockin": false,
+    "defeated_by_reference": false
+   },
+   {
+    "model": "hooge_access_region",
+    "rms_log_residual_vs_hooge": 1.7404671430534634e-15,
+    "fits_the_salt_sweep": true,
+    "noise_power_ratio_2nm_over_15nm": 421.875,
+    "ac_behaviour": "conductance -> rides carrier",
+    "defeated_by_lockin": false,
+    "defeated_by_reference": false
+   },
+   {
+    "model": "surface_charge_fluctuation",
+    "rms_log_residual_vs_hooge": 2.2167406701355676,
+    "fits_the_salt_sweep": false,
+    "noise_power_ratio_2nm_over_15nm": null,
+    "ac_behaviour": "conductance -> rides carrier",
+    "defeated_by_lockin": false,
+    "defeated_by_reference": false
+   },
+   {
+    "model": "electrode_drive_voltage",
+    "rms_log_residual_vs_hooge": 2.216740670135568,
+    "fits_the_salt_sweep": false,
+    "noise_power_ratio_2nm_over_15nm": null,
+    "ac_behaviour": "amplitude-modulates the carrier -> rides carrier, BUT is COMMON to every pore sharing the electrode pair, so rho -> 1 for this share",
+    "defeated_by_lockin": false,
+    "defeated_by_reference": true
+   },
+   {
+    "model": "additive_misattributed",
+    "rms_log_residual_vs_hooge": 2.216740670135568,
+    "fits_the_salt_sweep": false,
+    "noise_power_ratio_2nm_over_15nm": null,
+    "ac_behaviour": "baseband -> LOCK-IN DEFEATS IT",
+    "defeated_by_lockin": true,
+    "defeated_by_reference": false
+   },
+   {
+    "model": "geometric_wetting",
+    "rms_log_residual_vs_hooge": 2.216740670135568,
+    "fits_the_salt_sweep": false,
+    "noise_power_ratio_2nm_over_15nm": null,
+    "ac_behaviour": "conductance -> rides carrier",
+    "defeated_by_lockin": false,
+    "defeated_by_reference": false
+   }
+  ]
+ },
+ "rows": [
+  {
+   "model": "hooge_channel_volume",
+   "rms_log_residual_vs_hooge": 1.6663704229186144e-15,
+   "fits_the_salt_sweep": true,
+   "noise_power_ratio_2nm_over_15nm": 225.00000000000003,
+   "ac_behaviour": "conductance -> rides carrier",
+   "defeated_by_lockin": false,
+   "defeated_by_reference": false
+  },
+  {
+   "model": "hooge_access_region",
+   "rms_log_residual_vs_hooge": 1.7404671430534634e-15,
+   "fits_the_salt_sweep": true,
+   "noise_power_ratio_2nm_over_15nm": 421.875,
+   "ac_behaviour": "conductance -> rides carrier",
+   "defeated_by_lockin": false,
+   "defeated_by_reference": false
+  },
+  {
+   "model": "surface_charge_fluctuation",
+   "rms_log_residual_vs_hooge": 2.2167406701355676,
+   "fits_the_salt_sweep": false,
+   "noise_power_ratio_2nm_over_15nm": null,
+   "ac_behaviour": "conductance -> rides carrier",
+   "defeated_by_lockin": false,
+   "defeated_by_reference": false
+  },
+  {
+   "model": "electrode_drive_voltage",
+   "rms_log_residual_vs_hooge": 2.216740670135568,
+   "fits_the_salt_sweep": false,
+   "noise_power_ratio_2nm_over_15nm": null,
+   "ac_behaviour": "amplitude-modulates the carrier -> rides carrier, BUT is COMMON to every pore sharing the electrode pair, so rho -> 1 for this share",
+   "defeated_by_lockin": false,
+   "defeated_by_reference": true
+  },
+  {
+   "model": "additive_misattributed",
+   "rms_log_residual_vs_hooge": 2.216740670135568,
+   "fits_the_salt_sweep": false,
+   "noise_power_ratio_2nm_over_15nm": null,
+   "ac_behaviour": "baseband -> LOCK-IN DEFEATS IT",
+   "defeated_by_lockin": true,
+   "defeated_by_reference": false
+  },
+  {
+   "model": "geometric_wetting",
+   "rms_log_residual_vs_hooge": 2.216740670135568,
+   "fits_the_salt_sweep": false,
+   "noise_power_ratio_2nm_over_15nm": null,
+   "ac_behaviour": "conductance -> rides carrier",
+   "defeated_by_lockin": false,
+   "defeated_by_reference": false
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "ratio": 0.48,
+ "ratio_mark": "MEASURED",
+ "ratio_source": "2.4 nm effective from 5 nm physical SiN, estimated from the ionic current (Lee et al. 2014)",
+ "rows": [
+  {
+   "membrane_nm": 20.0,
+   "L_eff_nm": 9.6,
+   "implied_w": 28,
+   "inside_window": null,
+   "decoder_exact_feasible": false
+  },
+  {
+   "membrane_nm": 10.0,
+   "L_eff_nm": 4.8,
+   "implied_w": 14,
+   "inside_window": null,
+   "decoder_exact_feasible": false
+  },
+  {
+   "membrane_nm": 5.0,
+   "L_eff_nm": 2.4,
+   "implied_w": 7,
+   "inside_window": null,
+   "decoder_exact_feasible": true
+  },
+  {
+   "membrane_nm": 5.0,
+   "L_eff_nm": 2.4,
+   "implied_w": 7,
+   "inside_window": null,
+   "decoder_exact_feasible": true
+  }
+ ],
+ "window_from_Y2_nm": null,
+ "transfer_assumption": "ASSUMED -- the ratio is measured on the paper's pore and is carried to a CBD pore of different diameter unchanged. A double-cone CBD pore need not share the paper's profile, and that is the largest remaining uncertainty in this item.",
+ "reading": "20.0 nm -> L_eff 9.60 nm (w=28, OUTSIDE the window); 10.0 nm -> L_eff 4.80 nm (w=14, OUTSIDE the window); 5.0 nm -> L_eff 2.40 nm (w=7, OUTSIDE the window); 5.0 nm -> L_eff 2.40 nm (w=7, OUTSIDE the window)",
+ "the_finding": "on the MEASURED ratio the 10 nm CBD membrane the project has been costing gives ~4.8 nm of effective sensing length -- roughly 14 bases in the window. That is far outside any window that clears, and it is also outside what an exact decoder can represent. The binding fabrication constraint is the MEMBRANE THICKNESS, not the pore diameter, and no amount of care in drilling fixes it."
+}

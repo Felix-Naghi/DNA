@@ -1,0 +1,7 @@
+{
+ "structural_fact": "dwell time carries NO base information in this model. `src/reg/channel.motion_path` draws the per-base dwell from a distribution parameterised by (v_bases, dwell_cv, p_stay, p_skip, p_back), none of which depends on the base or the k-mer. The decoder's transition model uses the same parameters.",
+ "therefore": "the model CANNOT answer whether dwell is an independent channel, and any accuracy the project had claimed from a dwell channel would have measured the simulator's own assumption rather than the pore's physics. This is reported as a structural limitation rather than as a result.",
+ "what_would_be_needed": "a base- or k-mer-dependent dwell distribution, which is a MEASUREMENT (dwell histograms conditioned on known sequence through a real pore) and not something this model can supply from its own parameters.",
+ "value_if_true": "NOT COMPUTED. Adding an invented per-base dwell modulation and decoding against it would produce a number, but that number would be a function of the invented modulation depth and nothing else -- it would be exactly the kind of self-confirming measurement this session exists to avoid. The honest deliverable is the structural statement plus the experiment that would settle it.",
+ "mark": "STRUCTURAL -- not measured, not assumed, absent from the model by construction"
+}

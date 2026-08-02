@@ -1,0 +1,70 @@
+{
+ "id": "P1a",
+ "block": "1",
+ "gate": [
+  "ge",
+  1.0
+ ],
+ "gate_value_used": 1.0,
+ "metric": 1.0,
+ "control": 0.0,
+ "verdict": "PASS",
+ "note": "C5b winner: MPore.w=4 = round(1.4/0.34); level table 256 = 4**4 rows, so the repair reaches the decoder. Withdrawn C5 winner: L=20 nm = 59 bases in the volume but MPore.w=4. 0.9124 is POST-FIX.",
+ "artefact_check": true,
+ "hypothesis": "C5b's 0.9124 was produced AFTER the length -> k-mer-window repair, and the withdrawn C5's was produced BEFORE it. Decided by the code path: partC2.c5b sets pore['w'] = w_of_length(L); partC.c4c5 never sets 'w' at all, so its pores inherit SPEC's default w = 4 regardless of membrane length.",
+ "prediction": "metric = 1.0 only if ALL of: (i) the C5b winner's MPore.w equals round(L/0.34) = 4; (ii) the runner's level table is built at that same w, i.e. 4**w rows, so the repair reaches the DECODER and not only the job dict; (iii) the withdrawn C5 winner's MPore.w is 4 while its geometry implies 59 bases, i.e. the bug is present there and absent in C5b. Any of the three failing -> 0.0 and the BUY is suspended. Control = 0.0 (a code audit has no shuffled control; the three sub-checks are each other's control).",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "mult_frac": "ASSUMED (held at 1.0 -- the literature's own case)",
+  "s_b_x3_enhancement": "ASSUMED (report10's single most load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (this session's new axis)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0009989738464355469,
+ "t": "2026-07-26 11:05:37",
+ "detail": {
+  "C5b_winner": {
+   "d_nm": 1.5,
+   "L_nm": 1.4,
+   "c_molar": 4.0,
+   "w_of_length": 4,
+   "MPore_w": 4,
+   "level_table_rows": 256,
+   "expected_rows": 256,
+   "job_dict_sets_w": true,
+   "N_carriers": 20.43264222413963,
+   "f_c_Hz": 19546.70470344358,
+   "I_open_pA": 3767.8491754625525,
+   "spread_of_blocked": 0.14260714285714288
+  },
+  "C5_withdrawn_winner": {
+   "d_nm": 3.0,
+   "L_nm": 20.0,
+   "c_molar": 4.0,
+   "bases_in_sensing_volume": 58.8235294117647,
+   "w_of_length_clamped": 6,
+   "job_dict_sets_w": false,
+   "MPore_w": 4
+  },
+  "checks": {
+   "i_window_coupled": true,
+   "ii_repair_reaches_decoder": true,
+   "iii_bug_present_in_withdrawn_arm": true
+  },
+  "code_path": [
+   "src/s10/partC2.py:47  w_of_length(L) = clip(round(L/0.34),2,6)",
+   "src/s10/partC2.py:80  c4b: w = w_of_length(L)",
+   "src/s10/partC2.py:84  c4b: kw['w'] = w",
+   "src/s10/partC2.py:127 c5b: kw['w'] = r['w']  (carried from c4b)",
+   "src/s10/runner.py:76  lv = _lv(pore.w, ...) -> level_table(w)",
+   "src/s10/mchannel.py:253 kidx = kmer_index(bases, pore.w)",
+   "src/s10/partC.py:326  c4c5: build_point(...) and NO kw['w'] assignment -> SPEC default w=4 for every L up to 20 nm"
+  ]
+ },
+ "rows": []
+}

@@ -1,0 +1,54 @@
+{
+ "grid": [
+  {
+   "estimator": "iid (no estimation)",
+   "depth": "N = 1",
+   "acc": 0.8352962239583333,
+   "sem": 0.0016215283731717673,
+   "oracle_bound": null
+  },
+  {
+   "estimator": "iid (no estimation)",
+   "depth": "5x coverage",
+   "acc": 0.9239941406250001,
+   "sem": 0.0011741353191084814,
+   "oracle_bound": null
+  },
+  {
+   "estimator": "emw_oracle",
+   "depth": "N = 1",
+   "acc": 0.9904361979166667,
+   "sem": 0.00036464145742031915,
+   "oracle_bound": true
+  },
+  {
+   "estimator": "emw_oracle",
+   "depth": "5x coverage",
+   "acc": 0.991689453125,
+   "sem": 0.00033011774645969033,
+   "oracle_bound": true
+  }
+ ],
+ "cells": {
+  "iid_N1": 0.8352962239583333,
+  "iid_N5": 0.9239941406250001,
+  "best_estimator_N1": 0.9904361979166667,
+  "best_estimator_N5": 0.991689453125
+ },
+ "sems": {
+  "iid_N1": 0.0016215283731717673,
+  "iid_N5": 0.0011741353191084814,
+  "best_estimator_N1": 0.00036464145742031915,
+  "best_estimator_N5": 0.00033011774645969033
+ },
+ "margin_best_over_coverage_alone": 0.06769531249999994,
+ "sem_of_margin": 0.0010522734718861966,
+ "beats_by_2sem": true,
+ "winning_arm_at_N5": "emw_oracle",
+ "winning_arm_is_oracle": true,
+ "realisable_estimator_gain_Q30E": -0.0017626953124999928,
+ "realisable_gate": 0.03,
+ "realisable_verdict": "FAILS",
+ "plain_statement": "ON THE RAW NUMBERS the best combined configuration beats coverage alone. IT IS NOT USABLE. The winning arm at 5x coverage is emw_oracle, which is ORACLE-BOUND -- it is handed the true parameter -- and the best REALISABLE estimator the Q30 search found gained -0.0017626953124999928 against a +0.03 gate, i.e. nothing. The honest 2x2 therefore has three real cells and one upper bound, and the answer to 'does the best combined configuration beat coverage alone' is: only the unattainable one does.",
+ "reading": "iid N=1 0.8352962239583333, iid 5x 0.9239941406250001, best estimator N=1 0.9904361979166667, best estimator 5x 0.991689453125. Margin over coverage alone 0.06769531249999994 (beats by 2 sem: True) -- but the winning arm is the ORACLE, and the realisable estimator gained -0.0017626953124999928. Only the unattainable configuration beats coverage alone."
+}

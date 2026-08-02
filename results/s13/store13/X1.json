@@ -1,0 +1,2998 @@
+{
+ "known_scalars": {
+  "MPore.snr()": {
+   "claims": "that a higher signal-to-noise ratio means higher accuracy",
+   "used_for": "sweep axis, requirement contours, price gradients, BOM order",
+   "tested": "YES -- A7, session 13",
+   "verdict": "FAILED. Noise COLOUR dominates: 1/f rms costs far more accuracy per pA than white rms, and snr() adds the two variances. Every ranking on it is void (Q25).",
+   "status": "FAILED"
+  },
+  "boost x sqrt(w)": {
+   "claims": "that level spread and sensing length collapse onto one purchasable scalar",
+   "used_for": "A6's collapse test, the geometry/boost trade",
+   "tested": "YES -- A6, session 13, R^2 reported against alternatives",
+   "verdict": "see A6's R^2. Tested by construction; the item exists to test it.",
+   "status": "TESTED"
+  },
+  "alpha_H / N_c": {
+   "claims": "that the two factors are interchangeable currency for the 1/f corner, so only the cheapest route to a given ratio matters",
+   "used_for": "Q26's pricing and the revised BOM",
+   "tested": "YES -- Q26A fits accuracy on log10 of the ratio and reports R^2",
+   "status": "TESTED"
+  },
+  "separable_fraction / cluster count": {
+   "claims": "that a level map's separability predicts decoded accuracy without running the simulator",
+   "used_for": "`coh2.map_properties`, map-draw grading",
+   "tested": "PARTIALLY -- session 12 fitted it; never validated OUT OF SAMPLE on maps it was not fitted on",
+   "verdict": "UNTESTED as an ordering. This is a live candidate for the ninth fault: it is used to grade a fabricated pore from a level histogram INSTEAD of from a sequencing run, which is exactly the kind of shortcut snr() turned out to be.",
+   "status": "UNTESTED"
+  },
+  "level_headroom (I_dc / sigma_level)": {
+   "claims": "that below ~3 the parameterisation is unphysical",
+   "used_for": "the `physical` flag, which FILTERS rows out of every sweep",
+   "tested": "NO. The threshold 3.0 is ASSUMED and has never been checked against where accuracy actually degrades.",
+   "verdict": "UNTESTED, and it is a FILTER rather than a ranking, which is worse: a wrong threshold silently removes points from every optimisation the project has run.",
+   "status": "UNTESTED"
+  },
+  "acc_per_100usd": {
+   "claims": "that it orders which purchase to make first",
+   "used_for": "the BOM",
+   "tested": "It inherits whatever ordered its numerator. With accuracy measured directly (Q25B, Q25E) the numerator is sound; the denominators are ASSUMED costs.",
+   "status": "TESTED (numerator) / ASSUMED (denominator)"
+  },
+  "combined_sd / 2-sem band": {
+   "claims": "that it bounds the resolution of every comparison",
+   "used_for": "the UNRESOLVED verdict on every gate",
+   "tested": "YES -- measured in sessions 11-12 and re-measured as S1",
+   "status": "TESTED"
+  }
+ },
+ "n_order_call_sites": 1449,
+ "order_call_sites": [
+  {
+   "file": "src/analyze.py",
+   "line": 238,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "# 4. anomaly AUC bars\n    tags = sorted(next(iter(m[\"anomaly_auc\"].values())).keys())\n    names = list(m[\"anomaly_auc\"].keys())"
+  },
+  {
+   "file": "src/analyze.py",
+   "line": 301,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "L.append(\"![anomaly](results/plots/anomaly_auc.png)\\n\")\n    tags = sorted(next(iter(m[\"anomaly_auc\"].values())).keys())\n    L.append(\"| condition | \" + \" | \".join(m[\"anomaly_auc\"].keys()) + \" |\")"
+  },
+  {
+   "file": "src/analyze.py",
+   "line": 310,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "# ----- data-driven summary numbers for the verdict -----\n    four_best_k = max(KS, key=lambda k: g(m[\"accuracy\"][\"4-letter\"], k))\n    four_acc = g(m[\"accuracy\"][\"4-letter\"], four_best_k)"
+  },
+  {
+   "file": "src/analyze.py",
+   "line": 315,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "cls = {n: g(m[\"retention\"][n], four_best_k) for n in two}\n    cls_best = max(cls, key=cls.get)\n    cls_best_acc = g(m[\"accuracy\"][cls_best], four_best_k)"
+  },
+  {
+   "file": "src/analyze.py",
+   "line": 319,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "geo_peak = {n: max((g(m[\"mantel\"][n], k), k) for k in KS) for n in two}  # (r,k)\n    geo_best = max(geo_peak, key=lambda n: geo_peak[n][0])\n    # anomaly: best mean AUC (foreign) at k=6"
+  },
+  {
+   "file": "src/analyze.py",
+   "line": 323,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "return m[\"anomaly_auc\"][n].get(key, float(\"nan\"))\n    an_best_foreign = max(two, key=lambda n: anom(n, \"k6_foreign\"))"
+  },
+  {
+   "file": "src/analyze.py",
+   "line": 74,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"\"\"Insert a `blk`-bp foreign block from donor into host. Returns (seq, start, len).\"\"\"\n    ds = rng.integers(0, max(1, len(donor_seq) - blk))\n    block = donor_seq[ds : ds + blk]"
+  },
+  {
+   "file": "src/analyze.py",
+   "line": 185,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "\"n_genomes\": len(seqs), \"n_families\": len(set(y)),\n        \"families\": sorted(set(y)),\n        \"accuracy\": {n: acc[n] for n in acc},"
+  },
+  {
+   "file": "src/analyze.py",
+   "line": 318,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "# geometry: peak Mantel per axis over all k\n    geo_peak = {n: max((g(m[\"mantel\"][n], k), k) for k in KS) for n in two}  # (r,k)\n    geo_best = max(geo_peak, key=lambda n: geo_peak[n][0])"
+  },
+  {
+   "file": "src/analyze.py",
+   "line": 83,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "scrambled order). Returns (seq, start, len).\"\"\"\n    st = int(rng.integers(0, max(1, len(host_seq) - blk)))\n    seg = list(host_seq[st : st + blk]); rng.shuffle(seg)"
+  },
+  {
+   "file": "src/analyze.py",
+   "line": 143,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "long_hosts = idx_all[np.array([len(s) for s in seqs]) >= 25000]\n    hosts = rng.choice(long_hosts, size=min(15, len(long_hosts)), replace=False)\n    print(f\"  {len(hosts)} host genomes (len>=25kb), window={W} step={STEP}"
+  },
+  {
+   "file": "src/analyze2.py",
+   "line": 74,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "rAB = float((av * b).mean()); rAC = float((av * c).mean()); rBC = float((b * c).mean())\n        denom = np.sqrt(max(1e-12, (1 - rAC ** 2) * (1 - rBC ** 2)))\n        return (rAB - rAC * rBC) / denom"
+  },
+  {
+   "file": "src/analyze2.py",
+   "line": 110,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "# SW code 0 = S (G/C) by config mapping; sanity check below\n    print(f\"  GC% range {gc.min():.3f}-{gc.max():.3f}, mean {gc.mean():.3f}\", flush=True)\n    d_gc = np.abs(gc[:, None] - gc[None, :])       # GC distance matri"
+  },
+  {
+   "file": "src/analyze2.py",
+   "line": 110,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "# SW code 0 = S (G/C) by config mapping; sanity check below\n    print(f\"  GC% range {gc.min():.3f}-{gc.max():.3f}, mean {gc.mean():.3f}\", flush=True)\n    d_gc = np.abs(gc[:, None] - gc[None, :])       # GC distance matri"
+  },
+  {
+   "file": "src/analyze3.py",
+   "line": 388,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "fig, ax = plt.subplots(1, 2, figsize=(13, 5.2))\n    offs = sorted(int(k) for k in B2[\"offset_accuracy\"])\n    oacc = [B2[\"offset_accuracy\"][str(o)] if str(o) in B2[\"offset_accuracy\"] else B2[\"offset_accuracy\"][o] for o in"
+  },
+  {
+   "file": "src/analyze3.py",
+   "line": 395,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "ax[0].set_title(\"(a) phase offset\"); ax[0].grid(alpha=.3); ax[0].legend(fontsize=8)\n    sigs = sorted(int(k) for k in B2[\"jitter_accuracy\"])\n    jacc = [B2[\"jitter_accuracy\"][str(s)] if str(s) in B2[\"jitter_accuracy\"] el"
+  },
+  {
+   "file": "src/analyze3.py",
+   "line": 559,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "L.append(\"|\" + \"---|\" * (1 + len(B2[\"offset_accuracy\"])))\n    offs = sorted(int(k) for k in B2[\"offset_accuracy\"])\n    L.append(\"| joint acc | \" + \" | \".join(f\"{_g(B2['offset_accuracy'], o):.3f}\" for o in offs) + \" |\")"
+  },
+  {
+   "file": "src/analyze3.py",
+   "line": 563,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "L.append(\"**(b) per-base Gaussian jitter:**\\n\")\n    sigs = sorted(int(k) for k in B2[\"jitter_accuracy\"])\n    L.append(\"| sigma (bases) | \" + \" | \".join(str(s) for s in sigs) + \" |\")"
+  },
+  {
+   "file": "src/analyze3.py",
+   "line": 299,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "for i, (sw, ry) in enumerate(zip(sw_list, ry_list)):\n        L = min(sw.shape[0], ry.shape[0])\n        if L == 0:"
+  },
+  {
+   "file": "src/analyze3.py",
+   "line": 112,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "for N in Ns:\n            k_sel = min(N, nfeat[r])          # cannot select more than available\n            pipe = Pipeline([(\"sel\", SelectKBest(chi2, k=k_sel)), (\"clf\", make_clf())])"
+  },
+  {
+   "file": "src/analyze3.py",
+   "line": 215,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "long_hosts = idx_all[np.array([len(s) for s in seqs]) >= 25000]\n    hosts = rng.choice(long_hosts, size=min(n_hosts, len(long_hosts)), replace=False)\n    cases = []"
+  },
+  {
+   "file": "src/analyze3.py",
+   "line": 219,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "donor = int(rng.choice(idx_all[y != y[hi]]))\n        ds = rng.integers(0, max(1, len(seqs[donor]) - _BLK))\n        block = seqs[donor][ds:ds + _BLK]"
+  },
+  {
+   "file": "src/analyze3.py",
+   "line": 557,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "L.append(\"**(a) fixed global phase offset:**\\n\")\n    L.append(\"| offset (bases) | \" + \" | \".join(str(o) for o in sorted(int(k) for k in B2[\"offset_accuracy\"])) + \" |\")\n    L.append(\"|\" + \"---|\" * (1 + len(B2[\"offset_accu"
+  },
+  {
+   "file": "src/analyze4.py",
+   "line": 389,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "# sigma=0 excision-only cost (densest L)\n    dense = min(Ls)  # smallest L = densest\n    s0_dense = _g(m[\"rescue_accuracy\"][str(dense)], 0)"
+  },
+  {
+   "file": "src/analyze4.py",
+   "line": 55,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "for sw, ry in zip(codes_sw, codes_ry):\n        N = min(sw.shape[0], ry.shape[0])\n        if N == 0:"
+  },
+  {
+   "file": "src/analyze4.py",
+   "line": 95,
+   "call": "argsort",
+   "has_key_fn": false,
+   "text": "# sample whose true source == anchor pos), via sorted-searchsorted.\n        order = np.argsort(idx, kind=\"stable\")\n        idx_sorted = idx[order]"
+  },
+  {
+   "file": "src/analyze4.py",
+   "line": 110,
+   "call": "argsort",
+   "has_key_fn": false,
+   "text": "# sort knots by true coord, enforce strictly increasing true (np.interp needs it)\n        o2 = np.argsort(a_true, kind=\"stable\")\n        a_k = a_true[o2]; i_k = i_det[o2]"
+  },
+  {
+   "file": "src/analyze4.py",
+   "line": 208,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "# densest-needed = the LARGEST L (cheapest) that still clears the bar\n        best_L, best_acc, best_oh = max(achievers, key=lambda t: t[0])\n        answer_L = {\"L\": best_L, \"acc\": best_acc, \"frac_of_upper\": best_acc / u"
+  },
+  {
+   "file": "src/analyze4.py",
+   "line": 213,
+   "call": "min",
+   "has_key_fn": true,
+   "text": "# none reached it; report the best available\n        best_L = min(LS[1:], key=lambda L: -rescue[str(L)][target_sigma])\n        answer_L = {\"L\": None, \"achieved\": False,"
+  },
+  {
+   "file": "src/analyze4.py",
+   "line": 385,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "vals = [(_g(m[\"rescue_accuracy\"][str(l)], s), l) for l in Ls]\n        return max(vals, key=lambda t: t[0])\n    br1 = best_rescue(1); br2 = best_rescue(2); br4 = best_rescue(4)"
+  },
+  {
+   "file": "src/analyze4.py",
+   "line": 418,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "f\"**And the anchor cost is self-defeating.** Denser anchors carry more overhead ({m['anchor_len']}/L: \"\n        f\"{m['overhead_fraction'][str(max(Ls))]*100:.0f}% at L={max(Ls)} rising to \"\n        f\"{m['overhead_fraction"
+  },
+  {
+   "file": "src/analyze4.py",
+   "line": 419,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "f\"{m['overhead_fraction'][str(max(Ls))]*100:.0f}% at L={max(Ls)} rising to \"\n        f\"{m['overhead_fraction'][str(min(Ls))]*100:.0f}% at L={min(Ls)}), and excising that much sequence \"\n        f\"itself erodes accuracy: "
+  },
+  {
+   "file": "src/analyze4.py",
+   "line": 418,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "f\"**And the anchor cost is self-defeating.** Denser anchors carry more overhead ({m['anchor_len']}/L: \"\n        f\"{m['overhead_fraction'][str(max(Ls))]*100:.0f}% at L={max(Ls)} rising to \"\n        f\"{m['overhead_fraction"
+  },
+  {
+   "file": "src/analyze4.py",
+   "line": 419,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "f\"{m['overhead_fraction'][str(max(Ls))]*100:.0f}% at L={max(Ls)} rising to \"\n        f\"{m['overhead_fraction'][str(min(Ls))]*100:.0f}% at L={min(Ls)}), and excising that much sequence \"\n        f\"itself erodes accuracy: "
+  },
+  {
+   "file": "src/auto/barcodes.py",
+   "line": 83,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "order = rng.permutation(cands.shape[0])\n    min_sep = max(1, int(min_sep_frac * length))\n    chosen, chosen_score = [], []"
+  },
+  {
+   "file": "src/auto/barcodes.py",
+   "line": 185,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "n = x.shape[0]\n    b = max(int(block), 1)\n    if b <= 1 or n < 2 * b:"
+  },
+  {
+   "file": "src/auto/barcodes.py",
+   "line": 63,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "return len(cand)\n    return int(min((cand != c).sum() for c in chosen))"
+  },
+  {
+   "file": "src/auto/barcodes.py",
+   "line": 80,
+   "call": "argsort",
+   "has_key_fn": false,
+   "text": "score = np.array([dc_imbalance(c, w, lv, block) for c in cands])\n        order = np.argsort(score)\n    else:"
+  },
+  {
+   "file": "src/auto/barcodes.py",
+   "line": 142,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "sub = prev[j - 1] + (ai != b[j - 1])\n            cur[j] = min(sub, prev[j] + 1, cur[j - 1] + 1)\n        prev, cur = cur, prev"
+  },
+  {
+   "file": "src/auto/barcodes.py",
+   "line": 176,
+   "call": "argmin",
+   "has_key_fn": false,
+   "text": "d = prev[:, L]\n    return int(np.argmin(d)), d.tolist()"
+  },
+  {
+   "file": "src/auto/barcodes.py",
+   "line": 200,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"\"\"\n    y = highpass(xn, int(max(1, round(block * spb))))\n    ny = np.linalg.norm(y) + 1e-12"
+  },
+  {
+   "file": "src/auto/barcodes.py",
+   "line": 208,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "for s in scales:\n            reps = max(1, int(round(spb * s)))\n            tt = np.repeat(t, reps)"
+  },
+  {
+   "file": "src/auto/barcodes.py",
+   "line": 220,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "r = float(cc.max() / (ny * (np.linalg.norm(tt) + 1e-12)))\n            r_best = max(r_best, r)\n        allr.append(r_best)"
+  },
+  {
+   "file": "src/auto/barcodes.py",
+   "line": 117,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "\"mean_dc_imbalance\": float(np.mean(chosen_score[:n_codes])),\n        \"min_separation\": int(min(seps)) if seps else 0,\n        \"mean_separation\": float(np.mean(seps)) if seps else 0.0,"
+  },
+  {
+   "file": "src/auto/barcodes.py",
+   "line": 144,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "prev, cur = cur, prev\n        if cap is not None and prev.min() > cap:\n            return int(cap + 1)"
+  },
+  {
+   "file": "src/auto/barcodes.py",
+   "line": 210,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "tt = np.repeat(t, reps)\n            tt = highpass(tt, int(max(1, round(block * spb))))\n            if tt.shape[0] < 8:"
+  },
+  {
+   "file": "src/auto/barcodes.py",
+   "line": 219,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "continue\n            r = float(cc.max() / (ny * (np.linalg.norm(tt) + 1e-12)))\n            r_best = max(r_best, r)"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 60,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"\"\"Symmetric baseline offsets, in units of the (unit-spread) level table.\"\"\"\n    n_bins = max(int(n_bins), 1)\n    if n_bins == 1:"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 86,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "S = 4 ** w\n    B = max(int(n_bins), 1)\n    if T == 0:"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 215,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "f_lo, _ = cfg.band(n_bases)\n    f_slow = max(cfg.v_bases / 10.0, f_lo * 1.001)\n    psd = cfg.psd()"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 221,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "# that would accumulate that much over one correlation time 1/f_slow\n    n_steps = max(1.0, 1.0 / (f_slow * max(dt, 1e-12)))\n    slow_step = slow_lv / np.sqrt(n_steps)"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 102,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "p_bin = float(np.clip(drift_rate ** 2 / (2.0 * dbin ** 2), 1e-6, 0.30))\n    l_stay_b = np.log(max(1.0 - 2.0 * p_bin, 1e-9))\n    l_move_b = np.log(max(p_bin, 1e-12))"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 103,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "l_stay_b = np.log(max(1.0 - 2.0 * p_bin, 1e-9))\n    l_move_b = np.log(max(p_bin, 1e-12))"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 130,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "cand[2][:-1] = delta[1:] + l_move_b        # came from bin above\n        which = cand.argmax(axis=0)\n        d_after_b = np.take_along_axis(cand, which[None], axis=0)[0]"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 141,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "blk = d_after_b.reshape(B, 4, S1)\n        am = blk.argmax(axis=1)                                   # (B, S1)\n        mx = np.take_along_axis(blk, am[:, None, :], axis=1)[:, 0]"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 162,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "blkb = d_after_b.reshape(B, S1, 4)\n        amb = blkb.argmax(axis=2)\n        mxb = np.take_along_axis(blkb, amb[:, :, None], axis=2)[:, :, 0]"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 174,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "delta = best + E\n        delta -= delta.max()"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 181,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "# ---- traceback over the product state ----\n    flat = int(np.argmax(delta))\n    b, s = divmod(flat, S)"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 211,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"\"\"\n    dt = 1.0 / max(cfg.f_sample / max(1.0, cfg.samples_per_base() / spb_dec),\n                   1e-9)"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 217,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "psd = cfg.psd()\n    slow_pA = np.sqrt(max(psd.var_in_band(f_lo, f_slow), 0.0))\n    slow_lv = slow_pA / max(cfg.sigma_level(), 1e-12)"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 218,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "slow_pA = np.sqrt(max(psd.var_in_band(f_lo, f_slow), 0.0))\n    slow_lv = slow_pA / max(cfg.sigma_level(), 1e-12)\n    # convert an in-band rms wander into a per-sample step of a random walk"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 152,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "blk2 = d_after_b.reshape(B, 16, S2)\n            am2 = blk2.argmax(axis=1)\n            mx2 = np.take_along_axis(blk2, am2[:, None, :], axis=1)[:, 0]"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 213,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "1e-9)\n    ou = cfg.drift_sigma * np.sqrt(min(1.0, 2.0 * dt / max(cfg.drift_tau, 1e-9)))\n    f_lo, _ = cfg.band(n_bases)"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 91,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "h = KmerHMM(w, lv, q_step, q_skip, q_back, log_prior)\n        s, t = h.viterbi(x, 1.0 / max(spb, 1.0001), sigma, scale)\n        return h.path_to_seq(s, t)"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 107,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "S1, S2 = h.S1, h.S2\n    p_move = float(np.clip(1.0 / max(spb, 1.0001), 1e-6, 0.999))\n    l_self = np.log(1 - p_move)"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 113,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "mu = np.asarray(lv, dtype=np.float64) * scale        # (S,)\n    inv2s2 = 1.0 / (2.0 * max(sigma, 1e-9) ** 2)"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 211,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"\"\"\n    dt = 1.0 / max(cfg.f_sample / max(1.0, cfg.samples_per_base() / spb_dec),\n                   1e-9)"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 221,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "# that would accumulate that much over one correlation time 1/f_slow\n    n_steps = max(1.0, 1.0 / (f_slow * max(dt, 1e-12)))\n    slow_step = slow_lv / np.sqrt(n_steps)"
+  },
+  {
+   "file": "src/auto/basedec.py",
+   "line": 213,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "1e-9)\n    ou = cfg.drift_sigma * np.sqrt(min(1.0, 2.0 * dt / max(cfg.drift_tau, 1e-9)))\n    f_lo, _ = cfg.band(n_bases)"
+  },
+  {
+   "file": "src/auto/common.py",
+   "line": 192,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n))\n    return (float(max(0.0, (c - h) / d)), float(min(1.0, (c + h) / d)))"
+  },
+  {
+   "file": "src/auto/common.py",
+   "line": 192,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n))\n    return (float(max(0.0, (c - h) / d)), float(min(1.0, (c + h) / d)))"
+  },
+  {
+   "file": "src/auto/driver.py",
+   "line": 150,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return {\"checked\": False}\n    span = float(a.max() - a.min())\n    return {\"checked\": True, \"n_points\": int(a.size), \"span\": span,"
+  },
+  {
+   "file": "src/auto/driver.py",
+   "line": 150,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "return {\"checked\": False}\n    span = float(a.max() - a.min())\n    return {\"checked\": True, \"n_points\": int(a.size), \"span\": span,"
+  },
+  {
+   "file": "src/auto/driver.py",
+   "line": 143,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "if v:\n            accs.append(max(v))\n    if len(accs) < 6:"
+  },
+  {
+   "file": "src/auto/driver.py",
+   "line": 191,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "if key in p:\n            return max(float(x) for x in p[key]) >= 1000.0\n    return item[\"fn\"] in (\"q21_sim\", \"q21_brake\", \"q21_fcdep\", \"q22_rho\","
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 135,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "gains = [r[\"gain\"] for r in rows if r[\"feasible\"]]\n    best = max((r for r in rows if r[\"feasible\"]), key=lambda r: r[\"gain\"],\n               default=None)"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 185,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "ctrl = _mean_acc(dc)\n    best = max(li, key=lambda r: _acc(r), default=None)\n    m1 = [r for r in li if abs(r[\"mult_frac\"] - 1.0) < 1e-9] if li else []"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 402,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "out_rows = []\n    for (block, dc_free), a in sorted(agg.items()):\n        for dec in (\"edit\", \"match\"):"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 412,
+   "call": "min",
+   "has_key_fn": true,
+   "text": "ctl = [r for r in out_rows if not r[\"dc_free\"]]\n    best_dcf = min(dcf, key=lambda r: r[\"err_rate\"], default=None)\n    best_ctl = min(ctl, key=lambda r: r[\"err_rate\"], default=None)"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 413,
+   "call": "min",
+   "has_key_fn": true,
+   "text": "best_dcf = min(dcf, key=lambda r: r[\"err_rate\"], default=None)\n    best_ctl = min(ctl, key=lambda r: r[\"err_rate\"], default=None)\n    return {"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 516,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "Ns = params.get(\"Ns\", [1, 5, 20])\n    n_max = max(Ns)\n    mults = params.get(\"mult_fracs\", [0.0, 0.5, 0.8])"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 540,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "tbl[name][\"snr_eff\"] = float(np.mean([r[\"snr_eff\"] for r in m]))\n    best = max(tbl.items(), key=lambda kv: kv[1].get(f\"N={max(Ns)}\", 0.0),\n               default=(None, {}))"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 590,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "abs(a_hi - base)))}\n    rank = sorted(el, key=lambda p: -el[p][\"max_abs_delta\"])\n    return {"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 743,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "attrib[k] = float(np.corrcoef(xr, ar)[0, 1])\n    order = sorted(attrib, key=lambda k: -abs(attrib[k]))\n    return {"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 882,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "if max(a, b) > 0.002 else \"neither (saturated)\"})\n    best = max(out, key=lambda r: max(r[\"acc_per_100usd_corner\"],\n                                      r[\"acc_per_100usd_snr\"]))"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 925,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "\"bits_per_dwell_bound\": float(bits)})\n    best = max(out, key=lambda r: r[\"bits_per_dwell_bound\"])\n    return {"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 1057,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "dc = by.get(\"DC\", float(\"nan\"))\n    best = max((v for k, v in by.items() if k != \"DC\"), default=float(\"nan\"))\n    return {"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 98,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "r = by[f\"spec|{fc:g}\"]\n        best_by_fc[f\"{fc:g}\"] = max(_acc(r, \"hmm\"), _acc(r, \"hmm_tuned\"))\n    high = [v for k, v in best_by_fc.items() if float(k) >= 1000.0]"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 240,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "dc_span = (max(dc.values()) - min(dc.values())) if dc else float(\"nan\")\n    best_li = max(li.values()) if li else float(\"nan\")\n    li0 = {k: v for k, v in li.items() if k.endswith(\"|m0\")}"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 463,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "deltas[r[\"tag\"]] = _acc(r, \"baseline\") - tuned.get(fc, np.nan)\n    best_tag = max(deltas, key=lambda k: deltas[k]) if deltas else None\n    # the gate is on the WORST f_c >= 1 kHz for the best single setting, so a"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 622,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "continue\n        b = max(sub, key=lambda r: _acc(r))\n        by_cv[f\"{cv:g}\"] = {\"v_opt\": b[\"cfg\"][\"v_bases\"] if \"cfg\" in b"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 975,
+   "call": "min",
+   "has_key_fn": true,
+   "text": "passing = [r for r in ok if r[\"acc\"] >= 0.90]\n    cheapest = min(passing, key=lambda r: r[\"usd\"]) if passing else None\n    return {"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 192,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "if sub:\n            b = max(sub, key=lambda r: _acc(r))\n            by_m[f\"{m:g}\"] = {\"best_acc\": _acc(b), \"f_mod\": b[\"f_mod\"],"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 204,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"by_mult_frac\": by_m,\n                   \"mult1_best_acc\": max([_acc(r) for r in m1], default=None)},\n        \"rows\": rows,"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 239,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "li = {r[\"tag\"]: _acc(r) for r in rows if r[\"tag\"].startswith(\"LI|\")}\n    dc_span = (max(dc.values()) - min(dc.values())) if dc else float(\"nan\")\n    best_li = max(li.values()) if li else float(\"nan\")"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 239,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "li = {r[\"tag\"]: _acc(r) for r in rows if r[\"tag\"].startswith(\"LI|\")}\n    dc_span = (max(dc.values()) - min(dc.values())) if dc else float(\"nan\")\n    best_li = max(li.values()) if li else float(\"nan\")"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 242,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "li0 = {k: v for k, v in li.items() if k.endswith(\"|m0\")}\n    li0_span = (max(li0.values()) - min(li0.values())) if li0 else float(\"nan\")\n    return {"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 242,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "li0 = {k: v for k, v in li.items() if k.endswith(\"|m0\")}\n    li0_span = (max(li0.values()) - min(li0.values())) if li0 else float(\"nan\")\n    return {"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 393,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "rows.append({\"block\": block, \"dc_free\": dc_free, **st})\n    with Pool(min(n_workers, 22)) as p:\n        res = p.map(_barcode_job, args, chunksize=1)"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 530,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "SEED + 7919 * i + stable_hash(name, 9999), list(Ns)))\n    with Pool(min(20, len(args))) as p:\n        rows = p.map(_reread_job9, args, chunksize=1)"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 627,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return {\n        \"metric\": float(max((v[\"acc\"] for v in by_cv.values()), default=np.nan)),\n        \"control\": 0.0,"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 654,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "if sub:\n            b = max(sub, key=lambda r: _acc(r))\n            by[motion] = {\"best_acc\": _acc(b), \"at_cv\": b[\"tag\"].split(\"|\")[1]}"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 885,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return {\n        \"metric\": float(max(best[\"acc_per_100usd_corner\"],\n                            best[\"acc_per_100usd_snr\"])),"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 101,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return {\n        \"metric\": float(max(high)) if high else float(\"nan\"),\n        \"control\": float(np.mean([r.get(\"acc_shuffled_control\", 0.25)"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 139,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return {\n        \"metric\": float(max(gains)) if gains else float(\"nan\"),\n        \"control\": 1.0,"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 245,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"metric\": float(best_li),\n        \"control\": float(max(dc.values())) if dc else float(\"nan\"),\n        \"detail\": {\"dc_by_v\": dc, \"li_by_tag\": li,"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 474,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "return {\n        \"metric\": float(min(per_fc.values())) if per_fc else float(\"nan\"),\n        \"control\": 0.0,"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 588,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "/ (np.log(1.5) - np.log(0.5))),\n                 \"max_abs_delta\": float(max(abs(a_lo - base),\n                                            abs(a_hi - base)))}"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 613,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "cfg = dict(SPEC); cfg[\"v_bases\"] = float(v); cfg[\"dwell_cv\"] = cv\n            cfg[\"f_sample\"] = float(max(16.0 * v, 500.0))\n            jobs.append(dict(tag=f\"cv{cv:g}|v{v:.0f}\", cfg=cfg, n_reads=n,"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 739,
+   "call": "argsort",
+   "has_key_fn": false,
+   "text": "continue\n        xr = np.argsort(np.argsort(x)).astype(float)\n        ar = np.argsort(np.argsort(np.array([_acc(r) for r in rows]))"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 740,
+   "call": "argsort",
+   "has_key_fn": false,
+   "text": "xr = np.argsort(np.argsort(x)).astype(float)\n        ar = np.argsort(np.argsort(np.array([_acc(r) for r in rows]))\n                        ).astype(float)"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 882,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "if max(a, b) > 0.002 else \"neither (saturated)\"})\n    best = max(out, key=lambda r: max(r[\"acc_per_100usd_corner\"],\n                                      r[\"acc_per_100usd_snr\"]))"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 917,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "# symmetric KL between the two Gammas, per dwell.\n            k = 1.0 / max(cv ** 2, 1e-9)\n            # KL(Gamma(k, t1) || Gamma(k, t2)) = k[log(t2/t1) + t1/t2 - 1]"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 980,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "\"detail\": {\"cheapest_at_0.90\": cheapest, \"n_passing\": len(passing),\n                   \"all\": sorted(ok, key=lambda r: r[\"usd\"])[:20],\n                   \"prices_ASSUMED\": True},"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 1102,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return {\n        \"metric\": float(max(deltas.values())) if deltas else float(\"nan\"),\n        \"control\": 0.0,"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 105,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"detail\": {\"best_by_fc\": best_by_fc,\n                   \"best_known_high_fc\": float(max(high)) if high else None,\n                   \"untreated_5k\": _acc(by[\"untreated|5000\"], \"hmm_tuned\")},"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 142,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"detail\": {\"best\": best,\n                   \"max_gain_at_mult_frac_1\": float(max(m1)) if m1 else None,\n                   \"n_feasible\": len(gains), \"n_total\": len(rows)},"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 226,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "for v in vs:\n        cfg = spec_at(fc, v_bases=float(v), f_sample=float(max(16.0 * v, 500.0)))\n        jobs.append(dict(tag=f\"DC|v{v:g}\", cfg=cfg, n_reads=n,"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 284,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "v = [x for x in v if np.isfinite(x)]\n        return float(max(v) - min(v)) if v else float(\"nan\")"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 284,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "v = [x for x in v if np.isfinite(x)]\n        return float(max(v) - min(v)) if v else float(\"nan\")"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 730,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "lo, hi = wilson(k, accs.shape[0])\n        probs[f\"{t:g}\"] = {\"P\": float(k / max(accs.shape[0], 1)),\n                           \"k\": k, \"n\": int(accs.shape[0]),"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 739,
+   "call": "argsort",
+   "has_key_fn": false,
+   "text": "continue\n        xr = np.argsort(np.argsort(x)).astype(float)\n        ar = np.argsort(np.argsort(np.array([_acc(r) for r in rows]))"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 740,
+   "call": "argsort",
+   "has_key_fn": false,
+   "text": "xr = np.argsort(np.argsort(x)).astype(float)\n        ar = np.argsort(np.argsort(np.array([_acc(r) for r in rows]))\n                        ).astype(float)"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 157,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "cfg = spec_at(fc, v_bases=float(v),\n                          f_sample=float(max(16.0 * v, 500.0)))\n        for fm in mods:"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 408,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"decoder\": dec, \"n_trials\": n, \"errors\": k,\n                             \"err_rate\": k / max(n, 1),\n                             \"ci95_lo\": lo, \"ci95_hi\": hi})"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 543,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return {\n        \"metric\": float(best[1].get(f\"N={max(Ns)}\", np.nan)),\n        \"control\": float(tbl.get(\"none\", {}).get(f\"N={max(Ns)}\", np.nan)),"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 544,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"metric\": float(best[1].get(f\"N={max(Ns)}\", np.nan)),\n        \"control\": float(tbl.get(\"none\", {}).get(f\"N={max(Ns)}\", np.nan)),\n        \"detail\": {\"table\": tbl, \"best_arm\": best[0], \"Ns\": Ns},"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 540,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "tbl[name][\"snr_eff\"] = float(np.mean([r[\"snr_eff\"] for r in m]))\n    best = max(tbl.items(), key=lambda kv: kv[1].get(f\"N={max(Ns)}\", 0.0),\n               default=(None, {}))"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 585,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"delta_lo\": a_lo - base, \"delta_hi\": a_hi - base,\n                 \"elasticity\": float((np.log(max(a_hi, 1e-6))\n                                      - np.log(max(a_lo, 1e-6)))"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 586,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"elasticity\": float((np.log(max(a_hi, 1e-6))\n                                      - np.log(max(a_lo, 1e-6)))\n                                     / (np.log(1.5) - np.log(0.5))),"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 881,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "(\"corner\" if a > b else \"SNR\")\n                            if max(a, b) > 0.002 else \"neither (saturated)\"})\n    best = max(out, key=lambda r: max(r[\"acc_per_100usd_corner\"],"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 952,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "cfg = spec_at(fc, spread_frac=sf, i_white=iw,\n                                  v_bases=v, f_sample=max(16.0 * v, 500.0))\n                    tag = f\"{fc:g}|{sf:g}|{iw:g}|{v:g}\""
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 270,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "#      converter unless it is nulled in analog -- assume it is not).\n    fs_amp_pA = max(i_ff_pA, cfg.i_open)                # pA, converter span\n    lsb = 2.0 * fs_amp_pA / (2.0 ** li.adc_bits)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 337,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "ok = [r for r in rows if r[\"feasible\"]]\n    best = max(ok or rows, key=lambda r: r[\"snr\"])\n    return best, rows"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 265,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "band_int = (f_hi ** (1 - a) - f_lo ** (1 - a)) / (1.0 - a)\n    ff_pink_coeff = ff_rms ** 2 / max(band_int, 1e-12)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 273,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "q_var = lsb ** 2 / 12.0                             # pA^2\n    q_psd = q_var / max(cfg.f_sample / 2.0, 1.0)        # pA^2/Hz, white"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 262,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "if abs(a - 1.0) < 1e-9:\n        band_int = np.log(max(f_hi / f_lo, 1.0 + 1e-9))\n    else:"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 276,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "white_total = white_folded + add_1f_at_carrier + cap_noise + q_psd\n    iw_eff = float(np.sqrt(max(white_total, 1e-24)))\n    pink_total = pink_coeff_surv + ff_pink_coeff"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 375,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "# white-ish on the scale of a dwell.\n        extra = (cfg.spread_frac * cfg.i_open) ** 2 / max(cfg.f_sample / 2, 1.0)\n    iw_eff = float(np.sqrt(white2 + extra))"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 179,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return 1.0 / (2.0 * np.pi * max(self.r_series, 1e-9)\n                      * max(self.c_mem, 1e-18))"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 279,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "# express the surviving 1/f as an effective corner against the new white\n    fc_eff = float((pink_total / max(iw_eff ** 2, 1e-24)) ** (1.0 / a))"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 300,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"i_feedthrough_A\": float(i_ff), \"i_feedthrough_x_signal\":\n            float(i_ff_pA / max(cfg.i_open, 1e-9)),\n        \"leak_frac\": float(leak_frac), \"ff_rms_pA\": float(ff_rms),"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 315,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"snr_lockin\": float(cfg_eff.snr(n_bases)),\n        \"snr_gain\": float(cfg_eff.snr(n_bases) / max(cfg.snr(n_bases), 1e-12)),\n        \"adc_bits_effective\": float(li.adc_bits"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 377,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "iw_eff = float(np.sqrt(white2 + extra))\n    fc_eff = float((pink_coeff2 / max(iw_eff ** 2, 1e-24)) ** (1.0 / cfg.alpha))\n    cfg_eff = replace(cfg, i_white=iw_eff, f_c=fc_eff)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 382,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"snr_diff\": float(cfg_eff.snr(n_bases)),\n            \"snr_gain\": float(cfg_eff.snr(n_bases) / max(cfg.snr(n_bases), 1e-12)),\n            \"ref_has_signal\": bool(ref_has_signal)}"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 178,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"\"\"Carrier roll-off set by series resistance and membrane capacitance.\"\"\"\n        return 1.0 / (2.0 * np.pi * max(self.r_series, 1e-9)\n                      * max(self.c_mem, 1e-18))"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 317,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"adc_bits_effective\": float(li.adc_bits\n                                    - np.log2(max(1.0, i_ff_pA / cfg.i_open))),\n        \"flags\": flags,"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 183,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"\"\"Residual fraction of the feedthrough after analog cancellation.\"\"\"\n        return float(10.0 ** (-max(self.ff_null_db, 0.0) / 20.0))"
+  },
+  {
+   "file": "src/auto/pass2.py",
+   "line": 254,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "Ns = params.get(\"Ns\", [1, 3, 5, 10, 20, 35, 50])\n    n_max = max(Ns)\n    arms = [(\"DC\", None, None)]"
+  },
+  {
+   "file": "src/auto/pass2.py",
+   "line": 327,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "\"v_opt\": float(b[\"tag\"].split(\"|\")[2]), \"acc\": _acc(b)}\n    best = max(opt.items(), key=lambda kv: kv[1][\"acc\"], default=(None, {}))\n    return {"
+  },
+  {
+   "file": "src/auto/pass2.py",
+   "line": 278,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "best_arm, best_val, best_N = k, v[f\"N={N}\"], N\n    opt_N = {k: max(Ns, key=lambda N: v[f\"N={N}\"]) for k, v in tbl.items()}\n    return {"
+  },
+  {
+   "file": "src/auto/pass2.py",
+   "line": 76,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "if base is not None and curve:\n            ms = sorted(float(k) for k in curve)\n            adv = [curve[f\"{m:g}\"] - base - margin for m in ms]"
+  },
+  {
+   "file": "src/auto/pass2.py",
+   "line": 265,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "SEED + 7919 * i + stable_hash(name, 9999), list(Ns)))\n    with Pool(min(20, len(args))) as p:\n        rows = p.map(_reread_job9, args, chunksize=1)"
+  },
+  {
+   "file": "src/auto/pass2.py",
+   "line": 330,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"metric\": float(best[1].get(\"acc\", np.nan)),\n        \"control\": float(max((v[\"acc\"] for k, v in opt.items()\n                              if k.startswith(\"DC\")), default=np.nan)),"
+  },
+  {
+   "file": "src/auto/pass2.py",
+   "line": 160,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "if got and m == 0.0:\n                worst = min(worst, min(got))\n        out[f\"{m:g}\"] = {\"nominal\": nom, \"by_parameter\": per}"
+  },
+  {
+   "file": "src/auto/pass2.py",
+   "line": 281,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"metric\": float(best_val),\n        \"control\": float(max(tbl.get(\"DC\", {}).values())\n                         if tbl.get(\"DC\") else np.nan),"
+  },
+  {
+   "file": "src/auto/pass2.py",
+   "line": 324,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "if sub:\n                b = max(sub, key=lambda r: _acc(r))\n                opt[f\"{pref}|cv{cv:g}\"] = {"
+  },
+  {
+   "file": "src/auto/pass2.py",
+   "line": 160,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "if got and m == 0.0:\n                worst = min(worst, min(got))\n        out[f\"{m:g}\"] = {\"nominal\": nom, \"by_parameter\": per}"
+  },
+  {
+   "file": "src/auto/pass2.py",
+   "line": 213,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "lo, hi = wilson(k, accs.shape[0])\n        probs[f\"{t:g}\"] = {\"P\": float(k / max(accs.shape[0], 1)), \"k\": k,\n                           \"n\": int(accs.shape[0]), \"ci95\": [lo, hi]}"
+  },
+  {
+   "file": "src/auto/pass2.py",
+   "line": 308,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "cfg = spec_at(fc, v_bases=float(v), dwell_cv=cv,\n                          f_sample=float(max(16.0 * v, 500.0)))\n            jobs.append(dict(tag=f\"DC|{cv:g}|{v:.0f}\", cfg=cfg, n_reads=n,"
+  },
+  {
+   "file": "src/auto/pass3.py",
+   "line": 106,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "Ns = params.get(\"Ns\", [1, 3, 5, 10, 20, 35, 50])\n    n_max = max(Ns)\n    b0, _ = best_f_mod(Channel7(**spec_at(fc)), LockIn(**_li(mult_frac=0.0)))"
+  },
+  {
+   "file": "src/auto/pass3.py",
+   "line": 125,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "for N in Ns}\n    live = max(tbl.get(\"LI(m=0) LIVE\", {}).values(), default=float(\"nan\"))\n    abl = max(tbl.get(\"LI(m=1) ABLATED\", {}).values(), default=float(\"nan\"))"
+  },
+  {
+   "file": "src/auto/pass3.py",
+   "line": 126,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "live = max(tbl.get(\"LI(m=0) LIVE\", {}).values(), default=float(\"nan\"))\n    abl = max(tbl.get(\"LI(m=1) ABLATED\", {}).values(), default=float(\"nan\"))\n    dc = max(tbl.get(\"DC\", {}).values(), default=float(\"nan\"))"
+  },
+  {
+   "file": "src/auto/pass3.py",
+   "line": 127,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "abl = max(tbl.get(\"LI(m=1) ABLATED\", {}).values(), default=float(\"nan\"))\n    dc = max(tbl.get(\"DC\", {}).values(), default=float(\"nan\"))\n    collapsed = bool(np.isfinite(abl) and np.isfinite(dc)"
+  },
+  {
+   "file": "src/auto/pass3.py",
+   "line": 230,
+   "call": "min",
+   "has_key_fn": true,
+   "text": "cheapest = min(inside, key=lambda z: (cost(z[\"tag\"]), -z[\"advantage\"]),\n                   default=None)"
+  },
+  {
+   "file": "src/auto/pass3.py",
+   "line": 208,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "tot = len([x for x in inside + outside if x[\"mult_frac\"] == m])\n        best = max(sub, key=lambda z: z[\"advantage\"], default=None)\n        by_m[f\"{m:g}\"] = {\"n_inside\": len(sub), \"n_total\": tot,"
+  },
+  {
+   "file": "src/auto/pass3.py",
+   "line": 117,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "SEED + 7919 * i + stable_hash(name, 9999), list(Ns)))\n    with Pool(min(20, len(args))) as p:\n        rows = p.map(_reread_job9, args, chunksize=1)"
+  },
+  {
+   "file": "src/auto/pass3.py",
+   "line": 233,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return {\n        \"metric\": float(len(inside)) / max(len(inside) + len(outside), 1),\n        \"control\": 0.0,"
+  },
+  {
+   "file": "src/auto/pass3.py",
+   "line": 210,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "by_m[f\"{m:g}\"] = {\"n_inside\": len(sub), \"n_total\": tot,\n                          \"fraction_of_component_space\": len(sub) / max(tot, 1),\n                          \"best\": best}"
+  },
+  {
+   "file": "src/auto/pass3.py",
+   "line": 226,
+   "call": "min",
+   "has_key_fn": true,
+   "text": "vv = float(v)\n                near = min(price[k], key=lambda z: abs(z - vv))\n                c += price[k][near]"
+  },
+  {
+   "file": "src/auto/pool.py",
+   "line": 197,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return []\n    n_workers = n_workers or max(1, min(22, (os.cpu_count() or 4) - 2))\n    t0 = time.time()"
+  },
+  {
+   "file": "src/auto/pool.py",
+   "line": 197,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "return []\n    n_workers = n_workers or max(1, min(22, (os.cpu_count() or 4) - 2))\n    t0 = time.time()"
+  },
+  {
+   "file": "src/auto/pool.py",
+   "line": 206,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "if not quiet:\n                step = max(1, len(jobs) // 5)\n                if (i + 1) % step == 0 or i + 1 == len(jobs):"
+  },
+  {
+   "file": "src/auto/pool.py",
+   "line": 179,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "out[f\"acc_{k}_sem\"] = float(np.std(acc[k])\n                                        / max(np.sqrt(len(acc[k])), 1.0))\n            if prof[k][\"ins\"]:"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 37,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "out = {}\n    for p in sorted(RES.glob(\"*.json\")):\n        r = read_json(p)"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 74,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "fig, ax = plt.subplots(figsize=(6.4, 4.2))\n        fc = sorted(float(k) for k in d)\n        ax.semilogx(fc, [d[f\"{k:g}\"] for k in fc], \"o-\", label=\"session-8 spec (DC)\")"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 99,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "rows = r[\"rows\"]\n        cms = sorted({x[\"c_mem_pF\"] for x in rows})\n        ms = sorted({x[\"mult_frac\"] for x in rows})"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 100,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "cms = sorted({x[\"c_mem_pF\"] for x in rows})\n        ms = sorted({x[\"mult_frac\"] for x in rows})\n        M = np.full((len(cms), len(ms)), np.nan)"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 129,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "dc = d.get(\"dc_by_v\", {})\n        vs = sorted(float(k.split(\"v\")[1]) for k in dc)\n        ax.semilogx(vs, [dc[f\"DC|v{v:g}\"] for v in vs], \"o-\", label=\"DC bias\")"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 135,
+   "call": "sort",
+   "has_key_fn": false,
+   "text": "if k.endswith(f\"|m{m:g}\")]\n            pts.sort()\n            if pts:"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 155,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "dd = d.get(key, {})\n            xs = sorted(float(k) for k in dd)\n            if xs:"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 192,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "fig, ax = plt.subplots(figsize=(6.6, 4.4))\n            for k in sorted(grid, key=float):\n                cur = grid[k].get(\"lockin\") or {}"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 198,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "label=f\"AC, $f_c$ = {float(k):g} Hz\")\n            for k in sorted(dcb, key=float):\n                if dcb[k] is not None:"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 219,
+   "call": "sort",
+   "has_key_fn": true,
+   "text": "if pts:\n            pts.sort(key=lambda z: -(z[2] - z[1]))\n            fig, ax = plt.subplots(figsize=(6.6, 4.2))"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 578,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "if q34:\n            for k in sorted(q34, key=float):\n                rows.append({\"threshold\": k,"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 995,
+   "call": "sort",
+   "has_key_fn": true,
+   "text": "\"swing\": _f(max(got) - min(got))})\n            rows2.sort(key=lambda z: -float(z[\"swing\"]))\n            out.append(_md_table(rows2, [\"front-end parameter\", \"range swept\","
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 84,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "if x.get(\"tag\", \"\").endswith(pref)]\n                pts = sorted(p for p in pts if p[1] is not None)\n                if pts:"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 194,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "cur = grid[k].get(\"lockin\") or {}\n                ms = sorted(float(x) for x in cur)\n                if ms:"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 812,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "\"95% CI\": f\"{_f(v['ci95'][0],3)}\u2013{_f(v['ci95'][1],3)}\"}\n         for k, v in sorted(d[\"P_spec_works\"].items(),\n                            key=lambda kv: float(kv[0]))],"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 827,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "\"range sampled\": f\"{_f(_ledger(k,0))} \u2013 {_f(_ledger(k,1))}\"}\n         for k, v in sorted(sp.items(), key=lambda kv: -abs(kv[1]))],\n        [\"parameter\", \"Spearman \u03c1\", \"range sampled\"]))"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 217,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "if got:\n                pts.append((k, min(got), max(got)))\n        if pts:"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 217,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "if got:\n                pts.append((k, min(got), max(got)))\n        if pts:"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 529,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "[{\"mult_frac\": k, \"accuracy at f_c = 5 kHz\": _f(v[\"best_acc\"])}\n             for k, v in sorted(bm.items(), key=lambda kv: float(kv[0]))],\n            [\"mult_frac\", \"accuracy at f_c = 5 kHz\"]))"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 536,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "f\"worth building \u2014 is \"\n                 f\"**{_f(min(vals),2)}\u2013{_f(max(vals),2)}** depending on the \"\n                 f\"corner frequency (\u00a75b, P2.1). The literature is unkind \""
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 536,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "f\"worth building \u2014 is \"\n                 f\"**{_f(min(vals),2)}\u2013{_f(max(vals),2)}** depending on the \"\n                 f\"corner frequency (\u00a75b, P2.1). The literature is unkind \""
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 759,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "# is sanitised to null on disk, so it sorts last explicitly\n             for x in sorted(r[\"rows\"],\n                             key=lambda z: (z[\"usd_per_decade_fc\"]"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 966,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "(_f(v, 2) if v is not None else \"never pays\")}\n             for k, v in sorted(crit.items(), key=lambda kv: float(kv[0]))],\n            [\"f_c (Hz)\", \"DC accuracy\", \"AC @ mult_frac=0\", \"AC @ mult_frac=1\","
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 1012,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "\"95% CI\": f\"{_f(v['ci95'][0], 3)}\u2013{_f(v['ci95'][1], 3)}\"}\n             for k, v in sorted(pw.items(), key=lambda kv: float(kv[0]))],\n            [\"threshold\", \"P\", \"k/n\", \"95% CI\"]))"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 1038,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "\"accuracy\": _f(v[\"acc\"])}\n             for k, v in sorted(d.get(\"optimum_by_arm\", {}).items())],\n            [\"arm\", \"v optimum (b/s)\", \"accuracy\"]))"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 638,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "\"at f_mod (Hz)\": _f(v[\"f_mod\"], 0), \"SNR\": _f(v[\"snr\"], 2)}\n                 for k, v in sorted(d[\"by_mult_frac\"].items(),\n                                    key=lambda kv: float(kv[0]))],"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 685,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "_f(d.get(\"by_rho_reference_also_has_DNA\", {}).get(k))}\n                 for k, v in sorted(d[\"by_rho\"].items(),\n                                    key=lambda kv: float(kv[0]))],"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 712,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "[{\"f_c (Hz)\": k, \"delta accuracy\": _f(v)}\n                 for k, v in sorted(\n                     d[\"delta_by_fc_at_best_setting\"].items(),"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 792,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "f\"**{b.get('marginal_100_goes_to')}** \"\n                   f\"({_f(100*max(b.get('acc_per_100usd_corner',0), b.get('acc_per_100usd_snr',0)),2)} \"\n                   f\"accuracy points per $100).\")"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 909,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "_f((v.get(\"best\") or {}).get(\"advantage\"))}\n                 for k, v in sorted(bm.items(), key=lambda kv: float(kv[0]))],\n                [\"mult_frac\", \"combinations inside\", \"fraction\","
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 993,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"range swept\": \" / \".join(vals.keys()),\n                              \"best\": _f(max(got)), \"worst\": _f(min(got)),\n                              \"swing\": _f(max(got) - min(got))})"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 993,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "\"range swept\": \" / \".join(vals.keys()),\n                              \"best\": _f(max(got)), \"worst\": _f(min(got)),\n                              \"swing\": _f(max(got) - min(got))})"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 1026,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "\"P(acc \u2265 0.90)\": _f(v[\"P_acc_ge_0.90\"], 3), \"n\": v[\"n\"]}\n                 for k, v in sorted(cond.items())],\n                [\"mult_frac bin\", \"P(acc \u2265 0.90)\", \"n\"]))"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 1083,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "[{\"f_c (Hz)\": k, \"best accuracy\": _f(v)}\n                 for k, v in sorted(d.items(), key=lambda kv: float(kv[0]))],\n                [\"f_c (Hz)\", \"best accuracy\"]))"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 1091,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "\"f_mod (Hz)\": _f(v[\"f_mod\"], 0), \"SNR\": _f(v[\"snr\"], 2)}\n                 for k, v in sorted(bm.items(), key=lambda kv: float(kv[0]))],\n                [\"mult_frac\", \"best acc\", \"f_mod (Hz)\", \"SNR\"]))"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 994,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"best\": _f(max(got)), \"worst\": _f(min(got)),\n                              \"swing\": _f(max(got) - min(got))})\n            rows2.sort(key=lambda z: -float(z[\"swing\"]))"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 994,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "\"best\": _f(max(got)), \"worst\": _f(min(got)),\n                              \"swing\": _f(max(got) - min(got))})\n            rows2.sort(key=lambda z: -float(z[\"swing\"]))"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 1245,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "\"convert n to `mult_frac` (n = 2 \u2192 1.0, n = 0 \u2192 0.0). Compare against \"\n        + (f\"the critical value of {_f(min(vals),2)}\u2013{_f(max(vals),2)} from \"\n           \"P2.1. \" if vals else \"P2.1's critical value. \")"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 1245,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"convert n to `mult_frac` (n = 2 \u2192 1.0, n = 0 \u2192 0.0). Compare against \"\n        + (f\"the critical value of {_f(min(vals),2)}\u2013{_f(max(vals),2)} from \"\n           \"P2.1. \" if vals else \"P2.1's critical value. \")"
+  },
+  {
+   "file": "src/download.py",
+   "line": 75,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "acgt = sum(seq.count(b) for b in \"ACGT\")\n                if acgt / max(len(seq), 1) < 0.95:\n                    continue"
+  },
+  {
+   "file": "src/reg/align.py",
+   "line": 110,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "ops, st = nw_align(truth, call)\n    n = max(1, st[\"n_truth\"])\n    err = (st[\"sub\"] + st[\"ins\"] + st[\"dele\"]) / n"
+  },
+  {
+   "file": "src/reg/align.py",
+   "line": 126,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "ops, st = nw_align(truth, call)\n    n = max(1, st[\"n_truth\"])\n    prof = {\"acc\": 1.0 - (st[\"sub\"] + st[\"ins\"] + st[\"dele\"]) / n,"
+  },
+  {
+   "file": "src/reg/align.py",
+   "line": 72,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "i, j = n, m\n    state = int(np.argmax([M[n, m], D[n, m], I[n, m]]))\n    ops = []"
+  },
+  {
+   "file": "src/reg/align.py",
+   "line": 156,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "draft = reads[draft_idx]\n    for _ in range(max(1, rounds)):\n        new = _consensus_round(draft, reads)"
+  },
+  {
+   "file": "src/reg/align.py",
+   "line": 120,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"n_truth\": st[\"n_truth\"], \"n_call\": st[\"n_call\"],\n        \"identity\": st[\"match\"] / max(1, st[\"match\"] + st[\"sub\"] + st[\"ins\"] + st[\"dele\"]),\n    }"
+  },
+  {
+   "file": "src/reg/align.py",
+   "line": 245,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "continue\n        j0, j1 = min(js), max(js)\n        # extend across identical called bases at the boundaries"
+  },
+  {
+   "file": "src/reg/align.py",
+   "line": 245,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "continue\n        j0, j1 = min(js), max(js)\n        # extend across identical called bases at the boundaries"
+  },
+  {
+   "file": "src/reg/align.py",
+   "line": 154,
+   "call": "argsort",
+   "has_key_fn": false,
+   "text": "if draft_idx is None:\n        draft_idx = int(np.argsort([len(r) for r in reads])[len(reads) // 2])\n    draft = reads[draft_idx]"
+  },
+  {
+   "file": "src/reg/align.py",
+   "line": 203,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "if i < L + 1 and ins_any[i] > n / 2 and ins_base[i]:\n            b = max(ins_base[i].items(), key=lambda kv: kv[1])[0]\n            k = max(ins_len[i].items(), key=lambda kv: kv[1])[0]"
+  },
+  {
+   "file": "src/reg/align.py",
+   "line": 204,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "b = max(ins_base[i].items(), key=lambda kv: kv[1])[0]\n            k = max(ins_len[i].items(), key=lambda kv: kv[1])[0]\n            out.extend([b] * int(k))"
+  },
+  {
+   "file": "src/reg/align.py",
+   "line": 207,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "if i < L:\n            win = int(np.argmax(votes[i]))\n            if win != 4:"
+  },
+  {
+   "file": "src/reg/channel.py",
+   "line": 227,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "# (the read duration) fixed.\n        n_ref = max(4.0, n_samp * cfg.f_ref / cfg.f_sample)\n        band = np.log(max(2.0, n_samp / 2.0)) / np.log(max(2.0, n_ref / 2.0))"
+  },
+  {
+   "file": "src/reg/channel.py",
+   "line": 241,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "# scipy.signal into every worker process is expensive in memory.\n        tau = max(cfg.drift_tau, 1e-9)\n        dur = n_samp / cfg.f_sample"
+  },
+  {
+   "file": "src/reg/channel.py",
+   "line": 302,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "n = x.shape[0]\n    win = int(max(64, min(n, round(win_bases * max(spb, 1.0)))))\n    if n < 2 * win:"
+  },
+  {
+   "file": "src/reg/channel.py",
+   "line": 321,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"\"\"\n    factor = int(max(1, np.floor(spb / target_spb)))\n    if factor <= 1:"
+  },
+  {
+   "file": "src/reg/channel.py",
+   "line": 160,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "# generous over-allocation, then trim at the first arrival at `end`\n        n_alloc = int(max(16, (end - start) / max(cfg.net_advance(), 1e-3) * 2 + 64))\n        moves = rng.choice(np.array([0, 1, 2, -1]), size=n_alloc,"
+  },
+  {
+   "file": "src/reg/channel.py",
+   "line": 302,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "n = x.shape[0]\n    win = int(max(64, min(n, round(win_bases * max(spb, 1.0)))))\n    if n < 2 * win:"
+  },
+  {
+   "file": "src/reg/channel.py",
+   "line": 228,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "n_ref = max(4.0, n_samp * cfg.f_ref / cfg.f_sample)\n        band = np.log(max(2.0, n_samp / 2.0)) / np.log(max(2.0, n_ref / 2.0))\n        noise = noise + sig_p * np.sqrt(band) * pink_noise(n_samp, rng)"
+  },
+  {
+   "file": "src/reg/channel.py",
+   "line": 228,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "n_ref = max(4.0, n_samp * cfg.f_ref / cfg.f_sample)\n        band = np.log(max(2.0, n_samp / 2.0)) / np.log(max(2.0, n_ref / 2.0))\n        noise = noise + sig_p * np.sqrt(band) * pink_noise(n_samp, rng)"
+  },
+  {
+   "file": "src/reg/channel.py",
+   "line": 246,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "a = float(np.exp(-dtc / tau))\n        s = cfg.drift_sigma * np.sqrt(max(1e-12, 1 - a * a))\n        e = rng.normal(0, s, n_c)"
+  },
+  {
+   "file": "src/reg/channel.py",
+   "line": 267,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"n_bases\": n_bases,\n        \"frac_bases_presented\": float(seen.shape[0] / max(1, n_bases - cfg.w + 1)),\n        \"truncated\": truncated,"
+  },
+  {
+   "file": "src/reg/channel.py",
+   "line": 302,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "n = x.shape[0]\n    win = int(max(64, min(n, round(win_bases * max(spb, 1.0)))))\n    if n < 2 * win:"
+  },
+  {
+   "file": "src/reg/channel.py",
+   "line": 160,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "# generous over-allocation, then trim at the first arrival at `end`\n        n_alloc = int(max(16, (end - start) / max(cfg.net_advance(), 1e-3) * 2 + 64))\n        moves = rng.choice(np.array([0, 1, 2, -1]), size=n_alloc,"
+  },
+  {
+   "file": "src/reg/channel7.py",
+   "line": 148,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return np.zeros(n_samp)\n    tau = max(tau, 1e-9)\n    dur = n_samp / f_sample"
+  },
+  {
+   "file": "src/reg/channel7.py",
+   "line": 184,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "truncated = True\n    n_samp = max(n_samp, 1)"
+  },
+  {
+   "file": "src/reg/channel7.py",
+   "line": 104,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "D = 1.0 if spb <= target_spb else float(np.ceil(spb / target_spb))\n        f_hi_eff = max(f_hi / D, f_lo * 1.000001)\n        return snr_from_physical(self.spread_frac, self.i_open, self.psd(),"
+  },
+  {
+   "file": "src/reg/channel7.py",
+   "line": 153,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "a = float(np.exp(-dtc / tau))\n    s = sigma * np.sqrt(max(1e-12, 1 - a * a))\n    e = rng.normal(0, s, n_c)"
+  },
+  {
+   "file": "src/reg/channel7.py",
+   "line": 85,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "def read_duration(self, n_bases: int) -> float:\n        return float(n_bases / max(self.v_bases, 1e-9))"
+  },
+  {
+   "file": "src/reg/channel7.py",
+   "line": 212,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"frac_bases_presented\": float(np.unique(pos).shape[0]\n                                      / max(1, n_bases - cfg.w + 1)),\n        \"truncated\": truncated,"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 60,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "xn = r[\"xn\"]\n    scale = max(r[\"scale_cal\"], 1e-3)\n    x = (xn / scale).astype(np.float32)          # levels ~ unit scale"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 149,
+   "call": "argsort",
+   "has_key_fn": false,
+   "text": "ctc = torch.nn.CTCLoss(blank=BLANK, zero_infinity=True)\n    order = np.argsort([len(x) for x in xs])          # length bucketing\n    sched = torch.optim.lr_scheduler.OneCycleLR("
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 196,
+   "call": "argsort",
+   "has_key_fn": false,
+   "text": "net.eval()\n    order = np.argsort([len(x) for x in xs])\n    tot, nb = 0.0, 0"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 224,
+   "call": "argsort",
+   "has_key_fn": false,
+   "text": "out = [None] * len(traces)\n    order = np.argsort([len(t) for t in traces])\n    with torch.no_grad():"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 244,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "\"\"\"Standard CTC greedy: argmax per frame, collapse repeats, drop blanks.\"\"\"\n    a = logp.argmax(axis=1)\n    out = []"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 216,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "tot += float(ctc(logp, tgt, ilen, tlen).item()); nb += 1\n    return tot / max(nb, 1)"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 308,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "nxt[npref] = (e2[0], lse(e2[1], ptot + p), lms + add)\n        scored = sorted(nxt.items(),\n                        key=lambda kv: -(lse(kv[1][0], kv[1][1]) + kv[1][2]))"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 311,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "beams = dict(scored[:beam])\n    best = max(beams.items(), key=lambda kv: lse(kv[1][0], kv[1][1]) + kv[1][2])[0]\n    return np.array(best, dtype=np.int8)"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 164,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "xb = [xs[i] for i in idx]\n            L = max(len(x) for x in xb)\n            X = np.zeros((len(idx), L), dtype=np.float32)"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 202,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "xb = [xs[j] for j in idx]\n            L = max(len(x) for x in xb)\n            X = np.zeros((len(idx), L), dtype=np.float32)"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 229,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "xb = [traces[j] for j in idx]\n            L = max(len(x) for x in xb)\n            X = np.zeros((len(idx), L), dtype=np.float32)"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 42,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return x, float(spb)\n    rep = int(np.ceil(MIN_SPB_NET / max(spb, 1e-3)))\n    return np.repeat(x, rep), float(spb * rep)"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 237,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "for k, j in enumerate(idx):\n                frames = max(1, int(np.ceil(len(traces[j]) / STRIDE)))\n                out[j] = lp[k, :frames]"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 274,
+   "call": "argsort",
+   "has_key_fn": false,
+   "text": "# prune to the most probable symbols for speed\n        cand = np.argsort(logp[t])[::-1][:5]\n        for pref, (pb, pnb, lms) in beams.items():"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 178,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "ilen = torch.tensor(\n                [min(logp.shape[0], max(1, int(np.ceil(len(t) / STRIDE))))\n                 for t in xb], dtype=torch.int32)"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 213,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "ilen = torch.tensor(\n                [min(logp.shape[0], max(1, int(np.ceil(len(t) / STRIDE))))\n                 for t in xb], dtype=torch.int32)"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 178,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "ilen = torch.tensor(\n                [min(logp.shape[0], max(1, int(np.ceil(len(t) / STRIDE))))\n                 for t in xb], dtype=torch.int32)"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 188,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "vl = _val_loss(net, vxs, vspbs, vys, dev, torch, ctc, batch)\n        log(f\"    epoch {ep+1:2d}/{epochs}  train {tot/max(nb,1):.4f}  \"\n            f\"val {vl:.4f}  [{time.time()-t0:.0f}s]\")"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 213,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "ilen = torch.tensor(\n                [min(logp.shape[0], max(1, int(np.ceil(len(t) / STRIDE))))\n                 for t in xb], dtype=torch.int32)"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 65,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "\"\"\"\n    n = min(xn.shape[0], clean.shape[0])\n    x, c = xn[:n].astype(np.float64), clean[:n].astype(np.float64)"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 183,
+   "call": "argmin",
+   "has_key_fn": false,
+   "text": "rep = int(max(1, round(1.0 / spb)))\n    k = np.abs(xn[:, None] - mu[None, :]).argmin(axis=1)\n    return np.repeat(((k >> shift) & 3), rep).astype(np.int8)"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 383,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "def _lse(a, axis):\n    m = a.max(axis=axis, keepdims=True)\n    out = m + np.log(np.exp(a - m).sum(axis=axis, keepdims=True))"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 74,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "resid = x - (a * c + b)\n    return max(float(resid.std()), 1e-6), max(a, 1e-3), b"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 74,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "resid = x - (a * c + b)\n    return max(float(resid.std()), 1e-6), max(a, 1e-3), b"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 115,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "# Fit BOTH scale and offset (see oracle_calibration for why offset matters).\n    scale = np.sqrt(max(1e-4, 1.0 - sig ** 2))\n    emp = np.quantile(xn, _QP)"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 179,
+   "call": "argmin",
+   "has_key_fn": false,
+   "text": "m = xn[:n].reshape(-1, seg).mean(axis=1)\n        k = np.abs(m[:, None] - mu[None, :]).argmin(axis=1)\n        return ((k >> shift) & 3).astype(np.int8)"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 182,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "# under-sampled: each sample stands for 1/spb bases\n    rep = int(max(1, round(1.0 / spb)))\n    k = np.abs(xn[:, None] - mu[None, :]).argmin(axis=1)"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 354,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "a = np.full(S, -np.log(S)) + emit(0)\n        a -= a.max(); alpha[0] = a\n        for t in range(1, T):"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 365,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "post = alpha + beta\n        best = post.argmax(axis=1)\n        s0 = int(best[0])"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 399,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "hmm = KmerHMM(w, lv, q_step, q_skip, q_back, log_prior)\n    p_move = 1.0 / max(spb, 1.0001)\n    if posterior:"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 171,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "from .levels import constriction_profile\n        read_pos = int(np.argmax(constriction_profile(w)))\n    shift = 2 * (w - 1 - read_pos)"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 174,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "if spb >= 1.0:\n        seg = int(max(1, round(spb)))\n        n = (xn.shape[0] // seg) * seg"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 281,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "# traceback\n        s = int(np.argmax(delta))\n        states = np.empty(T, dtype=np.int32)"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 357,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "a = spread(a) + emit(t)\n            a -= a.max()\n            alpha[t] = a"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 362,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "b = spread_rev(b + emit(t + 1))\n            b -= b.max()\n            beta[t] = b"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 111,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "if lv is None:\n        return xn, sig, np.sqrt(max(1e-4, 1.0 - sig ** 2))\n    # sigma is in units of the *normalised* trace; the model quantiles must use"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 119,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "for _ in range(4):\n        mq = _model_quantiles(lv, sig / max(scale, 1e-3))\n        mq_c = mq - mq.mean()"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 248,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "blk = delta.reshape(4, S1)\n                am = blk.argmax(axis=0)\n                mx = blk[am, np.arange(S1)]"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 268,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "blkb = delta.reshape(S1, 4)\n                amb = blkb.argmax(axis=1)\n                mxb = blkb[np.arange(S1), amb]"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 277,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "delta = best + E[i]\n                delta -= delta.max()\n                bp[t] = pred"
+  },
+  {
+   "file": "src/reg/decoders.py",
+   "line": 259,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "if blk2 is not None:\n                        am2 = blk2.argmax(axis=0)\n                        mx2 = blk2[am2, np.arange(S2)]"
+  },
+  {
+   "file": "src/reg/evaluate.py",
+   "line": 37,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "def effective_cfg(cfg: ChannelConfig, spb_cap: float = SPB_CAP):\n    f_eff = min(cfg.f_sample, spb_cap * cfg.v_bases)\n    if f_eff >= cfg.f_sample:"
+  },
+  {
+   "file": "src/reg/evaluate.py",
+   "line": 106,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "cap = SPB_CAP if spb_cap is None else float(spb_cap)\n    tgt = max(target_spb, cap)\n    for bi, bases in enumerate(bases_list):"
+  },
+  {
+   "file": "src/reg/evaluate.py",
+   "line": 84,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "if decoder == \"hmm\":\n        q_step = max(1e-6, 1.0 - q_skip - q_back)\n        return decode_hmm(r[\"x\"], r[\"spb_dec\"], cfg.w, lv, log_prior=log_prior,"
+  },
+  {
+   "file": "src/reg/evaluate7.py",
+   "line": 73,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "# the fitted scale is off by sigma_level and the decode is garbage.\n    clean = _dec_mean(r[\"clean\"], factor) / max(r[\"sigma_level_pA\"], 1e-12)\n    xn = normalise_trace(x)"
+  },
+  {
+   "file": "src/reg/grid.py",
+   "line": 80,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "# HMM backpointer arrays, and the box also has to hold the GPU trainer.\n    n_workers = n_workers or max(1, min(12, (os.cpu_count() or 4) - 2))\n    t0 = time.time()"
+  },
+  {
+   "file": "src/reg/grid.py",
+   "line": 80,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "# HMM backpointer arrays, and the box also has to hold the GPU trainer.\n    n_workers = n_workers or max(1, min(12, (os.cpu_count() or 4) - 2))\n    t0 = time.time()"
+  },
+  {
+   "file": "src/reg/grid.py",
+   "line": 87,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "rows.append(r)\n            if (i + 1) % max(1, len(jobs) // 20) == 0 or i + 1 == len(jobs):\n                el = time.time() - t0"
+  },
+  {
+   "file": "src/reg/grid7.py",
+   "line": 78,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return prev[\"rows\"]\n    n_workers = n_workers or max(1, min(20, (os.cpu_count() or 4) - 4))\n    t0 = time.time()"
+  },
+  {
+   "file": "src/reg/grid7.py",
+   "line": 78,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "return prev[\"rows\"]\n    n_workers = n_workers or max(1, min(20, (os.cpu_count() or 4) - 4))\n    t0 = time.time()"
+  },
+  {
+   "file": "src/reg/grid7.py",
+   "line": 85,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "rows.append(r)\n            step = max(1, len(jobs) // 25)\n            if (i + 1) % step == 0 or i + 1 == len(jobs):"
+  },
+  {
+   "file": "src/reg/levels.py",
+   "line": 118,
+   "call": "sort",
+   "has_key_fn": false,
+   "text": "n = lv.shape[0]\n    order = np.sort(lv)\n    gaps = np.diff(order)"
+  },
+  {
+   "file": "src/reg/levels.py",
+   "line": 48,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "c = center_frac * (w - 1)\n    g = np.exp(-0.5 * ((j - c) / max(width, 1e-6)) ** 2)\n    return g / g.sum()"
+  },
+  {
+   "file": "src/reg/levels.py",
+   "line": 78,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "eps = np.random.default_rng(seed + 991 * w).normal(0, 1, 4 ** w)\n        lv = np.sqrt(max(1e-12, 1 - rho ** 2)) * add + rho * eps\n    else:"
+  },
+  {
+   "file": "src/reg/make_report.py",
+   "line": 230,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "rows = [r for r in p3[\"rows\"] if r.get(\"tag\") == \"main\"]\n        vs = sorted({r[\"v_bases\"] for r in rows}, reverse=True)\n        snrs = sorted({r[\"snr\"] for r in rows})"
+  },
+  {
+   "file": "src/reg/make_report.py",
+   "line": 231,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "vs = sorted({r[\"v_bases\"] for r in rows}, reverse=True)\n        snrs = sorted({r[\"snr\"] for r in rows})\n        A(\"Base accuracy at f_sample = 30 kSPS (the ADS1256 you own), w=4, \""
+  },
+  {
+   "file": "src/reg/make_report.py",
+   "line": 443,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "A(\"\")\n        best = max(c4[\"arms\"].values(), key=lambda a: a[\"family_acc_k6\"])\n        A(f\"**The registration collapse does not reproduce.** report3's \""
+  },
+  {
+   "file": "src/reg/make_report.py",
+   "line": 479,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "conds.append(r[\"tag\"])\n        Ls = sorted({r[\"run_len\"] for r in p5[\"rows\"]})\n        A(\"| condition | \" + \" | \".join(f\"L={L}\" for L in Ls) + \" |\")"
+  },
+  {
+   "file": "src/reg/make_report.py",
+   "line": 595,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "snrs = p7a[\"snrs\"]\n        navgs = sorted({int(k.split(\"_\")[0][4:]) for k in p7a[\"bayes\"]})\n        A(\"| samples averaged | \" + \" | \".join(f\"SNR {s:g}\" for s in snrs) + \" |\")"
+  },
+  {
+   "file": "src/reg/make_report.py",
+   "line": 393,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "if \"ctc\" in tags:\n            hb = max((sw.get(f\"hmm|v{v:g}|snr10\", 0) for v in vlist), default=0)\n            cb = max((sw.get(f\"ctc|v{v:g}|snr10\", 0) for v in vlist), default=0)"
+  },
+  {
+   "file": "src/reg/make_report.py",
+   "line": 394,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "hb = max((sw.get(f\"hmm|v{v:g}|snr10\", 0) for v in vlist), default=0)\n            cb = max((sw.get(f\"ctc|v{v:g}|snr10\", 0) for v in vlist), default=0)\n            A(f\"**The CTC net does NOT beat the HMM here, and the hone"
+  },
+  {
+   "file": "src/reg/make_report.py",
+   "line": 720,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "A(\"|---|---|---|\")\n            for k in sorted(H, key=lambda x: int(x)):\n                A(f\"| {k} | {H[k]:.4f} | {2.0-H[k]:.4f} |\")"
+  },
+  {
+   "file": "src/reg/make_report.py",
+   "line": 723,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "A(\"\")\n            worst = min(float(v) for v in H.values())\n            A(f\"Viral DNA is close to incompressible at these orders: even the \""
+  },
+  {
+   "file": "src/reg/make_report.py",
+   "line": 887,
+   "call": "min",
+   "has_key_fn": true,
+   "text": "p = o.get(\"by_point\", {})\n        best = min(p.items(), key=lambda kv: kv[1][\"err_ratio\"]) if p else None\n        if best:"
+  },
+  {
+   "file": "src/reg/noise7.py",
+   "line": 94,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"\"\"Analytic integral of S(f) over [f_lo, f_hi], in pA^2.\"\"\"\n        f_lo = max(float(f_lo), 1e-9)\n        f_hi = max(float(f_hi), f_lo * (1 + 1e-9))"
+  },
+  {
+   "file": "src/reg/noise7.py",
+   "line": 95,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "f_lo = max(float(f_lo), 1e-9)\n        f_hi = max(float(f_hi), f_lo * (1 + 1e-9))\n        white = f_hi - f_lo"
+  },
+  {
+   "file": "src/reg/noise7.py",
+   "line": 111,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"\"\"In-band 1/f power / white power. Derived from f_c, not free.\"\"\"\n        f_lo = max(float(f_lo), 1e-9)\n        f_hi = max(float(f_hi), f_lo * (1 + 1e-9))"
+  },
+  {
+   "file": "src/reg/noise7.py",
+   "line": 112,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "f_lo = max(float(f_lo), 1e-9)\n        f_hi = max(float(f_hi), f_lo * (1 + 1e-9))\n        white = f_hi - f_lo"
+  },
+  {
+   "file": "src/reg/noise7.py",
+   "line": 155,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"\"\"DERIVED signal-to-noise ratio: level spread / in-band noise sigma.\"\"\"\n    return float(spread_frac * i_open / max(psd.sigma_in_band(f_lo, f_hi), 1e-12))"
+  },
+  {
+   "file": "src/reg/noise7.py",
+   "line": 161,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"\"\"Inverse of `snr_from_physical` -- the level spread a target SNR needs.\"\"\"\n    return float(snr * psd.sigma_in_band(f_lo, f_hi) / max(i_open, 1e-12))"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 96,
+   "call": "sort",
+   "has_key_fn": false,
+   "text": "# pairs within 0.1 of each other (a 10%-of-spread confusion)\n    srt = np.sort(lv)\n    gaps = np.diff(srt)"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 119,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "by_len.setdefault(int(L), []).append(float(err_at[s:s + L].mean()))\n    return {k: float(np.mean(v)) for k, v in sorted(by_len.items()) if len(v) >= 5}"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 56,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "ok_steps &= bool(np.all((d >= -1) & (d <= 2)))\n                max_back = max(max_back, int(max(0, -d.min())))\n            # (ii) positions read in increasing order are a subsequence"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 114,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "if op == \"I\" and j >= 0:\n                k = min(max(0, j), truth.shape[0] - 1)\n                err_at[k] = True"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 114,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "if op == \"I\" and j >= 0:\n                k = min(max(0, j), truth.shape[0] - 1)\n                err_at[k] = True"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 56,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "ok_steps &= bool(np.all((d >= -1) & (d <= 2)))\n                max_back = max(max_back, int(max(0, -d.min())))\n            # (ii) positions read in increasing order are a subsequence"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 56,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "ok_steps &= bool(np.all((d >= -1) & (d <= 2)))\n                max_back = max(max_back, int(max(0, -d.min())))\n            # (ii) positions read in increasing order are a subsequence"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 100,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "\"\"\"Smallest slowdown (1e6 / v) whose accuracy >= target. Log-interpolated.\"\"\"\n    sel = sorted([r for r in rows\n                  if abs(r[\"f_sample\"] - f_sample) < 1e-6"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 87,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "for g, rs in groups.items():\n        rs = sorted(rs, key=lambda r: r[axis])\n        for a, b in zip(rs, rs[1:]):"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 181,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "log(f\"\\n[3.3] cliff detection: {len(cliffs)} adjacent pairs jump > 0.20 accuracy\")\n    for c in sorted(cliffs, key=lambda c: -abs(c[\"jump\"]))[:12]:\n        log(f\"    {c['axis']}: {c['lo']:g} -> {c['hi']:g}  acc {c['acc_l"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 202,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "for s in SNRS:\n            sel = sorted([r for r in main if r[\"f_sample\"] == f and r[\"snr\"] == s],\n                         key=lambda r: r[\"v_bases\"])"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 141,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "log(f\"\\n  random-sequence control: mean {ctrl.mean():.3f} \"\n        f\"(max {ctrl.max():.3f}); points failing to clear control by >0.05: \"\n        f\"{int((acc - ctrl <= 0.05).sum())}/{len(rows)}\")"
+  },
+  {
+   "file": "src/reg/p3c_cliffs.py",
+   "line": 59,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "if a is not None and b is not None:\n                    worst = max(worst, abs(b - a))\n    out[\"max_adjacent_jump_after_refinement\"] = worst"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 80,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "def min_slowdown(res, tag, snr, target=0.90):\n    pts = sorted([(v, res.get(f\"{tag}|v{v:g}|snr{snr:g}\")) for v in V_LIST],\n                 key=lambda t: -t[0])"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 133,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "lids, fams = load_labels()\n    fam_u = sorted(set(fams))\n    y = np.array([fam_u.index(f) for f in fams])"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 111,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "m = 600\n    frac = call.shape[0] / max(seq_window.shape[0], 1)\n    p = error_profile(seq_window[:m], call[:max(1, int(m * frac))])"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 170,
+   "call": "sort",
+   "has_key_fn": true,
+   "text": "res = p.map(_p4c_job, jobs, chunksize=4)\n        res.sort(key=lambda t: t[0])\n        calls = [r[1] for r in res]"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 112,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "frac = call.shape[0] / max(seq_window.shape[0], 1)\n    p = error_profile(seq_window[:m], call[:max(1, int(m * frac))])\n    return gi, call, p[\"acc\"]"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 69,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "r = simulate_and_prepare(t, cfg, rng, lv)\n                x = (r[\"xn\"] / max(r[\"scale_cal\"], 1e-3)).astype(np.float32)\n                x, s = prep_for_ctc(x, r[\"spb_dec\"])"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 233,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "ax[0].legend(fontsize=6.5)\n    Ls = sorted(frac_at_least)\n    ax[1].semilogy(Ls, [frac_at_least[L] for L in Ls], \"o-\")"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 80,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "calls = []\n    for _ in range(max(Ns)):\n        r = simulate_and_prepare(truth, cfg, rng, lv)"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 224,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "for tag in conditions:\n        sel = sorted([r for r in rows if r[\"tag\"] == tag],\n                     key=lambda r: r[\"run_len\"])"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 64,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return {\"tag\": tag, \"run_len\": run_len, \"n\": tot,\n            \"p_correct\": correct / max(tot, 1),\n            \"mean_called\": float(np.mean(called)) if called else float(\"nan\"),"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 156,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "bounds[tag] = {\n            \"L90\": max([L for L in RUN_LENS if p[L] >= 0.90], default=0),\n            \"L50\": max([L for L in RUN_LENS if p[L] >= 0.50], default=0),"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 157,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"L90\": max([L for L in RUN_LENS if p[L] >= 0.90], default=0),\n            \"L50\": max([L for L in RUN_LENS if p[L] >= 0.50], default=0),\n            \"p_correct\": p}"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 196,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "p_ok = b[\"p_correct\"].get(L, 0.0) if L <= max(RUN_LENS) else 0.0\n            loss += frac_exact.get(L, 0.0) * (1.0 - p_ok) / max(L, 1)\n        ceilings[tag] = 1.0 - loss"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 195,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "for L in range(1, 16):\n            p_ok = b[\"p_correct\"].get(L, 0.0) if L <= max(RUN_LENS) else 0.0\n            loss += frac_exact.get(L, 0.0) * (1.0 - p_ok) / max(L, 1)"
+  },
+  {
+   "file": "src/reg/p6_rereads.py",
+   "line": 111,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "table = {}\n    for (label, v, snr), lst in sorted(agg.items(), key=lambda kv: (-kv[0][1], kv[0][2])):\n        cells = []"
+  },
+  {
+   "file": "src/reg/p6_rereads.py",
+   "line": 137,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "ceilings = {}\n    for (label, v, snr), lst in sorted(agg.items(), key=lambda kv: (-kv[0][1], kv[0][2])):\n        e1 = 1 - float(np.mean([o[1][\"acc\"] for o in lst]))"
+  },
+  {
+   "file": "src/reg/p6_rereads.py",
+   "line": 164,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "cjobs, ckeys = [], []\n    for (label, v, snr), lst in sorted(agg.items(), key=lambda kv: (-kv[0][1], kv[0][2])):\n        sub = float(np.mean([o[1][\"sub\"] for o in lst]))"
+  },
+  {
+   "file": "src/reg/p6_rereads.py",
+   "line": 177,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "cagg.setdefault(k, []).append(r)\n    for (label, snr), lst in sorted(cagg.items()):\n        cells = []"
+  },
+  {
+   "file": "src/reg/p6_rereads.py",
+   "line": 87,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "def run(n_molecules=6, n_workers=10, n_max=None):\n    n_max = n_max or max(NS)\n    log(\"=\" * 78)"
+  },
+  {
+   "file": "src/reg/p6_rereads.py",
+   "line": 124,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "log(f\"  target {target:.0%}:\")\n        for (label, v, snr), lst in sorted(agg.items(), key=lambda kv: (-kv[0][1], kv[0][2])):\n            need = None"
+  },
+  {
+   "file": "src/reg/p6_rereads.py",
+   "line": 203,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "for ax, snr in zip(axes, (3.0, 10.0)):\n        for (label, v, s), lst in sorted(agg.items(), key=lambda kv: -kv[0][1]):\n            if s != snr:"
+  },
+  {
+   "file": "src/reg/p6_rereads.py",
+   "line": 145,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "coef, *_ = np.linalg.lstsq(A, errs, rcond=None)\n        e_sys = float(max(0.0, coef[0]))\n        ceilings[f\"{label}|snr{snr:g}\"] = {\"err_N1\": e1, \"err_Nmax\": eN,"
+  },
+  {
+   "file": "src/reg/p6_rereads.py",
+   "line": 82,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "rng = np.random.default_rng(seed)\n    calls = [_corrupt(truth, sub, ins, dele, rng) for _ in range(max(ns))]\n    return {n: error_profile(truth, consensus(calls[:n]))[\"acc\"] for n in ns}"
+  },
+  {
+   "file": "src/reg/p6_rereads.py",
+   "line": 53,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "rng.shuffle(sh)\n    out[\"ctrl\"] = error_profile(sh, consensus(calls[:max(ns)]))[\"acc\"]\n    return label, v, snr, out"
+  },
+  {
+   "file": "src/reg/p6_rereads.py",
+   "line": 149,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"ceiling\": 1 - e_sys}\n        log(f\"  {label:26s} {snr:4g} {e1:9.3f} {eN:10.3f} {e1/max(eN,1e-9):7.2f} \"\n            f\"{1-e_sys:15.3f}\")"
+  },
+  {
+   "file": "src/reg/p6_rereads.py",
+   "line": 131,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "iso[f\"t{target}|{label}|snr{snr:g}\"] = need\n            log(f\"    {label:26s} SNR {snr:4g}: N = {need if need else '>%d' % max(NS)}\")"
+  },
+  {
+   "file": "src/reg/p6_rereads.py",
+   "line": 139,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "e1 = 1 - float(np.mean([o[1][\"acc\"] for o in lst]))\n        eN = 1 - float(np.mean([o[max(NS)][\"acc\"] for o in lst]))\n        # fit err(N) = e_sys + a/N over the measured Ns"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 172,
+   "call": "sorted",
+   "has_key_fn": false,
+   "text": "navgs = sorted({int(k.split(\"_\")[0][4:]) for k in out[\"bayes\"]})\n    for n in navgs:"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 72,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "ll = -0.5 * ((yy[:, None] - lv[None, :]) / sigma_eff) ** 2 + logp[None, :]\n        ll -= ll.max(axis=1, keepdims=True)\n        p = np.exp(ll)"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 77,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "pb[:, b] = p[:, base_of == b].sum(axis=1)\n        call = pb.argmax(axis=1)\n        truth = base_of[k_true[s:s + chunk]]"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 116,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "prior = kmer_prior_from_genomes(w, seqs)\n    read_pos = int(np.argmax(constriction_profile(w)))\n    out[\"notes\"][\"read_pos\"] = read_pos"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 83,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "pb3[:, b3] = pb[:, to3 == b3].sum(axis=1)\n        np.add.at(conf3, (to3[truth], pb3.argmax(axis=1)), 1)\n    acc = float(np.trace(conf) / conf.sum())"
+  },
+  {
+   "file": "src/reg/p7b_joint.py",
+   "line": 98,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "o[\"binding\"], \"0.6\")\n            ax.scatter(1e6 / v, snr, s=260 * max(o[\"gain_registry\"],\n                                                 o[\"gain_discrim\"], 0.02),"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 237,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"slowdown_reduction\": vp / vu}\n    best = max([r[\"slowdown_reduction\"] for r in red.values()], default=1.0)\n    return {\"by_point\": out, \"mean_gain\": float(np.mean(gains)) if gains else 0.0,"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 316,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"duty_fraction_fast\": t_lat / (t_lat + t_slow)}\n    best = max(o[\"extra_slowdown_vs_passive\"] for o in out.values())\n    return {\"configs\": out, \"v_passive_ref\": v_passive, \"gate_value\": best,"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 464,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "xn1 = r1[\"xn\"] - r1[\"shift_cal\"]\n    n = min(xn1.shape[0], x2.shape[0])\n    fused = 0.5 * (xn1[:n] + x2[:n])"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 486,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "\"beats_sqrt2\": (1 - f) < (1 - s) / np.sqrt(2)}\n    best = min(o[\"err_ratio\"] for o in out.values())\n    return {\"by_point\": out, \"gate_value\": best,"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 224,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "for snr in (3.0, 10.0):\n        pts_u = sorted([(v, out[f\"v{v:g}_snr{snr:g}\"][\"uniform\"])\n                        for v in (1e4, 3e3, 1e3, 3e2, 1e2)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 227,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "if f\"v{v:g}_snr{snr:g}\" in out], key=lambda t: -t[0])\n        pts_p = sorted([(v, out[f\"v{v:g}_snr{snr:g}\"][\"prior\"])\n                        for v in (1e4, 3e3, 1e3, 3e2, 1e2)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 230,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "if f\"v{v:g}_snr{snr:g}\" in out], key=lambda t: -t[0])\n        best_u = max(a for _, a in pts_u)\n        tgt = min(best_u, 0.85)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 231,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "best_u = max(a for _, a in pts_u)\n        tgt = min(best_u, 0.85)\n        vu = next((v for v, a in pts_u if a >= tgt), None)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 255,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "xd = r[\"xn\"] - r[\"shift_cal\"]\n    nominal = 1.0 / max(r[\"spb_dec\"], 1.0001)\n    best, best_acc, fixed_acc = None, None, None"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 380,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "out[f\"v{v:g}_snr{snr:g}_rep{rep}\"] = float(np.mean(sel))\n    best = min(out.values()) if out else 1.0\n    passive = {k: e for k, e in out.items() if k.startswith(\"v10000\")}"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 406,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "sig, sca = r[\"sigma_cal\"], r[\"scale_cal\"]\n    nominal = 1.0 / max(r[\"spb_dec\"], 1.0001)\n    if not use_anchors:"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 442,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "gains[cv] = a1 - a0\n    return {\"by_cv\": out, \"gate_value\": max(gains.get(1.5, 0), gains.get(2.5, 0)),\n            \"passed\": bool(max(gains.get(1.5, 0), gains.get(2.5, 0)) > 0.02)}"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 467,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "hmm = KmerHMM(cfg.w, lv, 0.90, 0.05, 0.05)\n    pm = 1.0 / max(r1[\"spb_dec\"], 1.0001)\n    st, ty = hmm.viterbi(fused, pm, sig / np.sqrt(2), r1[\"scale_cal\"])"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 126,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "out.update(_ro1_ctc(reads, ctc))\n        out[\"passed\"] = max(out[\"gate_value\"], out.get(\"ctc_gate_value\", 0)) >= 0.90\n    return out"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 190,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"mean_diff_vs_braked_cv1.5\": float(np.mean(diffs)),\n            \"max_abs_diff_vs_braked_cv1.5\": float(np.max(np.abs(diffs))),\n            \"mean_diff_vs_cv_matched\": float(np.mean(diffs_cvm)),"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 192,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"mean_diff_vs_cv_matched\": float(np.mean(diffs_cvm)),\n            \"max_abs_diff_vs_cv_matched\": float(np.max(np.abs(diffs_cvm))),\n            \"gate_value\": float(np.max(np.abs(diffs_cvm))),"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 193,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"max_abs_diff_vs_cv_matched\": float(np.max(np.abs(diffs_cvm))),\n            \"gate_value\": float(np.max(np.abs(diffs_cvm))),\n            \"passed\": bool(np.max(np.abs(diffs_cvm)) < 0.05)}"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 362,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return {\"v\": v, \"snr\": snr, \"rep\": rep, \"n_payload\": n_payload,\n            \"payload_err\": errs / max(1, n_payload)}"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 383,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "return {\"payload_error\": out, \"gate_value\": best,\n            \"best_passive_braking\": min(passive.values()) if passive else 1.0,\n            \"passed\": bool(min(passive.values()) < 1e-3) if passive else False}"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 530,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "gains = [o[\"acc3_AGY\"] - o[\"acc4\"] for o in out.values()]\n    return {\"by_point\": out, \"gate_value\": float(np.max(gains)),\n            \"passed\": bool(np.max(gains) >= 0.10)}"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 561,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "\"acc_per_100usd\": (a[k] - a[\"base\"]) / c * 100}\n    winner = max(grad.items(), key=lambda kv: kv[1][\"acc_per_100usd\"])[0] if grad else None\n    return {\"accuracy\": a, \"gradient\": grad, \"winner\": winner,"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 194,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"gate_value\": float(np.max(np.abs(diffs_cvm))),\n            \"passed\": bool(np.max(np.abs(diffs_cvm)) < 0.05)}"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 443,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return {\"by_cv\": out, \"gate_value\": max(gains.get(1.5, 0), gains.get(2.5, 0)),\n            \"passed\": bool(max(gains.get(1.5, 0), gains.get(2.5, 0)) > 0.02)}"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 484,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"single\": s, \"fused\": f, \"err_single\": 1 - s, \"err_fused\": 1 - f,\n            \"err_ratio\": (1 - f) / max(1 - s, 1e-9),\n            \"beats_sqrt2\": (1 - f) < (1 - s) / np.sqrt(2)}"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 531,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "return {\"by_point\": out, \"gate_value\": float(np.max(gains)),\n            \"passed\": bool(np.max(gains) >= 0.10)}"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 359,
+   "call": "argmax",
+   "has_key_fn": false,
+   "text": "vals, cnt = np.unique(votes, return_counts=True)\n        if int(vals[np.argmax(cnt)]) != int(s):\n            errs += 1"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 384,
+   "call": "min",
+   "has_key_fn": false,
+   "text": "\"best_passive_braking\": min(passive.values()) if passive else 1.0,\n            \"passed\": bool(min(passive.values()) < 1e-3) if passive else False}"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 421,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "continue\n        pm = float(np.clip(blk / max(xs.shape[0], 1), 1e-4, 0.5))\n        st, ty = hmm.viterbi(xs, pm, sig, sca)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 142,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "r = simulate_and_prepare(truth, cfg, rng, lv)\n            x = (r[\"xn\"] / max(r[\"scale_cal\"], 1e-3)).astype(np.float32)\n            x, s = prep_for_ctc(x, r[\"spb_dec\"])"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 527,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"acc3_AGY\": float(np.mean([r[\"acc3\"] for r in res])),\n            \"per_base_acc\": {b: float(ok[i] / max(tot[i], 1))\n                             for i, b in enumerate(\"ACGT\")}}"
+  },
+  {
+   "file": "src/reg/p9_triage.py",
+   "line": 130,
+   "call": "sort",
+   "has_key_fn": true,
+   "text": "\"decisive\": s[\"decisive\"], \"total\": total})\n    rows.sort(key=lambda r: -r[\"total\"])\n    return rows"
+  },
+  {
+   "file": "src/reg/p9_triage.py",
+   "line": 161,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "# and the best achievable anywhere\n    best = max(cands, key=lambda c: c[\"acc\"])\n    best[\"cost\"] = config_cost(best[\"slowdown\"], best[\"snr\"], best[\"f_sample\"],"
+  },
+  {
+   "file": "src/reg/p9_triage.py",
+   "line": 86,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "h = -np.where(p > 0, p * np.log2(p), 0.0).sum(axis=1)\n        wt = tot[:, 0] / max(tot.sum(), 1)\n        out[k] = float((h * wt).sum())"
+  },
+  {
+   "file": "src/reg/p9_triage.py",
+   "line": 159,
+   "call": "min",
+   "has_key_fn": true,
+   "text": "c[\"cost\"] = config_cost(c[\"slowdown\"], c[\"snr\"], c[\"f_sample\"], c[\"N\"])\n        out[f\"{t}\"] = min(ok, key=lambda c: c[\"cost\"]) if ok else None\n    # and the best achievable anywhere"
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 311,
+   "call": "min",
+   "has_key_fn": true,
+   "text": "vs = list(vs)\n    i_ref = min(range(len(vs)), key=lambda i: abs(np.log(vs[i] / V_REF_CHEAP)))\n    # only points at or slower than the cheap point can answer the question"
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 147,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"pink_frac7_derived\": a7[\"pink_frac\"]})\n    worst = float(max(deltas))\n    verdict = \"PASS\" if worst < 0.10 else \"FAIL\""
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 205,
+   "call": "max",
+   "has_key_fn": false,
+   "text": "\"delta_uncapped_vs_s7\": d})\n    worst = float(max(deltas))\n    ok = worst < 0.12"
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 420,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "seen, jobs, spec = set(), [], []\n    for c in sorted(cliffs, key=lambda c: -abs(c[\"delta\"]))[:max_refine]:\n        f0, t0 = c[\"from\"], c[\"to\"]"
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 736,
+   "call": "sorted",
+   "has_key_fn": true,
+   "text": "log(f\"\\n  {label}: {n} (f_c, spread) cells, {len(info)} informative\")\n        for k, v in sorted(kinds.items(), key=lambda kv: -kv[1]):\n            log(f\"    {k:>14s} : {v:3d}  ({v/n:.0%})\")"
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 756,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "f\"@ v={c['peak_v']:g} b/s  (ctrl {c['ctrl']:.3f})\")\n        best = max(cells, key=lambda c: c[\"peak_acc\"])\n        log(f\"    best cell anywhere: acc={best['peak_acc']:.3f} at \""
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 868,
+   "call": "max",
+   "has_key_fn": true,
+   "text": "need = min([c[\"snr\"] for c in hit]) if hit else None\n        best = max(row, key=lambda c: c[\"peak_acc\"])\n        if need is None:"
+  }
+ ],
+ "order_call_sites_truncated": true,
+ "gated_findings_this_session": [
+  {
+   "id": "A2",
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "metric": 0.89737548828125,
+   "verdict": "FAIL"
+  },
+  {
+   "id": "Q24D",
+   "gate": [
+    "ge",
+    0.03
+   ],
+   "metric": 0.0042773437500000094,
+   "verdict": "FAIL"
+  },
+  {
+   "id": "Q24E",
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "metric": null,
+   "verdict": "MISSING"
+  },
+  {
+   "id": "B2",
+   "gate": [
+    "ge",
+    0.75
+   ],
+   "metric": 1.0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "Q27A",
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "metric": 0.9227782346491228,
+   "verdict": "PASS"
+  },
+  {
+   "id": "Q34D",
+   "gate": [
+    "ge",
+    -0.01
+   ],
+   "metric": -0.0016764322916666648,
+   "verdict": "PASS"
+  },
+  {
+   "id": "Q35C",
+   "gate": [
+    "ge",
+    0.5
+   ],
+   "metric": 0.4363499024318595,
+   "verdict": "FAIL"
+  },
+  {
+   "id": "Q35D",
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "metric": 0.99162109375,
+   "verdict": "PASS"
+  },
+  {
+   "id": "Q30E",
+   "gate": [
+    "ge",
+    0.03
+   ],
+   "metric": -0.0017626953124999928,
+   "verdict": "FAIL"
+  },
+  {
+   "id": "Q30F",
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "metric": null,
+   "verdict": "MISSING"
+  },
+  {
+   "id": "Q25D",
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "metric": 0.7461217755205516,
+   "verdict": "FAIL"
+  },
+  {
+   "id": "Q26E",
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "metric": 0.9514583333333334,
+   "verdict": "PASS"
+  },
+  {
+   "id": "Q40C",
+   "gate": [
+    "le",
+    2.0
+   ],
+   "metric": 16.020451391642172,
+   "verdict": "FAIL"
+  },
+  {
+   "id": "Q39D",
+   "gate": [
+    "le",
+    0.02
+   ],
+   "metric": 0.0,
+   "verdict": "PASS"
+  }
+ ],
+ "UNTESTED": [
+  "separable_fraction / cluster count",
+  "level_headroom (I_dc / sigma_level)"
+ ],
+ "FAILED": [
+  "MPore.snr()"
+ ],
+ "the_ninth_fault_candidates": [
+  "separable_fraction / cluster count",
+  "level_headroom (I_dc / sigma_level)"
+ ],
+ "the_reasoning": "snr() was used for seven sessions as a sweep axis and a requirement variable before anyone asked whether it orders accuracy, and the answer was no. Two scalars in this list are in the same position right now: `separable_fraction`, which grades a level map WITHOUT running the simulator, and `level_headroom`, whose 3.0 threshold FILTERS rows out of every sweep the project has run. The second is the more dangerous of the two, because a filter removes evidence silently while a bad ranking merely reorders it.",
+ "what_would_settle_them": {
+  "separable_fraction": "fit it on one set of map draws and score R^2 against measured accuracy on a disjoint set -- the same out-of-sample protocol Q25D uses. It has never been done.",
+  "level_headroom": "sweep the headroom through 3.0 and measure where accuracy actually departs from the physical trend, instead of assuming the departure is at 3.0."
+ }
+}

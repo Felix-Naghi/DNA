@@ -1,0 +1,142 @@
+{
+ "rows": [
+  {
+   "fc_mult": 1.0,
+   "pink_frac": 0.9140349712560967,
+   "regime": "~91% pink (THE OPERATING POINT)",
+   "arm": "iid",
+   "acc": 0.8685416666666667,
+   "sd": 0.03347820082614292,
+   "sem": 0.002416081032369746,
+   "headroom_over_iid": 0.0,
+   "n": 192
+  },
+  {
+   "fc_mult": 1.0,
+   "pink_frac": 0.9140349712560967,
+   "regime": "~91% pink (THE OPERATING POINT)",
+   "arm": "oracle_ar1",
+   "acc": 0.9886197916666667,
+   "sd": 0.010670062478258071,
+   "sem": 0.0007700454305115529,
+   "headroom_over_iid": 0.12007812500000004,
+   "n": 192
+  },
+  {
+   "fc_mult": 1.0,
+   "pink_frac": 0.9140349712560967,
+   "regime": "~91% pink (THE OPERATING POINT)",
+   "arm": "oracle_ar2",
+   "acc": 0.9894270833333333,
+   "sd": 0.010291830084734967,
+   "sem": 0.0007427488587344528,
+   "headroom_over_iid": 0.12088541666666663,
+   "n": 192
+  },
+  {
+   "fc_mult": 1.0,
+   "pink_frac": 0.9140349712560967,
+   "regime": "~91% pink (THE OPERATING POINT)",
+   "arm": "oracle_ar4",
+   "acc": 0.9895052083333334,
+   "sd": 0.010238813710904082,
+   "sem": 0.0007389227315216129,
+   "headroom_over_iid": 0.12096354166666679,
+   "n": 192
+  },
+  {
+   "fc_mult": 1.0,
+   "pink_frac": 0.9140349712560967,
+   "regime": "~91% pink (THE OPERATING POINT)",
+   "arm": "oracle_ar8",
+   "acc": 0.9891145833333334,
+   "sd": 0.010154914442100883,
+   "sem": 0.0007328678233430705,
+   "headroom_over_iid": 0.1205729166666667,
+   "n": 192
+  },
+  {
+   "fc_mult": 1.0,
+   "pink_frac": 0.9140349712560967,
+   "regime": "~91% pink (THE OPERATING POINT)",
+   "arm": "oracle_ar16",
+   "acc": 0.9888541666666667,
+   "sd": 0.010180126847878128,
+   "sem": 0.0007346873720008718,
+   "headroom_over_iid": 0.12031250000000004,
+   "n": 192
+  },
+  {
+   "fc_mult": 0.005,
+   "pink_frac": 0.050479533645972866,
+   "regime": "~5% pink (D2's regime)",
+   "arm": "iid",
+   "acc": 0.9916145833333333,
+   "sd": 0.00844697898618528,
+   "sem": 0.000609608198939148,
+   "headroom_over_iid": 0.0,
+   "n": 192
+  },
+  {
+   "fc_mult": 0.005,
+   "pink_frac": 0.050479533645972866,
+   "regime": "~5% pink (D2's regime)",
+   "arm": "oracle_ar1",
+   "acc": 0.99203125,
+   "sd": 0.008418671120640129,
+   "sem": 0.0006075652547150634,
+   "headroom_over_iid": 0.0004166666666667318,
+   "n": 192
+  },
+  {
+   "fc_mult": 0.005,
+   "pink_frac": 0.050479533645972866,
+   "regime": "~5% pink (D2's regime)",
+   "arm": "oracle_ar2",
+   "acc": 0.9921875,
+   "sd": 0.008472151069828732,
+   "sem": 0.0006114248375975993,
+   "headroom_over_iid": 0.0005729166666667007,
+   "n": 192
+  },
+  {
+   "fc_mult": 0.005,
+   "pink_frac": 0.050479533645972866,
+   "regime": "~5% pink (D2's regime)",
+   "arm": "oracle_ar4",
+   "acc": 0.9923958333333333,
+   "sd": 0.00835349124451701,
+   "sem": 0.0006028613023368848,
+   "headroom_over_iid": 0.0007812499999999556,
+   "n": 192
+  },
+  {
+   "fc_mult": 0.005,
+   "pink_frac": 0.050479533645972866,
+   "regime": "~5% pink (D2's regime)",
+   "arm": "oracle_ar8",
+   "acc": 0.9925,
+   "sd": 0.008338540040078965,
+   "sem": 0.000601782292098508,
+   "headroom_over_iid": 0.0008854166666667496,
+   "n": 192
+  },
+  {
+   "fc_mult": 0.005,
+   "pink_frac": 0.050479533645972866,
+   "regime": "~5% pink (D2's regime)",
+   "arm": "oracle_ar16",
+   "acc": 0.992578125,
+   "sd": 0.008212296460250432,
+   "sem": 0.0005926714464988248,
+   "headroom_over_iid": 0.0009635416666666785,
+   "n": 192
+  }
+ ],
+ "headroom_at_91pc_pink": 0.12096354166666679,
+ "headroom_at_5pc_pink": 0.0009635416666666785,
+ "ratio": 125.54054054053913,
+ "mark": "ORACLE -- uses sim['clean_in'] via r['clean_dec']. This is an UPPER BOUND on any correlated-emission decoder and is NOT an achievable accuracy. It is quoted only to distinguish 'the construction failed' from 'there is nothing there'.",
+ "reading": "at 91% pink a decoder that knows the noise realisation gains +0.1210; at 5% pink it gains +0.0010. The headroom is regime-dependent exactly as the eighth fault's diagnosis predicts, so a construction that fails to capture it is failing at ESTIMATION, not at physics.",
+ "the_estimation_problem": "the oracle whitens the true residual. A real decoder must estimate the signal to form the residual and estimate the residual to correct the signal. The gap between Q24G and Q24D is the price of that chicken-and-egg, and reporting both is the only honest way to say what a negative in Q24D means."
+}

@@ -1,0 +1,79 @@
+{
+ "id": "W0",
+ "block": "Q8",
+ "gate": [
+  "le",
+  0.0
+ ],
+ "gate_value_used": 0.0,
+ "metric": 0.0,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": null,
+ "verdict": "PASS",
+ "note": "level tables identical at w=3,4,5: True; accuracy through the two runners 0.852500 vs 0.852500 (|delta| 0.00e+00)",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The generalised map runner `coh2._one2` is a copy of `coherent._one`, not a fork of it: on the shared path the two produce identical numbers, and the s10/draw-0 map is byte-identical to the table sessions 6-12 used.",
+ "prediction": "metric = max |accuracy difference| between `coherent.run` with level_spec ('s10', 0) and `coh2.run2` with the equivalent map spec, one pool, 16 reads, plus exact array equality of the level tables at w = 3, 4, 5. Gate 0.0 -- EXACT. Control 0.0. If this fails, no Q8 number is scored.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 8.02256178855896,
+ "t": "2026-07-26 21:12:27",
+ "detail": {
+  "tables": {
+   "tables": [
+    {
+     "w": 3,
+     "s10_draw0_vs_level_table_max_abs": 0.0,
+     "s10_draw0_identical": true,
+     "span_draw2_vs_level_draw_table_max_abs": 2.164046719599355e-12,
+     "span_draw2_within_1e11": true,
+     "s10_draw3_vs_level_draw_table_max_abs": 2.3092638912203256e-12,
+     "s10_draw3_within_1e11": true
+    },
+    {
+     "w": 4,
+     "s10_draw0_vs_level_table_max_abs": 0.0,
+     "s10_draw0_identical": true,
+     "span_draw2_vs_level_draw_table_max_abs": 2.525979425627156e-12,
+     "span_draw2_within_1e11": true,
+     "s10_draw3_vs_level_draw_table_max_abs": 2.9101165921474603e-12,
+     "s10_draw3_within_1e11": true
+    },
+    {
+     "w": 5,
+     "s10_draw0_vs_level_table_max_abs": 0.0,
+     "s10_draw0_identical": true,
+     "span_draw2_vs_level_draw_table_max_abs": 2.9531932455029164e-12,
+     "span_draw2_within_1e11": true,
+     "s10_draw3_vs_level_draw_table_max_abs": 2.5655033653038117e-12,
+     "s10_draw3_within_1e11": true
+    }
+   ],
+   "no_map_delegates_to_coherent": true,
+   "all_identical": true,
+   "note_on_1e_minus_12": "`coherent.level_draw_table` (stage 1, X5) standardises by (std + 1e-12) where `levels.level_table` divides by std. The two maps therefore differ by ~2.5e-12 per level -- 10 orders of magnitude below the level spacing, and it changes no accuracy number, but X5's phrase 'byte-identical' is accurate only to that tolerance. `map_table` here matches `level_table` exactly, so the s10/draw-0 anchor is exact."
+  },
+  "acc_reference_path": 0.8525,
+  "acc_new_path": 0.8525,
+  "abs_delta_acc": 0.0,
+  "abs_delta_control": 0.0,
+  "identical_bits": true,
+  "delegation_checked_on_source": true
+ },
+ "rows": []
+}

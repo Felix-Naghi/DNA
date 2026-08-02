@@ -1,0 +1,352 @@
+{
+ "id": "Q30C",
+ "block": "Q30",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": -0.5484375,
+ "control": -0.45455078125000004,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": 0.012668147789542094,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "learned estimator best nnw|p8|it1 at -0.5484375, shuffled-target control at -0.45455078125000004",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "If the barrier is the quality of s_hat, a learned denoiser is the direct attack: a small dilated 1-D convolutional net sees a window of raw trace far wider than one base and can use the noise's own correlation structure to separate it from the signal, which a one-pass Viterbi cannot. Trained on simulated traces from pools 24-31 and level-map draws 20-23, it has seen no molecule, no map draw and no noise realisation from any set an accuracy is scored on.",
+ "prediction": "train the net (GPU if present) to predict the clean signal from the normalised trace; export numpy weights so the 22 decode workers run a fixed, bit-identical forward pass with no torch import. Evaluate on the SAME selection pools and draws as Q24B, against the tuned iid HMM on identical traces, beside the EM arm. CONTROL: an identical net trained on targets PERMUTED ACROSS READS, which can learn the marginal shape of a trace and nothing about the one in front of it -- its gain is the floor the real net has to clear. DELIVERABLE: held-out gain, the control's gain, and the validation MSE against the variance of the target. No gate.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 2579.885060787201,
+ "t": "2026-07-30 01:55:52",
+ "detail": {
+  "rows": [
+   {
+    "arm": "hmm_tuned",
+    "acc": 0.828359375,
+    "sd_over_draws": 0.00754752466579138,
+    "sem_over_draws": 0.00377376233289569,
+    "ctrl": 0.324892578125,
+    "n_draws": 4,
+    "gain_over_iid": 0.0
+   },
+   {
+    "arm": "emw|p8|it3",
+    "acc": 0.826201171875,
+    "sd_over_draws": 0.00807963692481996,
+    "sem_over_draws": 0.00403981846240998,
+    "ctrl": 0.324375,
+    "n_draws": 4,
+    "gain_over_iid": -0.0021582031250000355
+   },
+   {
+    "arm": "nnw|p8|it1",
+    "acc": 0.279921875,
+    "sd_over_draws": 0.018909101455080853,
+    "sem_over_draws": 0.009454550727540426,
+    "ctrl": -0.010957031249999994,
+    "n_draws": 4,
+    "gain_over_iid": -0.5484375
+   },
+   {
+    "arm": "nnw|p8|it3",
+    "acc": 0.279921875,
+    "sd_over_draws": 0.018909101455080853,
+    "sem_over_draws": 0.009454550727540426,
+    "ctrl": -0.010957031249999994,
+    "n_draws": 4,
+    "gain_over_iid": -0.5484375
+   },
+   {
+    "arm": "nnw|p16|it3",
+    "acc": 0.27326171875,
+    "sd_over_draws": 0.019948473359018462,
+    "sem_over_draws": 0.009974236679509231,
+    "ctrl": -0.017392578124999992,
+    "n_draws": 4,
+    "gain_over_iid": -0.5550976562500001
+   },
+   {
+    "arm": "CONTROL_shuffled_net|p8|it3",
+    "acc": 0.37380859375,
+    "sd_over_draws": 0.0026150488774610574,
+    "sem_over_draws": 0.0013075244387305287,
+    "ctrl": 0.37572265625,
+    "n_draws": 4,
+    "gain_over_iid": -0.45455078125000004
+   }
+  ],
+  "training": {
+   "real": {
+    "trained": true,
+    "cached": false,
+    "path": "C:\\Users\\adria\\Downloads\\DNA\\results\\s13\\store13\\nn_nnw.npz",
+    "digest": "b63dcc8e227e43624d90a28d8738500c",
+    "val_mse": 0.0028628024738281965,
+    "val_mse_baseline": 0.907643735408783,
+    "device": "cuda",
+    "shuffled": false,
+    "epochs": 30,
+    "n_traces": 256,
+    "n_windows_train": 965,
+    "val_mse_history": [
+     0.12815093994140625,
+     0.030969250947237015,
+     0.018669351935386658,
+     0.012058376334607601,
+     0.009003960527479649,
+     0.007887485437095165,
+     0.007445681374520063,
+     0.005602871999144554,
+     0.00667604198679328,
+     0.004738054238259792,
+     0.0044612521305680275,
+     0.0042750234715640545,
+     0.00668322155252099,
+     0.003930381499230862,
+     0.0038185410667210817,
+     0.0039897155947983265,
+     0.003593830857425928,
+     0.004333737306296825,
+     0.003376165870577097,
+     0.00365491583943367,
+     0.0032029685098677874,
+     0.003471009200438857,
+     0.003444632748141885,
+     0.0034633702598512173,
+     0.0031539155170321465,
+     0.003553438698872924,
+     0.003256353083997965,
+     0.003431153716519475,
+     0.0029871955048292875,
+     0.0028628024738281965
+    ],
+    "wall_s": 12.521347761154175,
+    "training_pools": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "training_draws": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "leakage": "training pools 24-31 and draws 20-23 are disjoint from the scoring pools 0-7 / draws 0-7 and from the selection pools 8-15 / draws 10-13"
+   },
+   "shuffled_control": {
+    "trained": true,
+    "cached": false,
+    "path": "C:\\Users\\adria\\Downloads\\DNA\\results\\s13\\store13\\nn_nnw_shuf.npz",
+    "digest": "a1ff05358d77651795052c584aa6a52c",
+    "val_mse": 0.9513391256332397,
+    "val_mse_baseline": 0.9516368508338928,
+    "device": "cuda",
+    "shuffled": true,
+    "epochs": 30,
+    "n_traces": 256,
+    "n_windows_train": 926,
+    "val_mse_history": [
+     0.9515970945358276,
+     0.952935516834259,
+     0.9515534043312073,
+     0.9517623782157898,
+     0.9517386555671692,
+     0.9513391256332397,
+     0.9521811008453369,
+     0.9530261158943176,
+     0.9523820877075195,
+     0.9524878263473511,
+     0.9515172839164734,
+     0.9522239565849304,
+     0.9530239701271057,
+     0.9544612169265747,
+     0.9552525281906128,
+     0.9525330662727356,
+     0.9518300294876099,
+     0.9537544846534729,
+     0.9620882868766785,
+     0.9521828293800354,
+     0.9528868794441223,
+     0.9536451101303101,
+     0.9530627727508545,
+     0.9544857740402222,
+     0.9571198225021362,
+     0.9593534469604492,
+     0.959543764591217,
+     0.9557757377624512,
+     0.9587758183479309,
+     0.9618769288063049
+    ],
+    "wall_s": 1.9019432067871094,
+    "training_pools": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "training_draws": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "leakage": "training pools 24-31 and draws 20-23 are disjoint from the scoring pools 0-7 / draws 0-7 and from the selection pools 8-15 / draws 10-13"
+   }
+  },
+  "declared_from_Q30C": "nnw|p8|it1",
+  "best_gain_on_selection_set": -0.5484375,
+  "shuffled_control_gain": -0.45455078125000004,
+  "beats_shuffled_control_by": -0.09388671874999999,
+  "leakage": {
+   "training_pools": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "training_draws": [
+    20,
+    21,
+    22,
+    23
+   ],
+   "evaluation_pools": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "evaluation_draws": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "disjoint": true,
+   "note": "the net never saw a molecule, a level-map draw or a noise realisation from the evaluation set, and the Q30E gate is scored on pools 0-7 / draws 0-7, disjoint from both."
+  },
+  "selection_set": {
+   "pools": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "draws": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "n_reads": 16
+  },
+  "oracle_reference": {
+   "oracle_headroom_at_91pc_pink": 0.12096354166666679,
+   "oracle_headroom_at_5pc_pink": 0.0009635416666666785,
+   "q24d_paired_gain": 0.0042773437500000094,
+   "q24d_paired_sem": 0.0013912698833272196,
+   "q24d_verdict": "FAILS",
+   "q24d_declared_decoder": "dft|W8.0|it3"
+  },
+  "reading": "hmm_tuned 0.8284 (+0.0000); emw|p8|it3 0.8262 (-0.0022); nnw|p8|it1 0.2799 (-0.5484); nnw|p8|it3 0.2799 (-0.5484); nnw|p16|it3 0.2733 (-0.5551); CONTROL_shuffled_net|p8|it3 0.3738 (-0.4546)"
+ },
+ "rows": [
+  {
+   "arm": "hmm_tuned",
+   "acc": 0.828359375,
+   "sd_over_draws": 0.00754752466579138,
+   "sem_over_draws": 0.00377376233289569,
+   "ctrl": 0.324892578125,
+   "n_draws": 4,
+   "gain_over_iid": 0.0
+  },
+  {
+   "arm": "emw|p8|it3",
+   "acc": 0.826201171875,
+   "sd_over_draws": 0.00807963692481996,
+   "sem_over_draws": 0.00403981846240998,
+   "ctrl": 0.324375,
+   "n_draws": 4,
+   "gain_over_iid": -0.0021582031250000355
+  },
+  {
+   "arm": "nnw|p8|it1",
+   "acc": 0.279921875,
+   "sd_over_draws": 0.018909101455080853,
+   "sem_over_draws": 0.009454550727540426,
+   "ctrl": -0.010957031249999994,
+   "n_draws": 4,
+   "gain_over_iid": -0.5484375
+  },
+  {
+   "arm": "nnw|p8|it3",
+   "acc": 0.279921875,
+   "sd_over_draws": 0.018909101455080853,
+   "sem_over_draws": 0.009454550727540426,
+   "ctrl": -0.010957031249999994,
+   "n_draws": 4,
+   "gain_over_iid": -0.5484375
+  },
+  {
+   "arm": "nnw|p16|it3",
+   "acc": 0.27326171875,
+   "sd_over_draws": 0.019948473359018462,
+   "sem_over_draws": 0.009974236679509231,
+   "ctrl": -0.017392578124999992,
+   "n_draws": 4,
+   "gain_over_iid": -0.5550976562500001
+  },
+  {
+   "arm": "CONTROL_shuffled_net|p8|it3",
+   "acc": 0.37380859375,
+   "sd_over_draws": 0.0026150488774610574,
+   "sem_over_draws": 0.0013075244387305287,
+   "ctrl": 0.37572265625,
+   "n_draws": 4,
+   "gain_over_iid": -0.45455078125000004
+  }
+ ]
+}

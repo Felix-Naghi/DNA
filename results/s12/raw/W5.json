@@ -1,0 +1,192 @@
+{
+ "id": "W5",
+ "block": "Q8",
+ "gate": [
+  "le",
+  0.005
+ ],
+ "gate_value_used": 0.005,
+ "metric": 0.0021815104166666988,
+ "control": 0.9097,
+ "sd_pool": 0.003100445270457928,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "PASS",
+ "note": "session-10 blockade on the historical map, draw 0: 0.9119 against the reported 0.9097 (|error| 0.0022); G0's 0.0647 splits into +0.0612 pore and +0.0036 map+profile -- X5's diagnosis is withdrawn",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The map path reproduces the historical headline once the pore is the session-10 pore: 0.9097 is a property of that pore on that map, and every stage-2 number sits 0.06 below it because of one clipping decision in the blockade formula, not because of the level map.",
+ "prediction": "metric = |accuracy(session-10 blockade convention, s10 map draw 0, 8 pools x 96 reads) - 0.9097|. Gate 0.005. Control = 0.9097. A PASS means the 0.0647 that G0 measured, and that X5 attributed to the level map, is attributable to the pore instead -- and X5's stated diagnosis is withdrawn.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 249.12392401695251,
+ "t": "2026-07-28 23:32:55",
+ "detail": {
+  "rows": [
+   {
+    "draw": 0,
+    "acc_session10_blockade": 0.9118815104166667,
+    "acc_coherent_blockade": 0.8484570312499999,
+    "paired_delta": 0.06342447916666671,
+    "ctrl": 0.38358723958333335,
+    "sd_pool": 0.002853460209211026
+   },
+   {
+    "draw": 1,
+    "acc_session10_blockade": 0.8775585937500001,
+    "acc_coherent_blockade": 0.8420963541666667,
+    "paired_delta": 0.03546223958333339,
+    "ctrl": 0.3879166666666667,
+    "sd_pool": 0.004565834891976334
+   },
+   {
+    "draw": 2,
+    "acc_session10_blockade": 0.90017578125,
+    "acc_coherent_blockade": 0.84447265625,
+    "paired_delta": 0.055703124999999964,
+    "ctrl": 0.38666015624999994,
+    "sd_pool": 0.004125441284942864
+   },
+   {
+    "draw": 3,
+    "acc_session10_blockade": 0.8850846354166666,
+    "acc_coherent_blockade": 0.8418294270833333,
+    "paired_delta": 0.043255208333333295,
+    "ctrl": 0.3864127604166666,
+    "sd_pool": 0.0012521489155137013
+   },
+   {
+    "draw": 4,
+    "acc_session10_blockade": 0.8908984375,
+    "acc_coherent_blockade": 0.8404622395833332,
+    "paired_delta": 0.05043619791666676,
+    "ctrl": 0.38725911458333334,
+    "sd_pool": 0.0034345394448042754
+   },
+   {
+    "draw": 5,
+    "acc_session10_blockade": 0.8917643229166667,
+    "acc_coherent_blockade": 0.8392903645833333,
+    "paired_delta": 0.05247395833333346,
+    "ctrl": 0.38574869791666666,
+    "sd_pool": 0.0032645476145787946
+   },
+   {
+    "draw": 6,
+    "acc_session10_blockade": 0.88396484375,
+    "acc_coherent_blockade": 0.8372005208333333,
+    "paired_delta": 0.046764322916666656,
+    "ctrl": 0.38662109375,
+    "sd_pool": 0.003061537838308036
+   },
+   {
+    "draw": 7,
+    "acc_session10_blockade": 0.8902799479166668,
+    "acc_coherent_blockade": 0.84056640625,
+    "paired_delta": 0.04971354166666675,
+    "ctrl": 0.38878255208333334,
+    "sd_pool": 0.0022460519643283917
+   }
+  ],
+  "acc_session10_blockade_draw0": 0.9118815104166667,
+  "historical_headline": 0.9097,
+  "abs_error_vs_headline": 0.0021815104166666988,
+  "reproduces_headline": true,
+  "blockade_session10": 0.95,
+  "blockade_coherent": 0.5,
+  "s0_identical": true,
+  "g0_decomposition": {
+   "g0_gap": 0.0647,
+   "session10_pore_s10_map": 0.9097,
+   "coherent_pore_s10_map_draw0": 0.8484570312499999,
+   "coherent_pore_span_map": 0.8449,
+   "attributable_to_pore": 0.061242968750000015,
+   "attributable_to_map_and_profile": 0.0035570312499999535,
+   "x5_diagnosis": "X5 pre-registered the level map as the cause. That is WITHDRAWN: with the map held fixed at s10 draw 0, the two pores still differ by 0.0612, and the map and profile together account for 0.0036."
+  },
+  "the_one_field": "blockade. src/s11/part1.blk_of clips the area ratio AFTER multiplying by 0.5 (giving 0.95 at d = 1.5 nm); src/s12/coherent.coherent_pore clips it BEFORE (giving 0.50). Every other pore field is identical to the last bit.",
+  "why_it_matters_physically": "spread_ref is 'blocked', so the level spread is referenced to the blocked current; and the 1/f term scales with I^2. A blockade of 0.95 leaves 188 pA flowing where 0.50 leaves 1884 pA, so the two conventions are not a cosmetic difference in a plot -- they are a ten-fold difference in the current whose fluctuations set the noise floor.",
+  "which_is_right": "NEITHER IS DERIVED. Both are ASSUMED. At d = 1.5 nm the dsDNA cross section (2.2 nm) does not fit the pore at all, so the area ratio exceeds 1 and the two forms are two different guesses about what a pore narrower than its analyte does. The spec is being evaluated outside the regime where either heuristic is defined, and that is the finding.",
+  "marks": {
+   "blockade": "ASSUMED (two incompatible conventions in one tree; 0.06 of accuracy between them)"
+  }
+ },
+ "rows": [
+  {
+   "draw": 0,
+   "acc_session10_blockade": 0.9118815104166667,
+   "acc_coherent_blockade": 0.8484570312499999,
+   "paired_delta": 0.06342447916666671,
+   "ctrl": 0.38358723958333335,
+   "sd_pool": 0.002853460209211026
+  },
+  {
+   "draw": 1,
+   "acc_session10_blockade": 0.8775585937500001,
+   "acc_coherent_blockade": 0.8420963541666667,
+   "paired_delta": 0.03546223958333339,
+   "ctrl": 0.3879166666666667,
+   "sd_pool": 0.004565834891976334
+  },
+  {
+   "draw": 2,
+   "acc_session10_blockade": 0.90017578125,
+   "acc_coherent_blockade": 0.84447265625,
+   "paired_delta": 0.055703124999999964,
+   "ctrl": 0.38666015624999994,
+   "sd_pool": 0.004125441284942864
+  },
+  {
+   "draw": 3,
+   "acc_session10_blockade": 0.8850846354166666,
+   "acc_coherent_blockade": 0.8418294270833333,
+   "paired_delta": 0.043255208333333295,
+   "ctrl": 0.3864127604166666,
+   "sd_pool": 0.0012521489155137013
+  },
+  {
+   "draw": 4,
+   "acc_session10_blockade": 0.8908984375,
+   "acc_coherent_blockade": 0.8404622395833332,
+   "paired_delta": 0.05043619791666676,
+   "ctrl": 0.38725911458333334,
+   "sd_pool": 0.0034345394448042754
+  },
+  {
+   "draw": 5,
+   "acc_session10_blockade": 0.8917643229166667,
+   "acc_coherent_blockade": 0.8392903645833333,
+   "paired_delta": 0.05247395833333346,
+   "ctrl": 0.38574869791666666,
+   "sd_pool": 0.0032645476145787946
+  },
+  {
+   "draw": 6,
+   "acc_session10_blockade": 0.88396484375,
+   "acc_coherent_blockade": 0.8372005208333333,
+   "paired_delta": 0.046764322916666656,
+   "ctrl": 0.38662109375,
+   "sd_pool": 0.003061537838308036
+  },
+  {
+   "draw": 7,
+   "acc_session10_blockade": 0.8902799479166668,
+   "acc_coherent_blockade": 0.84056640625,
+   "paired_delta": 0.04971354166666675,
+   "ctrl": 0.38878255208333334,
+   "sd_pool": 0.0022460519643283917
+  }
+ ]
+}

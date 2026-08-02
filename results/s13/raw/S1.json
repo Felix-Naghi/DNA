@@ -1,0 +1,441 @@
+{
+ "id": "S1",
+ "block": "Q22",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.053,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "2000 LHS draws over the full ledger at 24 reads: accuracy 0.7440 +-0.1137, 5.3% of draws reach 0.90; marginal ranking boost, i_white_rel, v_bases_rel, salt_M, blockade",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "A Latin hypercube over the full ledger -- including the MEASURED blockade distribution, the level-map draw, the molecule pool, the channel seed and the corpus -- puts the probability of reaching 0.90 anywhere in the plausible space, not just at the winner point.",
+ "prediction": "2000 Latin-hypercube draws over 11 factors at 24 reads each. DELIVERABLE: the accuracy distribution, the fraction of draws reaching 0.90, and the marginal accuracy against each factor. Control on every draw. No gate.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 640.8935997486115,
+ "t": "2026-07-30 05:41:15",
+ "detail": {
+  "n_draws": 2000,
+  "factors": [
+   "blockade",
+   "boost",
+   "mult_frac",
+   "i_white_rel",
+   "v_bases_rel",
+   "salt_M",
+   "pool",
+   "seed_ix",
+   "map_draw",
+   "corpus",
+   "DUMMY"
+  ],
+  "acc_mean": 0.744040625,
+  "acc_sd": 0.11368370135026759,
+  "acc_min": 0.34479166666666666,
+  "acc_max": 0.961875,
+  "acc_quantiles": {
+   "0.05": 0.5364270833333333,
+   "0.25": 0.66734375,
+   "0.5": 0.7589583333333333,
+   "0.75": 0.8355208333333334,
+   "0.95": 0.9004583333333332
+  },
+  "frac_reaching_090": 0.053,
+  "ctrl_mean": 0.34171072916666667,
+  "marginals": {
+   "blockade": {
+    "kind": "physical (MEASURED envelope)",
+    "quartile_bins": [
+     {
+      "lo": 0.15001258680529345,
+      "hi": 0.21252942424418925,
+      "n": 500,
+      "mean_acc": 0.7554029166666667
+     },
+     {
+      "lo": 0.21252942424418925,
+      "hi": 0.2749937137494462,
+      "n": 500,
+      "mean_acc": 0.7508066666666666
+     },
+     {
+      "lo": 0.2749937137494462,
+      "hi": 0.33744710443762344,
+      "n": 500,
+      "mean_acc": 0.7372120833333333
+     },
+     {
+      "lo": 0.33744710443762344,
+      "hi": 0.3999937853886394,
+      "n": 500,
+      "mean_acc": 0.7327408333333333
+     }
+    ],
+    "range_across_quartiles": 0.022662083333333416,
+    "in_combined_sd": 3.133938800301339
+   },
+   "boost": {
+    "kind": "physical (ASSUMED)",
+    "quartile_bins": [
+     {
+      "lo": 1.0016866151522255,
+      "hi": 1.8754518115914283,
+      "n": 500,
+      "mean_acc": 0.6465083333333334
+     },
+     {
+      "lo": 1.8754518115914283,
+      "hi": 2.7494876399484345,
+      "n": 500,
+      "mean_acc": 0.7264479166666667
+     },
+     {
+      "lo": 2.7494876399484345,
+      "hi": 3.624000876186311,
+      "n": 500,
+      "mean_acc": 0.7892129166666666
+     },
+     {
+      "lo": 3.624000876186311,
+      "hi": 4.498480369166886,
+      "n": 500,
+      "mean_acc": 0.8139933333333333
+     }
+    ],
+    "range_across_quartiles": 0.167485,
+    "in_combined_sd": 23.161495448056094
+   },
+   "mult_frac": {
+    "kind": "physical (ASSUMED)",
+    "quartile_bins": [
+     {
+      "lo": 0.30026647573757276,
+      "hi": 0.4751539343282815,
+      "n": 500,
+      "mean_acc": 0.7345879166666666
+     },
+     {
+      "lo": 0.4751539343282815,
+      "hi": 0.6499444762702414,
+      "n": 500,
+      "mean_acc": 0.7470741666666668
+     },
+     {
+      "lo": 0.6499444762702414,
+      "hi": 0.8248024296716233,
+      "n": 500,
+      "mean_acc": 0.74187875
+     },
+     {
+      "lo": 0.8248024296716233,
+      "hi": 0.9997084331827271,
+      "n": 500,
+      "mean_acc": 0.7526216666666666
+     }
+    ],
+    "range_across_quartiles": 0.01803375000000007,
+    "in_combined_sd": 2.49388672738683
+   },
+   "i_white_rel": {
+    "kind": "physical (ASSUMED)",
+    "quartile_bins": [
+     {
+      "lo": 0.5001859949607437,
+      "hi": 0.8751137528984452,
+      "n": 500,
+      "mean_acc": 0.8171675
+     },
+     {
+      "lo": 0.8751137528984452,
+      "hi": 1.2502206951724397,
+      "n": 500,
+      "mean_acc": 0.7659558333333333
+     },
+     {
+      "lo": 1.2502206951724397,
+      "hi": 1.6247544325538308,
+      "n": 500,
+      "mean_acc": 0.7248958333333333
+     },
+     {
+      "lo": 1.6247544325538308,
+      "hi": 1.9998018892002793,
+      "n": 500,
+      "mean_acc": 0.6681433333333333
+     }
+    ],
+    "range_across_quartiles": 0.14902416666666674,
+    "in_combined_sd": 20.60854737976747
+   },
+   "v_bases_rel": {
+    "kind": "physical (ASSUMED)",
+    "quartile_bins": [
+     {
+      "lo": 0.5003077258637698,
+      "hi": 0.8751374907140467,
+      "n": 500,
+      "mean_acc": 0.6731029166666667
+     },
+     {
+      "lo": 0.8751374907140467,
+      "hi": 1.2498634166925795,
+      "n": 500,
+      "mean_acc": 0.7333554166666668
+     },
+     {
+      "lo": 1.2498634166925795,
+      "hi": 1.6249718809640452,
+      "n": 500,
+      "mean_acc": 0.7728345833333333
+     },
+     {
+      "lo": 1.6249718809640452,
+      "hi": 1.9999539133675555,
+      "n": 500,
+      "mean_acc": 0.7968695833333334
+     }
+    ],
+    "range_across_quartiles": 0.12376666666666669,
+    "in_combined_sd": 17.11568848924427
+   },
+   "salt_M": {
+    "kind": "physical (controllable)",
+    "quartile_bins": [
+     {
+      "lo": 1.0004657022537036,
+      "hi": 1.9005798480155334,
+      "n": 500,
+      "mean_acc": 0.6800887499999999
+     },
+     {
+      "lo": 1.9005798480155334,
+      "hi": 2.7998194359637685,
+      "n": 500,
+      "mean_acc": 0.7430650000000001
+     },
+     {
+      "lo": 2.7998194359637685,
+      "hi": 3.6994592122415,
+      "n": 500,
+      "mean_acc": 0.7662074999999999
+     },
+     {
+      "lo": 3.6994592122415,
+      "hi": 4.599683779121545,
+      "n": 500,
+      "mean_acc": 0.78680125
+     }
+    ],
+    "range_across_quartiles": 0.1067125000000001,
+    "in_combined_sd": 14.757268310599088
+   },
+   "pool": {
+    "kind": "NUISANCE (explicit)",
+    "quartile_bins": [
+     {
+      "lo": 0.00016717680967173794,
+      "hi": 1.9991082919976844,
+      "n": 500,
+      "mean_acc": 0.7479858333333333
+     },
+     {
+      "lo": 1.9991082919976844,
+      "hi": 3.998917612248899,
+      "n": 500,
+      "mean_acc": 0.7376741666666666
+     },
+     {
+      "lo": 3.998917612248899,
+      "hi": 5.999255615116114,
+      "n": 500,
+      "mean_acc": 0.7419854166666666
+     },
+     {
+      "lo": 5.999255615116114,
+      "hi": 7.9985133670122615,
+      "n": 500,
+      "mean_acc": 0.7485170833333334
+     }
+    ],
+    "range_across_quartiles": 0.010842916666666813,
+    "in_combined_sd": 1.4994666090614381
+   },
+   "seed_ix": {
+    "kind": "NUISANCE (explicit)",
+    "quartile_bins": [
+     {
+      "lo": 0.0004538727843890863,
+      "hi": 0.749721503475156,
+      "n": 500,
+      "mean_acc": 0.7473000000000001
+     },
+     {
+      "lo": 0.749721503475156,
+      "hi": 1.4992355211327926,
+      "n": 500,
+      "mean_acc": 0.7420633333333333
+     },
+     {
+      "lo": 1.4992355211327926,
+      "hi": 2.2489295699289524,
+      "n": 500,
+      "mean_acc": 0.7465258333333333
+     },
+     {
+      "lo": 2.2489295699289524,
+      "hi": 2.998239284942679,
+      "n": 500,
+      "mean_acc": 0.7402733333333333
+     }
+    ],
+    "range_across_quartiles": 0.0070266666666667366,
+    "in_combined_sd": 0.971717515090958
+   },
+   "map_draw": {
+    "kind": "NUISANCE (explicit)",
+    "quartile_bins": [
+     {
+      "lo": 0.0005805867392493062,
+      "hi": 6.001094493125568,
+      "n": 500,
+      "mean_acc": 0.7466866666666667
+     },
+     {
+      "lo": 6.001094493125568,
+      "hi": 11.999783692915587,
+      "n": 500,
+      "mean_acc": 0.7456600000000001
+     },
+     {
+      "lo": 11.999783692915587,
+      "hi": 17.991945946929317,
+      "n": 500,
+      "mean_acc": 0.7419879166666667
+     },
+     {
+      "lo": 17.991945946929317,
+      "hi": 23.99834162231283,
+      "n": 500,
+      "mean_acc": 0.7418279166666667
+     }
+    ],
+    "range_across_quartiles": 0.004858750000000023,
+    "in_combined_sd": 0.6719163865912953
+   },
+   "corpus": {
+    "kind": "NUISANCE (explicit)",
+    "quartile_bins": [
+     {
+      "lo": 0.0009623088222886098,
+      "hi": 0.999552554591413,
+      "n": 500,
+      "mean_acc": 0.7498979166666667
+     },
+     {
+      "lo": 0.999552554591413,
+      "hi": 1.999044824210218,
+      "n": 500,
+      "mean_acc": 0.7424587500000001
+     },
+     {
+      "lo": 1.999044824210218,
+      "hi": 2.999359226690353,
+      "n": 500,
+      "mean_acc": 0.7456608333333333
+     },
+     {
+      "lo": 2.999359226690353,
+      "hi": 3.998351054834412,
+      "n": 500,
+      "mean_acc": 0.7381449999999999
+     }
+    ],
+    "range_across_quartiles": 0.01175291666666678,
+    "in_combined_sd": 1.625310480797595
+   },
+   "DUMMY": {
+    "kind": "SAMPLED AND NEVER USED -- the estimator floor",
+    "quartile_bins": [
+     {
+      "lo": 0.00040043279809572735,
+      "hi": 0.2500615145814764,
+      "n": 500,
+      "mean_acc": 0.7421645833333332
+     },
+     {
+      "lo": 0.2500615145814764,
+      "hi": 0.5001074000648736,
+      "n": 500,
+      "mean_acc": 0.7429058333333334
+     },
+     {
+      "lo": 0.5001074000648736,
+      "hi": 0.7498638391093579,
+      "n": 500,
+      "mean_acc": 0.7438291666666667
+     },
+     {
+      "lo": 0.7498638391093579,
+      "hi": 0.9999890774286118,
+      "n": 500,
+      "mean_acc": 0.7472629166666667
+     }
+    ],
+    "range_across_quartiles": 0.005098333333333427,
+    "in_combined_sd": 0.7050483583167139
+   }
+  },
+  "ranked_by_marginal_range": [
+   "boost",
+   "i_white_rel",
+   "v_bases_rel",
+   "salt_M",
+   "blockade",
+   "mult_frac",
+   "corpus",
+   "pool",
+   "seed_ix",
+   "DUMMY",
+   "map_draw"
+  ],
+  "dummy_range": 0.005098333333333427,
+  "factors_above_dummy": [
+   "boost",
+   "i_white_rel",
+   "v_bases_rel",
+   "salt_M",
+   "blockade",
+   "mult_frac",
+   "corpus",
+   "pool",
+   "seed_ix"
+  ],
+  "reading": "2000 LHS draws over the full ledger at 24 reads: accuracy 0.7440 +-0.1137, 5.3% of draws reach 0.90; marginal ranking boost, i_white_rel, v_bases_rel, salt_M, blockade"
+ },
+ "rows": []
+}

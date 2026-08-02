@@ -1,0 +1,47 @@
+{
+ "derivation": [
+  "1. A homopolymer X^w presents the SAME w-mer at every position, so its blocked current is the level-table entry for that one k-mer. Two homopolymers are two points on the table. [MEASURED premise, from the papers' discrimination results]",
+  "2. The model writes the current for k-mer k as I(k) = I_dc + s_b * I_dc * lv[k], with lv standardised to zero mean and unit variance across the 4^w table and s_b = `spread_frac` with `spread_ref='blocked'`. [SIMULATED -- this is the model's own definition, src/s10/mchannel.MPore.sigma_level]",
+  "3. Therefore for two homopolymers x, y: dI_xy / I_0 = b_y - b_x = s_b * (1 - bbar) * (lv[y^w] - lv[x^w]), so s_b = |b_x - b_y| / ((1 - bbar) * |z_xy|). The (1 - bbar) factor is the ONLY place the blockade enters, and it is MEASURED (0.25 at the live spec, Lee et al.).",
+  "4. The generative map gives z in closed form: lv = sqrt(1-rho^2)*add + rho*eps with add(X^w) = (c_X - cbar)/(sd_c * sqrt(sum_j g_j^2)), so z_xy = sqrt(1-rho^2) * (c_x - c_y) / (sd_c * sqrt(sum_j g_j^2)) plus an independent N(0, 2 rho^2) from the idiosyncratic term.",
+  "5. THE SENSING LENGTH ENTERS ONLY THROUGH sum_j g_j^2. A flat constriction of w bases has sum g^2 = 1/w, so homopolymer separations grow as sqrt(w) while random k-mers average out; a peaked one has sum g^2 -> 1 and the separation collapses to the bare per-base contrast. That single scalar is the whole coupling between s_b and the effective sensing length, and it is why the two were measured as one degree of freedom (R^2 0.945).",
+  "6. Homopolymers are the EXTREMES of the table, so their spread OVERSTATES the table spread by k_hp = sqrt((1-rho^2)*var_ddof1(c_subset)/(sd_c^2 sum g^2) + rho^2). Reading s_b straight off a homopolymer pair without dividing by k_hp inflates it by that factor."
+ ],
+ "assumptions": {
+  "level_is_kmer_level": "ASSUMED -- a 30-40 nt homopolymer's blockade is treated as the w-mer level for that k-mer. Real homopolymer blockades also carry whole-strand steric and stiffness effects that no w-base window model contains. This is the model's own assumption, not a new one, but it is the largest one in the mapping.",
+  "spread_ref_blocked": "SIMULATED -- s_b is a fraction of the BLOCKED current in this code (spread_ref='blocked'); the transfer across voltages relies on that, since a fraction cancels V to first order.",
+  "c_vector": "ASSUMED -- BASE_C = {A:1.00, C:-0.80, G:0.60, T:-0.90} has no derivation either. The ORDER-FREE route in Q38C avoids it; the pairwise route does not.",
+  "rho": "ASSUMED -- rho = 0.55 idiosyncratic fraction.",
+  "profile": "ASSUMED -- the 's10' gaussian profile, sd 0.9 bases.",
+  "gaussian_eps": "SIMULATED -- eps ~ N(0,1) iid per k-mer."
+ },
+ "numeric_check": {
+  "w": 4,
+  "rho": 0.55,
+  "sum_g2": 0.32541453167594303,
+  "k_hp_analytic": 1.7777494958195514,
+  "k_hp_empirical_mean": 1.7711036269050475,
+  "k_hp_empirical_sd": 0.34105140058559563,
+  "k_hp_empirical_p5": 1.2075725594077544,
+  "k_hp_empirical_p95": 2.2550228644203956,
+  "rel_error": 0.003752388518404981,
+  "z_AT_analytic_deterministic": 3.320300178088894,
+  "z_AT_empirical_mean": 3.4070900803165376,
+  "z_AT_empirical_sd": 0.7951493553867468,
+  "z_AT_predicted_draw_sd": 0.7778174593052024,
+  "n_map_draws": 128
+ },
+ "sum_g2_by_w": {
+  "3": 0.36606067732559927,
+  "4": 0.32541453167594303,
+  "5": 0.31583409361909104,
+  "6": 0.3135182734443916
+ },
+ "k_hp_by_w": {
+  "3": 1.686138315592292,
+  "4": 1.7777494958195514,
+  "5": 1.8019666869039686,
+  "6": 1.8079917792571851
+ },
+ "reading": "closed form k_hp = 1.7777 against an empirical 1.7711 +- 0.3411 over 128 level-map draws (relative error 0.38%). The naive factor is 1.0, so taking a homopolymer separation as the table spread inflates s_b by 1.78x. The A/T separation is 3.320 sd in the deterministic part with a draw-to-draw sd of 0.778, i.e. the model does not know a particular pair's separation to better than ~23%."
+}

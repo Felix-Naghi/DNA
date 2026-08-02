@@ -1,0 +1,330 @@
+{
+ "id": "Q73A",
+ "block": "Q73",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "Systematic fraction over 4 surviving configurations: mean 0.479, range [0.087, 1.070]. Depth buys nothing against that fraction.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "A STOCHASTIC ERROR IS BEATEN BY DEPTH AND A SYSTEMATIC ONE IS NOT. Depth is free on this rig, so the systematic fraction IS the ceiling, and it is the only number that decides whether free coverage is worth anything.",
+ "prediction": "for every configuration Q70-Q72 left standing, fit err(c) = err_inf + b/c on the measured coverage ladder and report the systematic fraction err_inf/err(1) with its residual. DELIVERABLE: the decomposition table.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)",
+  "systematic_fraction": "DERIVED from the measured ladder"
+ },
+ "seed": 1337,
+ "wall_s": 0.017028331756591797,
+ "t": "2026-08-01 09:33:42",
+ "detail": {
+  "configurations": [
+   {
+    "name": "Q70A optimum solid_state_c1",
+    "source": "Q70A",
+    "w": 3,
+    "s_b": 0.0266,
+    "bracket": "solid_state",
+    "acc": 0.6145833333333334
+   },
+   {
+    "name": "Q70A optimum protein_2D_c1",
+    "source": "Q70A",
+    "w": 7,
+    "s_b": 0.15,
+    "bracket": "protein_2D",
+    "acc": 0.9048177083333333
+   },
+   {
+    "name": "Q70A optimum protein_2D_c50",
+    "source": "Q70A",
+    "w": 5,
+    "s_b": 0.15,
+    "bracket": "protein_2D",
+    "acc": 0.9601562499999999
+   },
+   {
+    "name": "Q70F corrected 2D w=3",
+    "source": "Q70F",
+    "w": 3,
+    "s_b": 0.14678,
+    "bracket": "two_d",
+    "acc": 0.9247395833333334
+   }
+  ],
+  "decomposition": [
+   {
+    "name": "Q70A optimum solid_state_c1",
+    "source": "Q70A",
+    "w": 3,
+    "s_b": 0.0266,
+    "bracket": "solid_state",
+    "acc": 0.6145833333333334,
+    "n_ladder_points": 8,
+    "ok": true,
+    "err_inf": 0.4122673938832871,
+    "b": -0.03217830750641613,
+    "err_at_c1": 0.38541666666666663,
+    "systematic_fraction": 1.0696667516971774,
+    "rms_residual": 0.03701341739518218,
+    "coverages": [
+     1,
+     1,
+     5,
+     5,
+     20,
+     20,
+     50,
+     50
+    ],
+    "errs": [
+     0.38541666666666663,
+     0.38541666666666674,
+     0.38359374999999996,
+     0.38359374999999996,
+     0.3700520833333334,
+     0.3700520833333334,
+     0.469140625,
+     0.469140625
+    ],
+    "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+   },
+   {
+    "name": "Q70A optimum protein_2D_c1",
+    "source": "Q70A",
+    "w": 7,
+    "s_b": 0.15,
+    "bracket": "protein_2D",
+    "acc": 0.9048177083333333,
+    "n_ladder_points": 3,
+    "ok": true,
+    "err_inf": 0.008302549254526063,
+    "b": 0.08663638178913748,
+    "err_at_c1": 0.0951822916666667,
+    "systematic_fraction": 0.08722787725685383,
+    "rms_residual": 0.0011718056644380204,
+    "coverages": [
+     1,
+     5,
+     20
+    ],
+    "errs": [
+     0.0951822916666667,
+     0.02408854166666663,
+     0.013932291666666652
+    ],
+    "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+   },
+   {
+    "name": "Q70A optimum protein_2D_c50",
+    "source": "Q70A",
+    "w": 5,
+    "s_b": 0.15,
+    "bracket": "protein_2D",
+    "acc": 0.9601562499999999,
+    "n_ladder_points": 4,
+    "ok": true,
+    "err_inf": 0.0311577849998698,
+    "b": 0.08302912204765434,
+    "err_at_c1": 0.1147135416666667,
+    "systematic_fraction": 0.2716138351861521,
+    "rms_residual": 0.004608776488273823,
+    "coverages": [
+     1,
+     5,
+     20,
+     50
+    ],
+    "errs": [
+     0.1147135416666667,
+     0.04583333333333339,
+     0.02968750000000009,
+     0.03984375000000007
+    ],
+    "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+   },
+   {
+    "name": "Q70F corrected 2D w=3",
+    "source": "Q70F",
+    "w": 3,
+    "s_b": 0.14678,
+    "bracket": "two_d",
+    "acc": 0.9247395833333334,
+    "n_ladder_points": 4,
+    "ok": true,
+    "err_inf": 0.07719009225876423,
+    "b": 0.080556960077383,
+    "err_at_c1": 0.15794270833333335,
+    "systematic_fraction": 0.4887221010282846,
+    "rms_residual": 0.004170531007082636,
+    "coverages": [
+     1,
+     5,
+     20,
+     50
+    ],
+    "errs": [
+     0.15794270833333335,
+     0.0932291666666667,
+     0.07526041666666661,
+     0.08463541666666674
+    ],
+    "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+   }
+  ],
+  "mean_systematic_fraction": 0.479307641292117,
+  "range": [
+   0.08722787725685383,
+   1.0696667516971774
+  ],
+  "barcode_task_for_comparison": {
+   "shallowest_coverage_reaching_0999": 50,
+   "why_it_is_different": "the barcode task's errors are almost entirely stochastic in the vote, because a wrong base call only matters if it moves the read closer to a DIFFERENT codeword, and the codebook was designed so that it does not. That is why depth works there and does not work for de novo."
+  },
+  "what_a_high_systematic_fraction_means": "free coverage is worth nothing. Every dollar of run time buys 1/sqrt(c) against the stochastic part and zero against the systematic part, so a configuration at 0.9 systematic has a ceiling 0.9 of the way from perfect to its single-read error and no amount of depth moves it. The ONLY levers are the channel (Q70/Q71) and averaging over PORES (Q73C).",
+  "reading": "Systematic fraction over 4 surviving configurations: mean 0.479, range [0.087, 1.070]. Depth buys nothing against that fraction."
+ },
+ "rows": [
+  {
+   "name": "Q70A optimum solid_state_c1",
+   "source": "Q70A",
+   "w": 3,
+   "s_b": 0.0266,
+   "bracket": "solid_state",
+   "acc": 0.6145833333333334,
+   "n_ladder_points": 8,
+   "ok": true,
+   "err_inf": 0.4122673938832871,
+   "b": -0.03217830750641613,
+   "err_at_c1": 0.38541666666666663,
+   "systematic_fraction": 1.0696667516971774,
+   "rms_residual": 0.03701341739518218,
+   "coverages": [
+    1,
+    1,
+    5,
+    5,
+    20,
+    20,
+    50,
+    50
+   ],
+   "errs": [
+    0.38541666666666663,
+    0.38541666666666674,
+    0.38359374999999996,
+    0.38359374999999996,
+    0.3700520833333334,
+    0.3700520833333334,
+    0.469140625,
+    0.469140625
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  {
+   "name": "Q70A optimum protein_2D_c1",
+   "source": "Q70A",
+   "w": 7,
+   "s_b": 0.15,
+   "bracket": "protein_2D",
+   "acc": 0.9048177083333333,
+   "n_ladder_points": 3,
+   "ok": true,
+   "err_inf": 0.008302549254526063,
+   "b": 0.08663638178913748,
+   "err_at_c1": 0.0951822916666667,
+   "systematic_fraction": 0.08722787725685383,
+   "rms_residual": 0.0011718056644380204,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.0951822916666667,
+    0.02408854166666663,
+    0.013932291666666652
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  {
+   "name": "Q70A optimum protein_2D_c50",
+   "source": "Q70A",
+   "w": 5,
+   "s_b": 0.15,
+   "bracket": "protein_2D",
+   "acc": 0.9601562499999999,
+   "n_ladder_points": 4,
+   "ok": true,
+   "err_inf": 0.0311577849998698,
+   "b": 0.08302912204765434,
+   "err_at_c1": 0.1147135416666667,
+   "systematic_fraction": 0.2716138351861521,
+   "rms_residual": 0.004608776488273823,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.1147135416666667,
+    0.04583333333333339,
+    0.02968750000000009,
+    0.03984375000000007
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  {
+   "name": "Q70F corrected 2D w=3",
+   "source": "Q70F",
+   "w": 3,
+   "s_b": 0.14678,
+   "bracket": "two_d",
+   "acc": 0.9247395833333334,
+   "n_ladder_points": 4,
+   "ok": true,
+   "err_inf": 0.07719009225876423,
+   "b": 0.080556960077383,
+   "err_at_c1": 0.15794270833333335,
+   "systematic_fraction": 0.4887221010282846,
+   "rms_residual": 0.004170531007082636,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.15794270833333335,
+    0.0932291666666667,
+    0.07526041666666661,
+    0.08463541666666674
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "rows": [
+  {
+   "path": "A -- protein pore, de-novo base resolution",
+   "what_it_is": "alpha-hemolysin or MspA in a lipid or triblock membrane, read on a patch-clamp-class front end, with an enzyme motor to control translocation.",
+   "cost_usd": 9165.0,
+   "difficulty": "BUILDABLE WITH A WET LAB",
+   "achievable_accuracy": [
+    0.6218424479166667,
+    0.9116536458333334
+   ],
+   "accuracy_verdict": "CLEARS AT PART OF THE BRACKET",
+   "highest_rung": 11,
+   "blocking_item": "the ENZYME MOTOR remains the blocking item (Q55D), and the LOW-NOISE FRONT END is now a second hard requirement rather than an optional upgrade. Neither is impossible; together they are a molecular-biology programme plus a patch-clamp-class instrument, which is a different project from the one this BOM describes.",
+   "evidence": [
+    "Q55A",
+    "Q55B",
+    "Q55D",
+    "Q55E",
+    "Q55F",
+    "Q55G"
+   ]
+  },
+  {
+   "path": "B -- solid-state, coarse tasks and designed barcodes",
+   "what_it_is": "the BOM this project has costed all along: a CBD-drilled ~1.5 nm SiN pore on a $335 bench rig, sold for what it can actually do.",
+   "cost_usd": 335.0,
+   "difficulty": "BUILDABLE IN A GARAGE (the rig is already priced and the fabrication is CBD, which needs no clean room)",
+   "achievable_accuracy": [
+    0.7147786458333334,
+    null
+   ],
+   "accuracy_verdict": "FAILED",
+   "highest_rung": 4,
+   "highest_task": "reading a DESIGNED barcode from a template you control",
+   "barcode_capacity": 4,
+   "blocking_item": "the BRAKE. Q59B measured that the live spec's 1000 bases/s is a motor's number and that unbraked transit lands on the control. Every rung this path clears, it clears on an assumption the BOM does not buy.",
+   "evidence": [
+    "Q52",
+    "Q54A",
+    "Q54C",
+    "Q56P",
+    "Q56B",
+    "Q56A",
+    "Q56D",
+    "Q59B"
+   ]
+  },
+  {
+   "path": "C -- stop",
+   "what_it_is": "spend nothing further. The project has a well-evidenced negative result and a characterised set of things the device cannot do.",
+   "cost_usd": 0.0,
+   "difficulty": "none",
+   "achievable_accuracy": null,
+   "accuracy_verdict": "n/a",
+   "highest_rung": null,
+   "blocking_item": "none -- but the negative result is only worth having if it is written down where someone can find it, which is what report13 is for.",
+   "evidence": [
+    "Q54C",
+    "Q58"
+   ]
+  }
+ ],
+ "solid_state_bracket_s_b": [
+  0.014077757838350637,
+  0.026610068040737556
+ ],
+ "bracket_source": "Q49B",
+ "what_changed_this_session": [
+  "Q54A corrected the effective sensing length from an ASSUMED 1.36 nm to the MEASURED 2.4 nm, which is a 7-base reading head rather than 4.",
+  "Q54C recorded SOLID-STATE DE-NOVO BASE RESOLUTION: FAILED across the whole measured bracket at every coverage measured.",
+  "Q55A found the PROTEIN pore sitting on its own shuffled control at the shared front end, and Q55F found the front end -- not s_b -- to be its binding constraint.",
+  "Q59A found three NEW parameter-to-device-class mismatches: v_bases, motion and dwell_cv all describe a MOTOR, and the BOM has none."
+ ],
+ "the_shape_of_the_decision": "path A buys accuracy with a programme this project is not set up to run; path B keeps the cheap device and sells what it can actually do; path C banks the negative result. They are not three versions of one thing -- A is a different project, B is a different product, C is an ending.",
+ "reading": "A -- protein pore, de-novo base resolution: $9165, BUILDABLE WITH A WET LAB, highest rung 11; B -- solid-state, coarse tasks and designed barcodes: $335, BUILDABLE IN A GARAGE (the rig is already priced and the fabrication is CBD, which needs no clean room), highest rung 4; C -- stop: $0, none, highest rung None"
+}

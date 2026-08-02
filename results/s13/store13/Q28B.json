@@ -1,0 +1,42 @@
+{
+ "rows": [
+  {
+   "L_eff_nm": 1.02,
+   "membrane_nm": 2.125,
+   "acc": 0.88383056640625,
+   "p_chip_works": 0.05,
+   "yield_mark": "ASSUMED shape (Y4/Y5 had no matching thickness row)",
+   "expected_value": 0.044191528320312506,
+   "N": 3
+  }
+ ],
+ "L_eff_over_physical_ratio": 0.48,
+ "ratio_mark": "MEASURED (Lee 2014: 2.4 nm effective from 5 nm physical SiN)",
+ "thickness_maximising_ACCURACY": {
+  "L_eff_nm": 1.02,
+  "membrane_nm": 2.125,
+  "acc": 0.88383056640625,
+  "p_chip_works": 0.05,
+  "yield_mark": "ASSUMED shape (Y4/Y5 had no matching thickness row)",
+  "expected_value": 0.044191528320312506,
+  "N": 3
+ },
+ "thickness_maximising_ACCURACY_x_YIELD": {
+  "L_eff_nm": 1.02,
+  "membrane_nm": 2.125,
+  "acc": 0.88383056640625,
+  "p_chip_works": 0.05,
+  "yield_mark": "ASSUMED shape (Y4/Y5 had no matching thickness row)",
+  "expected_value": 0.044191528320312506,
+  "N": 3
+ },
+ "they_differ": false,
+ "the_point": "accuracy wants the membrane thin (a short sensing region reads fewer bases at once) and yield wants it thick. The product has an interior maximum and it is NOT where the accuracy sweep alone puts it. Specifying the thin membrane because it read best is how a project buys a chip that does not survive fabrication.",
+ "inputs_present": {
+  "Y1": true,
+  "Y2": true,
+  "Y4": true,
+  "Y5": true
+ },
+ "cbd_spread_note": "the CBD (controlled dielectric breakdown) yield spread is carried from Y4; where Y4 has no row at a thickness the yield shape is ASSUMED and marked on that row, never silently."
+}

@@ -1,0 +1,39 @@
+{
+ "scored_on": "the DE-NOVO column",
+ "why_denovo": "the live claim of 0.9229 at N = 5 was measured de novo (soft_consensus, no reference). Scoring the gate on the reference-guided column would compare a resequencing number against a de-novo claim and would inflate the answer in the project's favour.",
+ "paired_difference_cross_minus_per_denovo": -0.0016764322916666648,
+ "sem_over_draws": 0.0017911570723061147,
+ "n_draws": 8,
+ "n_cells": 512,
+ "frac_cells_cross_better": 0.451171875,
+ "gate": "ge -0.01",
+ "verdict_2sem": "CLEARS",
+ "resequencing_case_for_comparison": {
+  "paired_difference_cross_minus_per_refguided": 0.0005208333333333328,
+  "sem_over_draws": 0.0003013737303947108,
+  "verdict_2sem": "CLEARS"
+ },
+ "reference_leak_size": {
+  "per_molecule": 0.06258138020833334,
+  "cross_molecule": 0.06477864583333334
+ },
+ "accuracies": {
+  "per_mol_denovo": 0.9330729166666667,
+  "per_mol_refguided": 0.9956542968750001,
+  "cross_span_denovo": 0.931396484375,
+  "cross_span_refguided": 0.9961751302083333,
+  "cross_shotgun_refguided": 0.993505859375
+ },
+ "controls": {
+  "per_mol_denovo": 0.4708984375,
+  "per_mol_refguided": 0.45769856770833334,
+  "cross_span_denovo": 0.4690755208333333,
+  "cross_span_refguided": 0.4579427083333333,
+  "cross_shotgun_refguided": 0.45804036458333336
+ },
+ "combined_sd_for_scale": 0.00723118247591637,
+ "artefact_check_disabled_because": "the metric is a DIFFERENCE of two accuracies. Its control is ~0 by construction, so the standard metric-below-control artefact test would fire on any negative difference however insignificant. Both arms' own shuffled controls are on the row.",
+ "what_a_pass_means": "the N = 5 requirement is delivered by SAMPLE DEPTH, not hardware. The exotic re-read mechanism -- rolling circle, recapture, shuttling -- comes OUT of the BOM, and Q27E/Q31e's pricing of it is moot for the live spec.",
+ "what_a_fail_means": "coverage does NOT substitute at equal budget; the gap is the number above and the re-read mechanism stays in the BOM at whatever Q27E prices it.",
+ "reading": "DE NOVO: cross-molecule 5x minus per-molecule N=5 = -0.0017 +- 0.0018 sem over 8 draws, gate >= -0.01 -> CLEARS. RESEQUENCING (reference-guided, reported not scored): 0.0005208333333333328. Reference leak: per-molecule 0.06258138020833334, cross-molecule 0.06477864583333334"
+}

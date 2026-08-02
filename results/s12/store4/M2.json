@@ -1,0 +1,343 @@
+{
+ "cost_ledger": {
+  "base rig (session-8 spec, no additions)": 0,
+  "salt to 4 M KCl": 15,
+  "sub-2 nm pore with a short constriction": 280,
+  "lock-in amplifier": 180,
+  "reference channel + ratio front end": 100,
+  "re-reads (software; N x time on the same rig)": 0,
+  "blocked-level histogram measurement (resolves boost, blockade and grading in one afternoon)": 335
+ },
+ "ladder": [
+  {
+   "configuration": "session-8 spec at N=20 (24 reads)",
+   "acc_draw_averaged": 0.6722309027777778,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 0,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "session-8 spec at N=10 (64 reads)",
+   "acc_draw_averaged": 0.6583528645833334,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 0,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "session-8 spec at N=5 (96 reads)",
+   "acc_draw_averaged": 0.6179383680555556,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 0,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "session-8 spec at N=3 (96 reads)",
+   "acc_draw_averaged": 0.5986002604166667,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 0,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "session-8 spec at N=1 (96 reads)",
+   "acc_draw_averaged": 0.5840885416666666,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 0,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "session-8 spec at N=50 (12 reads)",
+   "acc_draw_averaged": 0.5698958333333334,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 0,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "cheap (salt+geometry) at N=10 (64 reads)",
+   "acc_draw_averaged": 0.959169921875,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 20,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "cheap (salt+geometry) at N=20 (24 reads)",
+   "acc_draw_averaged": 0.9541493055555555,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 20,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "cheap (salt+geometry) at N=50 (12 reads)",
+   "acc_draw_averaged": 0.9425347222222221,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 20,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "cheap (salt+geometry) at N=5 (96 reads)",
+   "acc_draw_averaged": 0.9329513888888888,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 20,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "cheap (salt+geometry) at N=5 (96 reads)",
+   "acc_draw_averaged": 0.93175537109375,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 20,
+   "source_finding": "C3",
+   "note": "8/8 draws clear 0.90; CLEARS against the gate"
+  },
+  {
+   "configuration": "cheap (salt+geometry) at N=3 (96 reads)",
+   "acc_draw_averaged": 0.9089930555555555,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 20,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "cheap (salt+geometry) at N=3 (96 reads)",
+   "acc_draw_averaged": 0.9078059895833334,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 20,
+   "source_finding": "C3",
+   "note": "8/8 draws clear 0.90; CLEARS against the gate"
+  },
+  {
+   "configuration": "single read, s10 blockade convention endpoint",
+   "acc_draw_averaged": 0.889296875,
+   "frac_draws_clearing_target": 0.08333333333333333,
+   "usd": 20,
+   "source_finding": "B3",
+   "note": "1/12 draws clear 0.90"
+  },
+  {
+   "configuration": "cheap (salt+geometry) at N=1 (96 reads)",
+   "acc_draw_averaged": 0.8447439236111111,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 20,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "cheap (salt+geometry) at N=1 (96 reads)",
+   "acc_draw_averaged": 0.841796875,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 20,
+   "source_finding": "C3",
+   "note": "0/8 draws clear 0.90; FAILS against the gate"
+  },
+  {
+   "configuration": "single read, s12 blockade convention endpoint",
+   "acc_draw_averaged": 0.8407590060763889,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 20,
+   "source_finding": "B3",
+   "note": "0/12 draws clear 0.90"
+  },
+  {
+   "configuration": "lock-in only at N=20 (24 reads)",
+   "acc_draw_averaged": 0.6548263888888889,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 95,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "lock-in only at N=10 (64 reads)",
+   "acc_draw_averaged": 0.646201171875,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 95,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "lock-in only at N=5 (96 reads)",
+   "acc_draw_averaged": 0.6138650173611111,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 95,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "lock-in only at N=3 (96 reads)",
+   "acc_draw_averaged": 0.5963888888888889,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 95,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "lock-in only at N=1 (96 reads)",
+   "acc_draw_averaged": 0.5788715277777777,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 95,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "lock-in only at N=50 (12 reads)",
+   "acc_draw_averaged": 0.5487326388888889,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 95,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "ratio only at N=20 (24 reads)",
+   "acc_draw_averaged": 0.9714322916666668,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 185,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "ratio only at N=50 (12 reads)",
+   "acc_draw_averaged": 0.9692361111111111,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 185,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "ratio only at N=10 (64 reads)",
+   "acc_draw_averaged": 0.9666471354166666,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 185,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "ratio only at N=5 (96 reads)",
+   "acc_draw_averaged": 0.9639084201388889,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 185,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "ratio only at N=3 (96 reads)",
+   "acc_draw_averaged": 0.9542925347222222,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 185,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "ratio only at N=1 (96 reads)",
+   "acc_draw_averaged": 0.9271723090277778,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 185,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "lock-in + ratio at N=20 (24 reads)",
+   "acc_draw_averaged": 0.9345746527777778,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 280,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "lock-in + ratio at N=50 (12 reads)",
+   "acc_draw_averaged": 0.9292361111111112,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 280,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "lock-in + ratio at N=10 (64 reads)",
+   "acc_draw_averaged": 0.9236295572916666,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 280,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "lock-in + ratio at N=5 (96 reads)",
+   "acc_draw_averaged": 0.9159136284722222,
+   "frac_draws_clearing_target": 0.75,
+   "usd": 280,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "lock-in + ratio at N=5 (96 reads)",
+   "acc_draw_averaged": 0.9153621419270832,
+   "frac_draws_clearing_target": 1.0,
+   "usd": 280,
+   "source_finding": "C3",
+   "note": "8/8 draws clear 0.90; CLEARS against the gate"
+  },
+  {
+   "configuration": "lock-in + ratio at N=3 (96 reads)",
+   "acc_draw_averaged": 0.8979123263888888,
+   "frac_draws_clearing_target": 0.5,
+   "usd": 280,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "lock-in + ratio at N=3 (96 reads)",
+   "acc_draw_averaged": 0.8961759440104167,
+   "frac_draws_clearing_target": 0.25,
+   "usd": 280,
+   "source_finding": "C3",
+   "note": "2/8 draws clear 0.90; UNRESOLVED against the gate"
+  },
+  {
+   "configuration": "lock-in + ratio at N=1 (96 reads)",
+   "acc_draw_averaged": 0.8570638020833333,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 280,
+   "source_finding": "R1",
+   "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+  },
+  {
+   "configuration": "lock-in + ratio at N=1 (96 reads)",
+   "acc_draw_averaged": 0.8551855468749999,
+   "frac_draws_clearing_target": 0.0,
+   "usd": 280,
+   "source_finding": "C3",
+   "note": "0/8 draws clear 0.90; FAILS against the gate"
+  }
+ ],
+ "cheapest_reaching_085": {
+  "configuration": "cheap (salt+geometry) at N=10 (64 reads)",
+  "acc_draw_averaged": 0.959169921875,
+  "frac_draws_clearing_target": 1.0,
+  "usd": 20,
+  "source_finding": "R1",
+  "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+ },
+ "cheapest_reaching_090": {
+  "configuration": "cheap (salt+geometry) at N=10 (64 reads)",
+  "acc_draw_averaged": 0.959169921875,
+  "frac_draws_clearing_target": 1.0,
+  "usd": 20,
+  "source_finding": "R1",
+  "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+ },
+ "cheapest_reaching_090_in_at_least_75pct_of_draws": {
+  "configuration": "cheap (salt+geometry) at N=10 (64 reads)",
+  "acc_draw_averaged": 0.959169921875,
+  "frac_draws_clearing_target": 1.0,
+  "usd": 20,
+  "source_finding": "R1",
+  "note": "read count falls with N in this row; C3 repeats the low-N rungs at a fixed 96 reads"
+ },
+ "reading": "re-reads cost nothing in hardware and are available to every architecture, so any BOM comparison made at N=1 is answering a question nobody has to ask. The binding constraint is not the bill of materials, it is the fraction of fabricated pores whose level map clears the target at whatever N the run can afford.",
+ "caveat": "every row is a MEASURED draw-averaged accuracy from this session; nothing is interpolated between configurations, and configurations not measured are simply absent rather than estimated."
+}

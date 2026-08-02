@@ -1,0 +1,36 @@
+{
+ "q35c_present": true,
+ "retention_ratio": 0.4363499024318595,
+ "sem": 0.008034597273664823,
+ "gate": 0.5,
+ "verdict_2sem": "FAILS",
+ "oracle_gain_N1": 0.15513997395833332,
+ "oracle_gain_N5": 0.06769531249999997,
+ "reread_gain_N1_to_N5_iid": 0.08869791666666682,
+ "em_retention": {
+  "gain_N1": -0.0022102864583333354,
+  "gain_N5": -0.0010546875000000122,
+  "sem_gain_N1": 0.0003245684542785078,
+  "sem_gain_N5": 0.0006227094062147264,
+  "retention_ratio": 0.4771723122238637,
+  "sem_ratio": 0.2903153363213127,
+  "median_per_draw_ratio": 0.29059829059830095,
+  "n_draws": 8
+ },
+ "decision": "REDUNDANT WITH COVERAGE for the live spec",
+ "deprioritisation": "Q30's remaining estimator items move to the TAIL of the queue. They are not cancelled: they remain worth scoring as an emission-model result. They are simply not a lever for the live spec, because the spec already runs at 5x coverage, which is where the gain has collapsed.",
+ "OPEN_PROBLEM": {
+  "title": "the oracle headroom at N = 1",
+  "size": 0.15513997395833332,
+  "status": "OPEN, and it survives this deprioritisation intact",
+  "why_it_stays_open": "redundant-with-coverage is a statement about the live CONFIGURATION, not about the physics. The oracle's +0.155 at N = 1 is a real statement about the emission model: something knowable about the trace is not being used. A device that could not afford coverage would still want it, and a better emission model might raise the whole ladder rather than just its bottom rung.",
+  "what_would_close_it": "an estimator that reaches within 0.03 of the oracle on HELD-OUT data (Q30E's gate) -- or a proof that the oracle's advantage is information the trace does not contain, which would make the headroom an artefact of the oracle's construction rather than a gap.",
+  "distinction": "REDUNDANT WITH COVERAGE is not RESOLVED NEGATIVE. Conflating the two is how a live open problem gets quietly closed by a scheduling decision."
+ },
+ "q35a_ladder": [
+  1,
+  3,
+  5
+ ],
+ "reading": "retention 0.4363 +- 0.008 against a pre-registered 0.5 -> REDUNDANT WITH COVERAGE for the live spec. The oracle's gain falls from 0.15513997395833332 at N=1 to 0.06769531249999997 at N=5, against a re-read gain of 0.08869791666666682 over the same interval: the two capture the same thing. The oracle headroom stays on the books as an OPEN PROBLEM -- redundant with coverage is not physically closed."
+}

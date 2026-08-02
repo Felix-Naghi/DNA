@@ -1,0 +1,125 @@
+{
+ "indices": [
+  {
+   "factor": "blockade",
+   "kind": "physical (MEASURED envelope)",
+   "S1": -0.06713330045093699,
+   "ST": 0.006929415772752156,
+   "n": 192,
+   "above_dummy_ST": true
+  },
+  {
+   "factor": "boost",
+   "kind": "physical (ASSUMED)",
+   "S1": 0.1064141690155939,
+   "ST": 0.4087290260517415,
+   "n": 192,
+   "above_dummy_ST": true
+  },
+  {
+   "factor": "mult_frac",
+   "kind": "physical (ASSUMED)",
+   "S1": 0.017062068301884437,
+   "ST": 0.017801982285804936,
+   "n": 192,
+   "above_dummy_ST": true
+  },
+  {
+   "factor": "i_white_rel",
+   "kind": "physical (ASSUMED)",
+   "S1": -0.27906569179245133,
+   "ST": 0.2999011597910329,
+   "n": 192,
+   "above_dummy_ST": true
+  },
+  {
+   "factor": "v_bases_rel",
+   "kind": "physical (ASSUMED)",
+   "S1": 0.20350343174985763,
+   "ST": 0.23083540411294542,
+   "n": 192,
+   "above_dummy_ST": true
+  },
+  {
+   "factor": "salt_M",
+   "kind": "physical (controllable)",
+   "S1": -0.06669592985267216,
+   "ST": 0.22756574684498196,
+   "n": 192,
+   "above_dummy_ST": true
+  },
+  {
+   "factor": "pool",
+   "kind": "NUISANCE (explicit)",
+   "S1": 0.0007345980063002213,
+   "ST": 0.005835814025082315,
+   "n": 192,
+   "above_dummy_ST": true
+  },
+  {
+   "factor": "seed_ix",
+   "kind": "NUISANCE (explicit)",
+   "S1": -0.09948478245151035,
+   "ST": 0.006277010958886237,
+   "n": 192,
+   "above_dummy_ST": true
+  },
+  {
+   "factor": "map_draw",
+   "kind": "NUISANCE (explicit)",
+   "S1": -0.033539398537998075,
+   "ST": 0.00848682196344566,
+   "n": 192,
+   "above_dummy_ST": true
+  },
+  {
+   "factor": "corpus",
+   "kind": "NUISANCE (explicit)",
+   "S1": -0.10057903652610416,
+   "ST": 0.005843885353740014,
+   "n": 192,
+   "above_dummy_ST": true
+  },
+  {
+   "factor": "DUMMY",
+   "kind": "SAMPLED AND NEVER USED -- the estimator floor",
+   "S1": 0.0,
+   "ST": 0.0,
+   "n": 192,
+   "above_dummy_ST": false
+  }
+ ],
+ "ranked_by_ST": [
+  "boost",
+  "i_white_rel",
+  "v_bases_rel",
+  "salt_M",
+  "mult_frac",
+  "map_draw",
+  "blockade",
+  "seed_ix",
+  "corpus",
+  "pool",
+  "DUMMY"
+ ],
+ "dummy_S1": 0.0,
+ "dummy_ST": 0.0,
+ "var_Y": 0.011609026422326309,
+ "base_sample": 192,
+ "n_evaluations": 2496,
+ "n_reads_each": 24,
+ "factors_above_the_dummy_floor": [
+  "boost",
+  "i_white_rel",
+  "v_bases_rel",
+  "salt_M",
+  "mult_frac",
+  "map_draw",
+  "blockade",
+  "seed_ix",
+  "corpus",
+  "pool"
+ ],
+ "estimator_note": "the DUMMY factor is sampled and threaded through the design but never reaches the simulator, so its index is pure estimator error. Any factor whose ST does not clearly exceed the dummy's is NOT distinguishable from noise at this sample size, and quoting it as influential would be quoting the estimator's own variance.",
+ "reading": "boost ST 0.409; i_white_rel ST 0.300; v_bases_rel ST 0.231; salt_M ST 0.228; mult_frac ST 0.018; map_draw ST 0.008; DUMMY floor ST 0.000"
+}

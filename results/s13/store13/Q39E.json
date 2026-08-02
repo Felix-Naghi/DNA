@@ -1,0 +1,89 @@
+{
+ "rows": [
+  {
+   "item": "larger pore VOLUME at the same constriction (thicker effective length, or a funnel profile)",
+   "cost_usd": [
+    0,
+    0
+   ],
+   "attacks": "Hooge 1/f directly -- alpha_H / N_c falls as the carrier count rises",
+   "binding_at_operating_point": true,
+   "garage_feasible": true,
+   "why": "THE BINDING TERM. N_c at the live spec is about 20 carriers, which is why the pink term is enormous. It is free in money and expensive in signal: a longer sensing region also widens the k-mer window and averages the level away. That trade is Y2's window sweep and Q20's geometry, not a purchase."
+  },
+  {
+   "item": "higher salt",
+   "cost_usd": [
+    0,
+    20
+   ],
+   "attacks": "Hooge 1/f relative to signal -- N_c rises with concentration while the blockade fraction is near-constant",
+   "binding_at_operating_point": true,
+   "garage_feasible": true,
+   "why": "already at 4.0 M in the live spec, near the solubility limit of KCl. Essentially exhausted."
+  },
+  {
+   "item": "PDMS / silicone painting of the chip to shrink exposed membrane area",
+   "cost_usd": [
+    5,
+    30
+   ],
+   "attacks": "parasitic capacitance (same term as the substrate, ~10x cheaper and genuinely garage-feasible)",
+   "binding_at_operating_point": false,
+   "garage_feasible": true,
+   "why": "the standard cheap version of the substrate trick. Same term, so the same verdict: it does not touch Hooge 1/f. It DOES help a wide-band rig, which is the regime Venta et al. operate in and the regime the model cannot represent."
+  },
+  {
+   "item": "LiCl in place of KCl",
+   "cost_usd": [
+    10,
+    40
+   ],
+   "attacks": "neither noise term -- it slows translocation ~10x, which buys samples per base",
+   "binding_at_operating_point": false,
+   "garage_feasible": true,
+   "why": "more samples per base averages WHITE noise and does almost nothing to 1/f, because 1/f power is scale-free in the band that matters. At a 91%-pink operating point that is close to no gain. Q26C prices it against accuracy rather than against noise."
+  },
+  {
+   "item": "quartz / fused-silica insulating substrate (the published rig's own trick)",
+   "cost_usd": [
+    150,
+    600
+   ],
+   "attacks": "parasitic capacitance (dielectric loss; noise rises with f)",
+   "binding_at_operating_point": false,
+   "garage_feasible": false,
+   "why": "it needs a substrate-transfer or a bonded-chip process. And it attacks a term the model does not contain: the model's 1/f is Hooge number fluctuation, alpha_H / N_c. Buying this cannot move the 91%-pink operating point."
+  },
+  {
+   "item": "low-noise CMOS TIA front end (the Venta et al. route)",
+   "cost_usd": [
+    2000,
+    20000
+   ],
+   "attacks": "amplifier white and the e_n C_in term at high bandwidth",
+   "binding_at_operating_point": false,
+   "garage_feasible": false,
+   "why": "the amplifier white term is already 5.5 pA in-band and is NOT what exceeds the budget. It buys bandwidth, which matters for a fast translocation and not for accuracy at this operating point."
+  },
+  {
+   "item": "ALD or lipid surface coating of the pore",
+   "cost_usd": [
+    5000,
+    50000
+   ],
+   "attacks": "surface-charge fluctuation 1/f -- a term the model folds into bulk Hooge and does not separate",
+   "binding_at_operating_point": null,
+   "garage_feasible": false,
+   "why": "plausibly the largest real 1/f lever in the literature and the one the model cannot price, because it does not separate surface from bulk 1/f. Listed as an OPEN item rather than ranked."
+  }
+ ],
+ "n_candidates": 7,
+ "n_attacking_binding_term": 2,
+ "n_attacking_parasitic_capacitance": 2,
+ "binding_term_at_operating_point": "Hooge 1/f, alpha_H / N_c. It carries ~91% of the in-band variance at the live spec.",
+ "the_headline": "THE PUBLISHED RIG'S TRICK DOES NOT TRANSFER. The insulating substrate attacks parasitic capacitance; the operating point is bound by Hooge number fluctuation. They are different terms, and no amount of substrate money moves the second. The two candidates that DO attack the binding term cost nothing and are geometry and chemistry choices, not purchases -- which means there is no purchase on this list that buys the operating point.",
+ "cost_mark": "ASSUMED. Every figure is a catalogue-level range, not a quotation. The RANKING is by which term is attacked and does not depend on the prices.",
+ "what_would_change_this": "a published PSD for a small SiN pore at high salt that separates surface from bulk 1/f. If surface 1/f dominates, the coating row moves to the top and the model's alpha_H / N_c parameterisation is wrong in a way no internal check can see.",
+ "reading": "2 of 7 candidates attack the binding term (Hooge 1/f) and both are free; 2 attack parasitic capacitance, including the published rig's own substrate, and none of those helps the 91%-pink operating point."
+}

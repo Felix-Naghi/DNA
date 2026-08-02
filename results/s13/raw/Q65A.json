@@ -1,0 +1,340 @@
+{
+ "id": "Q65A",
+ "block": "Q65",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.26599999999999996,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "A: P 0.028, $2835, rung 4; B: P 0.009, $3135, rung NOT MEASURED; C: P 0.266, $335, rung 4; D: P 1.000, $0, rung 0",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "FOUR PATHS SIDE BY SIDE: protein + quiet front end; MoS2 + ionic liquid + quiet front end; SiN for coarse tasks and designed barcodes; stop. Cost, difficulty, achievable accuracy interval, highest task rung cleared, and P(works).",
+ "prediction": "one row per path with every cell carrying its own mark, and any cell that was NOT measured for that path marked NOT MEASURED rather than borrowed from another path's measurement. P(works) is a product of stated priors and every factor is shown, so that disagreeing with one factor changes one number rather than the conclusion. This item SUPERSEDES Q57A/Q57B, which compared three paths before the 2D route existed.",
+ "param_marks": {
+  "P_works": "JUDGED. Every factor is a prior, not a measurement.",
+  "accuracy": "SIMULATED per path, at that path's own s_b bracket and with that bracket's own provenance on the row",
+  "rungs": "MEASURED for path C only; NOT MEASURED for A and B, and said so"
+ },
+ "seed": 1337,
+ "wall_s": 0.06415176391601562,
+ "t": "2026-07-31 23:01:12",
+ "detail": {
+  "rows": [
+   {
+    "path": "A  protein pore + low-noise front end",
+    "source": "Q55F / Q55G",
+    "cost_usd": 2835.0,
+    "cost_mark": "ASSUMED: a patch-clamp-class front end plus the existing rig. The enzyme and the bilayer are NOT priced because they are not purchasable by this builder.",
+    "difficulty": "HIGH -- a molecular-biology programme, not an electronics one",
+    "accuracy_interval": [
+     0.3722005208333333,
+     0.8266927083333333
+    ],
+    "accuracy_mark": "SIMULATED at an ASSUMED protein s_b bracket with a 0.020 pA/rtHz front end; the motor is assumed and unbought",
+    "highest_rung": 4,
+    "highest_rung_note": "the rung ladder was measured on the SOLID-STATE device; path A's rungs are not separately measured and this cell is therefore a PLACEHOLDER, marked so rather than borrowed",
+    "solid_state_denovo_verdict": "FAILED",
+    "free_to_threaded_gap": 0.0883942499999999,
+    "P_works": 0.02835,
+    "P_factors": [
+     {
+      "factor": "the enzyme motor can be obtained and made to work outside a molecular-biology lab",
+      "p": 0.15
+     },
+     {
+      "factor": "a protein pore inserts and stays in a bilayer on a hobby rig",
+      "p": 0.45
+     },
+     {
+      "factor": "a 0.020 pA/rtHz front end is built or bought",
+      "p": 0.7
+     },
+     {
+      "factor": "the measured protein s_b bracket is right",
+      "p": 0.6
+     }
+    ],
+    "P_mark": "JUDGED. Every factor is a prior. The product is shown factor by factor so a reader who disagrees with one changes one number, not the conclusion.",
+    "time_to_first_result_days": 60.0,
+    "single_blocking_risk": "the enzyme motor. Not purchasable by this builder, and Q55D measured that free coverage does not substitute for it."
+   },
+   {
+    "path": "B  MoS2 + ionic liquid + low-noise front end",
+    "source": "Q60-Q64",
+    "cost_usd": 3135.0,
+    "cost_mark": "ASSUMED from Q62B/Q64D; no vendor queried",
+    "difficulty": "HIGH -- an unvalidated fabrication process on a material this project has never handled, plus hygroscopic chemistry",
+    "accuracy_interval": [
+     0.9822916666666666,
+     0.9822916666666666
+    ],
+    "accuracy_mark": "SIMULATED at a SIMULATED-SOURCE s_b (Q60D MoS2 SNR inversion, NEEDS VERIFICATION). Weaker provenance than every other row on this table.",
+    "highest_rung": null,
+    "highest_rung_note": "the rung ladder has not been re-run at the 2D configuration. NOT MEASURED, not assumed equal to the solid-state one.",
+    "solid_state_denovo_verdict": "FAILED",
+    "free_to_threaded_gap": 0.0883942499999999,
+    "P_works": 0.00882,
+    "P_factors": [
+     {
+      "factor": "electrochemical pore formation in monolayer MoS2 works on this rig (Q64B: CBD does NOT transfer; the replacement is REASONED, not read)",
+      "p": 0.35
+     },
+     {
+      "factor": "a monolayer survives transfer, wetting and bias long enough to read (Q64C compound yield)",
+      "p": 0.3
+     },
+     {
+      "factor": "the ionic-liquid gradient delivers enough slowdown AND the signal cost is payable (Q61C)",
+      "p": 0.35
+     },
+     {
+      "factor": "the 2D s_b is near the MD-inverted bracket rather than the SiN one (Q60D is SIMULATED-SOURCE)",
+      "p": 0.4
+     },
+     {
+      "factor": "a point in the joint region actually clears the gate (Q62A)",
+      "p": 0.6
+     }
+    ],
+    "P_mark": "JUDGED. Every factor is a prior. The product is shown factor by factor so a reader who disagrees with one changes one number, not the conclusion.",
+    "time_to_first_result_days": 30.0,
+    "single_blocking_risk": "pore formation. CBD -- the process this project was built around -- does NOT transfer to a monolayer (Q64B), and its replacement is reasoned here rather than read from a procedure."
+   },
+   {
+    "path": "C  SiN solid-state, coarse tasks and designed barcodes",
+    "source": "Q56",
+    "cost_usd": 335.0,
+    "cost_mark": "already spent",
+    "difficulty": "LOW -- the rig exists and works",
+    "accuracy_interval": null,
+    "accuracy_mark": "de-novo base resolution FAILED (Q54C); this path does not sell base accuracy at all, which is the point of it",
+    "highest_rung": 4,
+    "highest_rung_note": "reading a DESIGNED barcode from a template you control",
+    "solid_state_denovo_verdict": "FAILED",
+    "free_to_threaded_gap": 0.0883942499999999,
+    "P_works": 0.26599999999999996,
+    "P_factors": [
+     {
+      "factor": "the rig works at all -- it already does",
+      "p": 0.95
+     },
+     {
+      "factor": "the coarse rungs survive the unbought brake (Q59B)",
+      "p": 0.35
+     },
+     {
+      "factor": "someone writes the result down usably",
+      "p": 0.8
+     }
+    ],
+    "P_mark": "JUDGED. Every factor is a prior. The product is shown factor by factor so a reader who disagrees with one changes one number, not the conclusion.",
+    "time_to_first_result_days": 0.0,
+    "single_blocking_risk": "the brake. Q59B measured accuracy falling to the shuffled control between 1e4 and 1e5 bases/s, and unbraked solid-state transit starts at or above 1e4."
+   },
+   {
+    "path": "D  stop",
+    "source": "-",
+    "cost_usd": 0.0,
+    "cost_mark": "-",
+    "difficulty": "NONE",
+    "accuracy_interval": null,
+    "accuracy_mark": "-",
+    "highest_rung": 0,
+    "highest_rung_note": "forfeits the two $0 bench measurements that would settle the whole question",
+    "solid_state_denovo_verdict": "FAILED",
+    "free_to_threaded_gap": 0.0883942499999999,
+    "P_works": 1.0,
+    "P_factors": [
+     {
+      "factor": "stopping works",
+      "p": 1.0
+     }
+    ],
+    "P_mark": "JUDGED. Every factor is a prior. The product is shown factor by factor so a reader who disagrees with one changes one number, not the conclusion.",
+    "time_to_first_result_days": 0.0,
+    "single_blocking_risk": "that the two $0 measurements which would settle the question never get made."
+   }
+  ],
+  "COMPLETENESS": {
+   "inputs_present": [
+    "Q60A",
+    "Q60C",
+    "Q60D",
+    "Q60E",
+    "Q61B",
+    "Q61C",
+    "Q61D",
+    "Q62A",
+    "Q62B",
+    "Q62C",
+    "Q62D",
+    "Q63B",
+    "Q63D",
+    "Q64B",
+    "Q64D",
+    "Q54C",
+    "Q55G",
+    "Q56D"
+   ],
+   "inputs_MISSING": [],
+   "fraction_present": 1.0,
+   "is_a_full_decision": true,
+   "how_to_read_a_partial_decision": "every missing input above made this decision on a DEFAULT, and the defaults are deliberately unfavourable to the path that would have been helped -- a missing Q62A counts as an empty joint region, a missing Q64B counts as no fabrication route. So a partial run understates the 2D path and never overstates it. If the missing list is non-empty this record is superseded by the next run of the same item."
+  },
+  "supersedes": [
+   "Q57A",
+   "Q57B"
+  ],
+  "why_it_supersedes": "Q57A/Q57B compared three paths. The 2D route did not exist when they ran, and a decision that omits the option the evidence now points at is not a decision. Per the standing supersede rule the earlier items are NOT edited: their records stand as what was known then.",
+  "highest_P_works_excluding_stop": "C  SiN solid-state, coarse tasks and designed barcodes",
+  "why_P_works_is_not_the_whole_decision": "'works' means something different on every row. Path C works with high probability and sells almost nothing; path B has the widest upside and rests on a fabrication step nobody in this project has done. The decision needs P(works) x value x cost, and the value column is the rung ladder, which is MEASURED for C and NOT MEASURED for A or B.",
+  "the_evidence_grade_problem": "path B's accuracy column rests on an s_b inverted from a MOLECULAR-DYNAMICS SNR. Path C's rests on a bench-measured bracket. Putting them in one column without their marks would be the single most misleading thing this report could do, so the marks are on every cell and the columns are never averaged.",
+  "reading": "A: P 0.028, $2835, rung 4; B: P 0.009, $3135, rung NOT MEASURED; C: P 0.266, $335, rung 4; D: P 1.000, $0, rung 0"
+ },
+ "rows": [
+  {
+   "path": "A  protein pore + low-noise front end",
+   "source": "Q55F / Q55G",
+   "cost_usd": 2835.0,
+   "cost_mark": "ASSUMED: a patch-clamp-class front end plus the existing rig. The enzyme and the bilayer are NOT priced because they are not purchasable by this builder.",
+   "difficulty": "HIGH -- a molecular-biology programme, not an electronics one",
+   "accuracy_interval": [
+    0.3722005208333333,
+    0.8266927083333333
+   ],
+   "accuracy_mark": "SIMULATED at an ASSUMED protein s_b bracket with a 0.020 pA/rtHz front end; the motor is assumed and unbought",
+   "highest_rung": 4,
+   "highest_rung_note": "the rung ladder was measured on the SOLID-STATE device; path A's rungs are not separately measured and this cell is therefore a PLACEHOLDER, marked so rather than borrowed",
+   "solid_state_denovo_verdict": "FAILED",
+   "free_to_threaded_gap": 0.0883942499999999,
+   "P_works": 0.02835,
+   "P_factors": [
+    {
+     "factor": "the enzyme motor can be obtained and made to work outside a molecular-biology lab",
+     "p": 0.15
+    },
+    {
+     "factor": "a protein pore inserts and stays in a bilayer on a hobby rig",
+     "p": 0.45
+    },
+    {
+     "factor": "a 0.020 pA/rtHz front end is built or bought",
+     "p": 0.7
+    },
+    {
+     "factor": "the measured protein s_b bracket is right",
+     "p": 0.6
+    }
+   ],
+   "P_mark": "JUDGED. Every factor is a prior. The product is shown factor by factor so a reader who disagrees with one changes one number, not the conclusion.",
+   "time_to_first_result_days": 60.0,
+   "single_blocking_risk": "the enzyme motor. Not purchasable by this builder, and Q55D measured that free coverage does not substitute for it."
+  },
+  {
+   "path": "B  MoS2 + ionic liquid + low-noise front end",
+   "source": "Q60-Q64",
+   "cost_usd": 3135.0,
+   "cost_mark": "ASSUMED from Q62B/Q64D; no vendor queried",
+   "difficulty": "HIGH -- an unvalidated fabrication process on a material this project has never handled, plus hygroscopic chemistry",
+   "accuracy_interval": [
+    0.9822916666666666,
+    0.9822916666666666
+   ],
+   "accuracy_mark": "SIMULATED at a SIMULATED-SOURCE s_b (Q60D MoS2 SNR inversion, NEEDS VERIFICATION). Weaker provenance than every other row on this table.",
+   "highest_rung": null,
+   "highest_rung_note": "the rung ladder has not been re-run at the 2D configuration. NOT MEASURED, not assumed equal to the solid-state one.",
+   "solid_state_denovo_verdict": "FAILED",
+   "free_to_threaded_gap": 0.0883942499999999,
+   "P_works": 0.00882,
+   "P_factors": [
+    {
+     "factor": "electrochemical pore formation in monolayer MoS2 works on this rig (Q64B: CBD does NOT transfer; the replacement is REASONED, not read)",
+     "p": 0.35
+    },
+    {
+     "factor": "a monolayer survives transfer, wetting and bias long enough to read (Q64C compound yield)",
+     "p": 0.3
+    },
+    {
+     "factor": "the ionic-liquid gradient delivers enough slowdown AND the signal cost is payable (Q61C)",
+     "p": 0.35
+    },
+    {
+     "factor": "the 2D s_b is near the MD-inverted bracket rather than the SiN one (Q60D is SIMULATED-SOURCE)",
+     "p": 0.4
+    },
+    {
+     "factor": "a point in the joint region actually clears the gate (Q62A)",
+     "p": 0.6
+    }
+   ],
+   "P_mark": "JUDGED. Every factor is a prior. The product is shown factor by factor so a reader who disagrees with one changes one number, not the conclusion.",
+   "time_to_first_result_days": 30.0,
+   "single_blocking_risk": "pore formation. CBD -- the process this project was built around -- does NOT transfer to a monolayer (Q64B), and its replacement is reasoned here rather than read from a procedure."
+  },
+  {
+   "path": "C  SiN solid-state, coarse tasks and designed barcodes",
+   "source": "Q56",
+   "cost_usd": 335.0,
+   "cost_mark": "already spent",
+   "difficulty": "LOW -- the rig exists and works",
+   "accuracy_interval": null,
+   "accuracy_mark": "de-novo base resolution FAILED (Q54C); this path does not sell base accuracy at all, which is the point of it",
+   "highest_rung": 4,
+   "highest_rung_note": "reading a DESIGNED barcode from a template you control",
+   "solid_state_denovo_verdict": "FAILED",
+   "free_to_threaded_gap": 0.0883942499999999,
+   "P_works": 0.26599999999999996,
+   "P_factors": [
+    {
+     "factor": "the rig works at all -- it already does",
+     "p": 0.95
+    },
+    {
+     "factor": "the coarse rungs survive the unbought brake (Q59B)",
+     "p": 0.35
+    },
+    {
+     "factor": "someone writes the result down usably",
+     "p": 0.8
+    }
+   ],
+   "P_mark": "JUDGED. Every factor is a prior. The product is shown factor by factor so a reader who disagrees with one changes one number, not the conclusion.",
+   "time_to_first_result_days": 0.0,
+   "single_blocking_risk": "the brake. Q59B measured accuracy falling to the shuffled control between 1e4 and 1e5 bases/s, and unbraked solid-state transit starts at or above 1e4."
+  },
+  {
+   "path": "D  stop",
+   "source": "-",
+   "cost_usd": 0.0,
+   "cost_mark": "-",
+   "difficulty": "NONE",
+   "accuracy_interval": null,
+   "accuracy_mark": "-",
+   "highest_rung": 0,
+   "highest_rung_note": "forfeits the two $0 bench measurements that would settle the whole question",
+   "solid_state_denovo_verdict": "FAILED",
+   "free_to_threaded_gap": 0.0883942499999999,
+   "P_works": 1.0,
+   "P_factors": [
+    {
+     "factor": "stopping works",
+     "p": 1.0
+    }
+   ],
+   "P_mark": "JUDGED. Every factor is a prior. The product is shown factor by factor so a reader who disagrees with one changes one number, not the conclusion.",
+   "time_to_first_result_days": 0.0,
+   "single_blocking_risk": "that the two $0 measurements which would settle the question never get made."
+  }
+ ]
+}

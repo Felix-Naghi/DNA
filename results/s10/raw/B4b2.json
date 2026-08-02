@@ -1,0 +1,107 @@
+{
+ "id": "B4b2",
+ "block": "B",
+ "gate": [
+  "ge",
+  0.9
+ ],
+ "gate_value_used": 0.9,
+ "metric": 0.94640625,
+ "control": 0.88140625,
+ "verdict": "PASS",
+ "note": "worst-case accuracy over mult_frac at N=10; span 0.0020; rises with N: True",
+ "hypothesis": "B4b IS WITHDRAWN. Its consensus step was a plain majority vote over calls of unequal length, which cannot handle indels; it made accuracy FALL with N (0.88 -> 0.69), which is a defect of that implementation and not a property of re-reads. Repaired to use session 8's soft_calls + soft_consensus unchanged, and re-run. The B4b row stands in the findings log, marked withdrawn here.",
+ "prediction": "same metric and same 0.90 gate as B4b: WORST accuracy over mult_frac in [0,1] for the combined arm at N re-reads. Accuracy must now RISE with N, and the mult_frac span must not grow.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 96.6506552696228,
+ "t": "2026-07-26 10:02:27",
+ "detail": {
+  "rho": 0.98,
+  "rows": [
+   {
+    "N": 1,
+    "m0.0": 0.8981250000000001,
+    "m0.5": 0.8843749999999999,
+    "m1.0": 0.88140625,
+    "worst": 0.88140625,
+    "span": 0.016718750000000115
+   },
+   {
+    "N": 3,
+    "m0.0": 0.9240625,
+    "m0.5": 0.9290624999999999,
+    "m1.0": 0.92578125,
+    "worst": 0.9240625,
+    "span": 0.004999999999999893
+   },
+   {
+    "N": 5,
+    "m0.0": 0.94375,
+    "m0.5": 0.934375,
+    "m1.0": 0.9384375,
+    "worst": 0.934375,
+    "span": 0.009375000000000022
+   },
+   {
+    "N": 10,
+    "m0.0": 0.9484374999999999,
+    "m0.5": 0.94640625,
+    "m1.0": 0.948125,
+    "worst": 0.94640625,
+    "span": 0.002031249999999929
+   }
+  ],
+  "best_N": 10,
+  "span_at_best_N": 0.002031249999999929,
+  "span_at_N1": 0.016718750000000115,
+  "accuracy_rises_with_N": true,
+  "immunity_preserved": true,
+  "withdraws": "B4b"
+ },
+ "rows": [
+  {
+   "N": 1,
+   "m0.0": 0.8981250000000001,
+   "m0.5": 0.8843749999999999,
+   "m1.0": 0.88140625,
+   "worst": 0.88140625,
+   "span": 0.016718750000000115
+  },
+  {
+   "N": 3,
+   "m0.0": 0.9240625,
+   "m0.5": 0.9290624999999999,
+   "m1.0": 0.92578125,
+   "worst": 0.9240625,
+   "span": 0.004999999999999893
+  },
+  {
+   "N": 5,
+   "m0.0": 0.94375,
+   "m0.5": 0.934375,
+   "m1.0": 0.9384375,
+   "worst": 0.934375,
+   "span": 0.009375000000000022
+  },
+  {
+   "N": 10,
+   "m0.0": 0.9484374999999999,
+   "m0.5": 0.94640625,
+   "m1.0": 0.948125,
+   "worst": 0.94640625,
+   "span": 0.002031249999999929
+  }
+ ]
+}

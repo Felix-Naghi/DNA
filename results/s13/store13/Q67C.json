@@ -1,0 +1,125 @@
+{
+ "REGION": "NON-EMPTY",
+ "cheapest_point": {
+  "membrane": "MoS2, L_eff 1.02 nm (w_eff 3) -- 2-3 LAYERS. NOT the monolayer the 2D case was argued from.",
+  "pore_diameter_nm": 1.5,
+  "electrolyte": "4 M KCl cis / ionic-liquid gradient trans",
+  "brake": "ionic-liquid viscosity gradient to 1000 bases/s -- see the feasibility caveat below",
+  "s_b": 0.1157,
+  "s_b_mark": "SIMULATED-SOURCE (Q60D MoS2 SNR inversion), NEEDS VERIFICATION",
+  "front_end_pA_rtHz": 0.06,
+  "coverage": 20,
+  "decoder": "3-mer HMM, channel and decoder matched",
+  "accuracy": 0.9100260416666667,
+  "sem": 0.002848898482439145,
+  "control": 0.4774088541666667
+ },
+ "BOM_lines": [
+  {
+   "line": "existing $335 rig (amplifier, cell, electrodes, DAQ)",
+   "usd": 335.0,
+   "mark": "the project's standing BOM (session 9)"
+  },
+  {
+   "line": "MoS2 membrane, 1.02 nm -- 2-3 LAYERS, not a monolayer; CVD film + wet transfer at Q64C's 5.04% compound yield",
+   "usd": 1200.0,
+   "mark": "ASSUMED (Q64A/Q64C); ~20 chips per working pore"
+  },
+  {
+   "line": "transfer consumables (PMMA, solvents, etchant)",
+   "usd": 80.0,
+   "mark": "ASSUMED (Q64D)"
+  },
+  {
+   "line": "ionic liquid for the gradient (EMIM-BF4, 25 g)",
+   "usd": 60.0,
+   "mark": "ASSUMED (Q61E)"
+  },
+  {
+   "line": "front end at 0.06 pA/rtHz",
+   "usd": 0.0,
+   "mark": "ASSUMED (Q62's amplifier ladder)"
+  },
+  {
+   "line": "electrochemical pore formation in MoS2 -- UNVALIDATED process, CBD does not transfer (Q64B)",
+   "usd": 0.0,
+   "mark": "the cost is unvalidated-process time, not money"
+  }
+ ],
+ "total_usd": 1675.0,
+ "THE_BINDING_WALL": "W1 -- s_b (level contrast)",
+ "why_that_one": "on TOLERANCE, W1 binds first: the point stops clearing after an 11% fall in s_b, and s_b is the one axis that cannot be bought at any price. On UNCERTAINTY, W2 is worse -- its tolerance is about 3x in speed against five decades of published spread -- but W2's uncertainty is resolvable by one measurement on hardware that already exists, and W1's is not resolvable without fabricating the membrane. Both framings are given because a ranking without its unit is meaningless.",
+ "walls": [
+  {
+   "wall": "W1 -- s_b (level contrast)",
+   "movement_unit": "a multiplicative factor on s_b",
+   "tolerance": {
+    "crossing": 0.10252904499805587,
+    "between": [
+     0.0552,
+     0.1157
+    ],
+    "mark": "INTERPOLATED between two SIMULATED points, log-linear"
+   },
+   "tolerance_pct": -11.383712188370032,
+   "can_it_be_bought": "NO. s_b is set by the membrane and the chemistry. No amount of money moves it; only a different material does.",
+   "how_well_is_it_known": "the value used is a MOLECULAR-DYNAMICS SNR inversion (Q60D). It has never been measured on a real MoS2 pore."
+  },
+  {
+   "wall": "W2 -- motion (translocation speed)",
+   "movement_unit": "a decade of unbraked speed",
+   "tolerance": {
+    "crossing": null,
+    "why": "no crossing of 0.9 inside the simulated span [100, 100000]; NOT BOUNDED BY THIS GRID"
+   },
+   "can_it_be_bought": "PARTLY, and only under the optimistic brake model. Under Q67A's series cap the brake is bounded by 1/(1-f).",
+   "how_well_is_it_known": "the unbraked speed spans FIVE DECADES of published values (1e4-1e9 b/s, Q59B) and has never been measured on this rig. The tolerance is ~3x; the uncertainty is 1e5x."
+  },
+  {
+   "wall": "W3 -- amplifier (front-end noise)",
+   "movement_unit": "a factor on the input-referred noise density",
+   "tolerance": {
+    "crossing": null,
+    "why": "not the binding axis at this point; the row already sits at its front end"
+   },
+   "can_it_be_bought": "YES. $0 to $2500 spans 0.300 to 0.020 pA/rtHz (Q62's ladder).",
+   "how_well_is_it_known": "well. It is a datasheet number."
+  }
+ ],
+ "tolerance_stack": {
+  "s_b": {
+   "crossing": 0.10252904499805587,
+   "between": [
+    0.0552,
+    0.1157
+   ],
+   "mark": "INTERPOLATED between two SIMULATED points, log-linear"
+  },
+  "w_eff": {
+   "crossing": 2.7645625449210467,
+   "between": [
+    2.0,
+    3.0
+   ],
+   "mark": "INTERPOLATED between two SIMULATED points, log-linear"
+  },
+  "coverage": {
+   "crossing": 9.123422656625758,
+   "between": [
+    5.0,
+    20.0
+   ],
+   "mark": "INTERPOLATED between two SIMULATED points, log-linear"
+  },
+  "v_bases": {
+   "crossing": null,
+   "why": "no crossing of 0.9 inside the simulated span [100, 100000]; NOT BOUNDED BY THIS GRID"
+  }
+ },
+ "THE_CAVEAT_THAT_OUTWEIGHS_THE_PRICE": "this configuration is priced because the item asks for a price. It requires, simultaneously: a 2-3 layer MoS2 membrane (so the monolayer argument that motivated the whole path does not apply); an s_b that exists only in a molecular-dynamics simulation; a brake to 1000 bases/s that the capped model reaches only if >90% of the transit path is viscous AND the true unbraked speed is at the extreme slow end of a five-decade range; and a pore-formation process (Q64B) that is unvalidated because CBD does not transfer to a 2D membrane. Four independent ASSUMED conditions, each of which alone empties the region.",
+ "marks": {
+  "prices": "ASSUMED, order-of-magnitude, NEEDS VERIFICATION. No vendor was queried in this run.",
+  "tolerances": "INTERPOLATED between SIMULATED points; any axis whose crossing lies outside the simulated span is reported as NOT BOUNDED BY THIS GRID"
+ },
+ "reading": "Cheapest surviving point: MoS2 at L_eff 1.02 nm (w_eff 3, 2-3 layers), s_b 0.1157 (SIMULATED-SOURCE), front end 0.06 pA/rtHz, coverage 20 -> 0.9100 +- 0.0028. BOM $1675. BINDING WALL: W1 (s_b) on tolerance -- 11% and it cannot be bought; W2 (motion) on uncertainty -- ~3x tolerance against five decades of spread. Four independent ASSUMED conditions hold this point up and each one alone empties the region."
+}

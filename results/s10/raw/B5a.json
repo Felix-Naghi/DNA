@@ -1,0 +1,51 @@
+{
+ "id": "B5a",
+ "block": "B",
+ "gate": [
+  "gt_control",
+  0.0
+ ],
+ "gate_value_used": 0.5905208333333333,
+ "metric": 0.9392013888888888,
+ "control": 0.5905208333333333,
+ "verdict": "PASS",
+ "note": "metrics ['0.9396', '0.9406', '0.9374']; identical=False",
+ "hypothesis": "Breakthrough verification on 3 FRESH seeds, with the seed verified to actually change the realisation (report9 found this silently failing).",
+ "prediction": "three metrics must NOT be bit-identical, and their mean must clear the original gate.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 67.61694955825806,
+ "t": "2026-07-26 09:41:05",
+ "detail": {
+  "seeds": [
+   11,
+   23,
+   47
+  ],
+  "metrics": [
+   0.9396354166666666,
+   0.9405729166666666,
+   0.9373958333333334
+  ],
+  "controls": [
+   0.5924479166666666,
+   0.5849479166666667,
+   0.5941666666666667
+  ],
+  "metrics_bit_identical": false,
+  "reseeding_reached_the_jobs": true,
+  "original_gate_metric": 0.9605208333333333
+ },
+ "rows": []
+}

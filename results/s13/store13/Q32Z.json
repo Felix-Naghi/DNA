@@ -1,0 +1,139 @@
+{
+ "rows": [
+  {
+   "id": "A2",
+   "gate": "ge 0.9",
+   "metric": 0.89737548828125,
+   "verdict": "FAIL",
+   "provenance": "BLIND",
+   "why": "registered by the driver before the item ran, with no probe of that construction on record"
+  },
+  {
+   "id": "Q24D",
+   "gate": "ge 0.03",
+   "metric": 0.0042773437500000094,
+   "verdict": "FAIL",
+   "provenance": "PROBE-INFORMED",
+   "why": "report 13 item 7: an interactive probe of the same construction (+0.021 / +0.005) preceded the gate"
+  },
+  {
+   "id": "Q24E",
+   "gate": "ge 0.9",
+   "metric": null,
+   "verdict": "MISSING",
+   "provenance": "PROBE-INFORMED",
+   "why": "report 13 item 7: an interactive probe of the same construction (+0.021 / +0.005) preceded the gate"
+  },
+  {
+   "id": "B2",
+   "gate": "ge 0.75",
+   "metric": 1.0,
+   "verdict": "PASS",
+   "provenance": "BLIND",
+   "why": "registered by the driver before the item ran, with no probe of that construction on record"
+  },
+  {
+   "id": "Q27A",
+   "gate": "ge 0.9",
+   "metric": 0.9227782346491228,
+   "verdict": "PASS",
+   "provenance": "BLIND",
+   "why": "registered by the driver before the item ran, with no probe of that construction on record"
+  },
+  {
+   "id": "Q34D",
+   "gate": "ge -0.01",
+   "metric": -0.0016764322916666648,
+   "verdict": "PASS",
+   "provenance": "PROBE-INFORMED",
+   "why": "declared in its own pre-registration"
+  },
+  {
+   "id": "Q35C",
+   "gate": "ge 0.5",
+   "metric": 0.4363499024318595,
+   "verdict": "FAIL",
+   "provenance": "BLIND",
+   "why": "declared in its own pre-registration"
+  },
+  {
+   "id": "Q35D",
+   "gate": "ge 0.9",
+   "metric": 0.99162109375,
+   "verdict": "PASS",
+   "provenance": "BLIND",
+   "why": "declared in its own pre-registration"
+  },
+  {
+   "id": "Q30E",
+   "gate": "ge 0.03",
+   "metric": -0.0017626953124999928,
+   "verdict": "FAIL",
+   "provenance": "PROBE-INFORMED",
+   "why": "declared in its own pre-registration"
+  },
+  {
+   "id": "Q30F",
+   "gate": "ge 0.9",
+   "metric": null,
+   "verdict": "MISSING",
+   "provenance": "BLIND",
+   "why": "declared in its own pre-registration"
+  },
+  {
+   "id": "Q25D",
+   "gate": "ge 0.9",
+   "metric": 0.7461217755205516,
+   "verdict": "FAIL",
+   "provenance": "BLIND",
+   "why": "registered by the driver before the item ran, with no probe of that construction on record"
+  },
+  {
+   "id": "Q26E",
+   "gate": "ge 0.9",
+   "metric": 0.9514583333333334,
+   "verdict": "PASS",
+   "provenance": "BLIND",
+   "why": "registered by the driver before the item ran, with no probe of that construction on record"
+  },
+  {
+   "id": "Q40C",
+   "gate": "le 2.0",
+   "metric": 16.020451391642172,
+   "verdict": "FAIL",
+   "provenance": "PROBE-INFORMED",
+   "why": "declared in its own pre-registration"
+  },
+  {
+   "id": "Q39D",
+   "gate": "le 0.02",
+   "metric": 0.0,
+   "verdict": "PASS",
+   "provenance": "BLIND",
+   "why": "declared in its own pre-registration"
+  }
+ ],
+ "n_gated": 14,
+ "n_blind": 9,
+ "n_probe_informed": 5,
+ "verdicts_blind": {
+  "FAIL": 3,
+  "PASS": 5,
+  "MISSING": 1
+ },
+ "verdicts_probe_informed": {
+  "FAIL": 3,
+  "MISSING": 1,
+  "PASS": 1
+ },
+ "classified_by_default_rule": [
+  "A2",
+  "B2",
+  "Q27A",
+  "Q25D",
+  "Q26E"
+ ],
+ "the_rule": "prereg note marker > Q24/Q30 exception (report 13 item 7) > default blind for a gate the driver registered before the item ran. The default bucket is listed in `classified_by_default_rule` so a reader can disagree with it item by item.",
+ "why_this_matters": "a FAIL against a threshold its author had already seen data near is weaker evidence than a FAIL against a blind one, in BOTH directions: it is less likely to be a fluke and more likely to have been set where it was because of what the probe showed. Q24D and Q30E are both in the second bucket and neither should be read as a clean pre-registered negative.",
+ "reading": "14 gated findings: 9 blind, 5 probe-informed. Blind verdicts {'FAIL': 3, 'PASS': 5, 'MISSING': 1}; probe-informed verdicts {'FAIL': 3, 'MISSING': 1, 'PASS': 1}."
+}

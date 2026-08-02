@@ -1,0 +1,152 @@
+{
+ "id": "Q50B",
+ "block": "Q50",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 1700.0,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "the incremental hardware cost of the protein route is about $1700, which the project can afford. It is NOT the cost that blocks it: 2 of 6 requirements are marked NOT garage-feasible, and the binding ones are bilayer LIFETIME against the run length that free coverage needs, and the motor enzyme. Both are technique and supply-chain problems, not budget problems, and neither is fixed by spending more.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "If protein wins, price the garage route honestly: pore availability, bilayer formation, stability and lifetime, temperature control, and whether any of it is possible without a wet lab. Include the ENZYME question -- session 8's RO2 found the motor is a brake plus a dwell regulariser, and Q34D has since made coverage free, so state whether a motor is still needed at all.",
+ "prediction": "a row per requirement with a cost, a garage-feasible flag and the specific blocking step. The enzyme gets its own analysis against RO2 and Q34D rather than being assumed necessary.",
+ "param_marks": {
+  "costs": "ASSUMED (order-of-magnitude)",
+  "feasibility": "JUDGED, with the blocking step named per row",
+  "enzyme_role": "MEASURED in session 8 (RO2: brake + dwell regulariser); coverage substitution MEASURED in Q34D at -0.0017 +- 0.0018"
+ },
+ "seed": 1337,
+ "wall_s": 0.002001523971557617,
+ "t": "2026-07-30 14:20:49",
+ "detail": {
+  "requirements": [
+   {
+    "requirement": "the pore itself (alpha-hemolysin or MspA)",
+    "cost_usd": 400,
+    "detail": "aHL is sold as a lyophilised protein by general reagent suppliers at hobby-accessible prices; MspA is not -- it is a research construct, typically obtained by collaboration or expressed in-house. So the accessible protein pore is aHL, which has a LONGER reading head than MspA (a beta-barrel rather than a single constriction) and is therefore the WORSE of the two on exactly the axis Q49D says matters.",
+    "garage_feasible": "YES for aHL, NO for MspA",
+    "blocking_step": "MspA availability; aHL is purchasable",
+    "mark": "ASSUMED (availability and price not verified in this run)"
+   },
+   {
+    "requirement": "a lipid or triblock-copolymer bilayer",
+    "cost_usd": 300,
+    "detail": "a free-standing bilayer across a 20-100 um aperture, formed by painting or Montal-Mueller folding. Triblock copolymer membranes are far more robust than lipid and are what makes commercial devices survive shipping. Forming one is a technique, not a purchase: the yield on a first attempt is low and the failure mode (a leaky or absent membrane) is diagnosable only electrically.",
+    "garage_feasible": "MARGINAL -- possible on a bench, unreliable without practice",
+    "blocking_step": "bilayer formation yield and the skill to diagnose a bad one",
+    "mark": "JUDGED"
+   },
+   {
+    "requirement": "single-pore insertion and control",
+    "cost_usd": 0,
+    "detail": "pores insert stochastically from solution. Getting exactly ONE in the membrane means watching the conductance step and then stopping the process -- perfusion or a rapid dilution. A second insertion mid-run corrupts the read and is not always obvious in the trace.",
+    "garage_feasible": "MARGINAL",
+    "blocking_step": "no way to remove a second pore once it inserts; the membrane must be re-formed",
+    "mark": "JUDGED"
+   },
+   {
+    "requirement": "stability and lifetime",
+    "cost_usd": 0,
+    "detail": "a lipid bilayer lives minutes to hours and is destroyed by vibration, bubbles, and voltage transients. A solid-state pore in SiN is effectively permanent and survives being dried and re-wetted. For an unattended overnight run -- which is what free coverage actually requires -- this difference is decisive.",
+    "garage_feasible": "NO for unattended multi-hour runs",
+    "blocking_step": "membrane lifetime against the run length free coverage needs",
+    "mark": "JUDGED"
+   },
+   {
+    "requirement": "temperature control",
+    "cost_usd": 200,
+    "detail": "protein pore conductance and enzyme rate are both strongly temperature-dependent, so the level table drifts with ambient temperature. A Peltier stage with +-0.5 C is the usual answer. A solid-state pore's conductance also drifts but the level table is geometric rather than conformational, so the requirement is looser.",
+    "garage_feasible": "YES -- a Peltier and a controller are cheap",
+    "blocking_step": "none",
+    "mark": "ASSUMED"
+   },
+   {
+    "requirement": "the motor enzyme",
+    "cost_usd": 800,
+    "detail": "SEE THE ENZYME ANALYSIS BELOW -- this is the row that has changed since session 8.",
+    "garage_feasible": "NO -- a processive motor enzyme coupled to a pore is the single hardest component to obtain and to characterise outside a funded lab",
+    "blocking_step": "enzyme sourcing, loading chemistry, and knowing whether it worked",
+    "mark": "ASSUMED"
+   }
+  ],
+  "total_incremental_cost_usd": 1700,
+  "n_requirements_that_block": 2,
+  "the_enzyme_question": {
+   "what_session_8_found": "RO2: the motor enzyme is a BRAKE (it slows translocation from ~1e6 to ~1e2-1e3 bases/s, putting each base inside the acquisition band) plus a DWELL REGULARISER (it makes the per-base dwell far less variable, which the HMM's transition model depends on).",
+   "what_changed_since": "Q34D measured coverage substituting for per-molecule re-reads at None -- i.e. FREE. That removes one argument for the motor (you no longer need to re-read a single molecule) but it does NOT remove the other two.",
+   "is_a_motor_still_needed": "YES, and this is the honest answer rather than the convenient one. Free coverage buys independent MOLECULES; it does not slow any of them down. Without a brake, an unbraked translocation puts each base's dwell far above the sampling rate and there is no signal to average at any coverage. The live spec's 1000 bases/s IS a braked number and has been since session 8 -- it is an unbought assumption in BOTH classes, not a protein-specific cost.",
+   "the_asymmetry_that_matters": "a protein pore's brake is an ENZYME -- sourced, loaded and characterised. A solid-state pore's brake is whatever slows the strand: salt gradient, viscosity, surface interaction, or voltage. Neither is bought here. But the solid-state options are physical knobs on a bench, and the enzyme is a reagent with a supply chain. That is the real difference between the two rows, and session 8 priced it as if both were free.",
+   "what_it_costs_to_settle": "measure the translocation velocity of one strand through one fabricated pore at several salt concentrations. If nothing gets below ~1e4 bases/s the solid-state route needs an enzyme too, and the classes converge on cost.",
+   "mark": "MEASURED in session 8 (RO2) + MEASURED in Q34D; the conclusion here is DERIVED from both"
+  },
+  "what_the_solid_state_route_does_not_need": [
+   "a membrane that has to be formed by hand and lives for minutes",
+   "a stochastic single-pore insertion that cannot be undone",
+   "a protein with a supply chain and a cold chain",
+   "an enzyme, IF a physical brake can be found -- which is itself unbought"
+  ],
+  "the_honest_summary": "the incremental hardware cost of the protein route is about $1700, which the project can afford. It is NOT the cost that blocks it: 2 of 6 requirements are marked NOT garage-feasible, and the binding ones are bilayer LIFETIME against the run length that free coverage needs, and the motor enzyme. Both are technique and supply-chain problems, not budget problems, and neither is fixed by spending more.",
+  "accuracy_context": "Q50A's winner at coverage 20: OVERLAPPING -- the brackets cross and no class wins outright at coverage 20",
+  "reading": "the incremental hardware cost of the protein route is about $1700, which the project can afford. It is NOT the cost that blocks it: 2 of 6 requirements are marked NOT garage-feasible, and the binding ones are bilayer LIFETIME against the run length that free coverage needs, and the motor enzyme. Both are technique and supply-chain problems, not budget problems, and neither is fixed by spending more."
+ },
+ "rows": [
+  {
+   "requirement": "the pore itself (alpha-hemolysin or MspA)",
+   "cost_usd": 400,
+   "detail": "aHL is sold as a lyophilised protein by general reagent suppliers at hobby-accessible prices; MspA is not -- it is a research construct, typically obtained by collaboration or expressed in-house. So the accessible protein pore is aHL, which has a LONGER reading head than MspA (a beta-barrel rather than a single constriction) and is therefore the WORSE of the two on exactly the axis Q49D says matters.",
+   "garage_feasible": "YES for aHL, NO for MspA",
+   "blocking_step": "MspA availability; aHL is purchasable",
+   "mark": "ASSUMED (availability and price not verified in this run)"
+  },
+  {
+   "requirement": "a lipid or triblock-copolymer bilayer",
+   "cost_usd": 300,
+   "detail": "a free-standing bilayer across a 20-100 um aperture, formed by painting or Montal-Mueller folding. Triblock copolymer membranes are far more robust than lipid and are what makes commercial devices survive shipping. Forming one is a technique, not a purchase: the yield on a first attempt is low and the failure mode (a leaky or absent membrane) is diagnosable only electrically.",
+   "garage_feasible": "MARGINAL -- possible on a bench, unreliable without practice",
+   "blocking_step": "bilayer formation yield and the skill to diagnose a bad one",
+   "mark": "JUDGED"
+  },
+  {
+   "requirement": "single-pore insertion and control",
+   "cost_usd": 0,
+   "detail": "pores insert stochastically from solution. Getting exactly ONE in the membrane means watching the conductance step and then stopping the process -- perfusion or a rapid dilution. A second insertion mid-run corrupts the read and is not always obvious in the trace.",
+   "garage_feasible": "MARGINAL",
+   "blocking_step": "no way to remove a second pore once it inserts; the membrane must be re-formed",
+   "mark": "JUDGED"
+  },
+  {
+   "requirement": "stability and lifetime",
+   "cost_usd": 0,
+   "detail": "a lipid bilayer lives minutes to hours and is destroyed by vibration, bubbles, and voltage transients. A solid-state pore in SiN is effectively permanent and survives being dried and re-wetted. For an unattended overnight run -- which is what free coverage actually requires -- this difference is decisive.",
+   "garage_feasible": "NO for unattended multi-hour runs",
+   "blocking_step": "membrane lifetime against the run length free coverage needs",
+   "mark": "JUDGED"
+  },
+  {
+   "requirement": "temperature control",
+   "cost_usd": 200,
+   "detail": "protein pore conductance and enzyme rate are both strongly temperature-dependent, so the level table drifts with ambient temperature. A Peltier stage with +-0.5 C is the usual answer. A solid-state pore's conductance also drifts but the level table is geometric rather than conformational, so the requirement is looser.",
+   "garage_feasible": "YES -- a Peltier and a controller are cheap",
+   "blocking_step": "none",
+   "mark": "ASSUMED"
+  },
+  {
+   "requirement": "the motor enzyme",
+   "cost_usd": 800,
+   "detail": "SEE THE ENZYME ANALYSIS BELOW -- this is the row that has changed since session 8.",
+   "garage_feasible": "NO -- a processive motor enzyme coupled to a pore is the single hardest component to obtain and to characterise outside a funded lab",
+   "blocking_step": "enzyme sourcing, loading chemistry, and knowing whether it worked",
+   "mark": "ASSUMED"
+  }
+ ]
+}

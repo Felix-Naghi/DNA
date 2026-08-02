@@ -1,0 +1,1276 @@
+{
+ "V1": [
+  {
+   "operating_point": "c5b_winner_1M",
+   "n_reads": 8,
+   "mean_acc": 0.438359375,
+   "sd_pool": 0.016073691556946608,
+   "sd_seed": 0.006854677756310441,
+   "ratio_pool_over_seed": 2.3449230041702704,
+   "min": 0.41500000000000004,
+   "max": 0.469375,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "c5b_winner_1M",
+   "n_reads": 32,
+   "mean_acc": 0.43939453125,
+   "sd_pool": 0.006436631735395301,
+   "sd_seed": 0.004675160469815632,
+   "ratio_pool_over_seed": 1.3767723647032664,
+   "min": 0.43125,
+   "max": 0.44796874999999997,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "c5b_winner_1M",
+   "n_reads": 48,
+   "mean_acc": 0.4410677083333333,
+   "sd_pool": 0.0057067336783657345,
+   "sd_seed": 0.0031692061793988334,
+   "ratio_pool_over_seed": 1.8006823650231063,
+   "min": 0.43124999999999997,
+   "max": 0.45145833333333335,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "c5b_winner_1M",
+   "n_reads": 96,
+   "mean_acc": 0.439765625,
+   "sd_pool": 0.0037445189772562044,
+   "sd_seed": 0.0021423807573351127,
+   "ratio_pool_over_seed": 1.7478307553107302,
+   "min": 0.4339583333333333,
+   "max": 0.44578125,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "c5b_winner_4M",
+   "n_reads": 8,
+   "mean_acc": 0.8984375,
+   "sd_pool": 0.016883265171676456,
+   "sd_seed": 0.022043831893606213,
+   "ratio_pool_over_seed": 0.765895206113118,
+   "min": 0.864375,
+   "max": 0.919375,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "c5b_winner_4M",
+   "n_reads": 32,
+   "mean_acc": 0.9095117187499999,
+   "sd_pool": 0.007192078074219561,
+   "sd_seed": 0.00584510912145708,
+   "ratio_pool_over_seed": 1.230443764996248,
+   "min": 0.8965625,
+   "max": 0.9175,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "c5b_winner_4M",
+   "n_reads": 48,
+   "mean_acc": 0.9106901041666666,
+   "sd_pool": 0.004571459694408244,
+   "sd_seed": 0.005272649761123181,
+   "ratio_pool_over_seed": 0.8670137220406673,
+   "min": 0.901875,
+   "max": 0.9170833333333333,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "c5b_winner_4M",
+   "n_reads": 96,
+   "mean_acc": 0.90966796875,
+   "sd_pool": 0.0033612273985667894,
+   "sd_seed": 0.0013688959705089123,
+   "ratio_pool_over_seed": 2.4554293905308167,
+   "min": 0.9053125,
+   "max": 0.9154166666666667,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "s8_spec_garage_fc100",
+   "n_reads": 8,
+   "mean_acc": 0.965546875,
+   "sd_pool": 0.010091310242516279,
+   "sd_seed": 0.006554523213291053,
+   "ratio_pool_over_seed": 1.539594859020934,
+   "min": 0.94625,
+   "max": 0.974375,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "s8_spec_garage_fc100",
+   "n_reads": 32,
+   "mean_acc": 0.9694921875,
+   "sd_pool": 0.003493606644771665,
+   "sd_seed": 0.0032550371978824393,
+   "ratio_pool_over_seed": 1.0732923872711584,
+   "min": 0.96421875,
+   "max": 0.9746874999999999,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "s8_spec_garage_fc100",
+   "n_reads": 48,
+   "mean_acc": 0.9677213541666667,
+   "sd_pool": 0.003765854999397619,
+   "sd_seed": 0.0028208924608701283,
+   "ratio_pool_over_seed": 1.3349870835685842,
+   "min": 0.9630208333333332,
+   "max": 0.9727083333333333,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "s8_spec_garage_fc100",
+   "n_reads": 96,
+   "mean_acc": 0.9668033854166667,
+   "sd_pool": 0.002973763193601986,
+   "sd_seed": 0.0013862492742905967,
+   "ratio_pool_over_seed": 2.145186474578166,
+   "min": 0.9631770833333334,
+   "max": 0.9707812499999999,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "s8_spec_m0",
+   "n_reads": 8,
+   "mean_acc": 0.5562499999999999,
+   "sd_pool": 0.02832173256907641,
+   "sd_seed": 0.0268838233024461,
+   "ratio_pool_over_seed": 1.0534860406741133,
+   "min": 0.5106250000000001,
+   "max": 0.5918749999999999,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "s8_spec_m0",
+   "n_reads": 32,
+   "mean_acc": 0.5664453125,
+   "sd_pool": 0.01164418240225412,
+   "sd_seed": 0.005900931503248177,
+   "ratio_pool_over_seed": 1.9732786926681933,
+   "min": 0.54359375,
+   "max": 0.5784374999999999,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "s8_spec_m0",
+   "n_reads": 48,
+   "mean_acc": 0.56953125,
+   "sd_pool": 0.011841797777498747,
+   "sd_seed": 0.006866074089339376,
+   "ratio_pool_over_seed": 1.7246824929962434,
+   "min": 0.5457291666666667,
+   "max": 0.5821875,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "s8_spec_m0",
+   "n_reads": 96,
+   "mean_acc": 0.5720442708333333,
+   "sd_pool": 0.00908567908425798,
+   "sd_seed": 0.0064265392933184635,
+   "ratio_pool_over_seed": 1.4137747657910016,
+   "min": 0.5517708333333333,
+   "max": 0.5796875,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "s8_spec_m1",
+   "n_reads": 8,
+   "mean_acc": 0.58125,
+   "sd_pool": 0.020008368784800282,
+   "sd_seed": 0.019909813400503195,
+   "ratio_pool_over_seed": 1.0049500908077118,
+   "min": 0.5531250000000001,
+   "max": 0.609375,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "s8_spec_m1",
+   "n_reads": 32,
+   "mean_acc": 0.5935546875,
+   "sd_pool": 0.011719717221989294,
+   "sd_seed": 0.00838348700438421,
+   "ratio_pool_over_seed": 1.3979525722244666,
+   "min": 0.5759375,
+   "max": 0.6126562499999999,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "s8_spec_m1",
+   "n_reads": 48,
+   "mean_acc": 0.5970182291666666,
+   "sd_pool": 0.007811991550914987,
+   "sd_seed": 0.007657274894958659,
+   "ratio_pool_over_seed": 1.0202051850140825,
+   "min": 0.588125,
+   "max": 0.6077083333333333,
+   "n_pools": 8
+  },
+  {
+   "operating_point": "s8_spec_m1",
+   "n_reads": 96,
+   "mean_acc": 0.5937760416666666,
+   "sd_pool": 0.010477722848561584,
+   "sd_seed": 0.004182164027658527,
+   "ratio_pool_over_seed": 2.5053352234077146,
+   "min": 0.5818229166666667,
+   "max": 0.6107812499999999,
+   "n_pools": 8
+  }
+ ],
+ "V2": [
+  {
+   "session": "session10",
+   "id": "B0",
+   "verdict": "PASS",
+   "metric": 1.0,
+   "control": 1.0,
+   "gate": [
+    "ge",
+    1.0
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.003765854999397619,
+   "floor_n_reads_used": 48,
+   "gate_margin": 0.0,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": 0.0,
+   "control_margin_in_sd": 0.0,
+   "accuracy_like": true,
+   "note": "multiplicative-channel invariants",
+   "at_risk": [
+    "gate",
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B4b",
+   "verdict": "FAIL",
+   "metric": 0.8822916666666666,
+   "control": 0.8822916666666666,
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "n_reads": 5,
+   "n_reads_mark": "MEASURED (from the experiment's raw row)",
+   "floor_sd_pool": 0.020008368784800282,
+   "floor_n_reads_used": 8,
+   "gate_margin": -0.017708333333333437,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": -0.8850463285535746,
+   "control_margin_in_sd": 0.0,
+   "accuracy_like": true,
+   "note": "worst-case accuracy over mult_frac at N=1 re-reads; span 0.0075",
+   "at_risk": [
+    "gate",
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "E2a",
+   "verdict": "FAIL",
+   "metric": 0.5939062500000001,
+   "control": 0.5939062500000001,
+   "gate": [
+    "gt_control",
+    0.02
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.011841797777498747,
+   "floor_n_reads_used": 48,
+   "gate_margin": -0.020000000000000018,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": -1.6889327427971386,
+   "control_margin_in_sd": 0.0,
+   "accuracy_like": true,
+   "note": "best heteroscedastic gain +0.0000 at kappa=0.0",
+   "at_risk": [
+    "gate",
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "E2b",
+   "verdict": "MEASURED",
+   "metric": 0.5939062500000001,
+   "control": 0.5939062500000001,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.011841797777498747,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.0,
+   "accuracy_like": true,
+   "note": "best accuracy when the k-mer coupling also SHIFTS the level, decoded by the existing decoder with no change",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "A1",
+   "verdict": "MEASURED",
+   "metric": 1.0,
+   "control": 1.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.003765854999397619,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.0,
+   "accuracy_like": true,
+   "note": "multiplicative current noise on the blocked level relative to the open pore; equals (1-b)^(1-p), so an open-pore measurement over-states it unless p = 1",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "A3",
+   "verdict": "MEASURED",
+   "metric": 0.0,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.0057067336783657345,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.0,
+   "accuracy_like": true,
+   "note": "1 alternative mechanisms fit the published salt sweep as well as Hooge; 0 of those behave differently under an AC bias or a reference channel",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "C3",
+   "verdict": "MEASURED",
+   "metric": 1.0,
+   "control": 1.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.003765854999397619,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.0,
+   "accuracy_like": true,
+   "note": "monotone with all terms on: True; with none of them: True",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "F3",
+   "verdict": "MEASURED",
+   "metric": 3.3306690738754696e-16,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.0057067336783657345,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 3.3306690738754696e-16,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 5.836384281435908e-14,
+   "accuracy_like": true,
+   "note": "best action with no measurement at all: A4 salt + thin membrane (+$20) (0.7284); highest-EVI parameter v_bases (+0.0000)",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1c-BT4",
+   "verdict": "MEASURED",
+   "metric": 0.5704166666666667,
+   "control": 0.5708333333333333,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 24,
+   "n_reads_mark": "MEASURED (from the experiment's raw row)",
+   "floor_sd_pool": 0.011719717221989294,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.0004166666666666208,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.035552621174582924,
+   "accuracy_like": true,
+   "note": "lock-in x braking. Tests whether AC bias restores the value of slowing the molecule down",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "Q4.4",
+   "verdict": "MEASURED",
+   "metric": 0.0024999999999998357,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (from the experiment's raw row)",
+   "floor_sd_pool": 0.006436631735395301,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.0024999999999998357,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.3884019006792378,
+   "accuracy_like": true,
+   "note": "order-3 Markov sequence prior vs uniform, at three corners",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "P2.9-BT4",
+   "verdict": "MEASURED",
+   "metric": 0.5736458333333333,
+   "control": 0.57859375,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (from the experiment's raw row)",
+   "floor_sd_pool": 0.010477722848561584,
+   "floor_n_reads_used": 96,
+   "gate_margin": null,
+   "control_margin": 0.0049479166666667185,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.47223206207883084,
+   "accuracy_like": true,
+   "note": "accuracy at f_c = 5 kHz with an AC bias. `control` is the SAME channel with a DC bias. mult_frac = 1 rows are the paired physics control",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B5b",
+   "verdict": "ARTEFACT",
+   "metric": 0.9580208333333333,
+   "control": 0.9605208333333333,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.004571459694408244,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.0024999999999999467,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.5468712768173188,
+   "accuracy_like": true,
+   "note": "log-space refinement around rho=0.98",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "P2.6",
+   "verdict": "ARTEFACT",
+   "metric": 0.011824779329176234,
+   "control": 0.008188944465588236,
+   "gate": [
+    "le",
+    0.001
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.0057067336783657345,
+   "floor_n_reads_used": 48,
+   "gate_margin": -0.010824779329176235,
+   "control_margin": 0.0036358348635879972,
+   "gate_margin_in_sd": -1.8968432625852236,
+   "control_margin_in_sd": 0.6371131138240201,
+   "accuracy_like": true,
+   "note": "64 barcodes of 200 bases at f_c = 5000 Hz; DC-free line code vs unconstrained control",
+   "at_risk": [
+    "gate",
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "P3.2",
+   "verdict": "PASS",
+   "metric": 0.605,
+   "control": 0.6196875,
+   "gate": [
+    "lt_control",
+    0.05
+   ],
+   "n_reads": 16,
+   "n_reads_mark": "MEASURED (from the experiment's raw row)",
+   "floor_sd_pool": 0.020008368784800282,
+   "floor_n_reads_used": 8,
+   "gate_margin": 0.06468750000000001,
+   "control_margin": 0.014687499999999964,
+   "gate_margin_in_sd": 3.233022176657451,
+   "control_margin_in_sd": 0.7340678372120764,
+   "accuracy_like": true,
+   "note": "P2.5 ablation, redone with the other mechanisms removed",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B2a",
+   "verdict": "MEASURED",
+   "metric": 0.5854166666666667,
+   "control": 0.5759374999999999,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.011841797777498747,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.009479166666666816,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.8004837478882391,
+   "accuracy_like": true,
+   "note": "best interpolated-baseline accuracy at m=1",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B4c",
+   "verdict": "ARTEFACT",
+   "metric": 0.8897916666666666,
+   "control": 0.9,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.010208333333333375,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 1.3067517120058474,
+   "accuracy_like": true,
+   "note": "rho required for the combined plateau to clear 0.90: None; additive-floor-limited: False",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "E3",
+   "verdict": "PASS",
+   "metric": 0.011249999999999982,
+   "control": 0.3754166666666668,
+   "gate": [
+    "le",
+    0.02
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.0057067336783657345,
+   "floor_n_reads_used": 48,
+   "gate_margin": 0.008750000000000018,
+   "control_margin": 0.3641666666666668,
+   "gate_margin_in_sd": 1.5332763877121736,
+   "control_margin_in_sd": 63.81350299335416,
+   "accuracy_like": true,
+   "note": "accuracy span across a 8x bias sweep: 0.0112 at mult_frac=1 vs 0.3754 at mult_frac=0",
+   "at_risk": [
+    "gate"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B2f",
+   "verdict": "MEASURED",
+   "metric": 0.009687500000000071,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.0057067336783657345,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.009687500000000071,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 1.697556000681344,
+   "accuracy_like": true,
+   "note": "max |divide - subtract| accuracy difference at equal rho",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1b-BT4",
+   "verdict": "MEASURED",
+   "metric": 0.5866666666666666,
+   "control": 0.5664583333333334,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (from the experiment's raw row)",
+   "floor_sd_pool": 0.011719717221989294,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.02020833333333316,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 1.7243021269674472,
+   "accuracy_like": true,
+   "note": "accuracy at f_c = 5 kHz with an AC bias. `control` is the SAME channel with a DC bias. mult_frac = 1 rows are the paired physics control",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B4",
+   "verdict": "FAIL",
+   "metric": 0.8814062500000001,
+   "control": 0.57859375,
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": -0.018593749999999964,
+   "control_margin": 0.30281250000000004,
+   "gate_margin_in_sd": -2.3801549040106367,
+   "control_margin_in_sd": 38.76252272245902,
+   "accuracy_like": true,
+   "note": "worst accuracy anywhere on mult_frac in [0,1] for the combined arm; >=0.90 would mean mult_frac stops mattering",
+   "at_risk": [
+    "gate"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "Q3.3",
+   "verdict": "PASS",
+   "metric": 0.9560416666666667,
+   "control": 0.9741666666666666,
+   "gate": [
+    "lt_control",
+    -0.0
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (from the experiment's raw row)",
+   "floor_sd_pool": 0.007192078074219561,
+   "floor_n_reads_used": 32,
+   "gate_margin": 0.018124999999999947,
+   "control_margin": 0.018124999999999947,
+   "gate_margin_in_sd": 2.5201339324958254,
+   "control_margin_in_sd": 2.5201339324958254,
+   "accuracy_like": true,
+   "note": "RO2 on the session-8 channel: enzyme ratchet vs braked motor",
+   "at_risk": [
+    "gate",
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "C5b",
+   "verdict": "PASS",
+   "metric": 0.9123958333333334,
+   "control": 0.5938541666666667,
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.004571459694408244,
+   "floor_n_reads_used": 48,
+   "gate_margin": 0.012395833333333384,
+   "control_margin": 0.3185416666666667,
+   "gate_margin_in_sd": 2.711570080885941,
+   "control_margin_in_sd": 69.6805151878082,
+   "accuracy_like": true,
+   "note": "best base-resolving (salt, geometry) point at 96 reads, mult_frac = 1, no front-end changes: d=1.5 nm, L=1.4 nm, w=4, 4.0 M",
+   "at_risk": [
+    "gate"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B4b2",
+   "verdict": "PASS",
+   "metric": 0.94640625,
+   "control": 0.88140625,
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "n_reads": 10,
+   "n_reads_mark": "MEASURED (from the experiment's raw row)",
+   "floor_sd_pool": 0.016883265171676456,
+   "floor_n_reads_used": 8,
+   "gate_margin": 0.04640624999999998,
+   "control_margin": 0.06500000000000006,
+   "gate_margin_in_sd": 2.7486537425149016,
+   "control_margin_in_sd": 3.849966184802022,
+   "accuracy_like": true,
+   "note": "worst-case accuracy over mult_frac at N=10; span 0.0020; rises with N: True",
+   "at_risk": [
+    "gate"
+   ]
+  }
+ ],
+ "V3": {
+  "rho": 0.98,
+  "best_N": 10,
+  "spans_by_N": {
+   "1": {
+    "worst": 0.88259765625,
+    "best": 0.8934375,
+    "span": 0.010839843750000022,
+    "mean_cell_sd_pool": 0.0052812224204584835
+   },
+   "3": {
+    "worst": 0.91982421875,
+    "best": 0.9212109374999999,
+    "span": 0.00138671874999996,
+    "mean_cell_sd_pool": 0.004632597499077881
+   },
+   "5": {
+    "worst": 0.93484375,
+    "best": 0.9361523437500001,
+    "span": 0.0013085937500001421,
+    "mean_cell_sd_pool": 0.004269648090316716
+   },
+   "10": {
+    "worst": 0.940234375,
+    "best": 0.943828125,
+    "span": 0.003593750000000062,
+    "mean_cell_sd_pool": 0.004122474712248147
+   }
+  },
+  "single_arm_span": 0.35416015624999986,
+  "b4b2_reported_span_at_N10": 0.002,
+  "span_over_cell_pool_sd": 0.8717457961167819,
+  "immunity_still_supported": true,
+  "span_resolvable": false,
+  "rows": [
+   {
+    "arm": "combined",
+    "N": 1,
+    "mult_frac": 0.0,
+    "acc": 0.8934375,
+    "sd_pool": 0.005553237673710181,
+    "sem_pool": 0.0019633660083105387,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 1,
+    "mult_frac": 0.5,
+    "acc": 0.8830078125,
+    "sd_pool": 0.0045567708035679985,
+    "sem_pool": 0.0016110617677579024,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 1,
+    "mult_frac": 1.0,
+    "acc": 0.88259765625,
+    "sd_pool": 0.005733658784097272,
+    "sem_pool": 0.002027154503622498,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 3,
+    "mult_frac": 0.0,
+    "acc": 0.9212109374999999,
+    "sd_pool": 0.003791391727015092,
+    "sem_pool": 0.0013404594001534735,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 3,
+    "mult_frac": 0.5,
+    "acc": 0.9211328125,
+    "sd_pool": 0.005790442739595629,
+    "sem_pool": 0.0020472306636202396,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 3,
+    "mult_frac": 1.0,
+    "acc": 0.91982421875,
+    "sd_pool": 0.004315958030622922,
+    "sem_pool": 0.0015259215953850023,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 5,
+    "mult_frac": 0.0,
+    "acc": 0.9361523437500001,
+    "sd_pool": 0.0049593334372414295,
+    "sem_pool": 0.0017533891518193019,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 5,
+    "mult_frac": 0.5,
+    "acc": 0.93509765625,
+    "sd_pool": 0.003858129950269928,
+    "sem_pool": 0.0013640549252673915,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 5,
+    "mult_frac": 1.0,
+    "acc": 0.93484375,
+    "sd_pool": 0.003991480883438789,
+    "sem_pool": 0.0014112015998280195,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 10,
+    "mult_frac": 0.0,
+    "acc": 0.940234375,
+    "sd_pool": 0.004241423857537199,
+    "sem_pool": 0.001499569785775479,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 10,
+    "mult_frac": 0.5,
+    "acc": 0.94259765625,
+    "sd_pool": 0.0037462197277901427,
+    "sem_pool": 0.001324488686667616,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 10,
+    "mult_frac": 1.0,
+    "acc": 0.943828125,
+    "sd_pool": 0.004379780551417098,
+    "sem_pool": 0.0015484862640079932,
+    "n_pools": 8
+   },
+   {
+    "arm": "single",
+    "N": 1,
+    "mult_frac": 0.0,
+    "acc": 0.94830078125,
+    "sd_pool": 0.005092912877640911,
+    "sem_pool": 0.0018006166158860907,
+    "n_pools": 8
+   },
+   {
+    "arm": "single",
+    "N": 1,
+    "mult_frac": 0.5,
+    "acc": 0.6908203125,
+    "sd_pool": 0.008203497015373989,
+    "sem_pool": 0.002900374184507275,
+    "n_pools": 8
+   },
+   {
+    "arm": "single",
+    "N": 1,
+    "mult_frac": 1.0,
+    "acc": 0.5941406250000001,
+    "sd_pool": 0.013396948779746166,
+    "sem_pool": 0.004736536664683678,
+    "n_pools": 8
+   }
+  ]
+ },
+ "V4": {
+  "rows": [
+   {
+    "mult_frac": 0.5,
+    "rho": 0.5,
+    "acc_divide": 0.53587890625,
+    "acc_subtract": 0.5372656250000001,
+    "delta": -0.001386718750000071,
+    "sd_pool_divide": 0.010206755431835959,
+    "sd_pool_delta": 0.00352608810064733,
+    "sem_pool_delta": 0.0012466604035144603
+   },
+   {
+    "mult_frac": 0.5,
+    "rho": 0.9,
+    "acc_divide": 0.5640234375,
+    "acc_subtract": 0.5633984375000001,
+    "delta": 0.0006249999999998757,
+    "sd_pool_divide": 0.010722618132738644,
+    "sd_pool_delta": 0.005660848071875603,
+    "sem_pool_delta": 0.0020014120294450156
+   },
+   {
+    "mult_frac": 0.5,
+    "rho": 0.98,
+    "acc_divide": 0.57197265625,
+    "acc_subtract": 0.57259765625,
+    "delta": -0.0006249999999999867,
+    "sd_pool_divide": 0.009440595481878,
+    "sd_pool_delta": 0.0030447279523089415,
+    "sem_pool_delta": 0.0010764738909729418
+   },
+   {
+    "mult_frac": 1.0,
+    "rho": 0.5,
+    "acc_divide": 0.60443359375,
+    "acc_subtract": 0.6035742187500001,
+    "delta": 0.0008593749999999956,
+    "sd_pool_divide": 0.007791461628119291,
+    "sd_pool_delta": 0.0060733977898936985,
+    "sem_pool_delta": 0.0021472703810386123
+   },
+   {
+    "mult_frac": 1.0,
+    "rho": 0.9,
+    "acc_divide": 0.823984375,
+    "acc_subtract": 0.8231445312500001,
+    "delta": 0.0008398437499999023,
+    "sd_pool_divide": 0.006118026277788784,
+    "sd_pool_delta": 0.0010628200017062195,
+    "sem_pool_delta": 0.00037576361519358286
+   },
+   {
+    "mult_frac": 1.0,
+    "rho": 0.98,
+    "acc_divide": 0.9456249999999999,
+    "acc_subtract": 0.9436328125,
+    "delta": 0.0019921874999999645,
+    "sd_pool_divide": 0.003846416757841,
+    "sd_pool_delta": 0.0035686722064325574,
+    "sem_pool_delta": 0.0012617161585002099
+   }
+  ],
+  "per_pool": {
+   "m0.5|rho0.5": [
+    [
+     0.538125,
+     0.53734375
+    ],
+    [
+     0.5384374999999999,
+     0.534375
+    ],
+    [
+     0.5349999999999999,
+     0.53953125
+    ],
+    [
+     0.52265625,
+     0.52609375
+    ],
+    [
+     0.5565625000000001,
+     0.56
+    ],
+    [
+     0.5254687499999999,
+     0.5303125
+    ],
+    [
+     0.5337500000000001,
+     0.5365625
+    ],
+    [
+     0.5370312500000001,
+     0.53390625
+    ]
+   ],
+   "m0.5|rho0.9": [
+    [
+     0.56421875,
+     0.5539062499999999
+    ],
+    [
+     0.5795312499999999,
+     0.57828125
+    ],
+    [
+     0.5557812499999999,
+     0.5653125
+    ],
+    [
+     0.55546875,
+     0.5582812500000001
+    ],
+    [
+     0.58109375,
+     0.5768749999999999
+    ],
+    [
+     0.5546875,
+     0.55296875
+    ],
+    [
+     0.55734375,
+     0.5575
+    ],
+    [
+     0.5640624999999999,
+     0.5640624999999999
+    ]
+   ],
+   "m0.5|rho0.98": [
+    [
+     0.575,
+     0.57015625
+    ],
+    [
+     0.58109375,
+     0.58421875
+    ],
+    [
+     0.5701562499999999,
+     0.57125
+    ],
+    [
+     0.55984375,
+     0.5625
+    ],
+    [
+     0.5828125,
+     0.5825
+    ],
+    [
+     0.55640625,
+     0.55375
+    ],
+    [
+     0.5753125,
+     0.57734375
+    ],
+    [
+     0.57515625,
+     0.5790625
+    ]
+   ],
+   "m1.0|rho0.5": [
+    [
+     0.61671875,
+     0.6065624999999999
+    ],
+    [
+     0.5981249999999999,
+     0.5921875000000001
+    ],
+    [
+     0.6084375,
+     0.6131249999999999
+    ],
+    [
+     0.6128125,
+     0.6117187500000001
+    ],
+    [
+     0.6018749999999999,
+     0.6015625
+    ],
+    [
+     0.59765625,
+     0.59203125
+    ],
+    [
+     0.5946875,
+     0.5990625
+    ],
+    [
+     0.60515625,
+     0.61234375
+    ]
+   ],
+   "m1.0|rho0.9": [
+    [
+     0.82203125,
+     0.8221875000000001
+    ],
+    [
+     0.81234375,
+     0.8121875000000001
+    ],
+    [
+     0.829375,
+     0.82984375
+    ],
+    [
+     0.81984375,
+     0.8184374999999999
+    ],
+    [
+     0.82765625,
+     0.8271875
+    ],
+    [
+     0.825625,
+     0.8228125000000001
+    ],
+    [
+     0.83171875,
+     0.8303125
+    ],
+    [
+     0.82328125,
+     0.8221875000000001
+    ]
+   ],
+   "m1.0|rho0.98": [
+    [
+     0.948125,
+     0.9478125
+    ],
+    [
+     0.93921875,
+     0.93421875
+    ],
+    [
+     0.94765625,
+     0.9453125
+    ],
+    [
+     0.9498437500000001,
+     0.9453125
+    ],
+    [
+     0.94796875,
+     0.9423437499999999
+    ],
+    [
+     0.94078125,
+     0.9456249999999999
+    ],
+    [
+     0.9473437499999999,
+     0.94359375
+    ],
+    [
+     0.9440625,
+     0.94484375
+    ]
+   ]
+  },
+  "b2f_reported_max_delta": 0.0097,
+  "largest_delta_row": {
+   "mult_frac": 1.0,
+   "rho": 0.98,
+   "acc_divide": 0.9456249999999999,
+   "acc_subtract": 0.9436328125,
+   "delta": 0.0019921874999999645,
+   "sd_pool_divide": 0.003846416757841,
+   "sd_pool_delta": 0.0035686722064325574,
+   "sem_pool_delta": 0.0012617161585002099
+  },
+  "largest_delta_in_sem": 1.5789506114973269,
+  "paired_design": "both arms share each pool and each rng draw, so the pool component cancels in the DIFFERENCE and sd_pool_delta is the right error bar"
+ },
+ "V6": [
+  {
+   "baseline": "s8_spec_m1 (session 10's control everywhere)",
+   "mean_over_pools": 0.5937760416666666,
+   "sd_pool": 0.010477722848561584,
+   "sem_pool": 0.0037044344388055626,
+   "sd_seed": 0.006040076269361073,
+   "shuffled_control": 0.3700142045454546,
+   "n_pools": 8
+  },
+  {
+   "baseline": "s8_spec_m0 (session 9's lock-in arm reference)",
+   "mean_over_pools": 0.5720442708333333,
+   "sd_pool": 0.009085679084257982,
+   "sem_pool": 0.0032122726460818,
+   "sd_seed": 0.001559313881196632,
+   "shuffled_control": 0.3748342803030303,
+   "n_pools": 8
+  },
+  {
+   "baseline": "s8_spec_fc100 (the garage-stack pore, D1's rank-1)",
+   "mean_over_pools": 0.9668033854166667,
+   "sd_pool": 0.002973763193601986,
+   "sem_pool": 0.001051384059919464,
+   "sd_seed": 0.0012539722763711485,
+   "shuffled_control": 0.3753693181818182,
+   "n_pools": 8
+  },
+  {
+   "baseline": "s8_spec_fc5000_untreated",
+   "mean_over_pools": 0.5937760416666666,
+   "sd_pool": 0.010477722848561584,
+   "sem_pool": 0.0037044344388055626,
+   "sd_seed": 0.006040076269361073,
+   "shuffled_control": 0.3700142045454546,
+   "n_pools": 8
+  }
+ ]
+}

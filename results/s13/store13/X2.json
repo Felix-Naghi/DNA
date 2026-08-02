@@ -1,0 +1,317 @@
+{
+ "curated_negatives": {
+  "D2 -- whitening / AR emissions lose everywhere (-0.15 to -0.40)": {
+   "session": 8,
+   "blockade": 0.95,
+   "pink_frac_approx": 0.05,
+   "decoder": "tuned iid HMM, oracle calibration",
+   "regime": "WHITE-DOMINATED",
+   "current_point_inside": false,
+   "status": "ALREADY RETESTED -- Q24 this session",
+   "note": "the known case, and the reason this table exists"
+  },
+  "D2(c) -- wavelet denoising loses": {
+   "session": 8,
+   "blockade": 0.95,
+   "pink_frac_approx": 0.05,
+   "decoder": "tuned iid HMM",
+   "regime": "WHITE-DOMINATED",
+   "current_point_inside": false,
+   "status": "OUT-OF-REGIME -- NOT retested",
+   "note": "denoising trades bias for variance, so like whitening it cannot pay where variance is already small. Its value at 91% pink is unmeasured and the same argument that reopened D2(b) reopens it."
+  },
+  "sequence prior worth very little": {
+   "session": 6,
+   "blockade": 0.95,
+   "pink_frac_approx": 0.05,
+   "decoder": "session-6 HMM",
+   "regime": "WHITE-DOMINATED and VARIANCE-LIMITED",
+   "current_point_inside": false,
+   "status": "RETESTED THIS SESSION -- Q29C",
+   "note": "a prior corrects a systematically wrong likelihood better than a noisy one, so a mismatch-limited decoder is exactly where it should pay more"
+  },
+  "faster ADC actively hurts (-0.020)": {
+   "session": 6,
+   "blockade": 0.95,
+   "pink_frac_approx": 0.3,
+   "decoder": "session-6 HMM",
+   "regime": "WHITE-DOMINATED",
+   "current_point_inside": false,
+   "status": "RETESTED THIS SESSION -- Q25B",
+   "note": "widening the band admits more white noise per sample; at 91% pink the added band is above the 1/f knee and the sign could differ"
+  },
+  "larger w does not help (D2(d))": {
+   "session": 8,
+   "blockade": 0.95,
+   "pink_frac_approx": 0.05,
+   "decoder": "tuned iid HMM",
+   "regime": "WHITE-DOMINATED",
+   "current_point_inside": false,
+   "status": "OUT-OF-REGIME -- NOT retested",
+   "note": "a longer window averages more samples per state, which helps against white noise and helps LESS against correlated noise -- so the sign of this one may not change, but it has not been checked and the geometry sweep depends on it"
+  },
+  "dwell time carries no information (R2)": {
+   "session": 13,
+   "blockade": 0.25,
+   "pink_frac_approx": 0.91,
+   "decoder": "any",
+   "regime": "STRUCTURAL, regime-independent",
+   "current_point_inside": true,
+   "status": "STILL VALID",
+   "note": "this negative is a property of the SIMULATOR (motion_path is base-independent), not of a regime, so it cannot be reopened by changing the operating point. It can only be reopened by a measurement."
+  },
+  "lock-in front end does not pay": {
+   "session": 9,
+   "blockade": 0.95,
+   "pink_frac_approx": 0.05,
+   "decoder": "tuned iid HMM",
+   "regime": "WHITE-DOMINATED",
+   "current_point_inside": false,
+   "status": "OUT-OF-REGIME -- NOT retested",
+   "note": "a lock-in acts on the ADDITIVE noise and does nothing to delta. At 5% pink that is most of the noise and it still did not pay; at 91% pink it addresses 9% of the variance, so the negative very probably STRENGTHENS. Listed for completeness with its expected direction stated."
+  },
+  "N=3 fails 0.90 at the measured blockade (A2)": {
+   "session": 13,
+   "blockade": 0.25,
+   "pink_frac_approx": 0.91,
+   "decoder": "tuned iid HMM",
+   "regime": "CURRENT",
+   "current_point_inside": true,
+   "status": "STILL VALID -- it IS the current point",
+   "note": "reopened only by Q24, and only if Q24D clears"
+  }
+ },
+ "n_curated": 8,
+ "scanned_from_findings_logs": [
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "B1b",
+   "verdict": "ARTEFACT",
+   "metric": 0.028587468798675575,
+   "control": 0.0,
+   "note": "max fractional error of the first-order residual model"
+  },
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "B2d",
+   "verdict": "ARTEFACT",
+   "metric": 0.42833333333333323,
+   "control": 0.5759374999999999,
+   "note": "best internal-reference accuracy; DESIGNED TEMPLATES ONLY, not available for de novo sequencing"
+  },
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "B2e",
+   "verdict": "ARTEFACT",
+   "metric": 0.44802083333333337,
+   "control": 0.5759374999999999,
+   "note": "best self-normalisation accuracy at m=1"
+  },
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "B4",
+   "verdict": "FAIL",
+   "metric": 0.8814062500000001,
+   "control": 0.57859375,
+   "note": "worst accuracy anywhere on mult_frac in [0,1] for the combined arm; >=0.90 would mean mult_frac stops mattering"
+  },
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "B5b",
+   "verdict": "ARTEFACT",
+   "metric": 0.9580208333333333,
+   "control": 0.9605208333333333,
+   "note": "log-space refinement around rho=0.98"
+  },
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "B5c",
+   "verdict": "ARTEFACT",
+   "metric": 0.7156250000000001,
+   "control": 0.9377083333333333,
+   "note": "worst accuracy anywhere in the +-50% OAT sweep"
+  },
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "B4b",
+   "verdict": "FAIL",
+   "metric": 0.8822916666666666,
+   "control": 0.8822916666666666,
+   "note": "worst-case accuracy over mult_frac at N=1 re-reads; span 0.0075"
+  },
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "B4c",
+   "verdict": "ARTEFACT",
+   "metric": 0.8897916666666666,
+   "control": 0.9,
+   "note": "rho required for the combined plateau to clear 0.90: None; additive-floor-limited: False"
+  },
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "E2a",
+   "verdict": "FAIL",
+   "metric": 0.5939062500000001,
+   "control": 0.5939062500000001,
+   "note": "best heteroscedastic gain +0.0000 at kappa=0.0"
+  },
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "A6",
+   "verdict": "ARTEFACT",
+   "metric": 0.44541666666666674,
+   "control": 0.599375,
+   "note": "cheapest front end: mult_frac 0.286, accuracy 0.4454; best front end: mult_frac 0.999, accuracy 0.5994"
+  },
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "C1",
+   "verdict": "ARTEFACT",
+   "metric": 0.4594842836434181,
+   "control": 0.5,
+   "note": "log-log slope of simulated SNR vs N_c = 0.459 against the pure-Hooge 0.5"
+  },
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "D1",
+   "verdict": "ARTEFACT",
+   "metric": 0.72640625,
+   "control": 0.96828125,
+   "note": "CASE L: protein pore 0.7264 vs session-8 SiN spec 0.9683"
+  },
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "F5",
+   "verdict": "ARTEFACT",
+   "metric": 0.235,
+   "control": 0.3275,
+   "note": "P(acc >= 0.90): 0.235 under CASE L, 0.328 under CASE N"
+  },
+  {
+   "file": "s11/findings11.jsonl",
+   "id": "P1b",
+   "verdict": "FAIL",
+   "metric": 0.002083333333333215,
+   "control": 0.3772395833333333,
+   "note": "re-run at seed 1337: 0.9144791667 vs reported 0.9123958333, |delta| = 2.08e-03"
+  },
+  {
+   "file": "s12/findings12.jsonl",
+   "id": "R-B4",
+   "verdict": "FAIL",
+   "metric": 0.8809049479166666,
+   "control": 0.5897330729166667,
+   "note": "worst pool-averaged accuracy over mult_frac for the combined arm = 0.8809 +- 0.0015 (sem over 8 pools) at mult_frac=1.0; report10 had 0.8814; STILL FAILS"
+  },
+  {
+   "file": "s12/findings12.jsonl",
+   "id": "R-B4c",
+   "verdict": "FAIL",
+   "metric": 0.8892708333333333,
+   "control": 0.7859114583333333,
+   "note": "best pool-averaged plateau over rho = 0.8893 +- 0.0020 at rho=0.99; rho=0.9 control 0.7859; rho required for 0.90: None; STILL FAILS"
+  },
+  {
+   "file": "s12/findings12.jsonl",
+   "id": "G0",
+   "verdict": "FAIL",
+   "metric": 0.06474609374999996,
+   "control": 0.02,
+   "note": "spanning profile + on-demand levels 0.8449 +-0.0015 vs session-10 path 0.9097 +-0.0012; |delta| 0.0647"
+  },
+  {
+   "file": "s12/findings12.jsonl",
+   "id": "W2",
+   "verdict": "FAIL",
+   "metric": 0.0030778046885852578,
+   "control": 0.0034,
+   "note": "crossed 12 draws x 3 seeds x 8 pools: sd_draw 0.0031 +-0.0009 (jackknife), sd_pool 0.0007, sd_seed 0.0008, sd_resid 0.0038; grand mean 0.8419"
+  },
+  {
+   "file": "s12/findings12_smoke_quarantine.jsonl",
+   "id": "G0",
+   "verdict": "FAIL",
+   "metric": 0.04718750000000005,
+   "control": 0.02,
+   "note": "spanning profile + on-demand levels 0.8387 +-0.0062 vs session-10 path 0.8859 +-0.0216; |delta| 0.0472"
+  },
+  {
+   "file": "s13/findings13.jsonl",
+   "id": "A2",
+   "verdict": "FAIL",
+   "metric": 0.89737548828125,
+   "control": 0.34175537109375,
+   "note": "N1 0.8304+-0.0012 [0/8] FAILS; N3 0.8974+-0.0014 [2/8] UNRESOLVED; N5 0.9229+-0.0011 [8/8] CLEARS; session-12 claim was 0.9078 at the retired blockade 0.50, delta -0.0104"
+  },
+  {
+   "file": "s13/findings13.jsonl",
+   "id": "Q24C",
+   "verdict": "MEASURED",
+   "metric": 2.519361979166667,
+   "control": 0.0,
+   "note": "THE DIAGNOSIS SURVIVES ITS FALSIFIER: the gain from correlated emissions rises with pink fraction (steepest arm whiten, rise +2.5194 from the lowest to the highest pink fraction). D2's negative was measured in a regime w"
+  },
+  {
+   "file": "s13/findings13.jsonl",
+   "id": "Q24D",
+   "verdict": "FAIL",
+   "metric": 0.0042773437500000094,
+   "control": 0.0,
+   "note": "correlated emissions (dft|W8.0|it3) are worth +0.0043 +-0.0014 over the tuned iid HMM at 91% pink, 8/8 draws positive. Gate +0.03: FAILS."
+  },
+  {
+   "file": "s13/findings13.jsonl",
+   "id": "Q35C",
+   "verdict": "FAIL",
+   "metric": 0.4363499024318595,
+   "control": null,
+   "note": "DEPRIORITISE Q30 FOR THE SPEC. The oracle's gain at N = 5 retains only 0.44 of its N = 1 value against a pre-registered 0.5, so the estimation programme and the re-read ladder are capturing the same gain rather than stac"
+  },
+  {
+   "file": "s13/findings13.jsonl",
+   "id": "Q30E",
+   "verdict": "FAIL",
+   "metric": -0.0017626953124999928,
+   "control": 0.0,
+   "note": "the declared estimator (emw|p16|it4) is worth -0.0018 +-0.0002 over the tuned iid HMM at 91% pink, 0/8 draws positive, capturing -1% of the oracle headroom. Gate +0.03: FAILS. Estimation-gap status: OPEN PROBLEM."
+  },
+  {
+   "file": "s13/findings13.jsonl",
+   "id": "Q25D",
+   "verdict": "FAIL",
+   "metric": 0.7461217755205516,
+   "control": 0.7102692761467401,
+   "note": "the best scalar is weighted_quadrature_k=1e+03 with out-of-sample R^2 0.746, against snr()'s 0.710. It does NOT clear 0.90. NO SCALAR ORDERS ACCURACY over this grid: every ranking must be done by direct measurement and e"
+  },
+  {
+   "file": "s13/findings13.jsonl",
+   "id": "Q40C",
+   "verdict": "FAIL",
+   "metric": 16.020451391642172,
+   "control": null,
+   "note": "three-state target (Venta): model min pairwise d' = 0.24 over 8 level-map draws against a gate of 2.0 -- FAIL -- and against a REPORTED min d' of 0.95 implied by the paper's own quoted means and spreads. LIKE-FOR-LIKE: t"
+  }
+ ],
+ "n_scanned": 26,
+ "OUT_OF_REGIME_not_retested": [
+  "D2(c) -- wavelet denoising loses",
+  "larger w does not help (D2(d))",
+  "lock-in front end does not pay"
+ ],
+ "the_principle": "a negative measured in the wrong regime is as dangerous as a false positive, and it is more dangerous in one specific way: NOBODY RE-TESTS A NEGATIVE. A false positive gets scrutinised because someone wants to use it. A false negative closes a line of work permanently and silently, which is exactly what D2 did to correlated emissions for five sessions.",
+ "the_pattern": "every negative in this list except the two structural ones was measured at blockade 0.95 in a white-dominated regime. That is not a coincidence -- it is the whole of sessions 6-12, and the blockade correction moved the operating point out from under all of them at once.",
+ "priority_for_retest": [
+  {
+   "negative": "D2(c) wavelet denoising",
+   "why": "same argument as D2(b), which this session reopened; cheapest to retest since the decoder already exists (`kind='denoise'`)"
+  },
+  {
+   "negative": "larger w (D2(d))",
+   "why": "the geometry sweep and the sensing-length trade both depend on it"
+  },
+  {
+   "negative": "lock-in",
+   "why": "expected to strengthen, so low priority, but the expectation should be checked rather than asserted"
+  }
+ ]
+}

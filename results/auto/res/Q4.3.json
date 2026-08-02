@@ -1,0 +1,245 @@
+{
+ "id": "Q4.3",
+ "block": "Q4",
+ "fn": "q43_homopolymer",
+ "hypothesis": "Homopolymer ceiling under an AC front end. Inside a run the k-mer does not change, so the only evidence for the run's length is its DURATION -- which is exactly what baseline wander corrupts. If the lock-in path helps anywhere, this is where it should show up most.",
+ "params": {
+  "n_reads": 24,
+  "f_c": 5000.0,
+  "mult_fracs": [
+   0.0,
+   0.8
+  ],
+  "run_lens": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10
+  ]
+ },
+ "params_marks": {
+  "homopolymer run lengths": "SIMULATED (constructed reads)",
+  "control": "the same constructed reads under a DC bias"
+ },
+ "gate": [
+  "gt_control",
+  0.05
+ ],
+ "gate_value_used": 0.5749433106575964,
+ "metric": 0.8384353741496599,
+ "control": 0.5249433106575964,
+ "verdict": "PASS",
+ "wall_s": 4.803646802902222,
+ "seed": 1337,
+ "note": "homopolymer-rich reads, DC vs AC front end",
+ "detail": {
+  "accuracy_by_arm": {
+   "LI(m=0)": 0.8384353741496599,
+   "LI(m=0.8)": 0.5328798185941043,
+   "DC": 0.5249433106575964
+  },
+  "run_lengths_probed": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10
+  ],
+  "CAVEAT": "this scores whole-read accuracy on reads built from homopolymer runs, not per-run-length recall; a per-length breakdown needs an aligner that reports run boundaries and is NOT claimed here"
+ },
+ "rows": [
+  {
+   "tag": "LI(m=0)",
+   "n_reads": 24,
+   "seed": 7856,
+   "snr_raw": 5.30586037777601,
+   "snr_decimated": 5.30586037777601,
+   "f_c": 1.958539101947121,
+   "spread_frac": 0.029999232587462236,
+   "i_white": 0.09477842377480743,
+   "samples_per_base": 16.0,
+   "spb_decoded": 16.0,
+   "frac_bases_presented": 1.0,
+   "diag": {
+    "snr_base": 3.5401077478187046,
+    "f_c_base": 5000.0,
+    "lockin": {
+     "f_mod": 28460.156777333596,
+     "f_rc_Hz": 3978873.5772973835,
+     "carrier_atten": 0.9999744195820746,
+     "mult_frac": 0.0,
+     "i_feedthrough_raw_A": 7.1528175561348e-08,
+     "ff_null_db": 26.0,
+     "i_feedthrough_A": 3.5849008435997857e-09,
+     "i_feedthrough_x_signal": 2.3899338957331904,
+     "leak_frac": 0.0001004987562112089,
+     "ff_rms_pA": 0.360278075922292,
+     "psd_pA2_per_Hz": {
+      "white_folded": 0.0072,
+      "add_1f_at_carrier": 0.0012649262715471522,
+      "amp_capacitive": 0.0005180233397874207,
+      "adc_quantisation": 1.9024062411968935e-12
+     },
+     "pink_coeff_surviving": 0.0,
+     "pink_coeff_feedthrough": 0.017593458068345398,
+     "i_white_eff_pA_rtHz": 0.09477842377480743,
+     "f_c_eff_Hz": 1.958539101947121,
+     "spread_frac_eff": 0.029999232587462236,
+     "snr_dc": 3.5401077478187046,
+     "snr_lockin": 5.305063481443373,
+     "snr_gain": 1.4985598912101403,
+     "adc_bits_effective": 22.743029285399338,
+     "flags": [
+      "ADC_TOO_SLOW_FOR_BOM"
+     ],
+     "feasible": true
+    },
+    "snr_effective": 5.305063481443373,
+    "f_c_effective": 1.958539101947121,
+    "spread_frac_effective": 0.029999232587462236
+   },
+   "secs": 3.009206771850586,
+   "shuffle_truth": false,
+   "cfg": {
+    "f_c": 5000.0,
+    "spread_frac": 0.03,
+    "i_open": 1500.0,
+    "i_white": 0.06,
+    "v_bases": 1000.0,
+    "f_sample": 16000.0,
+    "motion": "braked",
+    "dwell_cv": 0.75
+   },
+   "acc_hmm_tuned": 0.8384353741496599,
+   "acc_hmm_tuned_sd": 0.032103390328271586,
+   "acc_hmm_tuned_sem": 0.0065530771098054955,
+   "ins_hmm_tuned": 0.0045351473922902496,
+   "del_hmm_tuned": 0.14767573696145125,
+   "sub_hmm_tuned": 0.00935374149659864,
+   "acc_shuffled_control": 0.3772675736961451
+  },
+  {
+   "tag": "LI(m=0.8)",
+   "n_reads": 24,
+   "seed": 3820,
+   "snr_raw": 3.5110497551444495,
+   "snr_decimated": 3.5110497551444495,
+   "f_c": 1844.983278808079,
+   "spread_frac": 0.029999726106339646,
+   "i_white": 0.0883648804221388,
+   "samples_per_base": 16.0,
+   "spb_decoded": 16.0,
+   "frac_bases_presented": 1.0,
+   "diag": {
+    "snr_base": 3.5401077478187046,
+    "f_c_base": 5000.0,
+    "lockin": {
+     "f_mod": 17002.331307039232,
+     "f_rc_Hz": 3978873.5772973835,
+     "carrier_atten": 0.9999908702113216,
+     "mult_frac": 0.8,
+     "i_feedthrough_raw_A": 4.273151930247536e-08,
+     "ff_null_db": 26.0,
+     "i_feedthrough_A": 2.1416491947898008e-09,
+     "i_feedthrough_x_signal": 1.4277661298598672,
+     "leak_frac": 0.0001004987562112089,
+     "ff_rms_pA": 0.21523308031711202,
+     "psd_pA2_per_Hz": {
+      "white_folded": 0.0072,
+      "add_1f_at_carrier": 0.0004234713387227718,
+      "amp_capacitive": 0.00018488075261715472,
+      "adc_quantisation": 6.789622602726497e-13
+     },
+     "pink_coeff_surviving": 14.4,
+     "pink_coeff_feedthrough": 0.006279044820931898,
+     "i_white_eff_pA_rtHz": 0.0883648804221388,
+     "f_c_eff_Hz": 1844.983278808079,
+     "spread_frac_eff": 0.029999726106339646,
+     "snr_dc": 3.5401077478187046,
+     "snr_lockin": 3.464441309037821,
+     "snr_gain": 0.9786259503464247,
+     "adc_bits_effective": 23.486240316797865,
+     "flags": [
+      "ADC_TOO_SLOW_FOR_BOM"
+     ],
+     "feasible": true
+    },
+    "snr_effective": 3.464441309037821,
+    "f_c_effective": 1844.983278808079,
+    "spread_frac_effective": 0.029999726106339646
+   },
+   "secs": 3.0497782230377197,
+   "shuffle_truth": false,
+   "cfg": {
+    "f_c": 5000.0,
+    "spread_frac": 0.03,
+    "i_open": 1500.0,
+    "i_white": 0.06,
+    "v_bases": 1000.0,
+    "f_sample": 16000.0,
+    "motion": "braked",
+    "dwell_cv": 0.75
+   },
+   "acc_hmm_tuned": 0.5328798185941043,
+   "acc_hmm_tuned_sd": 0.07433008346069735,
+   "acc_hmm_tuned_sem": 0.015172564751432976,
+   "ins_hmm_tuned": 0.0853174603174603,
+   "del_hmm_tuned": 0.24829931972789118,
+   "sub_hmm_tuned": 0.13350340136054423,
+   "acc_shuffled_control": 0.38435374149659857
+  },
+  {
+   "tag": "DC",
+   "n_reads": 24,
+   "seed": 3916,
+   "snr_raw": 3.602499624147422,
+   "snr_decimated": 3.602499624147422,
+   "f_c": 5000.0,
+   "spread_frac": 0.03,
+   "i_white": 0.06,
+   "samples_per_base": 16.0,
+   "spb_decoded": 16.0,
+   "frac_bases_presented": 1.0,
+   "diag": {
+    "snr_base": 3.5401077478187046,
+    "f_c_base": 5000.0,
+    "snr_effective": 3.5401077478187046,
+    "f_c_effective": 5000.0,
+    "spread_frac_effective": 0.03
+   },
+   "secs": 3.2088704109191895,
+   "shuffle_truth": false,
+   "cfg": {
+    "f_c": 5000.0,
+    "spread_frac": 0.03,
+    "i_open": 1500.0,
+    "i_white": 0.06,
+    "v_bases": 1000.0,
+    "f_sample": 16000.0,
+    "motion": "braked",
+    "dwell_cv": 0.75
+   },
+   "acc_hmm_tuned": 0.5249433106575964,
+   "acc_hmm_tuned_sd": 0.0713925691221368,
+   "acc_hmm_tuned_sem": 0.014572947147967762,
+   "ins_hmm_tuned": 0.10770975056689343,
+   "del_hmm_tuned": 0.2375283446712018,
+   "sub_hmm_tuned": 0.12981859410430838,
+   "acc_shuffled_control": 0.3835034013605442
+  }
+ ],
+ "leakage_audit": {
+  "triggered": false
+ },
+ "uniform_winner_check": {
+  "checked": false
+ },
+ "t": "2026-07-26 00:51:42"
+}

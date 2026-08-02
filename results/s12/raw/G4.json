@@ -1,0 +1,49 @@
+{
+ "id": "G4",
+ "block": "3",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "the x3 is CHOSEN, not derived or cited: it is the factor that maps SiN's 0.033 onto the protein-pore 0.10-0.15 band",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "Provenance of the x3: derived, cited, or chosen.",
+ "prediction": "trace the literal to its first appearance in the code and to the sentence in the reports that justifies it, and mark it. No gate.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-26 18:11:15",
+ "detail": {
+  "literal": "s0 = 0.033 * min(1.0, (2.2 / d) ** 2) * 3.0",
+  "first_appearance": "src/s10/partC.py:324 (in c4c5, the WITHDRAWN experiment), then carried unchanged into src/s10/partC2.py:81 (c4b) and :123 (c5b), which produced the 0.9124 headline",
+  "components": {
+   "0.033": "the session-8 spec pore's `spread_frac`, i.e. the k-mer level spread of a solid-state SiN pore as a fraction of the reference current. EXTERNAL EVIDENCE via session 8's D4 spec; carried unchanged since.",
+   "min(1, (2.2/d)^2)": "DERIVED -- dsDNA cross-section (2.2 nm, EXTERNAL EVIDENCE) over pore area, capped at 1 for a pore the DNA fills.",
+   "3.0": "CHOSEN. Not derived from any equation in the tree and not cited to a measurement of a solid-state pore. Report10 section 10.1 states its purpose: it asserts that a sub-2.2 nm solid-state pore reaches ONT-class fractional modulation of 0.10-0.15. That 0.10-0.15 band is EXTERNAL EVIDENCE for PROTEIN pores; applying it to solid state is the extrapolation, and 3.0 is the factor that makes 0.033 land inside it (0.033 x 3 = 0.099)."
+  },
+  "mark": "ASSUMED (chosen to hit a target, calibrated not measured)",
+  "report10_own_words": "report10 section 10.1: 'The x3 fractional-modulation enhancement for a tight pore is the load-bearing number of the whole session ... C5b's 0.9124, C6's $0.15 lever, and F3's BUY all collapse if it is nearer x1.'",
+  "what_would_measure_it": "one template, one blocked-level histogram on the actual pore: s_b is its sd over its mean. $295, 6 h -- report10 falsification item 2, unchanged."
+ },
+ "rows": []
+}

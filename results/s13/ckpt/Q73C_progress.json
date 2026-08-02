@@ -1,0 +1,48 @@
+[
+ {
+  "n_pores": 5,
+  "total_coverage": 20,
+  "reads_per_pore": 4.0,
+  "acc": 0.6134114583333334,
+  "ctrl": 0.46705729166666665,
+  "sd_over_draws": 0.016763460557743783,
+  "sem_over_draws": 0.005926778318266926,
+  "sd_over_pools": 0.028146693022893486,
+  "sd_over_sites": 0.0,
+  "n_draws": 8,
+  "n_pools": 8,
+  "n_cells": 64,
+  "n_draws_clearing_090": 0,
+  "frac_draws_clearing_090": 0.0,
+  "per_draw_acc": [
+   0.6208333333333333,
+   0.6291666666666667,
+   0.6166666666666667,
+   0.5979166666666667,
+   0.6020833333333333,
+   0.6010416666666667,
+   0.6427083333333333,
+   0.596875
+  ],
+  "single_read_acc": 0.5905507812499999,
+  "sub_rate": 0.07200520833333332,
+  "ins_rate": 0.04986979166666666,
+  "del_rate": 0.26471354166666666,
+  "counts": {
+   "n_target_pos": 0,
+   "n_err_pos": 0,
+   "n_ins_ops": 0,
+   "n_hp3": 0,
+   "n_err_in_hp3": 0,
+   "n_nonhp3": 0,
+   "n_err_in_nonhp3": 0,
+   "n_nn_err": 0,
+   "n_nn_ok": 0
+  },
+  "err_rate_pos": null,
+  "err_rate_hp3": null,
+  "err_rate_nonhp3": null,
+  "nn_mean_at_err": null,
+  "nn_mean_at_ok": null
+ }
+]

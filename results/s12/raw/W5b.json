@@ -1,0 +1,180 @@
+{
+ "id": "W5b",
+ "block": "Q8",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.04965413411458337,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "paired over 8 maps: session-10 blockade 0.8915 vs coherent blockade 0.8418, delta +0.0497 +-0.0083 (sd over maps)",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The blockade clipping convention is worth more accuracy than the level-map draw, the molecule pool and the channel seed combined.",
+ "prediction": "the two conventions run PAIRED on the same 8 map draws x 8 pools x 96 reads: blockade = clip((2.2/d)^2 x 0.5, 0.02, 0.95) = 0.95 (session 10) against clip(min(1,(2.2/d)^2) x 0.5, ...) = 0.50 (session 12 coherent). Report the paired difference with its sd across maps, beside W2's three variance components. No gate: the comparison is the finding.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 249.14007306098938,
+ "t": "2026-07-28 23:32:55",
+ "detail": {
+  "rows": [
+   {
+    "draw": 0,
+    "acc_session10_blockade": 0.9118815104166667,
+    "acc_coherent_blockade": 0.8484570312499999,
+    "paired_delta": 0.06342447916666671,
+    "ctrl": 0.38358723958333335,
+    "sd_pool": 0.002853460209211026
+   },
+   {
+    "draw": 1,
+    "acc_session10_blockade": 0.8775585937500001,
+    "acc_coherent_blockade": 0.8420963541666667,
+    "paired_delta": 0.03546223958333339,
+    "ctrl": 0.3879166666666667,
+    "sd_pool": 0.004565834891976334
+   },
+   {
+    "draw": 2,
+    "acc_session10_blockade": 0.90017578125,
+    "acc_coherent_blockade": 0.84447265625,
+    "paired_delta": 0.055703124999999964,
+    "ctrl": 0.38666015624999994,
+    "sd_pool": 0.004125441284942864
+   },
+   {
+    "draw": 3,
+    "acc_session10_blockade": 0.8850846354166666,
+    "acc_coherent_blockade": 0.8418294270833333,
+    "paired_delta": 0.043255208333333295,
+    "ctrl": 0.3864127604166666,
+    "sd_pool": 0.0012521489155137013
+   },
+   {
+    "draw": 4,
+    "acc_session10_blockade": 0.8908984375,
+    "acc_coherent_blockade": 0.8404622395833332,
+    "paired_delta": 0.05043619791666676,
+    "ctrl": 0.38725911458333334,
+    "sd_pool": 0.0034345394448042754
+   },
+   {
+    "draw": 5,
+    "acc_session10_blockade": 0.8917643229166667,
+    "acc_coherent_blockade": 0.8392903645833333,
+    "paired_delta": 0.05247395833333346,
+    "ctrl": 0.38574869791666666,
+    "sd_pool": 0.0032645476145787946
+   },
+   {
+    "draw": 6,
+    "acc_session10_blockade": 0.88396484375,
+    "acc_coherent_blockade": 0.8372005208333333,
+    "paired_delta": 0.046764322916666656,
+    "ctrl": 0.38662109375,
+    "sd_pool": 0.003061537838308036
+   },
+   {
+    "draw": 7,
+    "acc_session10_blockade": 0.8902799479166668,
+    "acc_coherent_blockade": 0.84056640625,
+    "paired_delta": 0.04971354166666675,
+    "ctrl": 0.38878255208333334,
+    "sd_pool": 0.0022460519643283917
+   }
+  ],
+  "mean_session10_blockade": 0.8914510091145833,
+  "mean_coherent_blockade": 0.841796875,
+  "paired_delta_mean": 0.04965413411458337,
+  "paired_delta_sd_over_maps": 0.0083279768213396,
+  "paired_delta_sem": 0.00294438444196681,
+  "sd_draw_W2": 0.0031,
+  "sd_pool_W2": 0.0007,
+  "sd_seed_W2": 0.0008,
+  "ratio_to_all_three_components": 15.151417737835306,
+  "reading": "the clip is worth +0.0497, which is 15x the quadrature sum of the level-map, pool and seed components. The variance audit was looking in the right place with the wrong instrument: the biggest unreported term in this project is not a variance at all, it is a fork in a formula."
+ },
+ "rows": [
+  {
+   "draw": 0,
+   "acc_session10_blockade": 0.9118815104166667,
+   "acc_coherent_blockade": 0.8484570312499999,
+   "paired_delta": 0.06342447916666671,
+   "ctrl": 0.38358723958333335,
+   "sd_pool": 0.002853460209211026
+  },
+  {
+   "draw": 1,
+   "acc_session10_blockade": 0.8775585937500001,
+   "acc_coherent_blockade": 0.8420963541666667,
+   "paired_delta": 0.03546223958333339,
+   "ctrl": 0.3879166666666667,
+   "sd_pool": 0.004565834891976334
+  },
+  {
+   "draw": 2,
+   "acc_session10_blockade": 0.90017578125,
+   "acc_coherent_blockade": 0.84447265625,
+   "paired_delta": 0.055703124999999964,
+   "ctrl": 0.38666015624999994,
+   "sd_pool": 0.004125441284942864
+  },
+  {
+   "draw": 3,
+   "acc_session10_blockade": 0.8850846354166666,
+   "acc_coherent_blockade": 0.8418294270833333,
+   "paired_delta": 0.043255208333333295,
+   "ctrl": 0.3864127604166666,
+   "sd_pool": 0.0012521489155137013
+  },
+  {
+   "draw": 4,
+   "acc_session10_blockade": 0.8908984375,
+   "acc_coherent_blockade": 0.8404622395833332,
+   "paired_delta": 0.05043619791666676,
+   "ctrl": 0.38725911458333334,
+   "sd_pool": 0.0034345394448042754
+  },
+  {
+   "draw": 5,
+   "acc_session10_blockade": 0.8917643229166667,
+   "acc_coherent_blockade": 0.8392903645833333,
+   "paired_delta": 0.05247395833333346,
+   "ctrl": 0.38574869791666666,
+   "sd_pool": 0.0032645476145787946
+  },
+  {
+   "draw": 6,
+   "acc_session10_blockade": 0.88396484375,
+   "acc_coherent_blockade": 0.8372005208333333,
+   "paired_delta": 0.046764322916666656,
+   "ctrl": 0.38662109375,
+   "sd_pool": 0.003061537838308036
+  },
+  {
+   "draw": 7,
+   "acc_session10_blockade": 0.8902799479166668,
+   "acc_coherent_blockade": 0.84056640625,
+   "paired_delta": 0.04971354166666675,
+   "ctrl": 0.38878255208333334,
+   "sd_pool": 0.0022460519643283917
+  }
+ ]
+}

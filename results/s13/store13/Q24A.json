@@ -1,0 +1,121 @@
+{
+ "what_D2_implemented": "A SIGNAL TRANSFORM. `decode_variant(kind='whiten')` filters the trace with `ar_whiten` and shrinks the level template by (1 - sum a_k). The observation model is still iid Gaussian -- it is applied to a different series. D2 did NOT implement correlated emissions in the sense of a likelihood carrying an AR or full-covariance noise term with the signal path untouched.",
+ "the_source": "if kind == \"whiten\":                    # D2(a)/(b) AR whitening\n        d, g = ar_whiten(xn, st[\"a\"])\n        h = KmerHMM(w, lv, 0.969, 0.030, 0.001, log_prior)\n        s, t = h.viterbi(d, 1.0 / max(spb, 1.0001), st[\"innov_sd\"], sc * g)\n        return h.path_to_seq(s, t)",
+ "defect_1_state_constancy": {
+  "docstring_claim": "the only approximation is at state transitions, which are a 1/spb fraction of samples",
+  "actual": "a sample is contaminated if ANY of the p lags it reaches over crossed a state boundary, so the contaminated fraction is p/spb, not 1/spb",
+  "at_the_operating_point": {
+   "p": 8,
+   "spb_dec": 16.0,
+   "claimed_fraction": 0.0625,
+   "actual_fraction": 0.5
+  },
+  "mark": "STRUCTURAL -- read off the code and the decimation"
+ },
+ "defect_2_ar_fit_cap": {
+  "what": "`ar_fit` caps sum(a) at 0.9 to stop the whitening gain (1 - sum a) reaching zero. When the cap binds the filter is no longer the AR model of the noise.",
+  "measured": {
+   "rows": [
+    {
+     "label": "5% pink surrogate",
+     "lag1_rho": 0.05,
+     "sum_a": 0.07769970912415966,
+     "cap_binds": false,
+     "whitening_gain": 0.9223002908758403
+    },
+    {
+     "label": "34% pink surrogate",
+     "lag1_rho": 0.4,
+     "sum_a": 0.41987831282605353,
+     "cap_binds": false,
+     "whitening_gain": 0.5801216871739465
+    },
+    {
+     "label": "67% pink surrogate",
+     "lag1_rho": 0.7,
+     "sum_a": 0.7105074404334019,
+     "cap_binds": false,
+     "whitening_gain": 0.28949255956659814
+    },
+    {
+     "label": "91% pink surrogate",
+     "lag1_rho": 0.9,
+     "sum_a": 0.8996174620594525,
+     "cap_binds": false,
+     "whitening_gain": 0.10038253794054752
+    },
+    {
+     "label": "99% pink surrogate",
+     "lag1_rho": 0.97,
+     "sum_a": 0.9000000000000001,
+     "cap_binds": true,
+     "whitening_gain": 0.09999999999999987
+    }
+   ],
+   "cap_binds_fraction": 0.2
+  },
+  "reading": "the cap does not bind in the white-dominated regime D2 measured in and DOES bind in the correlated regime the project now operates in, so D2's filter is mis-specified exactly where it is now being asked to work"
+ },
+ "defect_3_dc_attenuation": {
+  "measured": {
+   "0.3": {
+    "a1": 0.3,
+    "whitened_dc_level": 0.7,
+    "whitening_gain": 0.7,
+    "gls_dc_level": 1.0,
+    "gls_var_factor": 0.4579054698896255,
+    "gls_effective_samples_of_8": 4.769230769230768,
+    "whitening_transforms_the_signal": true,
+    "gls_leaves_the_signal_alone": true
+   },
+   "0.6": {
+    "a1": 0.6,
+    "whitened_dc_level": 0.4,
+    "whitening_gain": 0.4,
+    "gls_dc_level": 0.9999999999999999,
+    "gls_var_factor": 0.6030226891555271,
+    "gls_effective_samples_of_8": 2.7500000000000004,
+    "whitening_transforms_the_signal": true,
+    "gls_leaves_the_signal_alone": true
+   },
+   "0.9": {
+    "a1": 0.9,
+    "whitened_dc_level": 0.09999999999999998,
+    "whitening_gain": 0.09999999999999998,
+    "gls_dc_level": 1.0,
+    "gls_var_factor": 0.8548504142651104,
+    "gls_effective_samples_of_8": 1.3684210526315788,
+    "whitening_transforms_the_signal": true,
+    "gls_leaves_the_signal_alone": true
+   }
+  },
+  "reading": "`ar_whiten` returns a constant level of (1 - sum a) -- at a1 = 0.9 that is 0.10, a tenfold attenuation of the very quantity being measured. Block-GLS returns 1.0 for every correlation: only the VARIANCE changes. That is the difference between transforming the signal and changing the likelihood."
+ },
+ "the_decisive_demonstration": {
+  "what": "the SAME running mean (4 bases) applied to the TRACE and to the RESIDUAL, decoded identically, on identical traces",
+  "measured": {
+   "acc_iid_baseline": 0.8958333333333335,
+   "acc_filter_on_TRACE": -0.6725,
+   "acc_filter_on_RESIDUAL": 0.9,
+   "delta_trace": -1.5683333333333334,
+   "delta_residual": 0.00416666666666667
+  },
+  "reading": "on the TRACE it costs -1.5683 -- it removes the local base composition along with the drift. On the RESIDUAL it is worth +0.0042. Same filter, same window, opposite sign. THIS is the conflation: 'whitening' and 'correlated emissions' are not the same operation done in two places, they differ by what the filter is applied to."
+ },
+ "structural_checks": {
+  "m1_identity": {
+   "y_equals_x": true,
+   "var_factor_is_one": true,
+   "q_is_one": true,
+   "n": 4096
+  },
+  "iid_block": {
+   "y_is_block_mean": true,
+   "var_factor_is_1_over_sqrt_m": true,
+   "q_is_m": true
+  },
+  "delegation_source_check": true
+ },
+ "structural_reading": "the new decoder path contains `hmm_tuned` as an EXACT special case (block size 1, R = I), and delegates every non-correlated decoder to `coh2._one2` byte-for-byte. Any difference measured against the iid arm is therefore a difference in the emission model and nothing else.",
+ "verdict_on_D2": "D2's negative is a correct measurement OF WHITENING, in a regime where whitening cannot pay, applied ever since to a question it does not answer. It is not evidence about correlated emissions at 91% pink. Q24C tests whether it even reproduces in its own regime."
+}

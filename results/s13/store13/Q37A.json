@@ -1,0 +1,151 @@
+{
+ "candidates": [
+  {
+   "config": "$20 cheap (salt+geometry)",
+   "N": 1,
+   "acc": 0.83041259765625,
+   "sem": 0.0011878490126327507,
+   "verdict": "FAILS",
+   "n_draws_clearing": 0,
+   "usd_arch": 20,
+   "delivery_mechanism": "single pass",
+   "mechanism_price": "$0",
+   "source": "A2"
+  },
+  {
+   "config": "$20 cheap (salt+geometry)",
+   "N": 3,
+   "acc": 0.89737548828125,
+   "sem": 0.0013571076020065,
+   "verdict": "UNRESOLVED",
+   "n_draws_clearing": 2,
+   "usd_arch": 20,
+   "delivery_mechanism": "per-molecule re-read",
+   "mechanism_price": "NOT IN THE BOM -- needs rolling circle, recapture or shuttling (Q27E prices it)",
+   "source": "A2"
+  },
+  {
+   "config": "$20 cheap (salt+geometry)",
+   "N": 5,
+   "acc": 0.9229166666666666,
+   "sem": 0.0011111764283130972,
+   "verdict": "CLEARS",
+   "n_draws_clearing": 8,
+   "usd_arch": 20,
+   "delivery_mechanism": "per-molecule re-read",
+   "mechanism_price": "NOT IN THE BOM -- needs rolling circle, recapture or shuttling (Q27E prices it)",
+   "source": "A2",
+   "_cost": 1000020.0
+  },
+  {
+   "config": "$20 cheap arm, cross_span_denovo",
+   "N": 2,
+   "acc": 0.9320149739583333,
+   "sem": 0.002088331856385486,
+   "verdict": "CLEARS",
+   "usd_arch": 20,
+   "delivery_mechanism": "cross-molecule coverage",
+   "mechanism_price": "sample and sequencing time only -- c molecules through the pore, which the $20 arm already delivers",
+   "source": "Q34E",
+   "_cost": 20.0
+  },
+  {
+   "config": "$20 cheap arm, cross_span_refguided",
+   "N": 1,
+   "acc": 0.956787109375,
+   "sem": 0.0014907975864061774,
+   "verdict": "CLEARS",
+   "usd_arch": 20,
+   "delivery_mechanism": "cross-molecule coverage",
+   "mechanism_price": "sample and sequencing time only -- c molecules through the pore, which the $20 arm already delivers",
+   "source": "Q34E",
+   "_cost": 20.0
+  },
+  {
+   "config": "$20 cheap arm, cross_shotgun_refguided",
+   "N": 2,
+   "acc": 0.9437011718749999,
+   "sem": 0.002791349619394857,
+   "verdict": "CLEARS",
+   "usd_arch": 20,
+   "delivery_mechanism": "cross-molecule coverage",
+   "mechanism_price": "sample and sequencing time only -- c molecules through the pore, which the $20 arm already delivers",
+   "source": "Q34E",
+   "_cost": 20.0
+  }
+ ],
+ "clearing": [
+  {
+   "config": "$20 cheap (salt+geometry)",
+   "N": 5,
+   "acc": 0.9229166666666666,
+   "sem": 0.0011111764283130972,
+   "verdict": "CLEARS",
+   "n_draws_clearing": 8,
+   "usd_arch": 20,
+   "delivery_mechanism": "per-molecule re-read",
+   "mechanism_price": "NOT IN THE BOM -- needs rolling circle, recapture or shuttling (Q27E prices it)",
+   "source": "A2",
+   "_cost": 1000020.0
+  },
+  {
+   "config": "$20 cheap arm, cross_span_denovo",
+   "N": 2,
+   "acc": 0.9320149739583333,
+   "sem": 0.002088331856385486,
+   "verdict": "CLEARS",
+   "usd_arch": 20,
+   "delivery_mechanism": "cross-molecule coverage",
+   "mechanism_price": "sample and sequencing time only -- c molecules through the pore, which the $20 arm already delivers",
+   "source": "Q34E",
+   "_cost": 20.0
+  },
+  {
+   "config": "$20 cheap arm, cross_span_refguided",
+   "N": 1,
+   "acc": 0.956787109375,
+   "sem": 0.0014907975864061774,
+   "verdict": "CLEARS",
+   "usd_arch": 20,
+   "delivery_mechanism": "cross-molecule coverage",
+   "mechanism_price": "sample and sequencing time only -- c molecules through the pore, which the $20 arm already delivers",
+   "source": "Q34E",
+   "_cost": 20.0
+  },
+  {
+   "config": "$20 cheap arm, cross_shotgun_refguided",
+   "N": 2,
+   "acc": 0.9437011718749999,
+   "sem": 0.002791349619394857,
+   "verdict": "CLEARS",
+   "usd_arch": 20,
+   "delivery_mechanism": "cross-molecule coverage",
+   "mechanism_price": "sample and sequencing time only -- c molecules through the pore, which the $20 arm already delivers",
+   "source": "Q34E",
+   "_cost": 20.0
+  }
+ ],
+ "cheapest": {
+  "config": "$20 cheap arm, cross_span_denovo",
+  "N": 2,
+  "acc": 0.9320149739583333,
+  "sem": 0.002088331856385486,
+  "verdict": "CLEARS",
+  "usd_arch": 20,
+  "delivery_mechanism": "cross-molecule coverage",
+  "mechanism_price": "sample and sequencing time only -- c molecules through the pore, which the $20 arm already delivers",
+  "source": "Q34E",
+  "_cost": 20.0
+ },
+ "gate": 0.9,
+ "blockade": 0.25,
+ "inputs_missing_when_this_ran": [
+  "N1"
+ ],
+ "q34d_verdict": "CLEARS",
+ "q34d_difference": -0.0016764322916666648,
+ "q27a_hardened_n5": "0.9228 +-0.0008 over 24 draws x 16 pools, 24/24 draws clear 0.90 (Wilson 95% [0.86, 1.00]), verdict CLEARS. Eight draws could not have distinguished a true clearing fraction of 1.00 from one of 0.70.",
+ "why_mechanism_is_priced_separately": "an N is not a cost. Five passes of ONE molecule needs a mechanism no line of the BOM provides at any price; 5x coverage needs five molecules, which the same $20 pore already delivers. Q34D measured the accuracy difference between them at -0.0016764322916666648, so the two are interchangeable in accuracy and NOT interchangeable in cost.",
+ "the_dominance_argument": "if Q34D CLEARS, the per-molecule route is strictly dominated: same accuracy, same pore, but it additionally requires hardware that does not exist in the BOM. It is therefore excluded from the cheapest-configuration search by an infinite mechanism price rather than by its accuracy.",
+ "reading": "cheapest clearing configuration: $20 cheap arm, cross_span_denovo at N/c=2, accuracy 0.9320 +- 0.002088331856385486 sem, $20 of hardware, delivery mechanism = cross-molecule coverage (sample and sequencing time only -- c molecules through the pore, which the $20 arm already delivers)"
+}

@@ -1,0 +1,68 @@
+{
+ "chosen_point": {
+  "bracket": "2D",
+  "s_b": 0.2426,
+  "w_eff": 7,
+  "slowdown": 1.0,
+  "i_white_amp": 0.02,
+  "v_bases": 1000.0,
+  "coverage": 1,
+  "acc": 0.92265625,
+  "ctrl": 0.4689453125,
+  "sem_over_draws": 0.0037467433775880687
+ },
+ "why": "cheapest SIMULATED point that clears 0.90.",
+ "n_simulated_clearing": 3,
+ "BOM": {
+  "amplifier_usd": 2500,
+  "amplifier_what": "patch-clamp-class front end (Axopatch-class instrument, used) or a carefully built narrow-band CMOS TIA",
+  "braking_chemistry_usd": 0.0,
+  "membrane_usd": 300.0,
+  "rest_of_rig_usd": 335.0,
+  "total_usd": 3135.0
+ },
+ "FULL_CONFIGURATION": {
+  "membrane_material": "single-layer MoS2 (2D), ~0.65 nm",
+  "membrane_mark": "SIMULATED-SOURCE s_b (Q60D), NEEDS VERIFICATION",
+  "reading_head_bases": 7,
+  "pore_diameter_nm": 1.5,
+  "pore_diameter_mark": "CHOSEN within the CBD range for SiN; for MoS2 the fabrication route is Q64B and may not be CBD at all",
+  "electrolyte": "4 M KCl",
+  "braking_chemistry": "none",
+  "amplifier_pA_rtHz": 0.02,
+  "acquisition": "16000 Hz",
+  "coverage": 1,
+  "decoder": "the session-8 tuned HMM over a 4^7 k-mer state space, soft consensus over reads",
+  "resulting_v_bases": 1000.0
+ },
+ "reopening_condition_if_empty": null,
+ "price_marks": "ASSUMED, order-of-magnitude. No vendor was queried in this run. The $335 rest-of-rig figure is the project's standing BOM total from session 9.",
+ "amplifier_price_ladder": [
+  {
+   "i_white_amp": 1.0,
+   "usd": 0,
+   "what": "the existing BOM front end run wide open / a bare op-amp TIA"
+  },
+  {
+   "i_white_amp": 0.3,
+   "usd": 0,
+   "what": "the session-9 BOM front end, already bought"
+  },
+  {
+   "i_white_amp": 0.06,
+   "usd": 0,
+   "what": "the session-9 BOM front end at its specified 0.060 pA/rtHz"
+  },
+  {
+   "i_white_amp": 0.05,
+   "usd": 120,
+   "what": "a low-noise JFET/CMOS TIA with a small feedback capacitance, home-built"
+  },
+  {
+   "i_white_amp": 0.02,
+   "usd": 2500,
+   "what": "patch-clamp-class front end (Axopatch-class instrument, used) or a carefully built narrow-band CMOS TIA"
+  }
+ ],
+ "reading": "cheapest SIMULATED point that clears 0.90. Configuration: single-layer MoS2 (2D), ~0.65 nm, 7-base head, 4 M KCl, amplifier 0.02 pA/rtHz, coverage 1. Total $3135."
+}

@@ -1,0 +1,660 @@
+{
+ "id": "C3",
+ "block": "Q13",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.9078059895833334,
+ "control": 0.9,
+ "sd_pool": 0.0031993659981602923,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "cheap N1 0.8418+-0.0012 [0/8 draws clear] FAILS; cheap N3 0.9078+-0.0014 [8/8 draws clear] CLEARS; cheap N5 0.9318+-0.0010 [8/8 draws clear] CLEARS; lock-in N1 0.8552+-0.0046 [0/8 draws clear] FAILS; lock-in N3 0.8962+-0.0043 [2/8 draws clear] UNRESOLVED; lock-in N5 0.9154+-0.0039 [8/8 draws clear] CLEARS",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "THE ROW THE BUY NOW RESTS ON. R1's cheap arm at N=3 cleared 0.90 by +0.0090, which is under half of 3x the combined sd and was measured on 4 draws x 6 pools. Re-run at 8 draws x 8 pools with the read count HELD at 96 across the N ladder, the re-read gain survives and the fraction of level-map draws clearing 0.90 at N=3 is materially below 1.0.",
+ "prediction": "cheap (salt+geometry) and lock-in + ratio arms at N in {1, 3, 5}, 96 reads at EVERY N (so the re-read gain is not confounded with the read budget as it was in R1, where reads fell 96 -> 12 with N), 8 level-map draws x 8 pools. DELIVERABLE: draw-averaged accuracy per (arm, N) with sd over draws, the fraction of draws clearing 0.90 with a Wilson interval, and the margin over 0.90 in units of the C1 combined sd. Control = the shuffled control on every row. No gate: the distribution is the finding, and a mean inside +-2 sem of 0.90 is UNRESOLVED rather than a pass.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 2415.134314775467,
+ "t": "2026-07-29 01:40:34",
+ "detail": {
+  "rows": [
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 1,
+    "n_reads": 96,
+    "extra_usd": 20,
+    "acc_draw_and_pool_averaged": 0.841796875,
+    "sd_over_draws": 0.003429131608441794,
+    "sem_over_draws": 0.0012123811069551626,
+    "ctrl": 0.3309830729166667,
+    "mean_sd_pool": 0.003762076017841283,
+    "margin_over_090": -0.05820312500000002,
+    "margin_over_combined_sd": -8.04890834850966,
+    "n_draws_clearing_090": 0,
+    "n_draws": 8,
+    "frac_draws_clearing_090": 0.0,
+    "wilson_95": [
+     0.0,
+     0.3244156195108769
+    ],
+    "verdict": "FAILS",
+    "beats_control_by": 0.5108138020833333
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 3,
+    "n_reads": 96,
+    "extra_usd": 20,
+    "acc_draw_and_pool_averaged": 0.9078059895833334,
+    "sd_over_draws": 0.004005474945554592,
+    "sem_over_draws": 0.0014161492479372346,
+    "ctrl": 0.34634440104166664,
+    "mean_sd_pool": 0.0031993659981602923,
+    "margin_over_090": 0.007805989583333339,
+    "margin_over_combined_sd": 1.079490057031665,
+    "n_draws_clearing_090": 8,
+    "n_draws": 8,
+    "frac_draws_clearing_090": 1.0,
+    "wilson_95": [
+     0.6755843804891231,
+     1.0
+    ],
+    "verdict": "CLEARS",
+    "beats_control_by": 0.5614615885416667
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 5,
+    "n_reads": 96,
+    "extra_usd": 20,
+    "acc_draw_and_pool_averaged": 0.93175537109375,
+    "sd_over_draws": 0.0029260268497031945,
+    "sem_over_draws": 0.0010345067136795197,
+    "ctrl": 0.35224365234375,
+    "mean_sd_pool": 0.0027881194806413405,
+    "margin_over_090": 0.03175537109374993,
+    "margin_over_combined_sd": 4.391449282259432,
+    "n_draws_clearing_090": 8,
+    "n_draws": 8,
+    "frac_draws_clearing_090": 1.0,
+    "wilson_95": [
+     0.6755843804891231,
+     1.0
+    ],
+    "verdict": "CLEARS",
+    "beats_control_by": 0.57951171875
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 1,
+    "n_reads": 96,
+    "extra_usd": 280,
+    "acc_draw_and_pool_averaged": 0.8551855468749999,
+    "sd_over_draws": 0.012975220050247215,
+    "sem_over_draws": 0.00458743304245873,
+    "ctrl": 0.3905452473958333,
+    "mean_sd_pool": 0.004292929796511391,
+    "margin_over_090": -0.0448144531250001,
+    "margin_over_combined_sd": -6.197389330756862,
+    "n_draws_clearing_090": 0,
+    "n_draws": 8,
+    "frac_draws_clearing_090": 0.0,
+    "wilson_95": [
+     0.0,
+     0.3244156195108769
+    ],
+    "verdict": "FAILS",
+    "beats_control_by": 0.46464029947916663
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 3,
+    "n_reads": 96,
+    "extra_usd": 280,
+    "acc_draw_and_pool_averaged": 0.8961759440104167,
+    "sd_over_draws": 0.012066083317962132,
+    "sem_over_draws": 0.00426600466824645,
+    "ctrl": 0.38867919921875,
+    "mean_sd_pool": 0.003950747754086437,
+    "margin_over_090": -0.0038240559895833526,
+    "margin_over_combined_sd": -0.5288285840275038,
+    "n_draws_clearing_090": 2,
+    "n_draws": 8,
+    "frac_draws_clearing_090": 0.25,
+    "wilson_95": [
+     0.07147768885802765,
+     0.5907301208974108
+    ],
+    "verdict": "UNRESOLVED",
+    "beats_control_by": 0.5074967447916667
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 5,
+    "n_reads": 96,
+    "extra_usd": 280,
+    "acc_draw_and_pool_averaged": 0.9153621419270832,
+    "sd_over_draws": 0.010905158045627833,
+    "sem_over_draws": 0.003855555601987239,
+    "ctrl": 0.38667805989583337,
+    "mean_sd_pool": 0.0032824345571731877,
+    "margin_over_090": 0.015362141927083184,
+    "margin_over_combined_sd": 2.1244301299610644,
+    "n_draws_clearing_090": 8,
+    "n_draws": 8,
+    "frac_draws_clearing_090": 1.0,
+    "wilson_95": [
+     0.6755843804891231,
+     1.0
+    ],
+    "verdict": "CLEARS",
+    "beats_control_by": 0.5286840820312498
+   }
+  ],
+  "per_draw": [
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 1,
+    "draw": 0,
+    "acc": 0.8484570312499999,
+    "ctrl": 0.33067708333333334
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 1,
+    "draw": 1,
+    "acc": 0.8420963541666666,
+    "ctrl": 0.33401041666666664
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 1,
+    "draw": 2,
+    "acc": 0.84447265625,
+    "ctrl": 0.32965494791666666
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 1,
+    "draw": 3,
+    "acc": 0.8418294270833333,
+    "ctrl": 0.3308919270833333
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 1,
+    "draw": 4,
+    "acc": 0.8404622395833333,
+    "ctrl": 0.33069010416666667
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 1,
+    "draw": 5,
+    "acc": 0.8392903645833333,
+    "ctrl": 0.32971354166666667
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 1,
+    "draw": 6,
+    "acc": 0.8372005208333333,
+    "ctrl": 0.3332421875
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 1,
+    "draw": 7,
+    "acc": 0.84056640625,
+    "ctrl": 0.328984375
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 3,
+    "draw": 0,
+    "acc": 0.9152018229166667,
+    "ctrl": 0.346796875
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 3,
+    "draw": 1,
+    "acc": 0.9044726562500001,
+    "ctrl": 0.34570963541666666
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 3,
+    "draw": 2,
+    "acc": 0.9117317708333333,
+    "ctrl": 0.34826171875
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 3,
+    "draw": 3,
+    "acc": 0.9082812499999999,
+    "ctrl": 0.3477083333333333
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 3,
+    "draw": 4,
+    "acc": 0.9064778645833333,
+    "ctrl": 0.34658203125000003
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 3,
+    "draw": 5,
+    "acc": 0.9081054687500001,
+    "ctrl": 0.3461653645833333
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 3,
+    "draw": 6,
+    "acc": 0.9049153645833333,
+    "ctrl": 0.3447395833333333
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 3,
+    "draw": 7,
+    "acc": 0.90326171875,
+    "ctrl": 0.34479166666666666
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 5,
+    "draw": 0,
+    "acc": 0.9376888020833333,
+    "ctrl": 0.35318359374999997
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 5,
+    "draw": 1,
+    "acc": 0.9299869791666667,
+    "ctrl": 0.3500390625
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 5,
+    "draw": 2,
+    "acc": 0.9324414062499999,
+    "ctrl": 0.35219401041666665
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 5,
+    "draw": 3,
+    "acc": 0.9331315104166666,
+    "ctrl": 0.35099609374999996
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 5,
+    "draw": 4,
+    "acc": 0.9305208333333332,
+    "ctrl": 0.35426432291666665
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 5,
+    "draw": 5,
+    "acc": 0.9325651041666667,
+    "ctrl": 0.3525846354166666
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 5,
+    "draw": 6,
+    "acc": 0.9285221354166666,
+    "ctrl": 0.35192708333333333
+   },
+   {
+    "arm": "cheap (salt+geometry)",
+    "N": 5,
+    "draw": 7,
+    "acc": 0.9291861979166667,
+    "ctrl": 0.3527604166666667
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 1,
+    "draw": 0,
+    "acc": 0.8809049479166666,
+    "ctrl": 0.38651041666666663
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 1,
+    "draw": 1,
+    "acc": 0.8380403645833333,
+    "ctrl": 0.3928515625
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 1,
+    "draw": 2,
+    "acc": 0.86453125,
+    "ctrl": 0.3895442708333333
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 1,
+    "draw": 3,
+    "acc": 0.8466927083333333,
+    "ctrl": 0.3907096354166667
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 1,
+    "draw": 4,
+    "acc": 0.84982421875,
+    "ctrl": 0.390390625
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 1,
+    "draw": 5,
+    "acc": 0.8563802083333333,
+    "ctrl": 0.38842447916666667
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 1,
+    "draw": 6,
+    "acc": 0.8494270833333333,
+    "ctrl": 0.39139322916666663
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 1,
+    "draw": 7,
+    "acc": 0.8556835937499999,
+    "ctrl": 0.39453776041666666
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 3,
+    "draw": 0,
+    "acc": 0.9192447916666667,
+    "ctrl": 0.38699869791666663
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 3,
+    "draw": 1,
+    "acc": 0.87974609375,
+    "ctrl": 0.3886848958333333
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 3,
+    "draw": 2,
+    "acc": 0.9058658854166667,
+    "ctrl": 0.38659505208333333
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 3,
+    "draw": 3,
+    "acc": 0.8891015625,
+    "ctrl": 0.3884375
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 3,
+    "draw": 4,
+    "acc": 0.8949544270833334,
+    "ctrl": 0.38990885416666665
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 3,
+    "draw": 5,
+    "acc": 0.89845703125,
+    "ctrl": 0.38846354166666663
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 3,
+    "draw": 6,
+    "acc": 0.8884505208333333,
+    "ctrl": 0.3875130208333334
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 3,
+    "draw": 7,
+    "acc": 0.8935872395833333,
+    "ctrl": 0.39283203125
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 5,
+    "draw": 0,
+    "acc": 0.9343945312499999,
+    "ctrl": 0.3847330729166667
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 5,
+    "draw": 1,
+    "acc": 0.9002083333333334,
+    "ctrl": 0.38909505208333334
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 5,
+    "draw": 2,
+    "acc": 0.92486328125,
+    "ctrl": 0.3851627604166667
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 5,
+    "draw": 3,
+    "acc": 0.90677734375,
+    "ctrl": 0.3857421875
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 5,
+    "draw": 4,
+    "acc": 0.9146028645833334,
+    "ctrl": 0.38744140625
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 5,
+    "draw": 5,
+    "acc": 0.92046875,
+    "ctrl": 0.38692057291666665
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 5,
+    "draw": 6,
+    "acc": 0.9087695312499999,
+    "ctrl": 0.3866731770833333
+   },
+   {
+    "arm": "lock-in + ratio",
+    "N": 5,
+    "draw": 7,
+    "acc": 0.9128125,
+    "ctrl": 0.38765625000000004
+   }
+  ],
+  "combined_sd": 0.00723118247591637,
+  "read_count_held_at": 96,
+  "r1_comparison": {
+   "R1_cheap_N3": 0.9089930555555555,
+   "R1_read_counts": {
+    "1": 96,
+    "3": 96,
+    "5": 96,
+    "10": 64,
+    "20": 24,
+    "50": 12
+   },
+   "why_rerun": "R1's N ladder changed the read count with N, so its high-N rows and its low-N rows are not the same measurement. C3 holds reads at 96 across the ladder and adds 4 draws and 2 pools."
+  },
+  "cheap_gain_N1_to_N3": 0.06600911458333336,
+  "buy_reading": "the cheap arm at N=3 is 0.9078 +-0.0014 (sem over draws), +1.1 combined sd from the 0.90 gate, with 8/8 level-map draws clearing it -> CLEARS"
+ },
+ "rows": [
+  {
+   "arm": "cheap (salt+geometry)",
+   "N": 1,
+   "n_reads": 96,
+   "extra_usd": 20,
+   "acc_draw_and_pool_averaged": 0.841796875,
+   "sd_over_draws": 0.003429131608441794,
+   "sem_over_draws": 0.0012123811069551626,
+   "ctrl": 0.3309830729166667,
+   "mean_sd_pool": 0.003762076017841283,
+   "margin_over_090": -0.05820312500000002,
+   "margin_over_combined_sd": -8.04890834850966,
+   "n_draws_clearing_090": 0,
+   "n_draws": 8,
+   "frac_draws_clearing_090": 0.0,
+   "wilson_95": [
+    0.0,
+    0.3244156195108769
+   ],
+   "verdict": "FAILS",
+   "beats_control_by": 0.5108138020833333
+  },
+  {
+   "arm": "cheap (salt+geometry)",
+   "N": 3,
+   "n_reads": 96,
+   "extra_usd": 20,
+   "acc_draw_and_pool_averaged": 0.9078059895833334,
+   "sd_over_draws": 0.004005474945554592,
+   "sem_over_draws": 0.0014161492479372346,
+   "ctrl": 0.34634440104166664,
+   "mean_sd_pool": 0.0031993659981602923,
+   "margin_over_090": 0.007805989583333339,
+   "margin_over_combined_sd": 1.079490057031665,
+   "n_draws_clearing_090": 8,
+   "n_draws": 8,
+   "frac_draws_clearing_090": 1.0,
+   "wilson_95": [
+    0.6755843804891231,
+    1.0
+   ],
+   "verdict": "CLEARS",
+   "beats_control_by": 0.5614615885416667
+  },
+  {
+   "arm": "cheap (salt+geometry)",
+   "N": 5,
+   "n_reads": 96,
+   "extra_usd": 20,
+   "acc_draw_and_pool_averaged": 0.93175537109375,
+   "sd_over_draws": 0.0029260268497031945,
+   "sem_over_draws": 0.0010345067136795197,
+   "ctrl": 0.35224365234375,
+   "mean_sd_pool": 0.0027881194806413405,
+   "margin_over_090": 0.03175537109374993,
+   "margin_over_combined_sd": 4.391449282259432,
+   "n_draws_clearing_090": 8,
+   "n_draws": 8,
+   "frac_draws_clearing_090": 1.0,
+   "wilson_95": [
+    0.6755843804891231,
+    1.0
+   ],
+   "verdict": "CLEARS",
+   "beats_control_by": 0.57951171875
+  },
+  {
+   "arm": "lock-in + ratio",
+   "N": 1,
+   "n_reads": 96,
+   "extra_usd": 280,
+   "acc_draw_and_pool_averaged": 0.8551855468749999,
+   "sd_over_draws": 0.012975220050247215,
+   "sem_over_draws": 0.00458743304245873,
+   "ctrl": 0.3905452473958333,
+   "mean_sd_pool": 0.004292929796511391,
+   "margin_over_090": -0.0448144531250001,
+   "margin_over_combined_sd": -6.197389330756862,
+   "n_draws_clearing_090": 0,
+   "n_draws": 8,
+   "frac_draws_clearing_090": 0.0,
+   "wilson_95": [
+    0.0,
+    0.3244156195108769
+   ],
+   "verdict": "FAILS",
+   "beats_control_by": 0.46464029947916663
+  },
+  {
+   "arm": "lock-in + ratio",
+   "N": 3,
+   "n_reads": 96,
+   "extra_usd": 280,
+   "acc_draw_and_pool_averaged": 0.8961759440104167,
+   "sd_over_draws": 0.012066083317962132,
+   "sem_over_draws": 0.00426600466824645,
+   "ctrl": 0.38867919921875,
+   "mean_sd_pool": 0.003950747754086437,
+   "margin_over_090": -0.0038240559895833526,
+   "margin_over_combined_sd": -0.5288285840275038,
+   "n_draws_clearing_090": 2,
+   "n_draws": 8,
+   "frac_draws_clearing_090": 0.25,
+   "wilson_95": [
+    0.07147768885802765,
+    0.5907301208974108
+   ],
+   "verdict": "UNRESOLVED",
+   "beats_control_by": 0.5074967447916667
+  },
+  {
+   "arm": "lock-in + ratio",
+   "N": 5,
+   "n_reads": 96,
+   "extra_usd": 280,
+   "acc_draw_and_pool_averaged": 0.9153621419270832,
+   "sd_over_draws": 0.010905158045627833,
+   "sem_over_draws": 0.003855555601987239,
+   "ctrl": 0.38667805989583337,
+   "mean_sd_pool": 0.0032824345571731877,
+   "margin_over_090": 0.015362141927083184,
+   "margin_over_combined_sd": 2.1244301299610644,
+   "n_draws_clearing_090": 8,
+   "n_draws": 8,
+   "frac_draws_clearing_090": 1.0,
+   "wilson_95": [
+    0.6755843804891231,
+    1.0
+   ],
+   "verdict": "CLEARS",
+   "beats_control_by": 0.5286840820312498
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "id": "C3",
+ "block": "C",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 1.0,
+ "control": 1.0,
+ "verdict": "MEASURED",
+ "note": "monotone with all terms on: True; with none of them: True",
+ "hypothesis": "The countervailing terms must be individually visible.",
+ "prediction": "ablate each countervailing term in turn and report how much of the salt-sweep shape it accounts for. If removing all of them does NOT produce a monotone win, the terms are not doing what is claimed.",
+ "param_marks": {
+  "alpha_hooge": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4); range in A4 is EXTERNAL EVIDENCE (UNVERIFIED)",
+  "N_c": "DERIVED from geometry and concentration; geometry ASSUMED",
+  "pore_geometry": "ASSUMED (1-2 nm sequencing pore vs 10-20 nm published)",
+  "conductivity": "EXTERNAL EVIDENCE (KCl molar conductivity, standard tables)",
+  "tia_noise": "ASSUMED (cheap-part datasheet-class values, A6)",
+  "mult_frac": "DERIVED in A6 from the modelled additive/multiplicative split",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode)"
+ },
+ "seed": 1337,
+ "wall_s": 30.554698944091797,
+ "t": "2026-07-26 10:20:28",
+ "detail": {
+  "rows": [
+   {
+    "variant": "all_terms_on",
+    "c0.2": 0.10156249999999999,
+    "c0.5": 0.34833333333333333,
+    "c1.0": 0.6638541666666666,
+    "c2.0": 0.8086458333333333,
+    "c4.0": 0.8582291666666665,
+    "monotone_increasing": true,
+    "span": 0.7566666666666665
+   },
+   {
+    "variant": "no_blockade_collapse",
+    "c0.2": 0.47427083333333336,
+    "c0.5": 0.6807291666666666,
+    "c1.0": 0.793125,
+    "c2.0": 0.8321874999999999,
+    "c4.0": 0.8616666666666667,
+    "monotone_increasing": true,
+    "span": 0.38739583333333333
+   },
+   {
+    "variant": "no_activity_rolloff",
+    "c0.2": 0.10156249999999999,
+    "c0.5": 0.34833333333333333,
+    "c1.0": 0.6638541666666666,
+    "c2.0": 0.7991666666666667,
+    "c4.0": 0.8264583333333334,
+    "monotone_increasing": true,
+    "span": 0.7248958333333334
+   },
+   {
+    "variant": "no_thermal_noise",
+    "c0.2": 0.10187499999999998,
+    "c0.5": 0.3489583333333333,
+    "c1.0": 0.6645833333333333,
+    "c2.0": 0.8083333333333332,
+    "c4.0": 0.8540625,
+    "monotone_increasing": true,
+    "span": 0.7521875
+   },
+   {
+    "variant": "none_of_them",
+    "c0.2": 0.4729166666666667,
+    "c0.5": 0.6797916666666666,
+    "c1.0": 0.7925000000000001,
+    "c2.0": 0.8172916666666667,
+    "c4.0": 0.8322916666666668,
+    "monotone_increasing": true,
+    "span": 0.35937500000000006
+   }
+  ],
+  "bug_check": "with every countervailing term REMOVED the sweep must become monotone; if it does not, the terms modelled are not the ones producing the shape"
+ },
+ "rows": [
+  {
+   "variant": "all_terms_on",
+   "c0.2": 0.10156249999999999,
+   "c0.5": 0.34833333333333333,
+   "c1.0": 0.6638541666666666,
+   "c2.0": 0.8086458333333333,
+   "c4.0": 0.8582291666666665,
+   "monotone_increasing": true,
+   "span": 0.7566666666666665
+  },
+  {
+   "variant": "no_blockade_collapse",
+   "c0.2": 0.47427083333333336,
+   "c0.5": 0.6807291666666666,
+   "c1.0": 0.793125,
+   "c2.0": 0.8321874999999999,
+   "c4.0": 0.8616666666666667,
+   "monotone_increasing": true,
+   "span": 0.38739583333333333
+  },
+  {
+   "variant": "no_activity_rolloff",
+   "c0.2": 0.10156249999999999,
+   "c0.5": 0.34833333333333333,
+   "c1.0": 0.6638541666666666,
+   "c2.0": 0.7991666666666667,
+   "c4.0": 0.8264583333333334,
+   "monotone_increasing": true,
+   "span": 0.7248958333333334
+  },
+  {
+   "variant": "no_thermal_noise",
+   "c0.2": 0.10187499999999998,
+   "c0.5": 0.3489583333333333,
+   "c1.0": 0.6645833333333333,
+   "c2.0": 0.8083333333333332,
+   "c4.0": 0.8540625,
+   "monotone_increasing": true,
+   "span": 0.7521875
+  },
+  {
+   "variant": "none_of_them",
+   "c0.2": 0.4729166666666667,
+   "c0.5": 0.6797916666666666,
+   "c1.0": 0.7925000000000001,
+   "c2.0": 0.8172916666666667,
+   "c4.0": 0.8322916666666668,
+   "monotone_increasing": true,
+   "span": 0.35937500000000006
+  }
+ ]
+}

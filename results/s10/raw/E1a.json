@@ -1,0 +1,843 @@
+{
+ "id": "E1a",
+ "block": "E",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.8883333333333333,
+ "control": 0.5976041666666667,
+ "verdict": "MEASURED",
+ "note": "best accuracy with a finite-bandwidth delta 0.8883 vs 0.5976 when delta follows the carrier perfectly; escape needs f_mod/f_delta >= None",
+ "hypothesis": "If delta(t) has finite bandwidth f_delta, a carrier above it escapes the multiplicative noise and lock-in works even at mult_frac = 1.",
+ "prediction": "metric = accuracy at mult_frac=1 with a carrier above f_delta. Control = the same carrier with f_delta = infinity (delta follows perfectly), which must show NO escape.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "f_delta": "ASSUMED (E1: mechanism bandwidth, 1e3-1e9 Hz, never measured)",
+  "kmer_noise_coupling": "ASSUMED (E2: swept 0-1, never measured)"
+ },
+ "seed": 1337,
+ "wall_s": 26.394429206848145,
+ "t": "2026-07-26 10:05:42",
+ "detail": {
+  "escape_requires_f_mod_over_f_delta": null,
+  "rows": [
+   {
+    "mechanism": "concentration_polarisation_3MHz",
+    "f_delta_Hz": 3000000.0,
+    "f_mod_Hz": 32000.0,
+    "delta_surviving_power": 0.9998862351661324,
+    "acc": 0.5976041666666667,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "concentration_polarisation_3MHz",
+    "f_delta_Hz": 3000000.0,
+    "f_mod_Hz": 100000.0,
+    "delta_surviving_power": 0.9988901220865707,
+    "acc": 0.5854166666666667,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "concentration_polarisation_3MHz",
+    "f_delta_Hz": 3000000.0,
+    "f_mod_Hz": 320000.0,
+    "delta_surviving_power": 0.9887502197222711,
+    "acc": 0.4852083333333333,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "concentration_polarisation_3MHz",
+    "f_delta_Hz": 3000000.0,
+    "f_mod_Hz": 1000000.0,
+    "delta_surviving_power": 0.8999999999999999,
+    "acc": 0.23760416666666664,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "concentration_polarisation_3MHz",
+    "f_delta_Hz": 3000000.0,
+    "f_mod_Hz": 3200000.0,
+    "delta_surviving_power": 0.46777546777546786,
+    "acc": 0.04250000000000004,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "concentration_polarisation_3MHz",
+    "f_delta_Hz": 3000000.0,
+    "f_mod_Hz": 10000000.0,
+    "delta_surviving_power": 0.08256880733944952,
+    "acc": 0.02322916666666669,
+    "lockin_feasible": false,
+    "flags": [
+     "TIA_SATURATED",
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "delta_follows_always",
+    "f_delta_Hz": null,
+    "f_mod_Hz": 32000.0,
+    "delta_surviving_power": 1.0,
+    "acc": 0.5976041666666667,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "delta_follows_always",
+    "f_delta_Hz": null,
+    "f_mod_Hz": 100000.0,
+    "delta_surviving_power": 1.0,
+    "acc": 0.5854166666666667,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "delta_follows_always",
+    "f_delta_Hz": null,
+    "f_mod_Hz": 320000.0,
+    "delta_surviving_power": 1.0,
+    "acc": 0.48447916666666674,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "delta_follows_always",
+    "f_delta_Hz": null,
+    "f_mod_Hz": 1000000.0,
+    "delta_surviving_power": 1.0,
+    "acc": 0.23802083333333335,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "delta_follows_always",
+    "f_delta_Hz": null,
+    "f_mod_Hz": 3200000.0,
+    "delta_surviving_power": 1.0,
+    "acc": 0.04177083333333337,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "delta_follows_always",
+    "f_delta_Hz": null,
+    "f_mod_Hz": 10000000.0,
+    "delta_surviving_power": 1.0,
+    "acc": 0.023333333333333355,
+    "lockin_feasible": false,
+    "flags": [
+     "TIA_SATURATED",
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "hypothetical_100kHz",
+    "f_delta_Hz": 100000.0,
+    "f_mod_Hz": 32000.0,
+    "delta_surviving_power": 0.90711175616836,
+    "acc": 0.6088541666666666,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "hypothetical_100kHz",
+    "f_delta_Hz": 100000.0,
+    "f_mod_Hz": 100000.0,
+    "delta_surviving_power": 0.4999999999999999,
+    "acc": 0.6689583333333333,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "hypothetical_100kHz",
+    "f_delta_Hz": 100000.0,
+    "f_mod_Hz": 320000.0,
+    "delta_surviving_power": 0.08896797153024912,
+    "acc": 0.5304166666666666,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "hypothetical_100kHz",
+    "f_delta_Hz": 100000.0,
+    "f_mod_Hz": 1000000.0,
+    "delta_surviving_power": 0.009900990099009901,
+    "acc": 0.2365625,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "hypothetical_100kHz",
+    "f_delta_Hz": 100000.0,
+    "f_mod_Hz": 3200000.0,
+    "delta_surviving_power": 0.000975609756097561,
+    "acc": 0.04145833333333337,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "hypothetical_100kHz",
+    "f_delta_Hz": 100000.0,
+    "f_mod_Hz": 10000000.0,
+    "delta_surviving_power": 9.99900009999e-05,
+    "acc": 0.02322916666666669,
+    "lockin_feasible": false,
+    "flags": [
+     "TIA_SATURATED",
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "hypothetical_10kHz",
+    "f_delta_Hz": 10000.0,
+    "f_mod_Hz": 32000.0,
+    "delta_surviving_power": 0.08896797153024912,
+    "acc": 0.8883333333333333,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "hypothetical_10kHz",
+    "f_delta_Hz": 10000.0,
+    "f_mod_Hz": 100000.0,
+    "delta_surviving_power": 0.009900990099009901,
+    "acc": 0.8827083333333333,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "hypothetical_10kHz",
+    "f_delta_Hz": 10000.0,
+    "f_mod_Hz": 320000.0,
+    "delta_surviving_power": 0.000975609756097561,
+    "acc": 0.5332291666666666,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "hypothetical_10kHz",
+    "f_delta_Hz": 10000.0,
+    "f_mod_Hz": 1000000.0,
+    "delta_surviving_power": 9.99900009999e-05,
+    "acc": 0.2354166666666667,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "hypothetical_10kHz",
+    "f_delta_Hz": 10000.0,
+    "f_mod_Hz": 3200000.0,
+    "delta_surviving_power": 9.765529633499674e-06,
+    "acc": 0.04145833333333337,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "hypothetical_10kHz",
+    "f_delta_Hz": 10000.0,
+    "f_mod_Hz": 10000000.0,
+    "delta_surviving_power": 9.99999000001e-07,
+    "acc": 0.02322916666666669,
+    "lockin_feasible": false,
+    "flags": [
+     "TIA_SATURATED",
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "trapping_1GHz",
+    "f_delta_Hz": 1000000000.0,
+    "f_mod_Hz": 32000.0,
+    "delta_surviving_power": 0.999999998976,
+    "acc": 0.5976041666666667,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "trapping_1GHz",
+    "f_delta_Hz": 1000000000.0,
+    "f_mod_Hz": 100000.0,
+    "delta_surviving_power": 0.9999999900000001,
+    "acc": 0.5854166666666667,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "trapping_1GHz",
+    "f_delta_Hz": 1000000000.0,
+    "f_mod_Hz": 320000.0,
+    "delta_surviving_power": 0.9999998976000106,
+    "acc": 0.48447916666666674,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "trapping_1GHz",
+    "f_delta_Hz": 1000000000.0,
+    "f_mod_Hz": 1000000.0,
+    "delta_surviving_power": 0.999999000001,
+    "acc": 0.23802083333333335,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "trapping_1GHz",
+    "f_delta_Hz": 1000000000.0,
+    "f_mod_Hz": 3200000.0,
+    "delta_surviving_power": 0.9999897601048565,
+    "acc": 0.04177083333333337,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "trapping_1GHz",
+    "f_delta_Hz": 1000000000.0,
+    "f_mod_Hz": 10000000.0,
+    "delta_surviving_power": 0.9999000099990004,
+    "acc": 0.023333333333333355,
+    "lockin_feasible": false,
+    "flags": [
+     "TIA_SATURATED",
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "wetting_100MHz",
+    "f_delta_Hz": 100000000.0,
+    "f_mod_Hz": 32000.0,
+    "delta_surviving_power": 0.9999998976000106,
+    "acc": 0.5976041666666667,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "wetting_100MHz",
+    "f_delta_Hz": 100000000.0,
+    "f_mod_Hz": 100000.0,
+    "delta_surviving_power": 0.999999000001,
+    "acc": 0.5854166666666667,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "wetting_100MHz",
+    "f_delta_Hz": 100000000.0,
+    "f_mod_Hz": 320000.0,
+    "delta_surviving_power": 0.9999897601048565,
+    "acc": 0.48447916666666674,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "wetting_100MHz",
+    "f_delta_Hz": 100000000.0,
+    "f_mod_Hz": 1000000.0,
+    "delta_surviving_power": 0.9999000099990004,
+    "acc": 0.23802083333333335,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "wetting_100MHz",
+    "f_delta_Hz": 100000000.0,
+    "f_mod_Hz": 3200000.0,
+    "delta_surviving_power": 0.9989770475033568,
+    "acc": 0.04177083333333337,
+    "lockin_feasible": true,
+    "flags": [
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   },
+   {
+    "mechanism": "wetting_100MHz",
+    "f_delta_Hz": 100000000.0,
+    "f_mod_Hz": 10000000.0,
+    "delta_surviving_power": 0.9900990099009903,
+    "acc": 0.023333333333333355,
+    "lockin_feasible": false,
+    "flags": [
+     "TIA_SATURATED",
+     "ADC_TOO_SLOW_FOR_BOM"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "mechanism": "concentration_polarisation_3MHz",
+   "f_delta_Hz": 3000000.0,
+   "f_mod_Hz": 32000.0,
+   "delta_surviving_power": 0.9998862351661324,
+   "acc": 0.5976041666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "concentration_polarisation_3MHz",
+   "f_delta_Hz": 3000000.0,
+   "f_mod_Hz": 100000.0,
+   "delta_surviving_power": 0.9988901220865707,
+   "acc": 0.5854166666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "concentration_polarisation_3MHz",
+   "f_delta_Hz": 3000000.0,
+   "f_mod_Hz": 320000.0,
+   "delta_surviving_power": 0.9887502197222711,
+   "acc": 0.4852083333333333,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "concentration_polarisation_3MHz",
+   "f_delta_Hz": 3000000.0,
+   "f_mod_Hz": 1000000.0,
+   "delta_surviving_power": 0.8999999999999999,
+   "acc": 0.23760416666666664,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "concentration_polarisation_3MHz",
+   "f_delta_Hz": 3000000.0,
+   "f_mod_Hz": 3200000.0,
+   "delta_surviving_power": 0.46777546777546786,
+   "acc": 0.04250000000000004,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "concentration_polarisation_3MHz",
+   "f_delta_Hz": 3000000.0,
+   "f_mod_Hz": 10000000.0,
+   "delta_surviving_power": 0.08256880733944952,
+   "acc": 0.02322916666666669,
+   "lockin_feasible": false,
+   "flags": [
+    "TIA_SATURATED",
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "delta_follows_always",
+   "f_delta_Hz": null,
+   "f_mod_Hz": 32000.0,
+   "delta_surviving_power": 1.0,
+   "acc": 0.5976041666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "delta_follows_always",
+   "f_delta_Hz": null,
+   "f_mod_Hz": 100000.0,
+   "delta_surviving_power": 1.0,
+   "acc": 0.5854166666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "delta_follows_always",
+   "f_delta_Hz": null,
+   "f_mod_Hz": 320000.0,
+   "delta_surviving_power": 1.0,
+   "acc": 0.48447916666666674,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "delta_follows_always",
+   "f_delta_Hz": null,
+   "f_mod_Hz": 1000000.0,
+   "delta_surviving_power": 1.0,
+   "acc": 0.23802083333333335,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "delta_follows_always",
+   "f_delta_Hz": null,
+   "f_mod_Hz": 3200000.0,
+   "delta_surviving_power": 1.0,
+   "acc": 0.04177083333333337,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "delta_follows_always",
+   "f_delta_Hz": null,
+   "f_mod_Hz": 10000000.0,
+   "delta_surviving_power": 1.0,
+   "acc": 0.023333333333333355,
+   "lockin_feasible": false,
+   "flags": [
+    "TIA_SATURATED",
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_100kHz",
+   "f_delta_Hz": 100000.0,
+   "f_mod_Hz": 32000.0,
+   "delta_surviving_power": 0.90711175616836,
+   "acc": 0.6088541666666666,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_100kHz",
+   "f_delta_Hz": 100000.0,
+   "f_mod_Hz": 100000.0,
+   "delta_surviving_power": 0.4999999999999999,
+   "acc": 0.6689583333333333,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_100kHz",
+   "f_delta_Hz": 100000.0,
+   "f_mod_Hz": 320000.0,
+   "delta_surviving_power": 0.08896797153024912,
+   "acc": 0.5304166666666666,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_100kHz",
+   "f_delta_Hz": 100000.0,
+   "f_mod_Hz": 1000000.0,
+   "delta_surviving_power": 0.009900990099009901,
+   "acc": 0.2365625,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_100kHz",
+   "f_delta_Hz": 100000.0,
+   "f_mod_Hz": 3200000.0,
+   "delta_surviving_power": 0.000975609756097561,
+   "acc": 0.04145833333333337,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_100kHz",
+   "f_delta_Hz": 100000.0,
+   "f_mod_Hz": 10000000.0,
+   "delta_surviving_power": 9.99900009999e-05,
+   "acc": 0.02322916666666669,
+   "lockin_feasible": false,
+   "flags": [
+    "TIA_SATURATED",
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_10kHz",
+   "f_delta_Hz": 10000.0,
+   "f_mod_Hz": 32000.0,
+   "delta_surviving_power": 0.08896797153024912,
+   "acc": 0.8883333333333333,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_10kHz",
+   "f_delta_Hz": 10000.0,
+   "f_mod_Hz": 100000.0,
+   "delta_surviving_power": 0.009900990099009901,
+   "acc": 0.8827083333333333,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_10kHz",
+   "f_delta_Hz": 10000.0,
+   "f_mod_Hz": 320000.0,
+   "delta_surviving_power": 0.000975609756097561,
+   "acc": 0.5332291666666666,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_10kHz",
+   "f_delta_Hz": 10000.0,
+   "f_mod_Hz": 1000000.0,
+   "delta_surviving_power": 9.99900009999e-05,
+   "acc": 0.2354166666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_10kHz",
+   "f_delta_Hz": 10000.0,
+   "f_mod_Hz": 3200000.0,
+   "delta_surviving_power": 9.765529633499674e-06,
+   "acc": 0.04145833333333337,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_10kHz",
+   "f_delta_Hz": 10000.0,
+   "f_mod_Hz": 10000000.0,
+   "delta_surviving_power": 9.99999000001e-07,
+   "acc": 0.02322916666666669,
+   "lockin_feasible": false,
+   "flags": [
+    "TIA_SATURATED",
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "trapping_1GHz",
+   "f_delta_Hz": 1000000000.0,
+   "f_mod_Hz": 32000.0,
+   "delta_surviving_power": 0.999999998976,
+   "acc": 0.5976041666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "trapping_1GHz",
+   "f_delta_Hz": 1000000000.0,
+   "f_mod_Hz": 100000.0,
+   "delta_surviving_power": 0.9999999900000001,
+   "acc": 0.5854166666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "trapping_1GHz",
+   "f_delta_Hz": 1000000000.0,
+   "f_mod_Hz": 320000.0,
+   "delta_surviving_power": 0.9999998976000106,
+   "acc": 0.48447916666666674,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "trapping_1GHz",
+   "f_delta_Hz": 1000000000.0,
+   "f_mod_Hz": 1000000.0,
+   "delta_surviving_power": 0.999999000001,
+   "acc": 0.23802083333333335,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "trapping_1GHz",
+   "f_delta_Hz": 1000000000.0,
+   "f_mod_Hz": 3200000.0,
+   "delta_surviving_power": 0.9999897601048565,
+   "acc": 0.04177083333333337,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "trapping_1GHz",
+   "f_delta_Hz": 1000000000.0,
+   "f_mod_Hz": 10000000.0,
+   "delta_surviving_power": 0.9999000099990004,
+   "acc": 0.023333333333333355,
+   "lockin_feasible": false,
+   "flags": [
+    "TIA_SATURATED",
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "wetting_100MHz",
+   "f_delta_Hz": 100000000.0,
+   "f_mod_Hz": 32000.0,
+   "delta_surviving_power": 0.9999998976000106,
+   "acc": 0.5976041666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "wetting_100MHz",
+   "f_delta_Hz": 100000000.0,
+   "f_mod_Hz": 100000.0,
+   "delta_surviving_power": 0.999999000001,
+   "acc": 0.5854166666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "wetting_100MHz",
+   "f_delta_Hz": 100000000.0,
+   "f_mod_Hz": 320000.0,
+   "delta_surviving_power": 0.9999897601048565,
+   "acc": 0.48447916666666674,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "wetting_100MHz",
+   "f_delta_Hz": 100000000.0,
+   "f_mod_Hz": 1000000.0,
+   "delta_surviving_power": 0.9999000099990004,
+   "acc": 0.23802083333333335,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "wetting_100MHz",
+   "f_delta_Hz": 100000000.0,
+   "f_mod_Hz": 3200000.0,
+   "delta_surviving_power": 0.9989770475033568,
+   "acc": 0.04177083333333337,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "wetting_100MHz",
+   "f_delta_Hz": 100000000.0,
+   "f_mod_Hz": 10000000.0,
+   "delta_surviving_power": 0.9900990099009903,
+   "acc": 0.023333333333333355,
+   "lockin_feasible": false,
+   "flags": [
+    "TIA_SATURATED",
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  }
+ ]
+}

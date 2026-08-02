@@ -1,0 +1,146 @@
+{
+ "id": "Q69B",
+ "block": "Q69",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 31.622776601683793,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "LOWER BOUND on the free-nucleotide-to-threaded-polymer gap: at least 32x in per-event SNR at an assumed 1000 events (10x-100x across the plausible range), from the sqrt(N) averaging advantage of statistical population detection over single-shot calling. SIX further terms -- k-mer context, speed, threading, capture, homopolymers, error compounding -- are omitted and all push the same way, so the true gap is larger. CAVEAT CARRIED: Feng detected FREE nucleotides in transient residence and is never to be cited as sequencing.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Feng et al. detected FREE nucleotides in transient residence in a MoS2 pore. That is the strongest external evidence the 2D path has, and it is not sequencing. Quantify the distance between the two as a LOWER BOUND.",
+ "prediction": "a lower bound on how much harder de-novo sequencing of a threaded polymer is than statistical detection of free nucleotides, derived from the one mechanism that can be quantified without new assumptions -- statistical detection averages over MANY events of the same species, single-shot base calling averages over none -- and reported as a LOWER bound because every other difference (threading, ordering, speed, k-mer context, homopolymers, capture) is left out and all of them push the same way. The Feng caveat is carried verbatim on the row.",
+ "param_marks": {
+  "bound": "DERIVED. sqrt(N) averaging is the only term quantified; everything omitted makes the true gap larger",
+  "Feng": "EXTERNAL EVIDENCE, EXPERIMENTAL -- and NEVER to be cited as sequencing"
+ },
+ "seed": 1337,
+ "wall_s": 0.0010004043579101562,
+ "t": "2026-07-31 22:58:30",
+ "detail": {
+  "THE_CAVEAT_CARRIED_VERBATIM": "Feng et al. detected nucleotides STATISTICALLY -- single FREE nucleotides in transient residence -- NOT de-novo sequencing of a threaded polymer. It is never to be cited as evidence of sequencing. It is evidence that FOUR-BASE IONIC DISCRIMINATION IS ACHIEVABLE IN A 2D SOLID-STATE PORE, which is a different and weaker claim, and Q63D quantifies the distance between the two.",
+  "what_Feng_actually_showed": "the approach STATISTICALLY DETECTS ALL FOUR NUCLEOTIDES from current signatures during transient residence in the pore.",
+  "citation": "Feng et al., 'Identification of single nucleotides in MoS2 nanopores', Nature Nanotechnology 10, 1070 (2015)",
+  "the_one_term_that_can_be_quantified_without_new_assumptions": "statistical detection of four nucleotide species averages over MANY events of the same species: the separability of the four population MEANS improves as sqrt(N_events). Single-shot base calling averages over NONE -- each base is called once, from one event, with no repetition of that base at that position. The effective SNR advantage of the published measurement over the sequencing task is therefore at least sqrt(N_events).",
+  "rows": [
+   {
+    "n_events_in_the_published_statistics": 100,
+    "sqrt_N_averaging_advantage": 10.0,
+    "mark": "ASSUMED event count -- this run did not read Feng's figure captions. The bound is reported ACROSS the range rather than at one value for that reason."
+   },
+   {
+    "n_events_in_the_published_statistics": 300,
+    "sqrt_N_averaging_advantage": 17.320508075688775,
+    "mark": "ASSUMED event count -- this run did not read Feng's figure captions. The bound is reported ACROSS the range rather than at one value for that reason."
+   },
+   {
+    "n_events_in_the_published_statistics": 1000,
+    "sqrt_N_averaging_advantage": 31.622776601683793,
+    "mark": "ASSUMED event count -- this run did not read Feng's figure captions. The bound is reported ACROSS the range rather than at one value for that reason."
+   },
+   {
+    "n_events_in_the_published_statistics": 3000,
+    "sqrt_N_averaging_advantage": 54.772255750516614,
+    "mark": "ASSUMED event count -- this run did not read Feng's figure captions. The bound is reported ACROSS the range rather than at one value for that reason."
+   },
+   {
+    "n_events_in_the_published_statistics": 10000,
+    "sqrt_N_averaging_advantage": 100.0,
+    "mark": "ASSUMED event count -- this run did not read Feng's figure captions. The bound is reported ACROSS the range rather than at one value for that reason."
+   }
+  ],
+  "LOWER_BOUND": {
+   "value_x": 31.622776601683793,
+   "at_an_assumed_N": 1000,
+   "range_over_the_assumed_N": [
+    10.0,
+    100.0
+   ],
+   "statement": "de-novo sequencing of a threaded polymer requires AT LEAST 32x the per-event SNR that Feng's statistical detection of free nucleotides required, if that result rests on ~1000 events; 10x to 100x across the plausible range of event counts. This is a LOWER BOUND and it is a loose one.",
+   "why_it_is_a_LOWER_bound": "six further differences are listed and NONE of them is in the number. Every one of them makes sequencing harder, not easier. There is no term on the other side of the ledger."
+  },
+  "terms_omitted_from_the_bound": [
+   {
+    "term": "k-mer context",
+    "direction": "makes it harder",
+    "why": "a threaded polymer's blocked level is set by every base in the sensing region, not by the one being called. Q60E measured the size of this at fixed s_b and it is large.",
+    "quantified_here": false
+   },
+   {
+    "term": "ordering",
+    "direction": "makes it harder",
+    "why": "statistical detection asks whether four populations are separable. Sequencing asks for the identity of base i, in order, once. The first question can be answered with a histogram; the second cannot.",
+    "quantified_here": "this IS the sqrt(N) term -- it is the only one quantified"
+   },
+   {
+    "term": "translocation speed",
+    "direction": "makes it harder",
+    "why": "a free nucleotide dwells by diffusion. A threaded polymer is driven at 1e4-1e9 bases/s (Q59B) and gets f_sample/v_bases samples per base, which at 16 kHz and Feng's own reported 3e6-5e7 bases/s is far below one.",
+    "quantified_here": false
+   },
+   {
+    "term": "threading and capture",
+    "direction": "makes it harder",
+    "why": "the polymer has to enter the pore end-on and stay in single file. Nothing in the free-nucleotide result speaks to it.",
+    "quantified_here": false
+   },
+   {
+    "term": "homopolymers",
+    "direction": "makes it harder",
+    "why": "identical consecutive bases produce no level change at all, so their count comes from dwell time, which is the least-measured quantity in this project.",
+    "quantified_here": false
+   },
+   {
+    "term": "error compounding along the read",
+    "direction": "makes it harder",
+    "why": "per-base accuracy p over an L-base read is p^L for a perfect read; consensus over coverage recovers some of it and Q54B measured 92-97% of the residual error as SYSTEMATIC, i.e. not recoverable by depth at all.",
+    "quantified_here": false
+   }
+  ],
+  "what_this_does_to_the_2D_case": "Farimani's simulated SNR of 15 (SIMULATED-SOURCE, SIMULATED-SOURCE (molecular dynamics), NEEDS VERIFICATION) is the number Q60D inverted into the 2D s_b bracket that Q67B's surviving point stands on. If the experimental support for that bracket is a measurement with a sqrt(N) advantage of 10-100x, then the bracket is not experimentally supported at the single-shot level at all -- it is supported by a molecular-dynamics simulation, with an experiment beside it that measured an easier task. That is exactly how Q67B's audit already labels it, and this item is why the label is correct rather than cautious.",
+  "what_would_close_the_gap_evidentially": "a published single-shot four-way base call from a 2D pore, with its per-event error rate. Not a population histogram. This run did not find one and does not assert that none exists.",
+  "marks": {
+   "bound": "DERIVED from sqrt(N) averaging alone",
+   "N_events": "ASSUMED -- reported across a range because the true count was not read",
+   "Feng": "EXTERNAL EVIDENCE, EXPERIMENTAL -- and NEVER sequencing"
+  },
+  "reading": "LOWER BOUND on the free-nucleotide-to-threaded-polymer gap: at least 32x in per-event SNR at an assumed 1000 events (10x-100x across the plausible range), from the sqrt(N) averaging advantage of statistical population detection over single-shot calling. SIX further terms -- k-mer context, speed, threading, capture, homopolymers, error compounding -- are omitted and all push the same way, so the true gap is larger. CAVEAT CARRIED: Feng detected FREE nucleotides in transient residence and is never to be cited as sequencing."
+ },
+ "rows": [
+  {
+   "n_events_in_the_published_statistics": 100,
+   "sqrt_N_averaging_advantage": 10.0,
+   "mark": "ASSUMED event count -- this run did not read Feng's figure captions. The bound is reported ACROSS the range rather than at one value for that reason."
+  },
+  {
+   "n_events_in_the_published_statistics": 300,
+   "sqrt_N_averaging_advantage": 17.320508075688775,
+   "mark": "ASSUMED event count -- this run did not read Feng's figure captions. The bound is reported ACROSS the range rather than at one value for that reason."
+  },
+  {
+   "n_events_in_the_published_statistics": 1000,
+   "sqrt_N_averaging_advantage": 31.622776601683793,
+   "mark": "ASSUMED event count -- this run did not read Feng's figure captions. The bound is reported ACROSS the range rather than at one value for that reason."
+  },
+  {
+   "n_events_in_the_published_statistics": 3000,
+   "sqrt_N_averaging_advantage": 54.772255750516614,
+   "mark": "ASSUMED event count -- this run did not read Feng's figure captions. The bound is reported ACROSS the range rather than at one value for that reason."
+  },
+  {
+   "n_events_in_the_published_statistics": 10000,
+   "sqrt_N_averaging_advantage": 100.0,
+   "mark": "ASSUMED event count -- this run did not read Feng's figure captions. The bound is reported ACROSS the range rather than at one value for that reason."
+  }
+ ]
+}

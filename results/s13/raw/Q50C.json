@@ -1,0 +1,124 @@
+{
+ "id": "Q50C",
+ "block": "Q50",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "solid_state: s_b [0.014077757838350637, 0.026610068040737556], Hooge MULTIPLICATIVE (mult_frac 1.0), , blockade 0.25 MEASURED (Lee 201, $335, garage YES, consensus@20 [0.44169921875, 0.6166666666666667]; protein: s_b [0.08333333333333333, 0.15], dielectric-loss ADDITIVE (mult_frac 0., blockade 0.55-0.75 ASSUMED, $2035, garage NO , consensus@20 [0.33906250000000004, 0.4423502604166667]",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The decision as a single table: pore class x (s_b, noise type, blockade, cost, garage-feasibility, achieved consensus accuracy at realistic depth).",
+ "prediction": "one row per class, every cell traceable to an item on disk, and NOT RUN wherever an input is missing rather than a blank.",
+ "param_marks": {
+  "table": "assembled from Q49B, Q50A and Q50B"
+ },
+ "seed": 1337,
+ "wall_s": 0.0009982585906982422,
+ "t": "2026-07-30 14:20:51",
+ "detail": {
+  "table": [
+   {
+    "pore_class": "solid_state",
+    "s_b_bracket": [
+     0.014077757838350637,
+     0.026610068040737556
+    ],
+    "s_b_source": "Q49B",
+    "noise_type": "Hooge MULTIPLICATIVE (mult_frac 1.0), corner ~20.5 kHz at the live spec",
+    "blockade": "0.25 MEASURED (Lee 2014)",
+    "cost_usd": 335,
+    "garage_feasible": "YES -- the session's entire BOM is built for it",
+    "consensus_at_c1": [
+     0.4669921875,
+     0.5865234374999999
+    ],
+    "consensus_at_c20_REALISTIC_DEPTH": [
+     0.44169921875,
+     0.6166666666666667
+    ],
+    "evidence_quality": "both endpoints primary-source-derived"
+   },
+   {
+    "pore_class": "protein",
+    "s_b_bracket": [
+     0.08333333333333333,
+     0.15
+    ],
+    "s_b_source": "Q49B",
+    "noise_type": "dielectric-loss ADDITIVE (mult_frac 0.0), corner 100-1000 Hz ASSUMED",
+    "blockade": "0.55-0.75 ASSUMED",
+    "cost_usd": 2035,
+    "garage_feasible": "NO -- bilayer lifetime and the motor enzyme (Q50B)",
+    "consensus_at_c1": [
+     0.40817057291666664,
+     0.47285156250000004
+    ],
+    "consensus_at_c20_REALISTIC_DEPTH": [
+     0.33906250000000004,
+     0.4423502604166667
+    ],
+    "evidence_quality": "BOTH endpoints RANGE ONLY, NEEDS VERIFICATION, and they share a denominator"
+   }
+  ],
+  "winner_on_accuracy": "OVERLAPPING -- the brackets cross and no class wins outright at coverage 20",
+  "winner_on_feasibility": "solid_state, by 2 blocking requirements to 0",
+  "how_to_read_it": "the accuracy columns are intervals over each class's own s_b bracket and the two brackets are NOT of equal evidential quality: the solid-state one comes from two primary sources and the protein one from two range-only recollections that share a denominator. A protein win of less than the width of its own bracket is not a win.",
+  "not_run": [],
+  "reading": "solid_state: s_b [0.014077757838350637, 0.026610068040737556], Hooge MULTIPLICATIVE (mult_frac 1.0), , blockade 0.25 MEASURED (Lee 201, $335, garage YES, consensus@20 [0.44169921875, 0.6166666666666667]; protein: s_b [0.08333333333333333, 0.15], dielectric-loss ADDITIVE (mult_frac 0., blockade 0.55-0.75 ASSUMED, $2035, garage NO , consensus@20 [0.33906250000000004, 0.4423502604166667]"
+ },
+ "rows": [
+  {
+   "pore_class": "solid_state",
+   "s_b_bracket": [
+    0.014077757838350637,
+    0.026610068040737556
+   ],
+   "s_b_source": "Q49B",
+   "noise_type": "Hooge MULTIPLICATIVE (mult_frac 1.0), corner ~20.5 kHz at the live spec",
+   "blockade": "0.25 MEASURED (Lee 2014)",
+   "cost_usd": 335,
+   "garage_feasible": "YES -- the session's entire BOM is built for it",
+   "consensus_at_c1": [
+    0.4669921875,
+    0.5865234374999999
+   ],
+   "consensus_at_c20_REALISTIC_DEPTH": [
+    0.44169921875,
+    0.6166666666666667
+   ],
+   "evidence_quality": "both endpoints primary-source-derived"
+  },
+  {
+   "pore_class": "protein",
+   "s_b_bracket": [
+    0.08333333333333333,
+    0.15
+   ],
+   "s_b_source": "Q49B",
+   "noise_type": "dielectric-loss ADDITIVE (mult_frac 0.0), corner 100-1000 Hz ASSUMED",
+   "blockade": "0.55-0.75 ASSUMED",
+   "cost_usd": 2035,
+   "garage_feasible": "NO -- bilayer lifetime and the motor enzyme (Q50B)",
+   "consensus_at_c1": [
+    0.40817057291666664,
+    0.47285156250000004
+   ],
+   "consensus_at_c20_REALISTIC_DEPTH": [
+    0.33906250000000004,
+    0.4423502604166667
+   ],
+   "evidence_quality": "BOTH endpoints RANGE ONLY, NEEDS VERIFICATION, and they share a denominator"
+  }
+ ]
+}

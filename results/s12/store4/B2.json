@@ -1,0 +1,74 @@
+{
+ "rows": [
+  {
+   "input": "pore.blockade",
+   "s12_value": 0.5,
+   "s10_value": 0.95,
+   "delta": 0.05760416666666668,
+   "sem_of_delta": 0.002097766110765207,
+   "share_of_gap": 0.8939179632248939,
+   "resolved": true,
+   "label": "DIFFERENT-PORE",
+   "why": "both forms are clips of the same undefined quantity. At d = 1.5 nm the dsDNA cross-section (2.2 nm) does not fit the pore, so the area ratio (2.2/1.5)^2 = 2.15 exceeds 1 and the two conventions are two different guesses about what a pore narrower than its analyte does: session 10 clips AFTER halving (blockade 0.95, 188 pA left flowing), session 12 clips BEFORE (blockade 0.50, 1884 pA). NEITHER IS DERIVED and neither is cited. The spec is being evaluated outside the regime where either heuristic is defined.",
+   "consequence": "the headline is not defensible as a measurement of one pore: it is the more favourable of two guesses, and the guess is worth more accuracy than every variance component in the project combined."
+  },
+  {
+   "input": "map.spread_bases",
+   "s12_value": null,
+   "s10_value": 0.9,
+   "delta": 0.004628906250000009,
+   "sem_of_delta": 0.002001307650370222,
+   "share_of_gap": 0.0718326934734291,
+   "resolved": true,
+   "label": "ARTEFACT",
+   "why": "the constriction profile's width in bases is a GEOMETRIC consequence of the effective sensing length: sd = w/4 follows from the length, while a fixed 0.9 bases is a constant that does not move when the pore does. H4 measured the accuracy span across L at 1.94x larger with the spanning profile, i.e. the fixed-width profile suppressed the length dependence that the whole geometry conclusion rests on.",
+   "consequence": "the session-10 form is the wrong one; session 12 keeps its own."
+  },
+  {
+   "input": "map.kind",
+   "s12_value": "span",
+   "s10_value": "s10",
+   "delta": 0.0,
+   "sem_of_delta": 0.0016470747594938802,
+   "share_of_gap": 0.0,
+   "resolved": false,
+   "label": "DIFFERENT-PORE",
+   "why": "the s10 table and the spanning on-demand function are two valid DRAWS of the same generative model (rho = 0.55 idiosyncratic on a position-weighted additive term). X5a measured the spread across draws at sd 0.0031. They describe two different pores, and a fabricated device gets one draw and lives with it.",
+   "consequence": "enters the buy gate as a lottery over fabrication, not as an error bar that averaging removes."
+  }
+ ],
+ "gap": 0.06444010416666668,
+ "delta_by_class": {
+  "DIFFERENT-PORE": 0.05760416666666668,
+  "ARTEFACT": 0.004628906250000009
+ },
+ "share_by_class": {
+  "DIFFERENT-PORE": 0.8939179632248939,
+  "ARTEFACT": 0.0718326934734291
+ },
+ "dominant_class": "DIFFERENT-PORE",
+ "criteria_fixed_in_prereg": {
+  "pore.blockade": {
+   "label": "DIFFERENT-PORE",
+   "why": "both forms are clips of the same undefined quantity. At d = 1.5 nm the dsDNA cross-section (2.2 nm) does not fit the pore, so the area ratio (2.2/1.5)^2 = 2.15 exceeds 1 and the two conventions are two different guesses about what a pore narrower than its analyte does: session 10 clips AFTER halving (blockade 0.95, 188 pA left flowing), session 12 clips BEFORE (blockade 0.50, 1884 pA). NEITHER IS DERIVED and neither is cited. The spec is being evaluated outside the regime where either heuristic is defined.",
+   "consequence": "the headline is not defensible as a measurement of one pore: it is the more favourable of two guesses, and the guess is worth more accuracy than every variance component in the project combined."
+  },
+  "pore.s0": {
+   "label": "DIFFERENT-PORE",
+   "why": "s_b enhancement; both paths use 0.033 x min(1, (2.2/d)^2) x boost, and Z1 established the x3 boost is CHOSEN, not derived or cited. Any difference here is the same assumption read two ways.",
+   "consequence": "priced as an assumption, not as physics."
+  },
+  "map.kind": {
+   "label": "DIFFERENT-PORE",
+   "why": "the s10 table and the spanning on-demand function are two valid DRAWS of the same generative model (rho = 0.55 idiosyncratic on a position-weighted additive term). X5a measured the spread across draws at sd 0.0031. They describe two different pores, and a fabricated device gets one draw and lives with it.",
+   "consequence": "enters the buy gate as a lottery over fabrication, not as an error bar that averaging removes."
+  },
+  "map.spread_bases": {
+   "label": "ARTEFACT",
+   "why": "the constriction profile's width in bases is a GEOMETRIC consequence of the effective sensing length: sd = w/4 follows from the length, while a fixed 0.9 bases is a constant that does not move when the pore does. H4 measured the accuracy span across L at 1.94x larger with the spanning profile, i.e. the fixed-width profile suppressed the length dependence that the whole geometry conclusion rests on.",
+   "consequence": "the session-10 form is the wrong one; session 12 keeps its own."
+  }
+ },
+ "decision_rule": "ARTEFACT-dominated -> withdraw 0.9097 as the headline and restate the project headline as the draw-averaged number (Q12d). LEGITIMATE-dominated -> restore what session 12 dropped and re-run the draw sweep with it present (Q12e). DIFFERENT-PORE-dominated -> the two numbers describe two different objects, neither is a measurement of the other, and the headline must be quoted with the assumption that produced it attached.",
+ "verdict_for_the_headline": "WITHDRAW as a single number"
+}

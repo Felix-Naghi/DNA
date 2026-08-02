@@ -1,0 +1,36 @@
+[2026-07-29 09:40:46] run_forever13: supervisor up (pid 14490)
+[2026-07-29 09:40:46] run_forever13: launch #1 of src.s13.driver13
+[2026-07-29 10:09:23] run_forever13: driver13 exited rc=127 after launch #1
+[2026-07-29 10:09:24] run_forever13: work remains [A3,A4,A5,A6,A7]; relaunching in 60s
+[2026-07-29 10:10:04] run_forever13: supervisor up (pid 14781)
+[2026-07-29 10:10:04] run_forever13: launch #1 of src.s13.driver13
+[2026-07-29 14:43:24] run_forever13: driver13 exited rc=1 after launch #1
+[2026-07-29 14:43:27] run_forever13: work remains [A6,A7,B1,B2,B3,B4,B5,Y2,Y3,Y1,Y4,Y5,Z1,Z2,Z3,P3,P1,P2,P4,N1,K1,S1,S2,N2,O1,G1,R1,R2,R3]; relaunching in 60s
+[2026-07-29 14:44:27] run_forever13: launch #2 of src.s13.driver13
+[2026-07-29 21:21:51] run_forever13: supervisor up (pid 164)
+[2026-07-29 21:21:51] run_forever13: launch #1 of src.s13.driver13
+[2026-07-30 05:02:08] run_forever13: driver13 exited rc=127 after launch #1
+[2026-07-30 05:02:15] run_forever13: work remains [Q38D,Q38E,Q39C,Q39D,Q41E,Q43B,Q43E,K1,S1,S2,N2,O1,G1,R1,R2,R3,X1,X2,Q29C,Q29A,Q29B,Q29D,Q28A,Q28B,Q28C,Q28D,Q28E,Q31R,Q32Z,Q32A,Q32D]; relaunching in 60s
+[2026-07-30 05:03:16] run_forever13: launch #2 of src.s13.driver13
+[2026-07-30 11:31:11] run_forever13: driver13 exited rc=0 after launch #2
+[2026-07-30 11:31:14] run_forever13: CLEAN DRAIN -- supervisor exiting after 2 launch(es)
+[2026-07-30 13:55:17] run_forever13: supervisor up (pid 196)
+[2026-07-30 13:55:17] run_forever13: launch #1 of src.s13.driver13
+[2026-07-30 15:38:27] run_forever13: driver13 exited rc=1 after launch #1
+[2026-07-30 15:38:30] run_forever13: work remains [Q54A,Q54B,Q54C,Q54D,Q59A,Q59B]; relaunching in 60s
+[2026-07-30 15:39:30] run_forever13: launch #2 of src.s13.driver13
+[2026-07-30 18:37:44] run_forever13: driver13 exited rc=1 after launch #2
+[2026-07-30 18:37:48] run_forever13: no work remains in the manifest (rc=1) -- supervisor exiting
+[2026-07-30 18:38:56] run_forever13: supervisor up (pid 1145)
+[2026-07-30 18:38:56] run_forever13: launch #1 of src.s13.driver13
+[2026-07-31 23:46:37] run_forever13: driver13 exited rc=0 after launch #1
+[2026-07-31 23:46:40] run_forever13: CLEAN DRAIN -- supervisor exiting after 1 launch(es)
+[2026-08-01 00:26:57] run_forever13: supervisor up (pid 1059)
+[2026-08-01 00:26:57] run_forever13: launch #1 of src.s13.driver13
+[2026-08-01 01:45:59] run_forever13: supervisor up (pid 1198)
+[2026-08-01 01:45:59] run_forever13: launch #1 of src.s13.driver13
+[2026-08-01 11:21:18] run_forever13: driver13 exited rc=127 after launch #1
+[2026-08-01 11:21:22] run_forever13: work remains [Q71D,Q71E,Q71F]; relaunching in 60s
+[2026-08-01 11:22:22] run_forever13: launch #2 of src.s13.driver13
+[2026-08-01 12:07:28] run_forever13: driver13 exited rc=0 after launch #2
+[2026-08-01 12:07:31] run_forever13: CLEAN DRAIN -- supervisor exiting after 2 launch(es)

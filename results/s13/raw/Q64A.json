@@ -1,0 +1,123 @@
+{
+ "id": "Q64A",
+ "block": "Q64",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "monolayer MoS2 suspended on a holey TEM grid: $150/chip [GARAGE]; CVD monolayer MoS2 on SiO2/Si, transferred by the buyer: $60/chip [GARAGE]; commercial MoS2 nanopore chip, pore already formed: ? [GARAGE]; exfoliated flakes, self-prepared: $5/chip [needs a microscope] -- all ASSUMED, order-of-magnitude. NO VENDOR WAS QUERIED AND NO CATALOGUE WAS READ IN THIS RUN. NEEDS VERIFICATION before any money is spent.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "SOURCING. Can single-layer MoS2 be bought as a usable membrane -- on TEM grids or as a transferable film -- and at what cost per chip and minimum order?",
+ "prediction": "one row per sourcing route with the form it arrives in, the assumed cost per chip, the assumed minimum order, what else has to be bought to use it, and the mark on every number. Everything ASSUMED unless stated; no vendor was queried in this run and that is on every row.",
+ "param_marks": {
+  "prices": "ASSUMED, order-of-magnitude. NO VENDOR WAS QUERIED AND NO CATALOGUE WAS READ IN THIS RUN. NEEDS VERIFICATION before any money is spent.",
+  "availability": "ASSUMED. CVD-grown monolayer MoS2 on various substrates is a routine commercial product; monolayer MoS2 SUSPENDED over an aperture and usable as a nanopore membrane is a much narrower product and may not be one at all."
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-31 02:54:17",
+ "detail": {
+  "rows": [
+   {
+    "route": "monolayer MoS2 suspended on a holey TEM grid (Quantifoil-style, Au or SiN support)",
+    "form": "ready-to-use suspended membrane over 1-2 um holes",
+    "usd_per_chip": 150.0,
+    "min_order_usd": 600.0,
+    "mark": "ASSUMED, order-of-magnitude. NO VENDOR WAS QUERIED AND NO CATALOGUE WAS READ IN THIS RUN. NEEDS VERIFICATION before any money is spent.",
+    "what_else_is_needed": "a flow cell that accepts a TEM grid, which is not the project's existing SiN chip holder",
+    "risk": "the suspended area is large for a nanopore membrane; a 1-2 um free-standing monolayer has a low mechanical survival rate under a 200 mV bias across an electrolyte, and this is the route's main failure mode",
+    "garage": true
+   },
+   {
+    "route": "CVD monolayer MoS2 on SiO2/Si, transferred by the buyer",
+    "form": "a film on a growth substrate; the buyer does the wet transfer onto their own apertured chip",
+    "usd_per_chip": 60.0,
+    "min_order_usd": 300.0,
+    "mark": "ASSUMED, order-of-magnitude. NO VENDOR WAS QUERIED AND NO CATALOGUE WAS READ IN THIS RUN. NEEDS VERIFICATION before any money is spent.",
+    "what_else_is_needed": "PMMA, acetone, IPA, a spin coater or a drop-cast substitute, a KOH or ammonium persulfate etch bath, and an apertured support chip (the project already has SiN chips, which can be the support)",
+    "risk": "the transfer is the hard step and it is where the yield goes. Tears, folds and polymer residue all end the chip, and residue on the membrane is 1/f noise.",
+    "garage": true
+   },
+   {
+    "route": "commercial MoS2 nanopore chip, pore already formed",
+    "form": "a finished device",
+    "usd_per_chip": null,
+    "min_order_usd": null,
+    "mark": "ASSUMED NOT TO EXIST as a catalogue product. If it does, it changes this entire block and it is the first thing a bench session should check. NEEDS VERIFICATION.",
+    "what_else_is_needed": "nothing",
+    "risk": "if this exists at a sane price the 2D path's whole feasibility question collapses to 'can you drive it', which is Q62.",
+    "garage": true
+   },
+   {
+    "route": "exfoliated flakes, self-prepared",
+    "form": "scotch-tape exfoliation onto an apertured substrate",
+    "usd_per_chip": 5.0,
+    "min_order_usd": 100.0,
+    "mark": "ASSUMED. Bulk MoS2 crystal is cheap; the yield of a monolayer flake landing over a specific sub-micron aperture is the problem, not the material.",
+    "what_else_is_needed": "an optical microscope with contrast good enough to identify a monolayer, which is a real instrument and is NOT in the BOM",
+    "risk": "yield per attempt is very low without the microscope; with it, this is the cheapest route per chip and the slowest per working device",
+    "garage": false
+   }
+  ],
+  "cheapest_garage_route": "CVD monolayer MoS2 on SiO2/Si, transferred by the buyer",
+  "the_honest_position": "this table is a MAP OF WHAT TO CHECK, not a purchase order. No vendor was queried and no catalogue was read during this run. Every price is an order-of-magnitude guess and the third row -- whether a finished MoS2 nanopore chip can simply be bought -- is both the most valuable entry and the one with no evidence behind it at all.",
+  "what_would_settle_it": "thirty minutes with three vendor websites. That is a cheaper and more decisive act than any simulation this session can run, and Q65D ranks it accordingly.",
+  "marks": {
+   "all_prices": "ASSUMED, order-of-magnitude. NO VENDOR WAS QUERIED AND NO CATALOGUE WAS READ IN THIS RUN. NEEDS VERIFICATION before any money is spent."
+  },
+  "reading": "monolayer MoS2 suspended on a holey TEM grid: $150/chip [GARAGE]; CVD monolayer MoS2 on SiO2/Si, transferred by the buyer: $60/chip [GARAGE]; commercial MoS2 nanopore chip, pore already formed: ? [GARAGE]; exfoliated flakes, self-prepared: $5/chip [needs a microscope] -- all ASSUMED, order-of-magnitude. NO VENDOR WAS QUERIED AND NO CATALOGUE WAS READ IN THIS RUN. NEEDS VERIFICATION before any money is spent."
+ },
+ "rows": [
+  {
+   "route": "monolayer MoS2 suspended on a holey TEM grid (Quantifoil-style, Au or SiN support)",
+   "form": "ready-to-use suspended membrane over 1-2 um holes",
+   "usd_per_chip": 150.0,
+   "min_order_usd": 600.0,
+   "mark": "ASSUMED, order-of-magnitude. NO VENDOR WAS QUERIED AND NO CATALOGUE WAS READ IN THIS RUN. NEEDS VERIFICATION before any money is spent.",
+   "what_else_is_needed": "a flow cell that accepts a TEM grid, which is not the project's existing SiN chip holder",
+   "risk": "the suspended area is large for a nanopore membrane; a 1-2 um free-standing monolayer has a low mechanical survival rate under a 200 mV bias across an electrolyte, and this is the route's main failure mode",
+   "garage": true
+  },
+  {
+   "route": "CVD monolayer MoS2 on SiO2/Si, transferred by the buyer",
+   "form": "a film on a growth substrate; the buyer does the wet transfer onto their own apertured chip",
+   "usd_per_chip": 60.0,
+   "min_order_usd": 300.0,
+   "mark": "ASSUMED, order-of-magnitude. NO VENDOR WAS QUERIED AND NO CATALOGUE WAS READ IN THIS RUN. NEEDS VERIFICATION before any money is spent.",
+   "what_else_is_needed": "PMMA, acetone, IPA, a spin coater or a drop-cast substitute, a KOH or ammonium persulfate etch bath, and an apertured support chip (the project already has SiN chips, which can be the support)",
+   "risk": "the transfer is the hard step and it is where the yield goes. Tears, folds and polymer residue all end the chip, and residue on the membrane is 1/f noise.",
+   "garage": true
+  },
+  {
+   "route": "commercial MoS2 nanopore chip, pore already formed",
+   "form": "a finished device",
+   "usd_per_chip": null,
+   "min_order_usd": null,
+   "mark": "ASSUMED NOT TO EXIST as a catalogue product. If it does, it changes this entire block and it is the first thing a bench session should check. NEEDS VERIFICATION.",
+   "what_else_is_needed": "nothing",
+   "risk": "if this exists at a sane price the 2D path's whole feasibility question collapses to 'can you drive it', which is Q62.",
+   "garage": true
+  },
+  {
+   "route": "exfoliated flakes, self-prepared",
+   "form": "scotch-tape exfoliation onto an apertured substrate",
+   "usd_per_chip": 5.0,
+   "min_order_usd": 100.0,
+   "mark": "ASSUMED. Bulk MoS2 crystal is cheap; the yield of a monolayer flake landing over a specific sub-micron aperture is the problem, not the material.",
+   "what_else_is_needed": "an optical microscope with contrast good enough to identify a monolayer, which is a real instrument and is NOT in the BOM",
+   "risk": "yield per attempt is very low without the microscope; with it, this is the cheapest route per chip and the slowest per working device",
+   "garage": false
+  }
+ ]
+}

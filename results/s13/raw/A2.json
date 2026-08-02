@@ -1,0 +1,250 @@
+{
+ "id": "A2",
+ "block": "Q18",
+ "gate": [
+  "ge",
+  0.9
+ ],
+ "gate_value_used": 0.9,
+ "metric": 0.89737548828125,
+ "control": 0.34175537109375,
+ "sd_pool": 0.0036545116518469575,
+ "sd_seed": null,
+ "sd_draw": 0.0038384799527144417,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": 8,
+ "verdict": "FAIL",
+ "note": "N1 0.8304+-0.0012 [0/8] FAILS; N3 0.8974+-0.0014 [2/8] UNRESOLVED; N5 0.9229+-0.0011 [8/8] CLEARS; session-12 claim was 0.9078 at the retired blockade 0.50, delta -0.0104",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "THE PROJECT'S SURVIVING LIVE CLAIM, RE-ANCHORED. Session 12's BUY rests on the cheap $20 arm reaching 0.9078 +- 0.0014 at N = 3 with 8/8 level-map draws clearing 0.90 -- measured at a blockade of 0.50, twice the measured value. At the measured blockade it will not clear.",
+ "prediction": "the cheap (salt+geometry) arm at d = 1.5 nm, L_eff = 1.36 nm, 4 M KCl, boost x3, blockade 0.25 MEASURED, N in {1,3,5}, read budget held at 96, 8 level-map draws x 8 pools, decoder-exact at w = 4. metric = the draw- and pool-averaged accuracy at N = 3. GATE ge 0.90. Control = the shuffled control on every row, and the session-12 number 0.9078 is carried on the row for the paired comparison. A FAIL is the deliverable, not a failure of the run.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 1507.3636441230774,
+ "t": "2026-07-29 10:05:57",
+ "detail": {
+  "rows": [
+   {
+    "N": 1,
+    "n_reads": 96,
+    "blockade": 0.25,
+    "acc_draw_and_pool_averaged": 0.83041259765625,
+    "sd_over_draws": 0.003359744367433452,
+    "sem_over_draws": 0.0011878490126327507,
+    "ctrl": 0.32599039713541667,
+    "beats_control_by": 0.5044222005208333,
+    "mean_sd_pool": 0.004267242081642975,
+    "n_draws_clearing_090": 0,
+    "n_draws": 8,
+    "frac_draws_clearing_090": 0.0,
+    "wilson_95": [
+     0.0,
+     0.3244156195108769
+    ],
+    "margin_over_090": -0.06958740234375005,
+    "margin_over_combined_sd": -9.623239708790726,
+    "verdict": "FAILS",
+    "per_draw_acc": [
+     0.83666015625,
+     0.8316341145833333,
+     0.8326302083333332,
+     0.8304752604166667,
+     0.8288020833333334,
+     0.828671875,
+     0.8252799479166666,
+     0.8291471354166667
+    ]
+   },
+   {
+    "N": 3,
+    "n_reads": 96,
+    "blockade": 0.25,
+    "acc_draw_and_pool_averaged": 0.89737548828125,
+    "sd_over_draws": 0.0038384799527144417,
+    "sem_over_draws": 0.0013571076020065,
+    "ctrl": 0.34175537109375,
+    "beats_control_by": 0.5556201171875,
+    "mean_sd_pool": 0.0036545116518469575,
+    "n_draws_clearing_090": 2,
+    "n_draws": 8,
+    "frac_draws_clearing_090": 0.25,
+    "wilson_95": [
+     0.07147768885802765,
+     0.5907301208974108
+    ],
+    "margin_over_090": -0.00262451171875,
+    "margin_over_combined_sd": -0.3629436440708004,
+    "verdict": "UNRESOLVED",
+    "per_draw_acc": [
+     0.9045638020833333,
+     0.8939908854166667,
+     0.9003450520833334,
+     0.8986197916666667,
+     0.8949674479166667,
+     0.8984895833333333,
+     0.8940104166666667,
+     0.8940169270833334
+    ]
+   },
+   {
+    "N": 5,
+    "n_reads": 96,
+    "blockade": 0.25,
+    "acc_draw_and_pool_averaged": 0.9229166666666666,
+    "sd_over_draws": 0.0031428815502193546,
+    "sem_over_draws": 0.0011111764283130972,
+    "ctrl": 0.34955159505208333,
+    "beats_control_by": 0.5733650716145833,
+    "mean_sd_pool": 0.003117517625534698,
+    "n_draws_clearing_090": 8,
+    "n_draws": 8,
+    "frac_draws_clearing_090": 1.0,
+    "wilson_95": [
+     0.6755843804891231,
+     1.0
+    ],
+    "margin_over_090": 0.022916666666666585,
+    "margin_over_combined_sd": 3.169145121560838,
+    "verdict": "CLEARS",
+    "per_draw_acc": [
+     0.9294140625,
+     0.9209635416666666,
+     0.9247591145833334,
+     0.9236197916666667,
+     0.9224739583333333,
+     0.92234375,
+     0.9202343749999999,
+     0.9195247395833334
+    ]
+   }
+  ],
+  "variance_components": {
+   "pool": 0.0034,
+   "seed": 0.0014,
+   "draw": 0.0031,
+   "corpus": 0.0054,
+   "combined_sd": 0.00723118247591637
+  },
+  "session12_claim": {
+   "acc": 0.9078059895833334,
+   "sem": 0.0014,
+   "blockade": 0.5,
+   "draws_clearing": "8/8"
+  },
+  "delta_vs_session12": -0.01043050130208334,
+  "cheap_gain_N1_to_N3": 0.06696289062500005,
+  "answer": "the cheap $20 arm at N = 3 scores 0.8974 +-0.0014 at the MEASURED blockade of 0.25, against 0.9078 at the retired 0.50. It DOES NOT CLEAR 0.90 (2/8 draws clear; -0.4 combined sd from the gate)."
+ },
+ "rows": [
+  {
+   "N": 1,
+   "n_reads": 96,
+   "blockade": 0.25,
+   "acc_draw_and_pool_averaged": 0.83041259765625,
+   "sd_over_draws": 0.003359744367433452,
+   "sem_over_draws": 0.0011878490126327507,
+   "ctrl": 0.32599039713541667,
+   "beats_control_by": 0.5044222005208333,
+   "mean_sd_pool": 0.004267242081642975,
+   "n_draws_clearing_090": 0,
+   "n_draws": 8,
+   "frac_draws_clearing_090": 0.0,
+   "wilson_95": [
+    0.0,
+    0.3244156195108769
+   ],
+   "margin_over_090": -0.06958740234375005,
+   "margin_over_combined_sd": -9.623239708790726,
+   "verdict": "FAILS",
+   "per_draw_acc": [
+    0.83666015625,
+    0.8316341145833333,
+    0.8326302083333332,
+    0.8304752604166667,
+    0.8288020833333334,
+    0.828671875,
+    0.8252799479166666,
+    0.8291471354166667
+   ]
+  },
+  {
+   "N": 3,
+   "n_reads": 96,
+   "blockade": 0.25,
+   "acc_draw_and_pool_averaged": 0.89737548828125,
+   "sd_over_draws": 0.0038384799527144417,
+   "sem_over_draws": 0.0013571076020065,
+   "ctrl": 0.34175537109375,
+   "beats_control_by": 0.5556201171875,
+   "mean_sd_pool": 0.0036545116518469575,
+   "n_draws_clearing_090": 2,
+   "n_draws": 8,
+   "frac_draws_clearing_090": 0.25,
+   "wilson_95": [
+    0.07147768885802765,
+    0.5907301208974108
+   ],
+   "margin_over_090": -0.00262451171875,
+   "margin_over_combined_sd": -0.3629436440708004,
+   "verdict": "UNRESOLVED",
+   "per_draw_acc": [
+    0.9045638020833333,
+    0.8939908854166667,
+    0.9003450520833334,
+    0.8986197916666667,
+    0.8949674479166667,
+    0.8984895833333333,
+    0.8940104166666667,
+    0.8940169270833334
+   ]
+  },
+  {
+   "N": 5,
+   "n_reads": 96,
+   "blockade": 0.25,
+   "acc_draw_and_pool_averaged": 0.9229166666666666,
+   "sd_over_draws": 0.0031428815502193546,
+   "sem_over_draws": 0.0011111764283130972,
+   "ctrl": 0.34955159505208333,
+   "beats_control_by": 0.5733650716145833,
+   "mean_sd_pool": 0.003117517625534698,
+   "n_draws_clearing_090": 8,
+   "n_draws": 8,
+   "frac_draws_clearing_090": 1.0,
+   "wilson_95": [
+    0.6755843804891231,
+    1.0
+   ],
+   "margin_over_090": 0.022916666666666585,
+   "margin_over_combined_sd": 3.169145121560838,
+   "verdict": "CLEARS",
+   "per_draw_acc": [
+    0.9294140625,
+    0.9209635416666666,
+    0.9247591145833334,
+    0.9236197916666667,
+    0.9224739583333333,
+    0.92234375,
+    0.9202343749999999,
+    0.9195247395833334
+   ]
+  }
+ ]
+}

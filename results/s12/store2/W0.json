@@ -1,0 +1,42 @@
+{
+ "tables": {
+  "tables": [
+   {
+    "w": 3,
+    "s10_draw0_vs_level_table_max_abs": 0.0,
+    "s10_draw0_identical": true,
+    "span_draw2_vs_level_draw_table_max_abs": 2.164046719599355e-12,
+    "span_draw2_within_1e11": true,
+    "s10_draw3_vs_level_draw_table_max_abs": 2.3092638912203256e-12,
+    "s10_draw3_within_1e11": true
+   },
+   {
+    "w": 4,
+    "s10_draw0_vs_level_table_max_abs": 0.0,
+    "s10_draw0_identical": true,
+    "span_draw2_vs_level_draw_table_max_abs": 2.525979425627156e-12,
+    "span_draw2_within_1e11": true,
+    "s10_draw3_vs_level_draw_table_max_abs": 2.9101165921474603e-12,
+    "s10_draw3_within_1e11": true
+   },
+   {
+    "w": 5,
+    "s10_draw0_vs_level_table_max_abs": 0.0,
+    "s10_draw0_identical": true,
+    "span_draw2_vs_level_draw_table_max_abs": 2.9531932455029164e-12,
+    "span_draw2_within_1e11": true,
+    "s10_draw3_vs_level_draw_table_max_abs": 2.5655033653038117e-12,
+    "s10_draw3_within_1e11": true
+   }
+  ],
+  "no_map_delegates_to_coherent": true,
+  "all_identical": true,
+  "note_on_1e_minus_12": "`coherent.level_draw_table` (stage 1, X5) standardises by (std + 1e-12) where `levels.level_table` divides by std. The two maps therefore differ by ~2.5e-12 per level -- 10 orders of magnitude below the level spacing, and it changes no accuracy number, but X5's phrase 'byte-identical' is accurate only to that tolerance. `map_table` here matches `level_table` exactly, so the s10/draw-0 anchor is exact."
+ },
+ "acc_reference_path": 0.8525,
+ "acc_new_path": 0.8525,
+ "abs_delta_acc": 0.0,
+ "abs_delta_control": 0.0,
+ "identical_bits": true,
+ "delegation_checked_on_source": true
+}

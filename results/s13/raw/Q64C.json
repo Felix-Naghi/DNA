@@ -1,0 +1,129 @@
+{
+ "id": "Q64C",
+ "block": "Q64",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.0504,
+ "control": 1.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "Five handling steps, compound assumed yield 5.04%, i.e. about 20 chips per working pore. Two steps fall outside the existing BOM: wet transfer of the monolayer onto an apertured chip, ionic-liquid handling (if the Q61 brake is used). The new failure mode the SiN path does not have is PORE GROWTH UNDER BIAS, and a 1-base head is the worst configuration for absorbing it.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "HANDLING. Transfer, wetting, membrane survival, lifetime under bias, and whether any step needs equipment outside the existing BOM.",
+ "prediction": "one row per handling step with what it requires, what fails, the assumed yield, and whether the existing BOM covers it. Report a chips-consumed-per-working-pore estimate, because a $50 chip with a 10% yield is a $500 chip.",
+ "param_marks": {
+  "yields": "ASSUMED, order-of-magnitude, NEEDS VERIFICATION",
+  "wetting": "ASSUMED. MoS2 is more hydrophilic than graphene, which is why ssDNA does not stick to it (Q60's external evidence); whether a monolayer wets a sub-2 nm pore reliably is a different question and this run has no source for it.",
+  "ionic_liquid": "the RTIL from Q61 adds a handling step and a water exclusion requirement that the aqueous path does not have"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-31 02:54:23",
+ "detail": {
+  "rows": [
+   {
+    "step": "wet transfer of the monolayer onto an apertured chip",
+    "needs": "PMMA, spin coating or drop casting, an etch bath, DI water, tweezers, patience",
+    "in_bom": false,
+    "what_fails": "tears, folds, polymer residue. Residue is not cosmetic: it is a charge-fluctuating layer on the membrane and it shows up as 1/f noise, which is the term this project is already losing to.",
+    "assumed_yield": 0.3,
+    "mark": "ASSUMED"
+   },
+   {
+    "step": "wetting the pore",
+    "needs": "ethanol/water pre-wet, or an ionic liquid that wets on its own",
+    "in_bom": true,
+    "what_fails": "a dry sub-2 nm pore in a hydrophobic membrane never conducts. MoS2 is more hydrophilic than graphene -- which is exactly why ssDNA traverses it instead of adsorbing -- so this is easier here than it would be on graphene, but it is not free.",
+    "assumed_yield": 0.7,
+    "mark": "ASSUMED; the hydrophilicity claim is EXTERNAL EVIDENCE"
+   },
+   {
+    "step": "mechanical survival under 200 mV across an electrolyte",
+    "needs": "a small suspended area. The smaller the aperture the monolayer spans, the better it survives.",
+    "in_bom": true,
+    "what_fails": "the membrane. A free-standing monolayer over a 1 um hole under an electric field and a pressure difference is fragile, and this is the dominant loss mechanism in the TEM-grid sourcing route.",
+    "assumed_yield": 0.5,
+    "mark": "ASSUMED"
+   },
+   {
+    "step": "lifetime under continuous bias",
+    "needs": "nothing new",
+    "in_bom": true,
+    "what_fails": "the pore GROWS. Electrochemical etching does not stop when the target size is reached; it is the same process that made the pore. A 2D pore under bias drifts larger, which means s_b and the blockade drift too, and a 1-base head has no k-mer context to absorb a drifting baseline. This is a REAL and specific risk of the 2D route that the SiN route does not have to the same degree.",
+    "assumed_yield": 0.6,
+    "mark": "ASSUMED -- and it is the row this project would most regret getting wrong, because it is invisible until the device half-works"
+   },
+   {
+    "step": "ionic-liquid handling (if the Q61 brake is used)",
+    "needs": "dry glovebox or at least a dry-box and a syringe technique; the liquids are hygroscopic and absorbed water changes the viscosity, which IS the brake",
+    "in_bom": false,
+    "what_fails": "the brake silently weakens as the liquid takes up water, and nothing on the trace says so",
+    "assumed_yield": 0.8,
+    "mark": "ASSUMED"
+   }
+  ],
+  "compound_yield_per_chip": 0.0504,
+  "chips_per_working_pore": 19.841269841269842,
+  "steps_outside_the_existing_BOM": [
+   "wet transfer of the monolayer onto an apertured chip",
+   "ionic-liquid handling (if the Q61 brake is used)"
+  ],
+  "THE_COST_OF_YIELD": "a compound yield of 5.04% means about 20 chips per working pore. At the $60 transfer route that is $1190 of material per device; at the $150 TEM-grid route it is $2976. The chip price is not the cost -- the yield is.",
+  "the_new_failure_mode_the_SiN_path_does_not_have": "pore growth under bias. The same electrochemistry that forms a pore in a 2D membrane continues to enlarge it while the device runs. On SiN the pore is essentially stable once drilled. A drifting pore means a drifting blockade and a drifting s_b, and a 1-base reading head is the WORST configuration for absorbing that because it has no k-mer context to re-reference against.",
+  "marks": {
+   "all_yields": "ASSUMED, order-of-magnitude, NEEDS VERIFICATION"
+  },
+  "reading": "Five handling steps, compound assumed yield 5.04%, i.e. about 20 chips per working pore. Two steps fall outside the existing BOM: wet transfer of the monolayer onto an apertured chip, ionic-liquid handling (if the Q61 brake is used). The new failure mode the SiN path does not have is PORE GROWTH UNDER BIAS, and a 1-base head is the worst configuration for absorbing it."
+ },
+ "rows": [
+  {
+   "step": "wet transfer of the monolayer onto an apertured chip",
+   "needs": "PMMA, spin coating or drop casting, an etch bath, DI water, tweezers, patience",
+   "in_bom": false,
+   "what_fails": "tears, folds, polymer residue. Residue is not cosmetic: it is a charge-fluctuating layer on the membrane and it shows up as 1/f noise, which is the term this project is already losing to.",
+   "assumed_yield": 0.3,
+   "mark": "ASSUMED"
+  },
+  {
+   "step": "wetting the pore",
+   "needs": "ethanol/water pre-wet, or an ionic liquid that wets on its own",
+   "in_bom": true,
+   "what_fails": "a dry sub-2 nm pore in a hydrophobic membrane never conducts. MoS2 is more hydrophilic than graphene -- which is exactly why ssDNA traverses it instead of adsorbing -- so this is easier here than it would be on graphene, but it is not free.",
+   "assumed_yield": 0.7,
+   "mark": "ASSUMED; the hydrophilicity claim is EXTERNAL EVIDENCE"
+  },
+  {
+   "step": "mechanical survival under 200 mV across an electrolyte",
+   "needs": "a small suspended area. The smaller the aperture the monolayer spans, the better it survives.",
+   "in_bom": true,
+   "what_fails": "the membrane. A free-standing monolayer over a 1 um hole under an electric field and a pressure difference is fragile, and this is the dominant loss mechanism in the TEM-grid sourcing route.",
+   "assumed_yield": 0.5,
+   "mark": "ASSUMED"
+  },
+  {
+   "step": "lifetime under continuous bias",
+   "needs": "nothing new",
+   "in_bom": true,
+   "what_fails": "the pore GROWS. Electrochemical etching does not stop when the target size is reached; it is the same process that made the pore. A 2D pore under bias drifts larger, which means s_b and the blockade drift too, and a 1-base head has no k-mer context to absorb a drifting baseline. This is a REAL and specific risk of the 2D route that the SiN route does not have to the same degree.",
+   "assumed_yield": 0.6,
+   "mark": "ASSUMED -- and it is the row this project would most regret getting wrong, because it is invisible until the device half-works"
+  },
+  {
+   "step": "ionic-liquid handling (if the Q61 brake is used)",
+   "needs": "dry glovebox or at least a dry-box and a syringe technique; the liquids are hygroscopic and absorbed water changes the viscosity, which IS the brake",
+   "in_bom": false,
+   "what_fails": "the brake silently weakens as the liquid takes up water, and nothing on the trace says so",
+   "assumed_yield": 0.8,
+   "mark": "ASSUMED"
+  }
+ ]
+}

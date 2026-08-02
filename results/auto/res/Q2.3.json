@@ -1,0 +1,311 @@
+{
+ "id": "Q2.3",
+ "block": "Q2",
+ "fn": "q23_barcodes",
+ "hypothesis": "DC-FREE LINE CODING. For barcode reading the sequence is a design variable, so the payload can be placed at frequencies where 1/f is weak -- the same reason Manchester and 8b/10b exist. GATE: >= 64 barcodes at < 1e-3 error at f_c = 5 kHz. Metric is the 95% UPPER bound on the error rate, not the point estimate.",
+ "params": {
+  "f_c": 5000.0,
+  "n_codes": 64,
+  "length": 120,
+  "n_trials": 200,
+  "n_workers": 20,
+  "blocks": [
+   4,
+   8,
+   16,
+   32
+  ]
+ },
+ "params_marks": {
+  "block length": "SIMULATED (swept, optimised against the noise PSD)",
+  "unconstrained control code": "SIMULATED (paired)",
+  "error rate": "MEASURED with a Wilson interval"
+ },
+ "gate": [
+  "le",
+  0.001
+ ],
+ "gate_value_used": 0.001,
+ "metric": 0.05533543559163455,
+ "control": 0.03385476188137836,
+ "verdict": "ARTEFACT",
+ "wall_s": 628.7335057258606,
+ "seed": 1337,
+ "note": "64 barcodes of 120 bases at f_c = 5000 Hz; DC-free line code vs unconstrained control",
+ "detail": {
+  "best_dc_free": {
+   "block": 32,
+   "dc_free": true,
+   "decoder": "edit",
+   "n_trials": 4000,
+   "errors": 193,
+   "err_rate": 0.04825,
+   "ci95_lo": 0.042031453248323546,
+   "ci95_hi": 0.05533543559163455
+  },
+  "best_unconstrained": {
+   "block": 16,
+   "dc_free": false,
+   "decoder": "edit",
+   "n_trials": 4000,
+   "errors": 113,
+   "err_rate": 0.02825,
+   "ci95_lo": 0.02355050609925304,
+   "ci95_hi": 0.03385476188137836
+  },
+  "code_stats": [
+   {
+    "block": 4,
+    "dc_free": true,
+    "n_codes": 64,
+    "length": 120,
+    "mean_dc_imbalance": 0.376772467787288,
+    "min_separation": 67,
+    "mean_separation": 89.76438492063492,
+    "separation_relaxed": false
+   },
+   {
+    "block": 4,
+    "dc_free": false,
+    "n_codes": 64,
+    "length": 120,
+    "mean_dc_imbalance": 0.5506137650239248,
+    "min_separation": 71,
+    "mean_separation": 89.98065476190476,
+    "separation_relaxed": false
+   },
+   {
+    "block": 8,
+    "dc_free": true,
+    "n_codes": 64,
+    "length": 120,
+    "mean_dc_imbalance": 0.22528056236125366,
+    "min_separation": 74,
+    "mean_separation": 89.88690476190476,
+    "separation_relaxed": false
+   },
+   {
+    "block": 8,
+    "dc_free": false,
+    "n_codes": 64,
+    "length": 120,
+    "mean_dc_imbalance": 0.41050371365819444,
+    "min_separation": 74,
+    "mean_separation": 89.9250992063492,
+    "separation_relaxed": false
+   },
+   {
+    "block": 16,
+    "dc_free": true,
+    "n_codes": 64,
+    "length": 120,
+    "mean_dc_imbalance": 0.11563272771907986,
+    "min_separation": 69,
+    "mean_separation": 89.91021825396825,
+    "separation_relaxed": false
+   },
+   {
+    "block": 16,
+    "dc_free": false,
+    "n_codes": 64,
+    "length": 120,
+    "mean_dc_imbalance": 0.2934478200091325,
+    "min_separation": 73,
+    "mean_separation": 90.13541666666667,
+    "separation_relaxed": false
+   },
+   {
+    "block": 32,
+    "dc_free": true,
+    "n_codes": 64,
+    "length": 120,
+    "mean_dc_imbalance": 0.04111626835044896,
+    "min_separation": 75,
+    "mean_separation": 89.85962301587301,
+    "separation_relaxed": false
+   },
+   {
+    "block": 32,
+    "dc_free": false,
+    "n_codes": 64,
+    "length": 120,
+    "mean_dc_imbalance": 0.21930696517358061,
+    "min_separation": 73,
+    "mean_separation": 90.10119047619048,
+    "separation_relaxed": false
+   }
+  ],
+  "n_codes": 64,
+  "length": 120,
+  "gate_is_on_the_95pct_upper_bound": true
+ },
+ "rows": [
+  {
+   "block": 4,
+   "dc_free": false,
+   "decoder": "edit",
+   "n_trials": 4000,
+   "errors": 137,
+   "err_rate": 0.03425,
+   "ci95_lo": 0.029045655119192344,
+   "ci95_hi": 0.04034809911923707
+  },
+  {
+   "block": 4,
+   "dc_free": false,
+   "decoder": "match",
+   "n_trials": 4000,
+   "errors": 3713,
+   "err_rate": 0.92825,
+   "ci95_lo": 0.9198346068208224,
+   "ci95_hi": 0.9358435998295105
+  },
+  {
+   "block": 4,
+   "dc_free": true,
+   "decoder": "edit",
+   "n_trials": 4000,
+   "errors": 382,
+   "err_rate": 0.0955,
+   "ci95_lo": 0.08677602131592146,
+   "ci95_hi": 0.10500019680419596
+  },
+  {
+   "block": 4,
+   "dc_free": true,
+   "decoder": "match",
+   "n_trials": 4000,
+   "errors": 3739,
+   "err_rate": 0.93475,
+   "ci95_lo": 0.9266716048312718,
+   "ci95_hi": 0.9419941285983423
+  },
+  {
+   "block": 8,
+   "dc_free": false,
+   "decoder": "edit",
+   "n_trials": 4000,
+   "errors": 119,
+   "err_rate": 0.02975,
+   "ci95_lo": 0.02491925723563898,
+   "ci95_hi": 0.03548313230944191
+  },
+  {
+   "block": 8,
+   "dc_free": false,
+   "decoder": "match",
+   "n_trials": 4000,
+   "errors": 3476,
+   "err_rate": 0.869,
+   "ci95_lo": 0.8581888292779025,
+   "ci95_hi": 0.8791030755766751
+  },
+  {
+   "block": 8,
+   "dc_free": true,
+   "decoder": "edit",
+   "n_trials": 4000,
+   "errors": 235,
+   "err_rate": 0.05875,
+   "ci95_lo": 0.051877007454985705,
+   "ci95_hi": 0.06646973233611891
+  },
+  {
+   "block": 8,
+   "dc_free": true,
+   "decoder": "match",
+   "n_trials": 4000,
+   "errors": 3413,
+   "err_rate": 0.85325,
+   "ci95_lo": 0.8419449600631564,
+   "ci95_hi": 0.8638771683647013
+  },
+  {
+   "block": 16,
+   "dc_free": false,
+   "decoder": "edit",
+   "n_trials": 4000,
+   "errors": 113,
+   "err_rate": 0.02825,
+   "ci95_lo": 0.02355050609925304,
+   "ci95_hi": 0.03385476188137836
+  },
+  {
+   "block": 16,
+   "dc_free": false,
+   "decoder": "match",
+   "n_trials": 4000,
+   "errors": 2869,
+   "err_rate": 0.71725,
+   "ci95_lo": 0.7030906381977705,
+   "ci95_hi": 0.7309924683866659
+  },
+  {
+   "block": 16,
+   "dc_free": true,
+   "decoder": "edit",
+   "n_trials": 4000,
+   "errors": 248,
+   "err_rate": 0.062,
+   "ci95_lo": 0.054938537614008784,
+   "ci95_hi": 0.06990196556673642
+  },
+  {
+   "block": 16,
+   "dc_free": true,
+   "decoder": "match",
+   "n_trials": 4000,
+   "errors": 2926,
+   "err_rate": 0.7315,
+   "ci95_lo": 0.7175484104627259,
+   "ci95_hi": 0.7450073509839807
+  },
+  {
+   "block": 32,
+   "dc_free": false,
+   "decoder": "edit",
+   "n_trials": 4000,
+   "errors": 157,
+   "err_rate": 0.03925,
+   "ci95_lo": 0.033660759004949165,
+   "ci95_hi": 0.04572340044831191
+  },
+  {
+   "block": 32,
+   "dc_free": false,
+   "decoder": "match",
+   "n_trials": 4000,
+   "errors": 2239,
+   "err_rate": 0.55975,
+   "ci95_lo": 0.544315821106295,
+   "ci95_hi": 0.5750695212109435
+  },
+  {
+   "block": 32,
+   "dc_free": true,
+   "decoder": "edit",
+   "n_trials": 4000,
+   "errors": 193,
+   "err_rate": 0.04825,
+   "ci95_lo": 0.042031453248323546,
+   "ci95_hi": 0.05533543559163455
+  },
+  {
+   "block": 32,
+   "dc_free": true,
+   "decoder": "match",
+   "n_trials": 4000,
+   "errors": 2200,
+   "err_rate": 0.55,
+   "ci95_lo": 0.5345418594814967,
+   "ci95_hi": 0.5653621926668202
+  }
+ ],
+ "leakage_audit": {
+  "triggered": false
+ },
+ "uniform_winner_check": {
+  "checked": false
+ },
+ "t": "2026-07-26 00:38:25"
+}

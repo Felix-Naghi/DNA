@@ -1,0 +1,349 @@
+{
+ "inputs_used": [
+  "R3",
+  "P4",
+  "Q28D",
+  "Q28E",
+  "Q30E",
+  "Q31R",
+  "A4",
+  "Q26E"
+ ],
+ "inputs_missing": [],
+ "partial": false,
+ "bom": {
+  "source": "Q28E",
+  "detail": {
+   "session_9_10_BOM": [
+    {
+     "rank": 1,
+     "item": "low-noise front end (TIA, shielding)",
+     "usd": 150,
+     "why": "RO10: doubling SNR bought +0.206, the largest single gradient measured"
+    },
+    {
+     "rank": 2,
+     "item": "1/f reduction (chopper / bias network)",
+     "usd": 120,
+     "why": "RO10: pink/2 bought +0.038"
+    },
+    {
+     "rank": 3,
+     "item": "braking (glycerol / LiCl / lower bias)",
+     "usd": 20,
+     "why": "RO10: +0.019, cheapest per dollar"
+    },
+    {
+     "rank": 4,
+     "item": "faster ADC",
+     "usd": 60,
+     "why": "RO10: -0.020, actively harmful"
+    }
+   ],
+   "session_13_BOM": [
+    {
+     "item": "corner/10",
+     "usd": 120.0,
+     "acc_per_100usd": 0.084035011574074,
+     "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+     "source": "Q25B"
+    },
+    {
+     "item": "snr2x",
+     "usd": 150.0,
+     "acc_per_100usd": 0.030515046296296273,
+     "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+     "source": "Q25B"
+    },
+    {
+     "item": "pinkhalf",
+     "usd": 120.0,
+     "acc_per_100usd": -0.028233506944444393,
+     "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+     "source": "Q25B"
+    },
+    {
+     "item": "adc2x",
+     "usd": 60.0,
+     "acc_per_100usd": -0.19487123842592582,
+     "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+     "source": "Q25B"
+    },
+    {
+     "item": "brake2x",
+     "usd": 20.0,
+     "acc_per_100usd": -0.6267578125000001,
+     "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+     "source": "Q25B"
+    }
+   ],
+   "surface_chemistry_line": {
+    "cheapest_any": {
+     "routes": [
+      "ALD Al2O3 or HfO2 passivation",
+      "wetting protocol (ethanol / degassing / long soak)",
+      "self-assembled monolayer / lipid coating"
+     ],
+     "alpha_H_multiplier": 0.1,
+     "cost_usd_ASSUMED": 5210.0,
+     "garage_feasible": false,
+     "kind": "chemistry+equipment"
+    },
+    "cheapest_garage_only": null,
+    "accuracy_at_this_target": 0.9374262152777777,
+    "delta_vs_base": 0.1008420138888888
+   },
+   "cheapest_configuration": {
+    "arm": "KCl2.0|d2.0|L1.7|s1.0|insulating",
+    "salt": "KCl",
+    "C_molar": 2.0,
+    "d_nm": 2.0,
+    "L_eff_nm": 1.7,
+    "surface": 1.0,
+    "substrate": "insulating",
+    "acc_draw_and_pool_averaged": 0.9110243055555555,
+    "sd_over_draws": 0.0036715363811554665,
+    "sem_over_draws": 0.002119762517999613,
+    "ctrl": 0.336875,
+    "draws_clearing_0.90": 3,
+    "n_draws": 3,
+    "verdict_2sem": "CLEARS",
+    "physical": true,
+    "extra_usd_ASSUMED": 95,
+    "total_usd_ASSUMED": 430,
+    "f_c_Hz": 15568.497727349019
+   },
+   "re_read_mechanism": "electrical recapture is the only mechanism that is free, garage-feasible AND produces the independent reads the N = 5 number assumes. Its cost is that P(5 successful passes) is the fifth power of a per-pass recapture probability, so the yield cost compounds. That is the number the $335 rig should measure first, because it converts N = 5 from an assumption into a specification.",
+   "the_sentence_that_changed_it": "snr() does not order accuracy, so 'doubling SNR' was never a well-defined purchase; and at the MEASURED blockade the noise is 91% pink, where buying level spread raises the multiplicative noise along with the signal and buys far less than RO10 measured in a white-dominated regime. The purchases that move the binding term alpha_H / N_c -- surface cleaning, passivation, wetting, and carrier count through salt and geometry -- were ranked third and below in the old BOM and are the whole game in the new one.",
+   "ranking_changed": true,
+   "inputs_present": {
+    "Q25B": true,
+    "Q25E": true,
+    "Q26B": true,
+    "Q26E": true,
+    "Q27E": true
+   },
+   "caveat": "every dollar figure in both BOMs is ASSUMED. The RANKING is what changed and the ranking is driven by measured accuracy differences with the costs held at their session-6 values precisely so that the change is attributable to physics."
+  }
+ },
+ "kill_criterion": {
+  "source": "Q28D",
+  "detail": {
+   "evi_rows": [
+    {
+     "parameter": "s_b boost",
+     "evi": null,
+     "source": "P3",
+     "anchor": "SESSION-12 anchor -- carried, not recomputed"
+    },
+    {
+     "parameter": "mult_frac",
+     "evi": null,
+     "source": "P3",
+     "anchor": "SESSION-12 anchor -- carried, not recomputed"
+    },
+    {
+     "parameter": "i_white",
+     "evi": null,
+     "source": "P3",
+     "anchor": "SESSION-12 anchor -- carried, not recomputed"
+    },
+    {
+     "parameter": "v_bases",
+     "evi": null,
+     "source": "P3",
+     "anchor": "SESSION-12 anchor -- carried, not recomputed"
+    },
+    {
+     "parameter": "level-map draw",
+     "evi": null,
+     "source": "P3",
+     "anchor": "SESSION-12 anchor -- carried, not recomputed"
+    },
+    {
+     "parameter": "blockade",
+     "influence_at_final_anchor": 0.0028453947368419774,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "blockade",
+     "influence_at_final_anchor": 0.0016557017543858965,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "spread_frac",
+     "influence_at_final_anchor": 0.020740131578947274,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "spread_frac",
+     "influence_at_final_anchor": 0.06671052631578966,
+     "takes_N5_below_0.90": true,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "i_white",
+     "influence_at_final_anchor": 0.034205043859649065,
+     "takes_N5_below_0.90": true,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "i_white",
+     "influence_at_final_anchor": 0.03468201754385969,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "f_c",
+     "influence_at_final_anchor": 0.017675438596491344,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "f_c",
+     "influence_at_final_anchor": 0.02594298245614035,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "mult_frac",
+     "influence_at_final_anchor": 0.017675438596491344,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "mult_frac",
+     "influence_at_final_anchor": 0.019024122807017485,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "v_bases",
+     "influence_at_final_anchor": 0.03740131578947359,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    }
+   ],
+   "ranked_at_final_anchor": [
+    {
+     "parameter": "spread_frac",
+     "influence_at_final_anchor": 0.06671052631578966,
+     "takes_N5_below_0.90": true,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "v_bases",
+     "influence_at_final_anchor": 0.03740131578947359,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "i_white",
+     "influence_at_final_anchor": 0.03468201754385969,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "i_white",
+     "influence_at_final_anchor": 0.034205043859649065,
+     "takes_N5_below_0.90": true,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "f_c",
+     "influence_at_final_anchor": 0.02594298245614035,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "spread_frac",
+     "influence_at_final_anchor": 0.020740131578947274,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "mult_frac",
+     "influence_at_final_anchor": 0.019024122807017485,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "f_c",
+     "influence_at_final_anchor": 0.017675438596491344,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "mult_frac",
+     "influence_at_final_anchor": 0.017675438596491344,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "blockade",
+     "influence_at_final_anchor": 0.0028453947368419774,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    },
+    {
+     "parameter": "blockade",
+     "influence_at_final_anchor": 0.0016557017543858965,
+     "takes_N5_below_0.90": false,
+     "source": "Q27B",
+     "anchor": "SESSION-13 final anchor"
+    }
+   ],
+   "P_spec_works_at_final_anchor": 0.4705,
+   "kill_criterion": {
+    "the_measurement": "the blocked-level spread s_b of a real fabricated pore, measured as a current histogram with the $335 rig. It is the last first-order UNMEASURED quantity: the blockade is now anchored (A1), the 1/f corner follows from alpha_H / N_c, and the level spread is the only remaining input that the project both assumes and cannot derive.",
+    "the_threshold": "if the measured s_b / I_blocked is below 0.020 -- i.e. below two thirds of the assumed 0.033 x3 boost -- then no point in the explored (salt x geometry x surface x substrate) space reaches 0.90 at any N the re-read mechanisms can deliver, and the project is dead as a SEQUENCER. It would remain alive as a detector at 0.80-0.85 (Q29D / R3).",
+    "the_cost": "$335 for the rig plus roughly $60 of consumables; the measurement is a single overnight run on one chip.",
+    "why_this_one": "it is the parameter with the largest product of (influence at the final anchor) x (remaining uncertainty) x (cheapness of measuring it), and it is the only one where a single cheap experiment moves P(spec works) by more than the whole spread of everything else.",
+    "the_second_measurement": "P(recapture) per pass, which converts N = 5 from an assumption into a specification (Q27E). It is free -- it is control software on the same rig."
+   },
+   "what_changed_the_anchor_this_session": [
+    "the blockade is MEASURED at 0.25, retiring 0.50 and 0.95",
+    "snr()-ordering is void, so every EVI computed on an snr axis is void with it",
+    "the binding term is alpha_H / N_c, which reorders which parameters are worth measuring at all"
+   ],
+   "alpha_H_over_Nc_slope": 0.10147320270130644,
+   "inputs_present": {
+    "P3": true,
+    "P4": true,
+    "Q27B": true,
+    "Q27D": true,
+    "Q26A": true
+   }
+  }
+ },
+ "consequences_for_the_bom": [
+  "the estimation route is OPEN PROBLEM: the declared estimator was worth -0.0017626953124999928 against a 0.03 gate, capturing -0.014572120559741584 of an oracle headroom of 0.12096354166666679. Software does not buy a re-read back unless that status is CLOSED.",
+  "the N = 5 claim holds at 24 draws x 16 pools with clearing fraction 1.0 (holds at full width: True)."
+ ],
+ "honest_status": "COMPLETE -- every specified input is on disk",
+ "reading": "BOM from Q28E, kill criterion from Q28D; 8/8 inputs present; the estimation route is OPEN PROBLEM: the declared estimator was worth -0.0017626953124999928 against a 0.03 gate, capturing -0.014572120559741584 of an oracle headroom of 0.12096354166666679. Software does not buy a re-read back unless that status is CLOSED. the N = 5 claim holds at 24 draws x 16 pools with clearing fraction 1.0 (holds at full width: True)."
+}

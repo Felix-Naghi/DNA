@@ -1,0 +1,178 @@
+{
+ "id": "A5",
+ "block": "A",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 1007.9641153033945,
+ "control": 1.0,
+ "verdict": "MEASURED",
+ "note": "if 30 pores are made per pore published and log10(alpha) has sd 1.5, the published alpha understates the typical pore by 1008x",
+ "hypothesis": "Published pores are pores that behaved well enough to publish.",
+ "prediction": "model the selection bias in reported alpha as a function of how many pores were made per pore published. THIS CUTS AGAINST US.",
+ "param_marks": {
+  "alpha_hooge": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4); range in A4 is EXTERNAL EVIDENCE (UNVERIFIED)",
+  "N_c": "DERIVED from geometry and concentration; geometry ASSUMED",
+  "pore_geometry": "ASSUMED (1-2 nm sequencing pore vs 10-20 nm published)",
+  "conductivity": "EXTERNAL EVIDENCE (KCl molar conductivity, standard tables)",
+  "tia_noise": "ASSUMED (cheap-part datasheet-class values, A6)",
+  "mult_frac": "DERIVED in A6 from the modelled additive/multiplicative split",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode)"
+ },
+ "seed": 1337,
+ "wall_s": 0.031537771224975586,
+ "t": "2026-07-26 10:16:20",
+ "detail": {
+  "direction": "AGAINST US -- a typical garage pore is NOISIER than the published one, so the true corner frequency and the true alpha are both worse than quoted",
+  "rows": [
+   {
+    "log10_alpha_sd_across_pores": 0.5,
+    "pores_made_per_published": 1,
+    "median_reported_minus_true_dex": 0.0072714675931007,
+    "reported_alpha_underestimates_typical_by_x": 0.9833962150189232
+   },
+   {
+    "log10_alpha_sd_across_pores": 0.5,
+    "pores_made_per_published": 3,
+    "median_reported_minus_true_dex": -0.4136129179052497,
+    "reported_alpha_underestimates_typical_by_x": 2.5918682274910236
+   },
+   {
+    "log10_alpha_sd_across_pores": 0.5,
+    "pores_made_per_published": 10,
+    "median_reported_minus_true_dex": -0.7472771622269657,
+    "reported_alpha_underestimates_typical_by_x": 5.588267183665464
+   },
+   {
+    "log10_alpha_sd_across_pores": 0.5,
+    "pores_made_per_published": 30,
+    "median_reported_minus_true_dex": -1.0000495196711692,
+    "reported_alpha_underestimates_typical_by_x": 10.001140297575427
+   },
+   {
+    "log10_alpha_sd_across_pores": 1.0,
+    "pores_made_per_published": 1,
+    "median_reported_minus_true_dex": 0.010597969055178423,
+    "reported_alpha_underestimates_typical_by_x": 0.9758926137065467
+   },
+   {
+    "log10_alpha_sd_across_pores": 1.0,
+    "pores_made_per_published": 3,
+    "median_reported_minus_true_dex": -0.8185617577109483,
+    "reported_alpha_underestimates_typical_by_x": 6.585090648449776
+   },
+   {
+    "log10_alpha_sd_across_pores": 1.0,
+    "pores_made_per_published": 10,
+    "median_reported_minus_true_dex": -1.496420093054708,
+    "reported_alpha_underestimates_typical_by_x": 31.363180179461516
+   },
+   {
+    "log10_alpha_sd_across_pores": 1.0,
+    "pores_made_per_published": 30,
+    "median_reported_minus_true_dex": -1.9907640040189138,
+    "reported_alpha_underestimates_typical_by_x": 97.89578743274505
+   },
+   {
+    "log10_alpha_sd_across_pores": 1.5,
+    "pores_made_per_published": 1,
+    "median_reported_minus_true_dex": -0.004997904046877386,
+    "reported_alpha_underestimates_typical_by_x": 1.0115745722775384
+   },
+   {
+    "log10_alpha_sd_across_pores": 1.5,
+    "pores_made_per_published": 3,
+    "median_reported_minus_true_dex": -1.2398982319908611,
+    "reported_alpha_underestimates_typical_by_x": 17.373936584565765
+   },
+   {
+    "log10_alpha_sd_across_pores": 1.5,
+    "pores_made_per_published": 10,
+    "median_reported_minus_true_dex": -2.2560286378394503,
+    "reported_alpha_underestimates_typical_by_x": 180.31366376846398
+   },
+   {
+    "log10_alpha_sd_across_pores": 1.5,
+    "pores_made_per_published": 30,
+    "median_reported_minus_true_dex": -3.0034450709952893,
+    "reported_alpha_underestimates_typical_by_x": 1007.9641153033945
+   }
+  ]
+ },
+ "rows": [
+  {
+   "log10_alpha_sd_across_pores": 0.5,
+   "pores_made_per_published": 1,
+   "median_reported_minus_true_dex": 0.0072714675931007,
+   "reported_alpha_underestimates_typical_by_x": 0.9833962150189232
+  },
+  {
+   "log10_alpha_sd_across_pores": 0.5,
+   "pores_made_per_published": 3,
+   "median_reported_minus_true_dex": -0.4136129179052497,
+   "reported_alpha_underestimates_typical_by_x": 2.5918682274910236
+  },
+  {
+   "log10_alpha_sd_across_pores": 0.5,
+   "pores_made_per_published": 10,
+   "median_reported_minus_true_dex": -0.7472771622269657,
+   "reported_alpha_underestimates_typical_by_x": 5.588267183665464
+  },
+  {
+   "log10_alpha_sd_across_pores": 0.5,
+   "pores_made_per_published": 30,
+   "median_reported_minus_true_dex": -1.0000495196711692,
+   "reported_alpha_underestimates_typical_by_x": 10.001140297575427
+  },
+  {
+   "log10_alpha_sd_across_pores": 1.0,
+   "pores_made_per_published": 1,
+   "median_reported_minus_true_dex": 0.010597969055178423,
+   "reported_alpha_underestimates_typical_by_x": 0.9758926137065467
+  },
+  {
+   "log10_alpha_sd_across_pores": 1.0,
+   "pores_made_per_published": 3,
+   "median_reported_minus_true_dex": -0.8185617577109483,
+   "reported_alpha_underestimates_typical_by_x": 6.585090648449776
+  },
+  {
+   "log10_alpha_sd_across_pores": 1.0,
+   "pores_made_per_published": 10,
+   "median_reported_minus_true_dex": -1.496420093054708,
+   "reported_alpha_underestimates_typical_by_x": 31.363180179461516
+  },
+  {
+   "log10_alpha_sd_across_pores": 1.0,
+   "pores_made_per_published": 30,
+   "median_reported_minus_true_dex": -1.9907640040189138,
+   "reported_alpha_underestimates_typical_by_x": 97.89578743274505
+  },
+  {
+   "log10_alpha_sd_across_pores": 1.5,
+   "pores_made_per_published": 1,
+   "median_reported_minus_true_dex": -0.004997904046877386,
+   "reported_alpha_underestimates_typical_by_x": 1.0115745722775384
+  },
+  {
+   "log10_alpha_sd_across_pores": 1.5,
+   "pores_made_per_published": 3,
+   "median_reported_minus_true_dex": -1.2398982319908611,
+   "reported_alpha_underestimates_typical_by_x": 17.373936584565765
+  },
+  {
+   "log10_alpha_sd_across_pores": 1.5,
+   "pores_made_per_published": 10,
+   "median_reported_minus_true_dex": -2.2560286378394503,
+   "reported_alpha_underestimates_typical_by_x": 180.31366376846398
+  },
+  {
+   "log10_alpha_sd_across_pores": 1.5,
+   "pores_made_per_published": 30,
+   "median_reported_minus_true_dex": -3.0034450709952893,
+   "reported_alpha_underestimates_typical_by_x": 1007.9641153033945
+  }
+ ]
+}

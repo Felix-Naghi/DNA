@@ -1,0 +1,60 @@
+{
+ "rows": [
+  {
+   "architecture": "ratio only",
+   "best_N": 20,
+   "acc_at_best_N": 0.97802734375,
+   "sem_pool": 0.0006475679275895687,
+   "acc_at_N10": 0.9765625,
+   "extra_usd": 185,
+   "acc_per_100usd": 0.20769045608108105
+  },
+  {
+   "architecture": "cheap (salt+geometry)",
+   "best_N": 10,
+   "acc_at_best_N": 0.9601171875,
+   "sem_pool": 0.0004383926108948331,
+   "acc_at_N10": 0.9461132812499999,
+   "extra_usd": 20,
+   "acc_per_100usd": 1.8315859375
+  },
+  {
+   "architecture": "lock-in + ratio",
+   "best_N": 20,
+   "acc_at_best_N": 0.95029296875,
+   "sem_pool": 0.001294020329277596,
+   "acc_at_N10": 0.94740234375,
+   "extra_usd": 280,
+   "acc_per_100usd": 0.12731891741071427
+  },
+  {
+   "architecture": "session-8 spec",
+   "best_N": 20,
+   "acc_at_best_N": 0.69453125,
+   "sem_pool": 0.003423265984407288,
+   "acc_at_N10": 0.6021484375000001,
+   "extra_usd": 0,
+   "acc_per_100usd": 10.073125000000005
+  },
+  {
+   "architecture": "lock-in only",
+   "best_N": 20,
+   "acc_at_best_N": 0.67640625,
+   "sem_pool": 0.0020491995388443695,
+   "acc_at_N10": 0.5840820312499999,
+   "extra_usd": 95,
+   "acc_per_100usd": 0.08695394736842105
+  }
+ ],
+ "ranking_by_accuracy": [
+  "ratio only",
+  "cheap (salt+geometry)",
+  "lock-in + ratio",
+  "session-8 spec",
+  "lock-in only"
+ ],
+ "cheap_rank_at_own_best_N": 2,
+ "report10_F3_ranking": "A4 salt+thin membrane dominated every stratum at $20, computed at N = 1",
+ "ranking_changed_vs_report10": true,
+ "baseline_used_for_per_dollar": 0.5938
+}

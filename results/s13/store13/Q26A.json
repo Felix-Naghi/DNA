@@ -1,0 +1,192 @@
+{
+ "rows": [
+  {
+   "arm": "alpha_H x1.0",
+   "term_multiplier_alphaH_over_Nc": 1.0,
+   "acc_draw_and_pool_averaged": 0.8365842013888889,
+   "sd_over_draws": 0.004200559311751134,
+   "sem_over_draws": 0.0017148711580144617,
+   "ctrl": 0.32536024305555555,
+   "delta_vs_base": 0.0,
+   "pink_frac_of_variance": 0.9140349712560967,
+   "pink_pA": 18.242810072023968,
+   "white_pA": 5.594628287580057
+  },
+  {
+   "arm": "alpha_H x0.7",
+   "term_multiplier_alphaH_over_Nc": 0.7,
+   "acc_draw_and_pool_averaged": 0.8535633680555557,
+   "sd_over_draws": 0.0021644003989777167,
+   "sem_over_draws": 0.0008836127627619559,
+   "ctrl": 0.32963107638888883,
+   "delta_vs_base": 0.016979166666666767,
+   "pink_frac_of_variance": 0.8815565288247557,
+   "pink_pA": 15.263029958915673,
+   "white_pA": 5.594628287580057
+  },
+  {
+   "arm": "alpha_H x0.4",
+   "term_multiplier_alphaH_over_Nc": 0.4,
+   "acc_draw_and_pool_averaged": 0.8808376736111111,
+   "sd_over_draws": 0.002733229753552741,
+   "sem_over_draws": 0.0011158363743328722,
+   "ctrl": 0.3363064236111111,
+   "delta_vs_base": 0.0442534722222222,
+   "pink_frac_of_variance": 0.8096345811900105,
+   "pink_pA": 11.53776614989122,
+   "white_pA": 5.594628287580057
+  },
+  {
+   "arm": "alpha_H x0.25",
+   "term_multiplier_alphaH_over_Nc": 0.25,
+   "acc_draw_and_pool_averaged": 0.9037413194444445,
+   "sd_over_draws": 0.0027773491422761116,
+   "sem_over_draws": 0.001133848039355499,
+   "ctrl": 0.34320746527777773,
+   "delta_vs_base": 0.06715711805555558,
+   "pink_frac_of_variance": 0.7266384782488349,
+   "pink_pA": 9.121405036011984,
+   "white_pA": 5.594628287580057
+  },
+  {
+   "arm": "alpha_H x0.1",
+   "term_multiplier_alphaH_over_Nc": 0.1,
+   "acc_draw_and_pool_averaged": 0.9374262152777777,
+   "sd_over_draws": 0.003725775950167295,
+   "sem_over_draws": 0.0015210416623071732,
+   "ctrl": 0.35332465277777775,
+   "delta_vs_base": 0.1008420138888888,
+   "pink_frac_of_variance": 0.5153309848944321,
+   "pink_pA": 5.76888307494561,
+   "white_pA": 5.594628287580057
+  },
+  {
+   "arm": "N_c x1.0",
+   "term_multiplier_alphaH_over_Nc": 1.0,
+   "acc_draw_and_pool_averaged": 0.8365842013888889,
+   "sd_over_draws": 0.004200559311751122,
+   "sem_over_draws": 0.0017148711580144567,
+   "ctrl": 0.32536024305555555,
+   "delta_vs_base": 0.0,
+   "pink_frac_of_variance": 0.9140349712560967,
+   "pink_pA": 18.242810072023968,
+   "white_pA": 5.594628287580057
+  },
+  {
+   "arm": "N_c x2.0",
+   "term_multiplier_alphaH_over_Nc": 0.5,
+   "acc_draw_and_pool_averaged": 0.8708810763888889,
+   "sd_over_draws": 0.0031512532929393994,
+   "sem_over_draws": 0.0012864937696611288,
+   "ctrl": 0.3345529513888889,
+   "delta_vs_base": 0.034296875000000004,
+   "pink_frac_of_variance": 0.8416799317316213,
+   "pink_pA": 12.899614709826396,
+   "white_pA": 5.594628287580057
+  },
+  {
+   "arm": "N_c x4.0",
+   "term_multiplier_alphaH_over_Nc": 0.25,
+   "acc_draw_and_pool_averaged": 0.9037413194444445,
+   "sd_over_draws": 0.0027773491422761476,
+   "sem_over_draws": 0.0011338480393555137,
+   "ctrl": 0.34320746527777773,
+   "delta_vs_base": 0.06715711805555558,
+   "pink_frac_of_variance": 0.7266384782488349,
+   "pink_pA": 9.121405036011984,
+   "white_pA": 5.594628287580057
+  },
+  {
+   "arm": "N_c x10.0",
+   "term_multiplier_alphaH_over_Nc": 0.1,
+   "acc_draw_and_pool_averaged": 0.9374262152777777,
+   "sd_over_draws": 0.0037257759501673235,
+   "sem_over_draws": 0.001521041662307185,
+   "ctrl": 0.35332465277777775,
+   "delta_vs_base": 0.1008420138888888,
+   "pink_frac_of_variance": 0.5153309848944321,
+   "pink_pA": 5.76888307494561,
+   "white_pA": 5.594628287580057
+  }
+ ],
+ "the_term_in_code": "partC.build_point: sig_d_coeff = ALPHA_H / N_carriers ; f_c = I_open^2 * sig_d_coeff / (mult_frac * i_white^2). f_c is EXACTLY proportional to alpha_H / N_c.",
+ "ALPHA_H_default": 0.00011,
+ "collapse_on_the_term": {
+  "form": "acc = a + b log10(alpha_H / N_c multiplier)",
+  "coef": [
+   0.8387786834313158,
+   -0.10147320270130644
+  ],
+  "r2": 0.9949001767184013,
+  "acc_per_decade_of_the_term": 0.10147320270130644,
+  "collapses": true,
+  "reading": "if the two factors collapse onto their ratio then alpha_H and N_c are interchangeable currency and only the CHEAPEST route to a given ratio matters. If they do not, one of them carries a second effect the model is not expressing through f_c alone."
+ },
+ "alpha_H_routes": {
+  "as fabricated (FIB / TEM drilled SiN)": {
+   "mult": 1.0,
+   "cost_usd": 0,
+   "basis": "the model's default: Smeets PNAS 2008 alpha_H = 1.1e-4",
+   "mark": "EXTERNAL EVIDENCE for the value, ASSUMED that it applies here"
+  },
+  "piranha / RCA clean before wetting": {
+   "mult": 0.7,
+   "cost_usd": 30,
+   "basis": "removes organic residue that traps charge at the wall; the single cheapest surface intervention and standard practice",
+   "mark": "ASSUMED magnitude; direction EXTERNAL EVIDENCE",
+   "garage": true,
+   "kind": "chemistry"
+  },
+  "thermal anneal / oxidation of the SiN wall": {
+   "mult": 0.4,
+   "cost_usd": 400,
+   "basis": "passivates dangling bonds; needs a tube furnace at 400-900 C",
+   "mark": "ASSUMED magnitude",
+   "garage": false,
+   "kind": "equipment"
+  },
+  "ALD Al2O3 or HfO2 passivation": {
+   "mult": 0.25,
+   "cost_usd": 5000,
+   "basis": "a conformal oxide over the pore wall removes the SiN trap density; the standard low-1/f-noise route in the literature",
+   "mark": "ASSUMED magnitude",
+   "garage": false,
+   "kind": "equipment"
+  },
+  "wetting protocol (ethanol / degassing / long soak)": {
+   "mult": 0.8,
+   "cost_usd": 10,
+   "basis": "an incompletely wetted pore has a fluctuating effective cross-section, which reads exactly as excess 1/f",
+   "mark": "ASSUMED magnitude",
+   "garage": true,
+   "kind": "chemistry"
+  },
+  "self-assembled monolayer / lipid coating": {
+   "mult": 0.5,
+   "cost_usd": 200,
+   "basis": "covers the wall and reduces both trapping and non-specific sticking; also slows translocation, which is a second effect",
+   "mark": "ASSUMED magnitude",
+   "garage": true,
+   "kind": "chemistry"
+  }
+ },
+ "N_c_routes": {
+  "salt concentration": {
+   "acts": "N_c is linear in c",
+   "countervailing": "the blocked level spread collapses below C* = 0.37 M and the conductivity activity rolls off above ~1 M, so N_c and the SIGNAL do not move together",
+   "modelled_in": "Q26C, directly and against accuracy"
+  },
+  "pore diameter": {
+   "acts": "N_c is quadratic in d",
+   "countervailing": "the blockade fraction falls as d rises -- and the measured anchor says the blockade is near-independent of MEMBRANE THICKNESS, not of diameter, so this trade is real and not retired",
+   "modelled_in": "Q26E"
+  },
+  "effective sensing length": {
+   "acts": "N_c is linear in L_eff",
+   "countervailing": "THE CENTRAL TRADE OF THE PROJECT. A longer sensing region holds more carriers and therefore less 1/f, and reads more bases at once and therefore resolves less. Y2 sweeps one leg, this sweeps the other, and only their product is a purchase.",
+   "modelled_in": "Q26E"
+  }
+ },
+ "which_factor_is_cheaper": "alpha_H routes are bought once, per chip, with chemistry or a furnace and carry NO countervailing term in this model. Every N_c route carries one, and two of them (diameter, sensing length) fight the geometry the project has already spent three sessions optimising. That asymmetry is the finding: the surface is the free direction and the geometry is not.",
+ "reading": "alpha_H x1.0: 0.8366 (+0.0000); alpha_H x0.7: 0.8536 (+0.0170); alpha_H x0.4: 0.8808 (+0.0443); alpha_H x0.25: 0.9037 (+0.0672); alpha_H x0.1: 0.9374 (+0.1008); N_c x1.0: 0.8366 (+0.0000); N_c x2.0: 0.8709 (+0.0343); N_c x4.0: 0.9037 (+0.0672); N_c x10.0: 0.9374 (+0.1008)"
+}

@@ -1,0 +1,47 @@
+{
+ "classes": [
+  "A",
+  "T"
+ ],
+ "n_trials_per_class": 400,
+ "n_calibration_per_class": 100,
+ "n_test_events": 600,
+ "heldout_accuracy": 1.0,
+ "matched_filter_accuracy": 1.0,
+ "control_shuffled_labels": 0.48,
+ "chance": 0.5,
+ "d_prime": 141.30015456122487,
+ "class_means_dIB_over_I0": {
+  "A": -0.034049618994028696,
+  "T": 0.40497577280515523
+ },
+ "class_sds": {
+  "A": 0.002782226145705304,
+  "T": 0.003408081033250826
+ },
+ "heldout_centroids": [
+  -0.034105799214387784,
+  0.40520041993532246
+ ],
+ "matched_centroids": [
+  -0.033867746923014405,
+  0.4049749915847492
+ ],
+ "measured_blockade_for_reference": 0.25,
+ "noise": {
+  "white_pA": 5.528836197282017,
+  "pink_pA": 10.781132852498368,
+  "total_pA": 12.116140279791889,
+  "white_rel": 0.01904103344725665,
+  "pink_rel": 0.03712967863736979,
+  "total_rel": 0.04172737698986004,
+  "pink_frac_of_variance": 0.7917721280427399,
+  "sigma_level_pA": 290.36429207462936,
+  "i_dc_pA": 2036.1132426971253,
+  "snr_model": 23.96508173142551
+ },
+ "gate": 0.75,
+ "verdict": "REPRODUCES the published experiment",
+ "margin_over_chance": 0.5,
+ "observable": "dI_B / I_0, event median against the open-pore median in the flanks of the same trace -- the paper's own observable, computed without touching ground truth"
+}

@@ -1,0 +1,384 @@
+{
+ "P1e": {
+  "s10_path_two_processes": [
+   "11362330ba2b95623da99a547a50f3e3",
+   "bb622875310fb3eea20194e0c34476ff"
+  ],
+  "differ": true,
+  "s10_path_PYTHONHASHSEED_0": [
+   "5be88a2f9e2606cc965955f07f414383",
+   "5be88a2f9e2606cc965955f07f414383"
+  ],
+  "same_when_pinned": true,
+  "s11_integer_seeded_pool": [
+   "c5177bfc0d682d094d548d267a867ce1",
+   "c5177bfc0d682d094d548d267a867ce1",
+   "c5177bfc0d682d094d548d267a867ce1"
+  ],
+  "s11_reproducible": true,
+  "offending_line": "src/reg/s8_grid.py:134  np.random.default_rng(SEED + abs(hash(seed_tag)) % 10**6)   # seed_tag is a str",
+  "also_affected": "src/reg/s8_grid.py:56 (_run_job's per-job rng, session-8 grid only; session 10's runner has its own _one and is not affected by that second site)",
+  "scope": "every accuracy number in sessions 8, 9 and 10 that came through build_reads8 -- i.e. all of them. The estimates stay UNBIASED (each pool is a valid draw of 128 real 200-base reads) but they carry an unreported pool-to-pool variance component and cannot be reproduced exactly.",
+  "checks": {
+   "i_s10_pool_varies_per_process": true,
+   "ii_mechanism_is_hash_randomisation": true,
+   "iii_s11_pool_is_deterministic": true
+  }
+ },
+ "P1f": {
+  "pool_ids": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "accs_over_pools": [
+   0.9154166666666667,
+   0.9053125,
+   0.9058333333333334,
+   0.9114062500000001,
+   0.9086458333333334,
+   0.9082291666666666,
+   0.91046875,
+   0.9120312500000001
+  ],
+  "mean_over_pools": 0.90966796875,
+  "sd_over_pools": 0.0033612273985667894,
+  "min_over_pools": 0.9053125,
+  "max_over_pools": 0.9154166666666667,
+  "seed_ladder": [
+   1337,
+   60013,
+   70241,
+   80809,
+   91127,
+   10247,
+   20359,
+   30491
+  ],
+  "accs_over_seeds": [
+   0.9154166666666667,
+   0.9172916666666667,
+   0.915625,
+   0.9132812499999999,
+   0.9160416666666666,
+   0.9161979166666668,
+   0.9178645833333334,
+   0.9156770833333333
+  ],
+  "mean_over_seeds": 0.9159244791666667,
+  "sd_over_seeds": 0.0013688959705089123,
+  "report10_headline": 0.9123958333333334,
+  "report10_sem_within_pool": 0.003475156095573195,
+  "pools_below_report10_headline": 7,
+  "headline_percentile_in_pool_distribution": 87.5,
+  "config": {
+   "d_nm": 1.5,
+   "L_nm": 1.4,
+   "w": 4,
+   "c_molar": 4.0,
+   "N_carriers": 20.43264222413963,
+   "f_c_Hz": 19546.70470344358,
+   "s_b": 0.14260714285714288,
+   "I_open_pA": 3767.8491754625525
+  },
+  "rows": [
+   {
+    "axis": "pool",
+    "pool": 0,
+    "seed": 1337,
+    "acc": 0.9154166666666667,
+    "sem": 0.00432803829803518,
+    "ctrl": 0.3825
+   },
+   {
+    "axis": "pool",
+    "pool": 1,
+    "seed": 1337,
+    "acc": 0.9053125,
+    "sem": 0.0037105948306701223,
+    "ctrl": 0.3882812500000001
+   },
+   {
+    "axis": "pool",
+    "pool": 2,
+    "seed": 1337,
+    "acc": 0.9058333333333334,
+    "sem": 0.003452984903727552,
+    "ctrl": 0.38322916666666673
+   },
+   {
+    "axis": "pool",
+    "pool": 3,
+    "seed": 1337,
+    "acc": 0.9114062500000001,
+    "sem": 0.0037061258096171084,
+    "ctrl": 0.37947916666666665
+   },
+   {
+    "axis": "pool",
+    "pool": 4,
+    "seed": 1337,
+    "acc": 0.9086458333333334,
+    "sem": 0.003991418180294872,
+    "ctrl": 0.38786458333333335
+   },
+   {
+    "axis": "pool",
+    "pool": 5,
+    "seed": 1337,
+    "acc": 0.9082291666666666,
+    "sem": 0.00344536597390685,
+    "ctrl": 0.38437499999999997
+   },
+   {
+    "axis": "pool",
+    "pool": 6,
+    "seed": 1337,
+    "acc": 0.91046875,
+    "sem": 0.004042470740597274,
+    "ctrl": 0.3858333333333333
+   },
+   {
+    "axis": "pool",
+    "pool": 7,
+    "seed": 1337,
+    "acc": 0.9120312500000001,
+    "sem": 0.003831987227561723,
+    "ctrl": 0.38119791666666664
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 1337,
+    "acc": 0.9154166666666667,
+    "sem": 0.00432803829803518,
+    "ctrl": 0.3825
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 60013,
+    "acc": 0.9172916666666667,
+    "sem": 0.003213939793904451,
+    "ctrl": 0.3721354166666666
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 70241,
+    "acc": 0.915625,
+    "sem": 0.0031528705092211855,
+    "ctrl": 0.3773437500000001
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 80809,
+    "acc": 0.9132812499999999,
+    "sem": 0.0036642600744824566,
+    "ctrl": 0.3807291666666666
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 91127,
+    "acc": 0.9160416666666666,
+    "sem": 0.003747045035603734,
+    "ctrl": 0.3848958333333334
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 10247,
+    "acc": 0.9161979166666668,
+    "sem": 0.0029917283170174933,
+    "ctrl": 0.38203125
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 20359,
+    "acc": 0.9178645833333334,
+    "sem": 0.004276384090828228,
+    "ctrl": 0.37671875
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 30491,
+    "acc": 0.9156770833333333,
+    "sem": 0.003918120707260532,
+    "ctrl": 0.3786458333333334
+   }
+  ]
+ },
+ "P1g": {
+  "s11_pool_two_processes": [
+   0.9154166666666667,
+   0.9154166666666667
+  ],
+  "s11_abs_diff": 0.0,
+  "s10_pool_two_processes": [
+   0.9129687500000001,
+   0.9072395833333333
+  ],
+  "s10_abs_diff": 0.005729166666666785
+ },
+ "P1h": {
+  "pool": 0,
+  "seeds": [
+   60013,
+   70241,
+   80809
+  ],
+  "accs": [
+   0.9172916666666667,
+   0.915625,
+   0.9132812499999999
+  ],
+  "controls": [
+   0.3721354166666666,
+   0.3773437500000001,
+   0.3807291666666666
+  ],
+  "mean": 0.9153993055555555,
+  "sd": 0.002014711876859696,
+  "spread": 0.004010416666666794,
+  "reseed_reached_the_jobs": true,
+  "rows": [
+   {
+    "seed": 60013,
+    "acc": 0.9172916666666667,
+    "sem": 0.003213939793904451,
+    "ctrl": 0.3721354166666666
+   },
+   {
+    "seed": 70241,
+    "acc": 0.915625,
+    "sem": 0.0031528705092211855,
+    "ctrl": 0.3773437500000001
+   },
+   {
+    "seed": 80809,
+    "acc": 0.9132812499999999,
+    "sem": 0.0036642600744824566,
+    "ctrl": 0.3807291666666666
+   }
+  ]
+ },
+ "P1i": {
+  "live": 0.9154166666666667,
+  "full_ablation": 0.5917708333333332,
+  "drop": 0.3236458333333334,
+  "s8_spec_as_reported_in_report10": 0.5938541666666667,
+  "control_arm_retains": "none of: 1.5 nm pore, 1.4 nm sensing length, 4 M salt, x3 s_b boost",
+  "attribution": {
+   "minus_high_salt_4M_to_1M": 0.47380208333333335,
+   "minus_sb_x3_boost": 0.43124999999999997,
+   "minus_small_pore_1.5nm_to_5nm": 0.08906250000000004,
+   "minus_thin_sensing_length_1.4nm_to_10nm": 0.5539583333333333,
+   "minus_salt_and_boost": 0.7390104166666667,
+   "FULL_ABLATION_s8_spec_pore": 0.3236458333333334
+  },
+  "pool": 0,
+  "seed": 1337,
+  "rows": [
+   {
+    "arm": "live",
+    "acc": 0.9154166666666667,
+    "sem": 0.00432803829803518,
+    "ctrl": 0.3825,
+    "w": 4,
+    "i_open_pA": 3767.8491754625525,
+    "s_b": 0.14260714285714288,
+    "blockade": 0.95,
+    "f_c_Hz": 19546.70470344358,
+    "physical": true,
+    "headroom": 7.012271475081391
+   },
+   {
+    "arm": "minus_high_salt_4M_to_1M",
+    "acc": 0.4416145833333333,
+    "sem": 0.00471202772168497,
+    "ctrl": 0.3747916666666667,
+    "w": 4,
+    "i_open_pA": 1535.3985390009898,
+    "s_b": 0.099,
+    "blockade": 0.95,
+    "f_c_Hz": 13623.465037090042,
+    "physical": true,
+    "headroom": 10.1010101010101
+   },
+   {
+    "arm": "minus_sb_x3_boost",
+    "acc": 0.4841666666666667,
+    "sem": 0.0046844125634720535,
+    "ctrl": 0.3840104166666667,
+    "w": 4,
+    "i_open_pA": 3767.8491754625525,
+    "s_b": 0.047535714285714285,
+    "blockade": 0.95,
+    "f_c_Hz": 19546.70470344358,
+    "physical": true,
+    "headroom": 21.036814425244177
+   },
+   {
+    "arm": "minus_small_pore_1.5nm_to_5nm",
+    "acc": 0.8263541666666666,
+    "sem": 0.005072434935346313,
+    "ctrl": 0.3178645833333333,
+    "w": 4,
+    "i_open_pA": 20261.34852766384,
+    "s_b": 0.027608742857142866,
+    "blockade": 0.09680000000000002,
+    "f_c_Hz": 19147.341204699078,
+    "physical": true,
+    "headroom": 36.22041051178404
+   },
+   {
+    "arm": "minus_thin_sensing_length_1.4nm_to_10nm",
+    "acc": 0.3614583333333334,
+    "sem": 0.0035683102188973207,
+    "ctrl": 0.3436979166666667,
+    "w": 6,
+    "i_open_pA": 869.0102945256956,
+    "s_b": 0.14260714285714288,
+    "blockade": 0.95,
+    "f_c_Hz": 241.59730088677102,
+    "physical": true,
+    "headroom": 7.012271475081391
+   },
+   {
+    "arm": "minus_salt_and_boost",
+    "acc": 0.17640625,
+    "sem": 0.002972588093739763,
+    "ctrl": 0.17411458333333332,
+    "w": 4,
+    "i_open_pA": 1535.3985390009898,
+    "s_b": 0.033,
+    "blockade": 0.95,
+    "f_c_Hz": 13623.465037090042,
+    "physical": true,
+    "headroom": 30.3030303030303
+   },
+   {
+    "arm": "FULL_ABLATION_s8_spec_pore",
+    "acc": 0.5917708333333332,
+    "sem": 0.0062330408654417005,
+    "ctrl": 0.36515625,
+    "w": 4,
+    "i_open_pA": 1500.0,
+    "s_b": 0.03,
+    "blockade": 0.1,
+    "f_c_Hz": 5000.0,
+    "physical": true,
+    "headroom": 30.0
+   }
+  ]
+ }
+}

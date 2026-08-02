@@ -1,0 +1,85 @@
+{
+ "rows": [
+  {
+   "salt_M": 0.5,
+   "white_pA": 5.398694615426639,
+   "pink_pA": 6.21308090133285,
+   "total_pA": 8.230934201969033,
+   "white_rel": 0.31850864363486037,
+   "pink_rel": 0.3665552715322082,
+   "total_rel": 0.48560325694765405,
+   "pink_frac_of_variance": 0.569791225974794,
+   "sigma_level_pA": 16.949915562152608,
+   "i_dc_pA": 414.85807319953926,
+   "snr_model": 2.059294260680372,
+   "meets_published_rms": true,
+   "dominant_term": "pink"
+  },
+  {
+   "salt_M": 1.0,
+   "white_pA": 5.432292987429265,
+   "pink_pA": 8.78662327478617,
+   "total_pA": 10.330273746338342,
+   "white_rel": 0.06613303426215002,
+   "pink_rel": 0.10696883607432726,
+   "total_rel": 0.1257613220024941,
+   "pink_frac_of_variance": 0.723469709311796,
+   "sigma_level_pA": 82.14189849350878,
+   "i_dc_pA": 829.7161463990785,
+   "snr_model": 7.951570356267152,
+   "meets_published_rms": false,
+   "dominant_term": "pink"
+  },
+  {
+   "salt_M": 2.0,
+   "white_pA": 5.475854905332424,
+   "pink_pA": 10.269555208814626,
+   "total_pA": 11.638245191228135,
+   "white_rel": 0.03117636742954991,
+   "pink_rel": 0.05846893901740745,
+   "total_rel": 0.06626147233440872,
+   "pink_frac_of_variance": 0.7786248548336856,
+   "sigma_level_pA": 175.64121021175296,
+   "i_dc_pA": 1371.4316469406256,
+   "snr_model": 15.091726228979567,
+   "meets_published_rms": false,
+   "dominant_term": "pink"
+  },
+  {
+   "salt_M": 4.0,
+   "white_pA": 5.528836197282017,
+   "pink_pA": 10.781132852498368,
+   "total_pA": 12.116140279791889,
+   "white_rel": 0.01904103344725665,
+   "pink_rel": 0.03712967863736979,
+   "total_rel": 0.04172737698986004,
+   "pink_frac_of_variance": 0.7917721280427399,
+   "sigma_level_pA": 290.36429207462936,
+   "i_dc_pA": 2036.1132426971253,
+   "snr_model": 23.96508173142551,
+   "meets_published_rms": false,
+   "dominant_term": "pink"
+  }
+ ],
+ "config": {
+  "d_nm": 1.5,
+  "membrane_nm": 5.0,
+  "L_eff_nm": 2.4,
+  "w": 7,
+  "blockade": 0.25,
+  "blockade_mark": "MEASURED",
+  "salt_M": 4.0,
+  "boost": 3.0,
+  "v_bias_V_model": 0.2,
+  "v_bias_V_published": 0.2,
+  "n_nt": 40
+ },
+ "assertions": {
+  "bias_matches_published": true,
+  "w_matches_L_eff": true,
+  "blockade_is_measured": true,
+  "L_eff_is_measured_not_assumed": true
+ },
+ "noise_verdict": "the model is NOISIER than the published device at the rig configuration",
+ "bandwidth_mark": "ASSUMED -- the published RMS is quoted without the band; the model's own 5 Hz - 8 kHz band is used"
+}

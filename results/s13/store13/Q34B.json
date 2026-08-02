@@ -1,0 +1,22 @@
+{
+ "n_reads": 2560,
+ "n_decoy": 4,
+ "offset_tol": 20,
+ "mean_single_read_acc": 0.83195703125,
+ "mean_alignment_identity": 0.7288985236713268,
+ "mapping_success_rate": 0.898046875,
+ "true_region_wins_rate": 1.0,
+ "mismapping_rate": 0.0,
+ "offset_within_tol_rate": 0.898046875,
+ "offset_err_median": 10.0,
+ "offset_err_p90": 21.0,
+ "offset_err_max": 43.0,
+ "score_margin_median": 266.0,
+ "score_margin_min": 74.0,
+ "chance_rate_with_decoys": 0.2,
+ "production_nanopore_alignment_band": [
+  0.85,
+  0.9
+ ],
+ "reading": "at a measured single-read accuracy of 0.8320 (alignment identity 0.7289, below the 0.85-0.90 band production nanopore aligns in), the true region beats 4 same-corpus decoys on 100.00% of reads, the offset is recovered within 20 bases on 89.80%, and BOTH hold on 89.80%; mis-mapping rate 0.00% against a chance rate of 20.0%"
+}

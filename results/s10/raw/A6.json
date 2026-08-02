@@ -1,0 +1,106 @@
+{
+ "id": "A6",
+ "block": "A",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.44541666666666674,
+ "control": 0.599375,
+ "verdict": "ARTEFACT",
+ "note": "cheapest front end: mult_frac 0.286, accuracy 0.4454; best front end: mult_frac 0.999, accuracy 0.5994",
+ "hypothesis": "A cheap TIA has its own flicker, which is ADDITIVE and therefore LOWERS mult_frac -- by adding noise. The decision variable must therefore be ACCURACY, not mult_frac.",
+ "prediction": "model three front-end classes; report mult_frac AND accuracy for each. PREDICTION: the cheap front end has the lowest mult_frac and the worst accuracy, which makes mult_frac an actively misleading figure of merit on its own.",
+ "param_marks": {
+  "alpha_hooge": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4); range in A4 is EXTERNAL EVIDENCE (UNVERIFIED)",
+  "N_c": "DERIVED from geometry and concentration; geometry ASSUMED",
+  "pore_geometry": "ASSUMED (1-2 nm sequencing pore vs 10-20 nm published)",
+  "conductivity": "EXTERNAL EVIDENCE (KCl molar conductivity, standard tables)",
+  "tia_noise": "ASSUMED (cheap-part datasheet-class values, A6)",
+  "mult_frac": "DERIVED in A6 from the modelled additive/multiplicative split",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode)"
+ },
+ "seed": 1337,
+ "wall_s": 16.569498777389526,
+ "t": "2026-07-26 10:16:37",
+ "detail": {
+  "the_catch": "the cheap front end has the LOWEST mult_frac and the WORST accuracy. mult_frac falls because noise was ADDED, so mult_frac on its own is an actively misleading figure of merit and accuracy is the decision variable.",
+  "rows": [
+   {
+    "front_end": "research (Axopatch-class)",
+    "usd": 25000,
+    "i_white_pA_rtHz": 0.04,
+    "amp_flicker_corner_Hz": 10.0,
+    "i_n_from_e_n_over_Rf_pA_rtHz": 5.999999999999999e-06,
+    "pore_pink_coeff": 18.0,
+    "amp_pink_coeff": 0.016,
+    "mult_frac_implied": 0.9991119005328598,
+    "total_f_c_Hz": 11259.999999999998,
+    "accuracy": 0.599375
+   },
+   {
+    "front_end": "session-8 BOM TIA",
+    "usd": 150,
+    "i_white_pA_rtHz": 0.06,
+    "amp_flicker_corner_Hz": 100.0,
+    "i_n_from_e_n_over_Rf_pA_rtHz": 4.9999999999999996e-05,
+    "pore_pink_coeff": 18.0,
+    "amp_pink_coeff": 0.36,
+    "mult_frac_implied": 0.9803921568627452,
+    "total_f_c_Hz": 5100.0,
+    "accuracy": 0.6002083333333333
+   },
+   {
+    "front_end": "cheap jellybean (TL07x-class)",
+    "usd": 15,
+    "i_white_pA_rtHz": 0.15,
+    "amp_flicker_corner_Hz": 2000.0,
+    "i_n_from_e_n_over_Rf_pA_rtHz": 0.0018000000000000002,
+    "pore_pink_coeff": 18.0,
+    "amp_pink_coeff": 45.0,
+    "mult_frac_implied": 0.2857142857142857,
+    "total_f_c_Hz": 2800.0,
+    "accuracy": 0.44541666666666674
+   }
+  ]
+ },
+ "rows": [
+  {
+   "front_end": "research (Axopatch-class)",
+   "usd": 25000,
+   "i_white_pA_rtHz": 0.04,
+   "amp_flicker_corner_Hz": 10.0,
+   "i_n_from_e_n_over_Rf_pA_rtHz": 5.999999999999999e-06,
+   "pore_pink_coeff": 18.0,
+   "amp_pink_coeff": 0.016,
+   "mult_frac_implied": 0.9991119005328598,
+   "total_f_c_Hz": 11259.999999999998,
+   "accuracy": 0.599375
+  },
+  {
+   "front_end": "session-8 BOM TIA",
+   "usd": 150,
+   "i_white_pA_rtHz": 0.06,
+   "amp_flicker_corner_Hz": 100.0,
+   "i_n_from_e_n_over_Rf_pA_rtHz": 4.9999999999999996e-05,
+   "pore_pink_coeff": 18.0,
+   "amp_pink_coeff": 0.36,
+   "mult_frac_implied": 0.9803921568627452,
+   "total_f_c_Hz": 5100.0,
+   "accuracy": 0.6002083333333333
+  },
+  {
+   "front_end": "cheap jellybean (TL07x-class)",
+   "usd": 15,
+   "i_white_pA_rtHz": 0.15,
+   "amp_flicker_corner_Hz": 2000.0,
+   "i_n_from_e_n_over_Rf_pA_rtHz": 0.0018000000000000002,
+   "pore_pink_coeff": 18.0,
+   "amp_pink_coeff": 45.0,
+   "mult_frac_implied": 0.2857142857142857,
+   "total_f_c_Hz": 2800.0,
+   "accuracy": 0.44541666666666674
+  }
+ ]
+}

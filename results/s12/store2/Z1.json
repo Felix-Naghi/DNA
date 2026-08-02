@@ -1,0 +1,1183 @@
+{
+ "hits": [
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s7a_robust.py",
+   "line": 71,
+   "text": "# 0.02 pA/sqrt(Hz) white density: an ONT-class integrated CMOS front end."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s7a_robust.py",
+   "line": 712,
+   "text": "because they can fail separately, and only one of them is load-bearing."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s7a_robust.py",
+   "line": 715,
+   "text": "This is the load-bearing claim: it is what makes braking a dead end."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s7a_robust.py",
+   "line": 723,
+   "text": "log(\"    N1  90% base accuracy is reached at NO slowdown (load-bearing)\")"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s7a_robust.py",
+   "line": 887,
+   "text": "load-bearing does not get to rest on 12 reads.\"\"\""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_dprime.py",
+   "line": 31,
+   "text": "\"ONT-class\":      (425.0, 4.5e3, 50.0, 3.93),"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_dprime.py",
+   "line": 248,
+   "text": "\"ONT-class protein pore\": dict(f_c=50.0, spread_frac=0.050, i_white=0.050,"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_metrics.py",
+   "line": 38,
+   "text": "\"recommended pore in Part F. The most load-bearing \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_part0.py",
+   "line": 18,
+   "text": "at ONT-class operating points, so every re-derivation is ALSO reported with the"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_part0.py",
+   "line": 320,
+   "text": "\"ONT-class ratchet, spb10.6, f_c 50\": dict("
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partB.py",
+   "line": 358,
+   "text": "\"ONT-class\": dict(w=4, v_bases=425.0, f_sample=4.5e3, f_c=50.0,"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partF.py",
+   "line": 43,
+   "text": "note=\"ONT-class pore, enzyme replaced by a regularised brake\"),"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partV.py",
+   "line": 8,
+   "text": "V1  set ONT-class parameters (all ASSUMED, stated as ranges)"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partV.py",
+   "line": 32,
+   "text": "# V1.  ONT-CLASS ANCHORS.  EVERY NUMBER HERE IS **ASSUMED** -- these are"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partV.py",
+   "line": 54,
+   "text": "\"\"\"An ONT-class Channel7. `level_std_pA` is converted to spread_frac so the"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partV.py",
+   "line": 71,
+   "text": "log(\"\\n=== V1. ONT-CLASS ANCHORS (all ASSUMED -- estimates, not measured) ===\")"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partV.py",
+   "line": 86,
+   "text": "log(\"  NOTE: the (f_c, SNR) box from Part A demands SNR >= 14. An ONT-class \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partV.py",
+   "line": 96,
+   "text": "\"\"\"Session 7's channel + HMM at ONT-class parameters.\"\"\""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_plots.py",
+   "line": 81,
+   "text": "fig.suptitle(\"PART V -- session-7 channel validated against an ONT-class \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s10/mchannel.py",
+   "line": 43,
+   "text": "Two consequences fall straight out, and both are load-bearing later:"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s10/mchannel.py",
+   "line": 143,
+   "text": "#             published pore numbers are comparable: ONT-class protein"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s10/mchannel.py",
+   "line": 144,
+   "text": "#             pores run sigma_level/I_blocked ~ 0.10-0.15, solid-state SiN"
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s10/partC.py",
+   "line": 324,
+   "text": "s0 = 0.033 * min(1.0, (2.2 / d) ** 2) * 3.0"
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s10/partC.py",
+   "line": 360,
+   "text": "s0=0.033 * min(1.0, (2.2 / r[\"d_nm\"]) ** 2) * 3.0,"
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s10/partC2.py",
+   "line": 81,
+   "text": "s0 = 0.033 * min(1.0, (2.2 / d) ** 2) * 3.0"
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s10/partC2.py",
+   "line": 123,
+   "text": "s0 = 0.033 * min(1.0, (2.2 / r[\"d_nm\"]) ** 2) * 3.0"
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s10/partC2.py",
+   "line": 154,
+   "text": "s0 = 0.033 * min(1.0, (2.2 / best[\"d_nm\"]) ** 2) * 3.0"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s10/partE2.py",
+   "line": 70,
+   "text": "\"report the accuracy. ONT-class protein pores sit at 0.10-0.15 and \""
+  },
+  {
+   "pattern": "spread_frac_033",
+   "file": "src/s10/partE2.py",
+   "line": 168,
+   "text": "spread_ref=\"blocked\", spread_frac=0.033),"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s11/common11.py",
+   "line": 123,
+   "text": "s_b_x3_enhancement=\"ASSUMED (report10's single most load-bearing number)\","
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s11/part1.py",
+   "line": 44,
+   "text": "def s0_of(d_nm, boost=3.0):"
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s11/part1.py",
+   "line": 46,
+   "text": "return 0.033 * min(1.0, (2.2 / d_nm) ** 2) * boost"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s11/part1.py",
+   "line": 53,
+   "text": "def win_pore(d_nm=None, L_nm=None, c=None, boost=3.0, salt=\"KCl\", w=None):"
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s11/part1.py",
+   "line": 100,
+   "text": "\"1.4 nm sensing length, not 4 M salt, not the x3 s_b boost). Gate: \""
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s11/part1r.py",
+   "line": 294,
+   "text": "\"length, 4 M salt, x3 s_b boost\","
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s12/coherent.py",
+   "line": 19,
+   "text": "s0         = 0.033 * area_ratio * boost"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/coherent.py",
+   "line": 64,
+   "text": "def coherent_pore(d_nm, L_eff_nm, c_molar, boost=3.0, salt=\"KCl\","
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s12/coherent.py",
+   "line": 68,
+   "text": "s0 = 0.033 * area * boost"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/common12.py",
+   "line": 215,
+   "text": "s_b_x3_enhancement=\"ASSUMED (report10's stated load-bearing number)\","
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s12/driver.py",
+   "line": 264,
+   "text": "\"why\": \"G3: the x3 boost is CHOSEN, not measured, and below the \""
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s12/part3.py",
+   "line": 5,
+   "text": "length cost 0.554, removing high salt 0.474, removing the s_b x3 boost 0.431 --"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part3.py",
+   "line": 43,
+   "text": "WIN = dict(d=1.5, L=1.4, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s12/part3.py",
+   "line": 84,
+   "text": "\"The x3 s_b boost is ASSUMED and is report10's stated load-bearing \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part3.py",
+   "line": 84,
+   "text": "\"The x3 s_b boost is ASSUMED and is report10's stated load-bearing \""
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s12/part3.py",
+   "line": 371,
+   "text": "\"literal\": \"s0 = 0.033 * min(1.0, (2.2 / d) ** 2) * 3.0\","
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part3.py",
+   "line": 387,
+   "text": "\"sub-2.2 nm solid-state pore reaches ONT-class fractional \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part3.py",
+   "line": 388,
+   "text": "\"modulation of 0.10-0.15. That 0.10-0.15 band is EXTERNAL \""
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s12/part3.py",
+   "line": 394,
+   "text": "\"report10_own_words\": \"report10 section 10.1: 'The x3 fractional-\""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part3.py",
+   "line": 396,
+   "text": "\"load-bearing number of the whole session ... \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part3.py",
+   "line": 406,
+   "text": "\"maps SiN's 0.033 onto the protein-pore 0.10-0.15 band\","
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part_audit2.py",
+   "line": 42,
+   "text": "WIN = dict(d=1.5, L=1.36, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part_h3b.py",
+   "line": 40,
+   "text": "WIN = dict(d=1.5, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part_q10.py",
+   "line": 38,
+   "text": "WIN = dict(d=1.5, L=1.36, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s12/part_q10.py",
+   "line": 44,
+   "text": "\"10a. The x3 s_b enhancement is CHOSEN -- not derived from any \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part_q10.py",
+   "line": 44,
+   "text": "\"10a. The x3 s_b enhancement is CHOSEN -- not derived from any \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part_q10.py",
+   "line": 107,
+   "text": "(\"x3_defence\", re.compile(r\"(load-bearing|0\\.10.0\\.15|ONT-class\""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part_q10.py",
+   "line": 108,
+   "text": "r\"|s_b enhancement)\", re.I)),"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part_q10.py",
+   "line": 139,
+   "text": "\"0.10-0.15 band reported for PROTEIN pores (0.033 x 3 = 0.099), \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part_q10.py",
+   "line": 140,
+   "text": "\"and the 0.10-0.15 band is the only externally evidenced number in \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part_q10.py",
+   "line": 146,
+   "text": "\"0.10-0.15 protein-pore band that x3 targets.\","
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part_q10.py",
+   "line": 152,
+   "text": "\"pore is the load-bearing number of the whole \""
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s12/part_q10.py",
+   "line": 330,
+   "text": "\"algebra\": \"s0 = 0.033 * min(1, (2.2/d)^2) * boost. The boost enters as \""
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part_q8.py",
+   "line": 40,
+   "text": "WIN = dict(d=1.5, L=1.36, C=4.0, boost=3.0)      # L = 4 x 0.34 nm, w = 4"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part_q8b.py",
+   "line": 54,
+   "text": "WIN = dict(d=1.5, L=1.36, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part_q9.py",
+   "line": 41,
+   "text": "WIN = dict(d=1.5, L=1.36, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part_x5.py",
+   "line": 51,
+   "text": "WIN = dict(d=1.5, L=1.4, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/queue_impl.py",
+   "line": 30,
+   "text": "WIN = dict(d=1.5, L=1.4, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s12/queue_q567.py",
+   "line": 170,
+   "text": "f\"x3 boost and {out['boost_1.5']['P_ge_0.9']:.3f} with x1.5; \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report10.md",
+   "line": 460,
+   "text": "because of an assumption session 8 flagged as its own most load-bearing one."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report10.md",
+   "line": 729,
+   "text": "### Load-bearing assumptions"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report10.md",
+   "line": 733,
+   "text": "| **s_b enhancement \u00d73 for a sub-2.2 nm pore** | **ASSUMED \u2014 the single most load-bearing number in Part C** | C4b, C5b, F3's A4 dominance, the entire BUY recommendation |"
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "report10.md",
+   "line": 769,
+   "text": "**1. The \u00d73 fractional-modulation enhancement for a tight pore is the load-bearing number of the"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report10.md",
+   "line": 769,
+   "text": "**1. The \u00d73 fractional-modulation enhancement for a tight pore is the load-bearing number of the"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report10.md",
+   "line": 771,
+   "text": "reaches ONT-class fractional modulation (0.10\u20130.15). The 0.10\u20130.15 figure is EXTERNAL EVIDENCE for"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report12.md",
+   "line": 27,
+   "text": "3\u00d7 the noise floor. Three of them are load-bearing FAILs or ARTEFACTs, listed in \u00a73."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 21,
+   "text": "### V1. ONT-class anchors \u2014 all ASSUMED"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 302,
+   "text": "| ONT-class ratchet, 10.6 spb, f_c 50 | 0.8485 | \u2014 | 0 | \u2014 | 0.9864 |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 357,
+   "text": "| ONT-class | 425 | 4.5 kSPS | 50 | 3.93 | Part V's anchor |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 369,
+   "text": "| ONT-class | 10.0 | 2.67 | **79.0** | 12.2 | 3.5 | 3.5 | 1.8 |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 387,
+   "text": "| ONT-class | as-is | 0.466 | \u2014 | 0.573 | \u2014 | 0.839 | \u2014 |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 396,
+   "text": "+0.40 \u2014 nothing else comes close. Where the corner is already low (ONT-class,"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 407,
+   "text": "| ONT-class | 4 | 0.466 | **0.573** | 0.508 | 0.446 | 0.536 | 0.443 | 0.839 |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 417,
+   "text": "| ONT-class | 1.44\u00d7 | 1.15\u00d7 | 1.27\u00d7 | 0.89\u00d7 | **5.38\u00d7** |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 434,
+   "text": "**(c) wavelet denoising** is a small win at low SNR (+0.07 at ONT-class) and a"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 502,
+   "text": "| ONT-class protein pore (0.05 \u00d7 200 pA, i_w 0.05) | 50 Hz | 10 pA | 3.93 | 0.809 | **0.988** |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 513,
+   "text": "**Do ONT-class protein pores clear the box? Yes \u2014 but only once clock recovery"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 516,
+   "text": "- On Part A's terms (SNR_raw \u2265 14 at their own band) an ONT-class pore sits at"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 529,
+   "text": "most load-bearing assumption in this report. It is item 1 on the falsification"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 780,
+   "text": "| ONT-class, soft | 0.814 | 0.851 | **0.900** | **0.904** | 0.874 |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 781,
+   "text": "| ONT-class, session 6 | 0.814 | 0.843 | 0.863 | 0.883 | 0.879 |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 791,
+   "text": "- **ONT-class: 95 % is never reached.** Plateau 0.904 at N = 10\u201330."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 795,
+   "text": "The soft version wins where the error is deletion-heavy (ONT-class +0.02 to"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 837,
+   "text": "0.904 at ONT-class, 0.63 at the cheap pore. Part 0c measured the homopolymer"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 1024,
+   "text": "| ONT-class | 3.93 | 0.474 | **0.597** | 0.539 | 0.472 | 0.858 |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 1033,
+   "text": "SiN-untreated, \u22120.125 at ONT-class)."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 1138,
+   "text": "reduction factors hold. This is the single load-bearing assumption."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 1213,
+   "text": "| **pore parameter table** (D4) | f_c, spread_frac, i_white, I_open for 6 pore types | which pore wins in D4; the recommended pore in F1; **most load-bearing single number: f_c = 100 Hz for a treated low-cap SiN pore** |"
+  }
+ ],
+ "n_hits": 97,
+ "n_code_sites": 68,
+ "n_report_lines": 29,
+ "code_sites": [
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s7a_robust.py",
+   "line": 71,
+   "text": "# 0.02 pA/sqrt(Hz) white density: an ONT-class integrated CMOS front end."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s7a_robust.py",
+   "line": 712,
+   "text": "because they can fail separately, and only one of them is load-bearing."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s7a_robust.py",
+   "line": 715,
+   "text": "This is the load-bearing claim: it is what makes braking a dead end."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s7a_robust.py",
+   "line": 723,
+   "text": "log(\"    N1  90% base accuracy is reached at NO slowdown (load-bearing)\")"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s7a_robust.py",
+   "line": 887,
+   "text": "load-bearing does not get to rest on 12 reads.\"\"\""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_dprime.py",
+   "line": 31,
+   "text": "\"ONT-class\":      (425.0, 4.5e3, 50.0, 3.93),"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_dprime.py",
+   "line": 248,
+   "text": "\"ONT-class protein pore\": dict(f_c=50.0, spread_frac=0.050, i_white=0.050,"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_metrics.py",
+   "line": 38,
+   "text": "\"recommended pore in Part F. The most load-bearing \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_part0.py",
+   "line": 18,
+   "text": "at ONT-class operating points, so every re-derivation is ALSO reported with the"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_part0.py",
+   "line": 320,
+   "text": "\"ONT-class ratchet, spb10.6, f_c 50\": dict("
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partB.py",
+   "line": 358,
+   "text": "\"ONT-class\": dict(w=4, v_bases=425.0, f_sample=4.5e3, f_c=50.0,"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partF.py",
+   "line": 43,
+   "text": "note=\"ONT-class pore, enzyme replaced by a regularised brake\"),"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partV.py",
+   "line": 8,
+   "text": "V1  set ONT-class parameters (all ASSUMED, stated as ranges)"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partV.py",
+   "line": 32,
+   "text": "# V1.  ONT-CLASS ANCHORS.  EVERY NUMBER HERE IS **ASSUMED** -- these are"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partV.py",
+   "line": 54,
+   "text": "\"\"\"An ONT-class Channel7. `level_std_pA` is converted to spread_frac so the"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partV.py",
+   "line": 71,
+   "text": "log(\"\\n=== V1. ONT-CLASS ANCHORS (all ASSUMED -- estimates, not measured) ===\")"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partV.py",
+   "line": 86,
+   "text": "log(\"  NOTE: the (f_c, SNR) box from Part A demands SNR >= 14. An ONT-class \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_partV.py",
+   "line": 96,
+   "text": "\"\"\"Session 7's channel + HMM at ONT-class parameters.\"\"\""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/reg/s8_plots.py",
+   "line": 81,
+   "text": "fig.suptitle(\"PART V -- session-7 channel validated against an ONT-class \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s10/mchannel.py",
+   "line": 43,
+   "text": "Two consequences fall straight out, and both are load-bearing later:"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s10/mchannel.py",
+   "line": 143,
+   "text": "#             published pore numbers are comparable: ONT-class protein"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s10/mchannel.py",
+   "line": 144,
+   "text": "#             pores run sigma_level/I_blocked ~ 0.10-0.15, solid-state SiN"
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s10/partC.py",
+   "line": 324,
+   "text": "s0 = 0.033 * min(1.0, (2.2 / d) ** 2) * 3.0"
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s10/partC.py",
+   "line": 360,
+   "text": "s0=0.033 * min(1.0, (2.2 / r[\"d_nm\"]) ** 2) * 3.0,"
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s10/partC2.py",
+   "line": 81,
+   "text": "s0 = 0.033 * min(1.0, (2.2 / d) ** 2) * 3.0"
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s10/partC2.py",
+   "line": 123,
+   "text": "s0 = 0.033 * min(1.0, (2.2 / r[\"d_nm\"]) ** 2) * 3.0"
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s10/partC2.py",
+   "line": 154,
+   "text": "s0 = 0.033 * min(1.0, (2.2 / best[\"d_nm\"]) ** 2) * 3.0"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s10/partE2.py",
+   "line": 70,
+   "text": "\"report the accuracy. ONT-class protein pores sit at 0.10-0.15 and \""
+  },
+  {
+   "pattern": "spread_frac_033",
+   "file": "src/s10/partE2.py",
+   "line": 168,
+   "text": "spread_ref=\"blocked\", spread_frac=0.033),"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s11/common11.py",
+   "line": 123,
+   "text": "s_b_x3_enhancement=\"ASSUMED (report10's single most load-bearing number)\","
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s11/part1.py",
+   "line": 44,
+   "text": "def s0_of(d_nm, boost=3.0):"
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s11/part1.py",
+   "line": 46,
+   "text": "return 0.033 * min(1.0, (2.2 / d_nm) ** 2) * boost"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s11/part1.py",
+   "line": 53,
+   "text": "def win_pore(d_nm=None, L_nm=None, c=None, boost=3.0, salt=\"KCl\", w=None):"
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s11/part1.py",
+   "line": 100,
+   "text": "\"1.4 nm sensing length, not 4 M salt, not the x3 s_b boost). Gate: \""
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s11/part1r.py",
+   "line": 294,
+   "text": "\"length, 4 M salt, x3 s_b boost\","
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s12/coherent.py",
+   "line": 19,
+   "text": "s0         = 0.033 * area_ratio * boost"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/coherent.py",
+   "line": 64,
+   "text": "def coherent_pore(d_nm, L_eff_nm, c_molar, boost=3.0, salt=\"KCl\","
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s12/coherent.py",
+   "line": 68,
+   "text": "s0 = 0.033 * area * boost"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/common12.py",
+   "line": 215,
+   "text": "s_b_x3_enhancement=\"ASSUMED (report10's stated load-bearing number)\","
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s12/driver.py",
+   "line": 264,
+   "text": "\"why\": \"G3: the x3 boost is CHOSEN, not measured, and below the \""
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s12/part3.py",
+   "line": 5,
+   "text": "length cost 0.554, removing high salt 0.474, removing the s_b x3 boost 0.431 --"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part3.py",
+   "line": 43,
+   "text": "WIN = dict(d=1.5, L=1.4, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s12/part3.py",
+   "line": 84,
+   "text": "\"The x3 s_b boost is ASSUMED and is report10's stated load-bearing \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part3.py",
+   "line": 84,
+   "text": "\"The x3 s_b boost is ASSUMED and is report10's stated load-bearing \""
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s12/part3.py",
+   "line": 371,
+   "text": "\"literal\": \"s0 = 0.033 * min(1.0, (2.2 / d) ** 2) * 3.0\","
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part3.py",
+   "line": 387,
+   "text": "\"sub-2.2 nm solid-state pore reaches ONT-class fractional \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part3.py",
+   "line": 388,
+   "text": "\"modulation of 0.10-0.15. That 0.10-0.15 band is EXTERNAL \""
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s12/part3.py",
+   "line": 394,
+   "text": "\"report10_own_words\": \"report10 section 10.1: 'The x3 fractional-\""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part3.py",
+   "line": 396,
+   "text": "\"load-bearing number of the whole session ... \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part3.py",
+   "line": 406,
+   "text": "\"maps SiN's 0.033 onto the protein-pore 0.10-0.15 band\","
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part_audit2.py",
+   "line": 42,
+   "text": "WIN = dict(d=1.5, L=1.36, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part_h3b.py",
+   "line": 40,
+   "text": "WIN = dict(d=1.5, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part_q10.py",
+   "line": 38,
+   "text": "WIN = dict(d=1.5, L=1.36, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s12/part_q10.py",
+   "line": 44,
+   "text": "\"10a. The x3 s_b enhancement is CHOSEN -- not derived from any \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part_q10.py",
+   "line": 44,
+   "text": "\"10a. The x3 s_b enhancement is CHOSEN -- not derived from any \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part_q10.py",
+   "line": 107,
+   "text": "(\"x3_defence\", re.compile(r\"(load-bearing|0\\.10.0\\.15|ONT-class\""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part_q10.py",
+   "line": 108,
+   "text": "r\"|s_b enhancement)\", re.I)),"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part_q10.py",
+   "line": 139,
+   "text": "\"0.10-0.15 band reported for PROTEIN pores (0.033 x 3 = 0.099), \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part_q10.py",
+   "line": 140,
+   "text": "\"and the 0.10-0.15 band is the only externally evidenced number in \""
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part_q10.py",
+   "line": 146,
+   "text": "\"0.10-0.15 protein-pore band that x3 targets.\","
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "src/s12/part_q10.py",
+   "line": 152,
+   "text": "\"pore is the load-bearing number of the whole \""
+  },
+  {
+   "pattern": "s0_formula",
+   "file": "src/s12/part_q10.py",
+   "line": 330,
+   "text": "\"algebra\": \"s0 = 0.033 * min(1, (2.2/d)^2) * boost. The boost enters as \""
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part_q8.py",
+   "line": 40,
+   "text": "WIN = dict(d=1.5, L=1.36, C=4.0, boost=3.0)      # L = 4 x 0.34 nm, w = 4"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part_q8b.py",
+   "line": 54,
+   "text": "WIN = dict(d=1.5, L=1.36, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part_q9.py",
+   "line": 41,
+   "text": "WIN = dict(d=1.5, L=1.36, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/part_x5.py",
+   "line": 51,
+   "text": "WIN = dict(d=1.5, L=1.4, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "boost_default",
+   "file": "src/s12/queue_impl.py",
+   "line": 30,
+   "text": "WIN = dict(d=1.5, L=1.4, C=4.0, boost=3.0)"
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "src/s12/queue_q567.py",
+   "line": 170,
+   "text": "f\"x3 boost and {out['boost_1.5']['P_ge_0.9']:.3f} with x1.5; \""
+  }
+ ],
+ "report_lines": [
+  {
+   "pattern": "x3_defence",
+   "file": "report10.md",
+   "line": 460,
+   "text": "because of an assumption session 8 flagged as its own most load-bearing one."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report10.md",
+   "line": 729,
+   "text": "### Load-bearing assumptions"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report10.md",
+   "line": 733,
+   "text": "| **s_b enhancement \u00d73 for a sub-2.2 nm pore** | **ASSUMED \u2014 the single most load-bearing number in Part C** | C4b, C5b, F3's A4 dominance, the entire BUY recommendation |"
+  },
+  {
+   "pattern": "x3_prose",
+   "file": "report10.md",
+   "line": 769,
+   "text": "**1. The \u00d73 fractional-modulation enhancement for a tight pore is the load-bearing number of the"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report10.md",
+   "line": 769,
+   "text": "**1. The \u00d73 fractional-modulation enhancement for a tight pore is the load-bearing number of the"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report10.md",
+   "line": 771,
+   "text": "reaches ONT-class fractional modulation (0.10\u20130.15). The 0.10\u20130.15 figure is EXTERNAL EVIDENCE for"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report12.md",
+   "line": 27,
+   "text": "3\u00d7 the noise floor. Three of them are load-bearing FAILs or ARTEFACTs, listed in \u00a73."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 21,
+   "text": "### V1. ONT-class anchors \u2014 all ASSUMED"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 302,
+   "text": "| ONT-class ratchet, 10.6 spb, f_c 50 | 0.8485 | \u2014 | 0 | \u2014 | 0.9864 |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 357,
+   "text": "| ONT-class | 425 | 4.5 kSPS | 50 | 3.93 | Part V's anchor |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 369,
+   "text": "| ONT-class | 10.0 | 2.67 | **79.0** | 12.2 | 3.5 | 3.5 | 1.8 |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 387,
+   "text": "| ONT-class | as-is | 0.466 | \u2014 | 0.573 | \u2014 | 0.839 | \u2014 |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 396,
+   "text": "+0.40 \u2014 nothing else comes close. Where the corner is already low (ONT-class,"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 407,
+   "text": "| ONT-class | 4 | 0.466 | **0.573** | 0.508 | 0.446 | 0.536 | 0.443 | 0.839 |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 417,
+   "text": "| ONT-class | 1.44\u00d7 | 1.15\u00d7 | 1.27\u00d7 | 0.89\u00d7 | **5.38\u00d7** |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 434,
+   "text": "**(c) wavelet denoising** is a small win at low SNR (+0.07 at ONT-class) and a"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 502,
+   "text": "| ONT-class protein pore (0.05 \u00d7 200 pA, i_w 0.05) | 50 Hz | 10 pA | 3.93 | 0.809 | **0.988** |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 513,
+   "text": "**Do ONT-class protein pores clear the box? Yes \u2014 but only once clock recovery"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 516,
+   "text": "- On Part A's terms (SNR_raw \u2265 14 at their own band) an ONT-class pore sits at"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 529,
+   "text": "most load-bearing assumption in this report. It is item 1 on the falsification"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 780,
+   "text": "| ONT-class, soft | 0.814 | 0.851 | **0.900** | **0.904** | 0.874 |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 781,
+   "text": "| ONT-class, session 6 | 0.814 | 0.843 | 0.863 | 0.883 | 0.879 |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 791,
+   "text": "- **ONT-class: 95 % is never reached.** Plateau 0.904 at N = 10\u201330."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 795,
+   "text": "The soft version wins where the error is deletion-heavy (ONT-class +0.02 to"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 837,
+   "text": "0.904 at ONT-class, 0.63 at the cheap pore. Part 0c measured the homopolymer"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 1024,
+   "text": "| ONT-class | 3.93 | 0.474 | **0.597** | 0.539 | 0.472 | 0.858 |"
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 1033,
+   "text": "SiN-untreated, \u22120.125 at ONT-class)."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 1138,
+   "text": "reduction factors hold. This is the single load-bearing assumption."
+  },
+  {
+   "pattern": "x3_defence",
+   "file": "report8.md",
+   "line": 1213,
+   "text": "| **pore parameter table** (D4) | f_c, spread_frac, i_white, I_open for 6 pore types | which pore wins in D4; the recommended pore in F1; **most load-bearing single number: f_c = 100 Hz for a treated low-cap SiN pore** |"
+  }
+ ],
+ "classification": "CHOSEN",
+ "in_those_words": "The x3 is CHOSEN. No equation in this tree derives it and no measurement of a solid-state pore is cited for it. It is the factor that maps SiN's 0.033 fractional level spread onto the 0.10-0.15 band reported for PROTEIN pores (0.033 x 3 = 0.099), and the 0.10-0.15 band is the only externally evidenced number in the chain.",
+ "what_is_derived": "min(1, (2.2/d)^2), the dsDNA-cross-section over pore-area factor multiplying it -- DERIVED from a 2.2 nm cross section (EXTERNAL EVIDENCE).",
+ "what_is_cited": "0.033, session 8's SiN spec-pore spread_frac; and the 0.10-0.15 protein-pore band that x3 targets.",
+ "what_is_chosen": "the factor 3.0 itself, and the assertion that a sub-2.2 nm SOLID-STATE pore reaches protein-pore fractional modulation.",
+ "load_bearing_quote": "report10 section 10, item 1: 'The x3 fractional-modulation enhancement for a tight pore is the load-bearing number of the whole session ... C5b's 0.9124, C6's $0.15 lever, and F3's BUY all collapse if it is nearer x1.'",
+ "quote_verified_at": "report10.md:769-772 (section 10, item 1)",
+ "g4_agreement": "G4 reached the same classification from the report prose; this pass reaches it from the code."
+}

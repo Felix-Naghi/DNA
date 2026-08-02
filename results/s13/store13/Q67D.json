@@ -1,0 +1,70 @@
+{
+ "THE_HEADLINE_IS_THE_LIMITATION": "`coh2.map_table` standardises the k-mer level table to UNIT SPREAD at every w. The simulator therefore carries no 1/sqrt(w) contrast term at all: s_b is an INPUT at each w, not a consequence of the geometry. Q60E's guard confirms it directly -- the level-table sd is {'1': 0.9999999999999999, '2': 1.0, '4': 1.0, '7': 1.0} at every w tested. So no simulation in this tree can confirm or refute the contrast half of the scaling, and the fitted exponent of the contrast_scaled arm is partly a measurement of an argument that was typed in.",
+ "arms_reported_SEPARATELY": [
+  {
+   "arm": "fixed_s_b",
+   "endpoint": "LOW (worst)",
+   "form": "ln(error) = a + b * ln(w_eff)",
+   "b_exponent": 0.006711512576939657,
+   "a": -0.5831141039542375,
+   "rms_residual": 0.01046578249358931,
+   "n_points": 6,
+   "what_the_exponent_means": "the DEGENERACY half only: how accuracy moves with the window at FIXED contrast. This is a real measurement of a real effect."
+  },
+  {
+   "arm": "fixed_s_b",
+   "endpoint": "HIGH (best)",
+   "form": "ln(error) = a + b * ln(w_eff)",
+   "b_exponent": -0.011099524263261612,
+   "a": -0.8738310531932751,
+   "rms_residual": 0.08240186177743665,
+   "n_points": 6,
+   "what_the_exponent_means": "the DEGENERACY half only: how accuracy moves with the window at FIXED contrast. This is a real measurement of a real effect."
+  },
+  {
+   "arm": "contrast_scaled",
+   "endpoint": "LOW (worst)",
+   "form": "ln(error) = a + b * ln(w_eff)",
+   "b_exponent": 0.2125728789891376,
+   "a": -0.9826373410016636,
+   "rms_residual": 0.05876065250540918,
+   "n_points": 6,
+   "what_the_exponent_means": "the degeneracy half PLUS the 1/sqrt(w) multiplier that was typed into the s_b input of this arm. It is NOT a measurement of the contrast scaling; it is a measurement of the degeneracy under an imposed contrast law."
+  },
+  {
+   "arm": "contrast_scaled",
+   "endpoint": "HIGH (best)",
+   "form": "ln(error) = a + b * ln(w_eff)",
+   "b_exponent": 0.11924847118809379,
+   "a": -1.3917694777866267,
+   "rms_residual": 0.2621015681419632,
+   "n_points": 6,
+   "what_the_exponent_means": "the degeneracy half PLUS the 1/sqrt(w) multiplier that was typed into the s_b input of this arm. It is NOT a measurement of the contrast scaling; it is a measurement of the degeneracy under an imposed contrast law."
+  }
+ ],
+ "why_they_may_never_be_summed_or_averaged": "the two arms differ by exactly one thing: whether s_b was divided by sqrt(w) before the run. Summing them double-counts the multiplier; averaging them reports half of an imposed assumption as if it were a measurement. They answer different questions and only the fixed_s_b arm answers one the simulator can answer.",
+ "what_each_arm_is_evidence_for": {
+  "fixed_s_b": "the DEGENERACY effect, measured. Its exponent is near zero at both endpoints, which says that at fixed contrast the window width barely matters -- and Q67B's grid says something stronger and unfavourable: at fixed s_b, accuracy RISES with w, so the k-mer context is worth more than the degeneracy costs.",
+  "contrast_scaled": "nothing about contrast. It shows what the model does IF the 1/sqrt(w) law holds, which is a conditional statement and is the only thing it can be."
+ },
+ "WHAT_WOULD_BE_NEEDED_TO_DERIVE_CONTRAST_FROM_GEOMETRY": [
+  {
+   "requirement": "a level table generated from a physical model of the sensing volume rather than standardised to unit spread",
+   "what_it_means": "each k-mer's level would come from integrating a per-base sensitivity profile over the constriction, so the spread across k-mers would FALL OUT of w and the profile instead of being normalised away. `geom11.py` already carries such a profile for a different purpose.",
+   "cost": "a new level-table generator plus a re-run of every w-dependent item in the session, because every accuracy number in the tree is measured against the standardised table",
+   "mark": "SCOPED, not attempted here"
+  },
+  {
+   "requirement": "OR a bench measurement of the blocked-level histogram at two different membrane thicknesses",
+   "what_it_means": "the sd of the blocked-level distribution divided by the mean blocked level IS s_b. Measuring it at two thicknesses measures the exponent directly, with no model at all.",
+   "cost": "two chips and an afternoon, on hardware already priced",
+   "mark": "this is Q68C, and it is why Q68C ranks where it does"
+  }
+ ],
+ "the_honest_position": "the second route costs two chips. The first costs a re-run of the session. A parameter that a bench measurement settles in an afternoon should not be settled by rebuilding the simulator, and that is the whole argument of Q69F.",
+ "marks": {
+  "fits": "MEASURED (Q60B), per arm",
+  "limitation": "STRUCTURAL, verified by Q60E's level-table guard rather than argued"
+ },
+ "reading": "Q60B's result is a SIMULATOR LIMITATION, not an exponent: the level table is standardised to unit spread at every w (guard: {'1': 0.9999999999999999, '2': 1.0, '4': 1.0, '7': 1.0}), so s_b is an input rather than a consequence and the contrast half of the 1/sqrt(w) law cannot be tested in this tree. The two arms are reported separately -- 2 fixed_s_b fits (the degeneracy half, real) and 2 contrast_scaled fits (conditional on an imposed law) -- and they may never be summed or averaged. Deriving contrast from geometry needs either a physical level-table generator and a full re-run, or two chips and an afternoon on the blocked-level histogram (Q68C)."
+}

@@ -1,0 +1,150 @@
+{
+ "id": "B3",
+ "block": "B",
+ "gate": [
+  "ge",
+  0.9
+ ],
+ "gate_value_used": 0.9,
+ "metric": 0.9605208333333333,
+ "control": 0.5819791666666667,
+ "verdict": "PASS",
+ "note": "best BUILDABLE route refpore|rho0.999 at f_c=5kHz, mult_frac=1; unbuildable oracle bound 0.9781",
+ "hypothesis": "THE HEADLINE GATE. A BUILDABLE ratiometric route reaches >= 0.90 base accuracy at f_c = 5 kHz with mult_frac = 1.0 -- i.e. in exactly the regime the literature says we are in.",
+ "prediction": "metric = best accuracy over buildable routes (oracle EXCLUDED) at that point. Control = the 'none' route at the same point.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 25.183324337005615,
+ "t": "2026-07-26 09:39:05",
+ "detail": {
+  "best_arm": "refpore|rho0.999",
+  "oracle_bound": 0.978125,
+  "rows": [
+   {
+    "arm": "oracle",
+    "acc": 0.978125,
+    "sem": 0.0013304208098380008,
+    "ctrl": 0.378125,
+    "resid_pA": 5.831682882922167,
+    "buildable": false
+   },
+   {
+    "arm": "refpore|rho0.999",
+    "acc": 0.9605208333333333,
+    "sem": 0.0022213149867913785,
+    "ctrl": 0.37515625,
+    "resid_pA": 7.538734175054646,
+    "buildable": true
+   },
+   {
+    "arm": "refpore|rho0.98",
+    "acc": 0.9406770833333334,
+    "sem": 0.002828484468854771,
+    "ctrl": 0.3809895833333334,
+    "resid_pA": 7.826942419345682,
+    "buildable": true
+   },
+   {
+    "arm": "refpore|rho0.9",
+    "acc": 0.8178645833333335,
+    "sem": 0.005332247199618969,
+    "ctrl": 0.37661458333333325,
+    "resid_pA": 8.926949551457,
+    "buildable": true
+   },
+   {
+    "arm": "interp|af0.25",
+    "acc": 0.5831770833333333,
+    "sem": 0.006195561436109582,
+    "ctrl": 0.36713541666666666,
+    "resid_pA": 12.188813877217257,
+    "buildable": true
+   },
+   {
+    "arm": "none",
+    "acc": 0.5819791666666667,
+    "sem": 0.006441712132740763,
+    "ctrl": 0.37562500000000004,
+    "resid_pA": 12.444143480959802,
+    "buildable": false
+   },
+   {
+    "arm": "intref|8-4",
+    "acc": 0.4132291666666667,
+    "sem": 0.005550225986364036,
+    "ctrl": 0.3822916666666667,
+    "resid_pA": 26.58893625094579,
+    "buildable": true
+   }
+  ]
+ },
+ "rows": [
+  {
+   "arm": "oracle",
+   "acc": 0.978125,
+   "sem": 0.0013304208098380008,
+   "ctrl": 0.378125,
+   "resid_pA": 5.831682882922167,
+   "buildable": false
+  },
+  {
+   "arm": "refpore|rho0.999",
+   "acc": 0.9605208333333333,
+   "sem": 0.0022213149867913785,
+   "ctrl": 0.37515625,
+   "resid_pA": 7.538734175054646,
+   "buildable": true
+  },
+  {
+   "arm": "refpore|rho0.98",
+   "acc": 0.9406770833333334,
+   "sem": 0.002828484468854771,
+   "ctrl": 0.3809895833333334,
+   "resid_pA": 7.826942419345682,
+   "buildable": true
+  },
+  {
+   "arm": "refpore|rho0.9",
+   "acc": 0.8178645833333335,
+   "sem": 0.005332247199618969,
+   "ctrl": 0.37661458333333325,
+   "resid_pA": 8.926949551457,
+   "buildable": true
+  },
+  {
+   "arm": "interp|af0.25",
+   "acc": 0.5831770833333333,
+   "sem": 0.006195561436109582,
+   "ctrl": 0.36713541666666666,
+   "resid_pA": 12.188813877217257,
+   "buildable": true
+  },
+  {
+   "arm": "none",
+   "acc": 0.5819791666666667,
+   "sem": 0.006441712132740763,
+   "ctrl": 0.37562500000000004,
+   "resid_pA": 12.444143480959802,
+   "buildable": false
+  },
+  {
+   "arm": "intref|8-4",
+   "acc": 0.4132291666666667,
+   "sem": 0.005550225986364036,
+   "ctrl": 0.3822916666666667,
+   "resid_pA": 26.58893625094579,
+   "buildable": true
+  }
+ ]
+}

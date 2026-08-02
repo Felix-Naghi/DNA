@@ -1,0 +1,138 @@
+[
+ {
+  "id": "W5",
+  "what": "blockade convention vs the historical headline",
+  "max_reads": 96,
+  "est_s": 3000,
+  "gates": [
+   "W5",
+   "W5b"
+  ]
+ },
+ {
+  "id": "W6",
+  "what": "blockade sweep 0.30-0.95, draw-averaged",
+  "max_reads": 48,
+  "est_s": 3000,
+  "gates": [
+   "W6"
+  ]
+ },
+ {
+  "id": "B1",
+  "what": "G0 bisection ladder, one input at a time",
+  "max_reads": 96,
+  "est_s": 4500,
+  "gates": [
+   "B1"
+  ]
+ },
+ {
+  "id": "B2",
+  "what": "classify each cause LEGITIMATE/ARTEFACT/DIFFERENT-PORE",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "B2"
+  ]
+ },
+ {
+  "id": "B3",
+  "what": "draw distribution at both endpoints (the lottery)",
+  "max_reads": 96,
+  "est_s": 5000,
+  "gates": [
+   "B3"
+  ]
+ },
+ {
+  "id": "C1",
+  "what": "combined variance budget",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "C1"
+  ]
+ },
+ {
+  "id": "C2",
+  "what": "at-risk sweep of sessions 9-12 vs 3x combined sd",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "C2"
+  ]
+ },
+ {
+  "id": "C2b",
+  "what": "at-risk sweep with structural self-checks excluded",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "C2b"
+  ]
+ },
+ {
+  "id": "C3",
+  "what": "re-run the row the BUY rests on, reads held at 96",
+  "max_reads": 96,
+  "est_s": 10800,
+  "gates": [
+   "C3"
+  ]
+ },
+ {
+  "id": "E1",
+  "what": "length sweep at the session-10 blockade (0.95)",
+  "max_reads": 96,
+  "est_s": 9000,
+  "gates": [
+   "E1"
+  ]
+ },
+ {
+  "id": "E2",
+  "what": "joint fabrication + map yield, both conventions",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "E2"
+  ]
+ },
+ {
+  "id": "F1",
+  "what": "length tolerance at N=3, the point that clears",
+  "max_reads": 96,
+  "est_s": 9000,
+  "gates": [
+   "F1"
+  ]
+ },
+ {
+  "id": "F2",
+  "what": "joint yield at N=3 against E2's N=1 number",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "F2"
+  ]
+ },
+ {
+  "id": "M1",
+  "what": "can a level histogram grade a pore (24 draws, LOO)",
+  "max_reads": 96,
+  "est_s": 3600,
+  "gates": [
+   "M1"
+  ]
+ },
+ {
+  "id": "M2",
+  "what": "minimum viable BOM at 0.85 and 0.90",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "M2"
+  ]
+ }
+]

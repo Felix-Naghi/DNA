@@ -1,0 +1,154 @@
+--- launch #1 2026-07-26 23:42:44 ---
+[23:42:45] ======================================================================
+[23:42:45] driver4: starting
+[23:42:47]   lock: waiting for legacy chains ['src.s12.driver', 'src.s12.chain2']
+[01:47:10]   lock: waiting for legacy chains ['src.s12.driver']
+[02:42:45]   lock: STILL BUSY with ['src.s12.driver'] after 10800s -- refusing to start anyway (contention is what broke BT-K3)
+[02:42:45] driver4: machine never went quiet -- exiting WITHOUT running
+--- launch #1 2026-07-28 23:26:05 ---
+[23:26:06] ======================================================================
+[23:26:06] driver4: starting
+[23:26:10]   lock: ACQUIRED by pid 51132 (driver4)
+[23:26:10]   determinism harness: source changed, re-running ...
+[23:28:45]   PASS  D1_separate_processes_identical
+[23:28:45]     PASS  D2_declared_seed_changes_output
+[23:28:45]     PASS  D3_pool_digest_stable
+[23:28:45]     PASS  D4_pythonhashseed_has_no_effect
+[23:28:45]     PASS  D5_no_hash_seed_sites_remain
+[23:28:45]   determinism harness: PASS  -> C:\Users\adria\Downloads\DNA\results\s12\determinism.json
+[23:28:46] === W5 === (blockade convention vs the historical headline)
+[23:28:46]     [W5] 128 jobs / 22 workers / 8 pools
+[23:30:08]       [W5] 32/128 82s eta 247s
+[23:30:51]       [W5] 64/128 125s eta 125s
+[23:32:15]       [W5] 96/128 210s eta 70s
+[23:32:55]       [W5] 128/128 249s eta 0s
+[23:32:55]         W5  gate le 0.005  metric 0.0022  control 0.9097  sd_pool 0.0031  -> PASS
+[23:32:55]        W5b  gate none None  metric 0.0497  control 0.0  -> MEASURED
+[23:32:55]   [W5] done in 249s
+[23:32:55] === W6 === (blockade sweep 0.30-0.95, draw-averaged)
+[23:32:55]     [W6] 240 jobs / 22 workers / 8 pools
+[23:33:56]       [W6] 60/240 61s eta 183s
+[23:34:52]       [W6] 120/240 117s eta 117s
+[23:35:52]       [W6] 180/240 178s eta 59s
+[23:36:39]       [W6] 240/240 224s eta 0s
+[23:36:39]         W6  gate none None  metric 0.7775  control 0.0  sd_pool 0.0047  -> MEASURED
+[23:36:39]   [W6] done in 224s
+[23:36:39] driver4: manifest changed -- re-running determinism harness before scoring anything new
+[23:36:39]   determinism harness: source changed, re-running ...
+[23:38:04]   PASS  D1_separate_processes_identical
+[23:38:04]     PASS  D2_declared_seed_changes_output
+[23:38:04]     PASS  D3_pool_digest_stable
+[23:38:04]     PASS  D4_pythonhashseed_has_no_effect
+[23:38:04]     PASS  D5_no_hash_seed_sites_remain
+[23:38:04]   determinism harness: PASS  -> C:\Users\adria\Downloads\DNA\results\s12\determinism.json
+[23:38:04] === B1 === (G0 bisection ladder, one input at a time)
+[23:38:04]     [B1] 3 differing inputs: ['pore.blockade', 'map.kind', 'map.spread_bases']
+[23:38:04]     [B1-oat] 40 jobs / 22 workers / 8 pools
+[23:38:48]       [B1-oat] 10/40 44s eta 133s
+[23:38:49]       [B1-oat] 20/40 45s eta 45s
+[23:39:27]       [B1-oat] 30/40 83s eta 28s
+[23:39:28]       [B1-oat] 40/40 84s eta 0s
+[23:39:28]     [B1-cum] 24 jobs / 22 workers / 8 pools
+[23:40:12]       [B1-cum] 6/24 44s eta 132s
+[23:40:12]       [B1-cum] 12/24 44s eta 44s
+[23:40:13]       [B1-cum] 18/24 45s eta 15s
+[23:40:32]       [B1-cum] 24/24 64s eta 0s
+[23:40:32]         B1  gate le 0.005  metric 0.0  control 0.9097  sd_pool 0.0034  -> PASS
+[23:40:32]   [B1] done in 148s
+[23:40:32] === B2 === (classify each cause LEGITIMATE/ARTEFACT/DIFFERENT-PORE)
+[23:40:32]         B2  gate none None  metric None  control None  -> MEASURED
+[23:40:32]   [B2] done in 0s
+[23:40:32] === B3 === (draw distribution at both endpoints (the lottery))
+[23:40:32]     [B3] 192 jobs / 22 workers / 8 pools
+[23:42:41]       [B3] 48/192 129s eta 386s
+[23:44:09]       [B3] 96/192 217s eta 217s
+[23:45:36]       [B3] 144/192 304s eta 101s
+[23:46:57]       [B3] 192/192 385s eta 0s
+[23:46:57]         B3  gate none None  metric 0.0833  control 0.3869  sd_pool 0.0035  -> MEASURED
+[23:46:57]   [B3] done in 385s
+[23:46:57] === C1 === (combined variance budget)
+[23:46:57]         C1  gate none None  metric 0.0072  control 0.0034  -> MEASURED
+[23:46:57]   [C1] done in 0s
+[23:46:57] === C2 === (at-risk sweep of sessions 9-12 vs 3x combined sd)
+[23:46:57]         C2  gate none None  metric 46.0  control 3.0  -> MEASURED
+[23:46:57]   [C2] done in 0s
+[23:46:57] === C3 === (re-run the row the BUY rests on, reads held at 96)
+[23:46:57]     [C3] 384 jobs / 22 workers / 8 pools
+[23:53:49]       [C3] 96/384 412s eta 1236s
+[00:03:49]   [C3] ERROR TypeError: 'bool' object is not a mapping
+[00:03:49] driver4: manifest changed -- re-running determinism harness before scoring anything new
+[00:03:49]   determinism harness: source changed, re-running ...
+[00:05:17]   PASS  D1_separate_processes_identical
+[00:05:17]     PASS  D2_declared_seed_changes_output
+[00:05:17]     PASS  D3_pool_digest_stable
+[00:05:17]     PASS  D4_pythonhashseed_has_no_effect
+[00:05:17]     PASS  D5_no_hash_seed_sites_remain
+[00:05:17]   determinism harness: PASS  -> C:\Users\adria\Downloads\DNA\results\s12\determinism.json
+[00:05:17] === C2b === (at-risk sweep with structural self-checks excluded)
+[00:05:17]        C2b  gate none None  metric 29.0  control 3.0  -> MEASURED
+[00:05:17]   [C2b] done in 0s
+[00:05:17] === C3 === (re-run the row the BUY rests on, reads held at 96)
+[00:05:17]     [C3] 384 jobs / 22 workers / 8 pools
+[00:12:06]       [C3] 96/384 409s eta 1226s
+[00:22:18]   [C3] ERROR TypeError: 'bool' object is not a mapping
+[00:22:18] === E1 === (length sweep at the session-10 blockade (0.95))
+[00:22:18]     [E1] 240 jobs / 22 workers / 8 pools
+[00:24:15]       [E1] 60/240 118s eta 353s
+[00:27:11]       [E1] 120/240 294s eta 294s
+[00:33:37]       [E1] 180/240 679s eta 226s
+[00:58:49]       [E1] 240/240 2191s eta 0s
+[00:58:49]         E1  gate none None  metric 0.8929  control 0.9  sd_pool 0.0032  -> MEASURED
+[00:58:49]   [E1] done in 2191s
+[00:58:49] === E2 === (joint fabrication + map yield, both conventions)
+[00:58:49]         E2  gate none None  metric 0.0039  control 0.0  -> MEASURED
+[00:58:49]   [E2] done in 0s
+[00:58:49] driver4: manifest changed -- re-running determinism harness before scoring anything new
+[00:58:49]   determinism harness: source changed, re-running ...
+[01:00:19]   PASS  D1_separate_processes_identical
+[01:00:19]     PASS  D2_declared_seed_changes_output
+[01:00:19]     PASS  D3_pool_digest_stable
+[01:00:19]     PASS  D4_pythonhashseed_has_no_effect
+[01:00:19]     PASS  D5_no_hash_seed_sites_remain
+[01:00:19]   determinism harness: PASS  -> C:\Users\adria\Downloads\DNA\results\s12\determinism.json
+[01:00:19] === C3 === (re-run the row the BUY rests on, reads held at 96)
+[01:00:19]     [C3] 384 jobs / 22 workers / 8 pools
+[01:07:22]       [C3] 96/384 423s eta 1269s
+[01:21:29]       [C3] 192/384 1270s eta 1270s
+[01:27:35]       [C3] 288/384 1636s eta 545s
+[01:40:34]       [C3] 384/384 2415s eta 0s
+[01:40:34]         C3  gate none None  metric 0.9078  control 0.9  sd_pool 0.0032  -> MEASURED
+[01:40:34]   [C3] done in 2415s
+[01:40:34] === M1 === (can a level histogram grade a pore (24 draws, LOO))
+[01:40:34]     [D1] 192 jobs / 22 workers / 8 pools
+[01:42:43]       [D1] 48/192 129s eta 386s
+[01:44:11]       [D1] 96/192 217s eta 217s
+[01:45:40]       [D1] 144/192 306s eta 102s
+[01:46:59]       [D1] 192/192 385s eta 0s
+[01:47:02]         M1  gate none None  metric -0.0272  control -0.0255  sd_pool 0.0036  -> MEASURED
+[01:47:02]   [M1] done in 388s
+[01:47:02] === M2 === (minimum viable BOM at 0.85 and 0.90)
+[01:47:02]         M2  gate none None  metric 20.0  control 20.0  -> MEASURED
+[01:47:02]   [M2] done in 0s
+[01:47:02] driver4: queue drained (13 items); watching the manifest for 45 min
+[01:49:02] driver4: manifest changed -- re-running determinism harness before scoring anything new
+[01:49:02]   determinism harness: source changed, re-running ...
+[01:50:15]   PASS  D1_separate_processes_identical
+[01:50:15]     PASS  D2_declared_seed_changes_output
+[01:50:15]     PASS  D3_pool_digest_stable
+[01:50:15]     PASS  D4_pythonhashseed_has_no_effect
+[01:50:15]     PASS  D5_no_hash_seed_sites_remain
+[01:50:15]   determinism harness: PASS  -> C:\Users\adria\Downloads\DNA\results\s12\determinism.json
+[01:50:15] === F1 === (length tolerance at N=3, the point that clears)
+[01:50:15]     [F1] 192 jobs / 22 workers / 8 pools
+[01:55:54]       [F1] 48/192 339s eta 1018s
+[02:00:48]       [F1] 96/192 633s eta 633s
+[02:09:03]       [F1] 144/192 1129s eta 376s
+[02:27:19]       [F1] 192/192 2224s eta 0s
+[02:27:19]         F1  gate none None  metric 0.9406  control 0.9  sd_pool 0.0031  -> MEASURED
+[02:27:19]   [F1] done in 2224s
+[02:27:19] === F2 === (joint yield at N=3 against E2's N=1 number)
+[02:27:19]         F2  gate none None  metric 0.0379  control 0.0  -> MEASURED
+[02:27:19]   [F2] done in 0s
+[02:27:19] driver4: queue drained (15 items); watching the manifest for 45 min
+[03:12:19] QUEUE DRAINED -- CLEAN EXIT
+[03:12:20]   lock: released by pid 51132

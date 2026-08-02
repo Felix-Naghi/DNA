@@ -1,0 +1,149 @@
+{
+ "id": "B2e",
+ "block": "B",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.44802083333333337,
+ "control": 0.5759374999999999,
+ "verdict": "ARTEFACT",
+ "note": "best self-normalisation accuracy at m=1",
+ "hypothesis": "Self-normalisation by a running window is FREE but its window mean contains signal. This is the direct test of whether report9's ADDITIVE baseline negative carries over to a MULTIPLICATIVE normalisation.",
+ "prediction": "PREDICTED TO LOSE at every window length; if it wins anywhere, report9's negative does NOT carry over.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 13.319940090179443,
+ "t": "2026-07-26 09:36:53",
+ "detail": {
+  "none": 0.5759374999999999,
+  "rows": [
+   {
+    "win_s": 0.002,
+    "win_bases": 2.0,
+    "acc": 0.373125,
+    "sem": 0.006427387215938614,
+    "resid_pA": 38.44528694275325,
+    "gain_over_none": -0.2028124999999999
+   },
+   {
+    "win_s": 0.005,
+    "win_bases": 5.0,
+    "acc": 0.41458333333333336,
+    "sem": 0.006320493655269049,
+    "resid_pA": 31.21310594518327,
+    "gain_over_none": -0.16135416666666652
+   },
+   {
+    "win_s": 0.01,
+    "win_bases": 10.0,
+    "acc": 0.42770833333333336,
+    "sem": 0.006223831210928653,
+    "resid_pA": 25.348874861451307,
+    "gain_over_none": -0.14822916666666652
+   },
+   {
+    "win_s": 0.02,
+    "win_bases": 20.0,
+    "acc": 0.44802083333333337,
+    "sem": 0.008802840923183026,
+    "resid_pA": 21.960098573470038,
+    "gain_over_none": -0.1279166666666665
+   },
+   {
+    "win_s": 0.05,
+    "win_bases": 50.0,
+    "acc": 0.4478125,
+    "sem": 0.007604746339206888,
+    "resid_pA": 22.82768680084421,
+    "gain_over_none": -0.12812499999999988
+   },
+   {
+    "win_s": 0.1,
+    "win_bases": 100.0,
+    "acc": 0.40802083333333333,
+    "sem": 0.007594513826658702,
+    "resid_pA": 25.855302142336416,
+    "gain_over_none": -0.16791666666666655
+   },
+   {
+    "win_s": 0.2,
+    "win_bases": 200.0,
+    "acc": 0.4332291666666667,
+    "sem": 0.006874194370936953,
+    "resid_pA": 22.676350604857948,
+    "gain_over_none": -0.14270833333333316
+   }
+  ]
+ },
+ "rows": [
+  {
+   "win_s": 0.002,
+   "win_bases": 2.0,
+   "acc": 0.373125,
+   "sem": 0.006427387215938614,
+   "resid_pA": 38.44528694275325,
+   "gain_over_none": -0.2028124999999999
+  },
+  {
+   "win_s": 0.005,
+   "win_bases": 5.0,
+   "acc": 0.41458333333333336,
+   "sem": 0.006320493655269049,
+   "resid_pA": 31.21310594518327,
+   "gain_over_none": -0.16135416666666652
+  },
+  {
+   "win_s": 0.01,
+   "win_bases": 10.0,
+   "acc": 0.42770833333333336,
+   "sem": 0.006223831210928653,
+   "resid_pA": 25.348874861451307,
+   "gain_over_none": -0.14822916666666652
+  },
+  {
+   "win_s": 0.02,
+   "win_bases": 20.0,
+   "acc": 0.44802083333333337,
+   "sem": 0.008802840923183026,
+   "resid_pA": 21.960098573470038,
+   "gain_over_none": -0.1279166666666665
+  },
+  {
+   "win_s": 0.05,
+   "win_bases": 50.0,
+   "acc": 0.4478125,
+   "sem": 0.007604746339206888,
+   "resid_pA": 22.82768680084421,
+   "gain_over_none": -0.12812499999999988
+  },
+  {
+   "win_s": 0.1,
+   "win_bases": 100.0,
+   "acc": 0.40802083333333333,
+   "sem": 0.007594513826658702,
+   "resid_pA": 25.855302142336416,
+   "gain_over_none": -0.16791666666666655
+  },
+  {
+   "win_s": 0.2,
+   "win_bases": 200.0,
+   "acc": 0.4332291666666667,
+   "sem": 0.006874194370936953,
+   "resid_pA": 22.676350604857948,
+   "gain_over_none": -0.14270833333333316
+  }
+ ]
+}

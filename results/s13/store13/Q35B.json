@@ -1,0 +1,25 @@
+{
+ "cells": {
+  "iid_N1": 0.8352962239583333,
+  "iid_N5": 0.9239941406250001,
+  "best_estimator_N1": 0.9904361979166667,
+  "best_estimator_N5": 0.991689453125
+ },
+ "sems": {
+  "iid_N1": 0.0016215283731717673,
+  "iid_N5": 0.0011741353191084814,
+  "best_estimator_N1": 0.00036464145742031915,
+  "best_estimator_N5": 0.00033011774645969033
+ },
+ "best_arm_at_N1": "emw_oracle",
+ "best_arm_at_N5": "emw_oracle",
+ "best_arm_is_oracle_bound": {
+  "1": true,
+  "5": true
+ },
+ "margin_best_combined_over_iid_at_N5": 0.06769531249999994,
+ "sem_of_margin": 0.0010522734718861966,
+ "best_combined_beats_N5_alone_by_2sem": true,
+ "iid_N1_to_N5_gain": 0.08869791666666682,
+ "plain_statement": "iid N=1 0.8352962239583333, iid N=5 0.9239941406250001; best estimator N=1 0.9904361979166667 (emw_oracle), N=5 0.991689453125 (emw_oracle). The best combined configuration BEATS N=5 alone by more than 2 sem (margin 0.06769531249999994, sem 0.0010522734718861966). Re-reads alone are worth 0.08869791666666682 from N=1 to N=5, which is the number the estimator's gain has to be compared against. NOTE: the best arm at N=5 is the ORACLE, which is an upper bound and not achievable."
+}

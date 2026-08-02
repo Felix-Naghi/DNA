@@ -1,0 +1,16 @@
+{
+ "rows": [
+  {
+   "configuration": "winner",
+   "measured_acc": 0.844921875,
+   "acc_with_shuffled_truth": 0.3305859375,
+   "own_shuffled_control": 0.33225911458333335,
+   "excess_over_chance": -0.001673177083333366,
+   "sem_pool": 0.0020604385121350236
+  }
+ ],
+ "criterion": "decoding a trace built from a DIFFERENT sequence than the one scored against must collapse to chance",
+ "audited": [
+  "winner"
+ ]
+}

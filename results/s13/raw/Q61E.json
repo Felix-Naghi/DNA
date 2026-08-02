@@ -1,0 +1,130 @@
+{
+ "id": "Q61E",
+ "block": "Q61",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 220.0,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "Three candidate ionic liquids, $220 for all three at 25 g each, which is many experiments' worth -- cost is not the constraint. GARAGE for the low-viscosity BF4- liquids, WET LAB for the PF6- one, with the reference-electrode question open in all three cases. The blocking item is the reference electrode: Ag/AgCl needs chloride and the BF4-/PF6- liquids have none, so the gradient geometry is doing double duty as the brake and as the thing that keeps the electrodes in an aqueous chloride phase. ASSUMED.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Cost and garage feasibility of the ionic liquids, and compatibility with the electrodes, the membrane and the electronics.",
+ "prediction": "one row per liquid with price per usable volume, purity requirement, water uptake, electrochemical window against Ag/AgCl, compatibility with a 2D membrane and with the front end, and a GARAGE / WET LAB / NOT FEASIBLE verdict per row plus one overall. Everything ASSUMED unless marked otherwise; no vendor was queried during this run and that is stated rather than implied.",
+ "param_marks": {
+  "prices": "ASSUMED, order-of-magnitude, NEEDS VERIFICATION",
+  "electrochemistry": "ASSUMED -- an Ag/AgCl electrode needs chloride to work, and most RTILs have none, which is a REAL blocking issue and is named as one",
+  "compatibility": "ASSUMED"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-31 03:01:28",
+ "detail": {
+  "rows": [
+   {
+    "liquid": "EMIM-BF4",
+    "viscosity_cP": 37.0,
+    "conductivity_mS_cm": 14.0,
+    "price_usd_per_25g": 60.0,
+    "price_mark": "ASSUMED, order-of-magnitude from general laboratory chemical pricing. NO VENDOR WAS QUERIED IN THIS RUN.",
+    "usable_volume": "a nanopore cell holds well under 1 mL, so 25 g is many experiments' worth. Cost is NOT the constraint here.",
+    "purity_requirement": "electrochemical grade, <100 ppm water and low halide. Water uptake is the practical problem: imidazolium tetrafluoroborates are hygroscopic and absorbed water changes both the viscosity and the conductivity, i.e. it changes the brake itself. ASSUMED.",
+    "electrode_compatibility": "THE BLOCKING ISSUE. An Ag/AgCl electrode is reversible only in a chloride-containing electrolyte. BF4- and PF6- liquids have no chloride, so an Ag/AgCl pair in neat RTIL polarises and the baseline drifts. A GRADIENT cell can keep the aqueous KCl side on the electrodes and confine the RTIL to the trans chamber near the pore, which is presumably why the published approach is a GRADIENT rather than a bath -- but that is an inference, not something read from the source, and it is marked ASSUMED.",
+    "membrane_compatibility": "MoS2 is chemically stable in imidazolium liquids as far as this run knows, which is not far. PF6- liquids hydrolyse in the presence of water to HF, which attacks SiO2 supports and is a genuine safety issue in a garage. ASSUMED, NEEDS VERIFICATION.",
+    "electronics_compatibility": "the current falls by the conductivity ratio, so the TIA is further from saturation and closer to its noise floor. That is the trade Q62 prices; nothing about an RTIL harms the electronics directly.",
+    "verdict": "GARAGE",
+    "why": "a hygroscopic but otherwise benign liquid handled in small volumes; the real difficulty is keeping water out, not safety."
+   },
+   {
+    "liquid": "BMIM-BF4",
+    "viscosity_cP": 104.0,
+    "conductivity_mS_cm": 3.5,
+    "price_usd_per_25g": 70.0,
+    "price_mark": "ASSUMED, order-of-magnitude from general laboratory chemical pricing. NO VENDOR WAS QUERIED IN THIS RUN.",
+    "usable_volume": "a nanopore cell holds well under 1 mL, so 25 g is many experiments' worth. Cost is NOT the constraint here.",
+    "purity_requirement": "electrochemical grade, <100 ppm water and low halide. Water uptake is the practical problem: imidazolium tetrafluoroborates are hygroscopic and absorbed water changes both the viscosity and the conductivity, i.e. it changes the brake itself. ASSUMED.",
+    "electrode_compatibility": "THE BLOCKING ISSUE. An Ag/AgCl electrode is reversible only in a chloride-containing electrolyte. BF4- and PF6- liquids have no chloride, so an Ag/AgCl pair in neat RTIL polarises and the baseline drifts. A GRADIENT cell can keep the aqueous KCl side on the electrodes and confine the RTIL to the trans chamber near the pore, which is presumably why the published approach is a GRADIENT rather than a bath -- but that is an inference, not something read from the source, and it is marked ASSUMED.",
+    "membrane_compatibility": "MoS2 is chemically stable in imidazolium liquids as far as this run knows, which is not far. PF6- liquids hydrolyse in the presence of water to HF, which attacks SiO2 supports and is a genuine safety issue in a garage. ASSUMED, NEEDS VERIFICATION.",
+    "electronics_compatibility": "the current falls by the conductivity ratio, so the TIA is further from saturation and closer to its noise floor. That is the trade Q62 prices; nothing about an RTIL harms the electronics directly.",
+    "verdict": "GARAGE",
+    "why": "a hygroscopic but otherwise benign liquid handled in small volumes; the real difficulty is keeping water out, not safety."
+   },
+   {
+    "liquid": "BMIM-PF6",
+    "viscosity_cP": 280.0,
+    "conductivity_mS_cm": 1.4,
+    "price_usd_per_25g": 90.0,
+    "price_mark": "ASSUMED, order-of-magnitude from general laboratory chemical pricing. NO VENDOR WAS QUERIED IN THIS RUN.",
+    "usable_volume": "a nanopore cell holds well under 1 mL, so 25 g is many experiments' worth. Cost is NOT the constraint here.",
+    "purity_requirement": "electrochemical grade, <100 ppm water and low halide. Water uptake is the practical problem: imidazolium tetrafluoroborates are hygroscopic and absorbed water changes both the viscosity and the conductivity, i.e. it changes the brake itself. ASSUMED.",
+    "electrode_compatibility": "THE BLOCKING ISSUE. An Ag/AgCl electrode is reversible only in a chloride-containing electrolyte. BF4- and PF6- liquids have no chloride, so an Ag/AgCl pair in neat RTIL polarises and the baseline drifts. A GRADIENT cell can keep the aqueous KCl side on the electrodes and confine the RTIL to the trans chamber near the pore, which is presumably why the published approach is a GRADIENT rather than a bath -- but that is an inference, not something read from the source, and it is marked ASSUMED.",
+    "membrane_compatibility": "MoS2 is chemically stable in imidazolium liquids as far as this run knows, which is not far. PF6- liquids hydrolyse in the presence of water to HF, which attacks SiO2 supports and is a genuine safety issue in a garage. ASSUMED, NEEDS VERIFICATION.",
+    "electronics_compatibility": "the current falls by the conductivity ratio, so the TIA is further from saturation and closer to its noise floor. That is the trade Q62 prices; nothing about an RTIL harms the electronics directly.",
+    "verdict": "WET LAB",
+    "why": "PF6- + water -> HF is not a garage chemistry."
+   }
+  ],
+  "total_chemical_cost_usd": 220.0,
+  "cost_is_not_the_constraint": "all three liquids together are under $250 and one of them is enough. The constraints are WATER UPTAKE (which changes the brake you bought), ELECTRODE CHEMISTRY (Ag/AgCl needs chloride) and, for the PF6- liquid, HF generation. None of those is priced in dollars.",
+  "THE_BLOCKING_ITEM": "the reference electrode. Every other line on this list is a nuisance; a polarising electrode is a drifting baseline, and a drifting baseline is exactly the failure mode a 1-base reading head cannot tolerate, because it has no k-mer context to re-reference against. The gradient geometry is the presumed answer and it is ASSUMED, not verified.",
+  "verdict": "GARAGE for the low-viscosity BF4- liquids, WET LAB for the PF6- one, with the reference-electrode question open in all three cases.",
+  "marks": {
+   "prices": "ASSUMED, NEEDS VERIFICATION -- no vendor queried",
+   "chemistry": "ASSUMED, from general knowledge of imidazolium ionic liquids, NOT re-read from a primary source in this run"
+  },
+  "reading": "Three candidate ionic liquids, $220 for all three at 25 g each, which is many experiments' worth -- cost is not the constraint. GARAGE for the low-viscosity BF4- liquids, WET LAB for the PF6- one, with the reference-electrode question open in all three cases. The blocking item is the reference electrode: Ag/AgCl needs chloride and the BF4-/PF6- liquids have none, so the gradient geometry is doing double duty as the brake and as the thing that keeps the electrodes in an aqueous chloride phase. ASSUMED."
+ },
+ "rows": [
+  {
+   "liquid": "EMIM-BF4",
+   "viscosity_cP": 37.0,
+   "conductivity_mS_cm": 14.0,
+   "price_usd_per_25g": 60.0,
+   "price_mark": "ASSUMED, order-of-magnitude from general laboratory chemical pricing. NO VENDOR WAS QUERIED IN THIS RUN.",
+   "usable_volume": "a nanopore cell holds well under 1 mL, so 25 g is many experiments' worth. Cost is NOT the constraint here.",
+   "purity_requirement": "electrochemical grade, <100 ppm water and low halide. Water uptake is the practical problem: imidazolium tetrafluoroborates are hygroscopic and absorbed water changes both the viscosity and the conductivity, i.e. it changes the brake itself. ASSUMED.",
+   "electrode_compatibility": "THE BLOCKING ISSUE. An Ag/AgCl electrode is reversible only in a chloride-containing electrolyte. BF4- and PF6- liquids have no chloride, so an Ag/AgCl pair in neat RTIL polarises and the baseline drifts. A GRADIENT cell can keep the aqueous KCl side on the electrodes and confine the RTIL to the trans chamber near the pore, which is presumably why the published approach is a GRADIENT rather than a bath -- but that is an inference, not something read from the source, and it is marked ASSUMED.",
+   "membrane_compatibility": "MoS2 is chemically stable in imidazolium liquids as far as this run knows, which is not far. PF6- liquids hydrolyse in the presence of water to HF, which attacks SiO2 supports and is a genuine safety issue in a garage. ASSUMED, NEEDS VERIFICATION.",
+   "electronics_compatibility": "the current falls by the conductivity ratio, so the TIA is further from saturation and closer to its noise floor. That is the trade Q62 prices; nothing about an RTIL harms the electronics directly.",
+   "verdict": "GARAGE",
+   "why": "a hygroscopic but otherwise benign liquid handled in small volumes; the real difficulty is keeping water out, not safety."
+  },
+  {
+   "liquid": "BMIM-BF4",
+   "viscosity_cP": 104.0,
+   "conductivity_mS_cm": 3.5,
+   "price_usd_per_25g": 70.0,
+   "price_mark": "ASSUMED, order-of-magnitude from general laboratory chemical pricing. NO VENDOR WAS QUERIED IN THIS RUN.",
+   "usable_volume": "a nanopore cell holds well under 1 mL, so 25 g is many experiments' worth. Cost is NOT the constraint here.",
+   "purity_requirement": "electrochemical grade, <100 ppm water and low halide. Water uptake is the practical problem: imidazolium tetrafluoroborates are hygroscopic and absorbed water changes both the viscosity and the conductivity, i.e. it changes the brake itself. ASSUMED.",
+   "electrode_compatibility": "THE BLOCKING ISSUE. An Ag/AgCl electrode is reversible only in a chloride-containing electrolyte. BF4- and PF6- liquids have no chloride, so an Ag/AgCl pair in neat RTIL polarises and the baseline drifts. A GRADIENT cell can keep the aqueous KCl side on the electrodes and confine the RTIL to the trans chamber near the pore, which is presumably why the published approach is a GRADIENT rather than a bath -- but that is an inference, not something read from the source, and it is marked ASSUMED.",
+   "membrane_compatibility": "MoS2 is chemically stable in imidazolium liquids as far as this run knows, which is not far. PF6- liquids hydrolyse in the presence of water to HF, which attacks SiO2 supports and is a genuine safety issue in a garage. ASSUMED, NEEDS VERIFICATION.",
+   "electronics_compatibility": "the current falls by the conductivity ratio, so the TIA is further from saturation and closer to its noise floor. That is the trade Q62 prices; nothing about an RTIL harms the electronics directly.",
+   "verdict": "GARAGE",
+   "why": "a hygroscopic but otherwise benign liquid handled in small volumes; the real difficulty is keeping water out, not safety."
+  },
+  {
+   "liquid": "BMIM-PF6",
+   "viscosity_cP": 280.0,
+   "conductivity_mS_cm": 1.4,
+   "price_usd_per_25g": 90.0,
+   "price_mark": "ASSUMED, order-of-magnitude from general laboratory chemical pricing. NO VENDOR WAS QUERIED IN THIS RUN.",
+   "usable_volume": "a nanopore cell holds well under 1 mL, so 25 g is many experiments' worth. Cost is NOT the constraint here.",
+   "purity_requirement": "electrochemical grade, <100 ppm water and low halide. Water uptake is the practical problem: imidazolium tetrafluoroborates are hygroscopic and absorbed water changes both the viscosity and the conductivity, i.e. it changes the brake itself. ASSUMED.",
+   "electrode_compatibility": "THE BLOCKING ISSUE. An Ag/AgCl electrode is reversible only in a chloride-containing electrolyte. BF4- and PF6- liquids have no chloride, so an Ag/AgCl pair in neat RTIL polarises and the baseline drifts. A GRADIENT cell can keep the aqueous KCl side on the electrodes and confine the RTIL to the trans chamber near the pore, which is presumably why the published approach is a GRADIENT rather than a bath -- but that is an inference, not something read from the source, and it is marked ASSUMED.",
+   "membrane_compatibility": "MoS2 is chemically stable in imidazolium liquids as far as this run knows, which is not far. PF6- liquids hydrolyse in the presence of water to HF, which attacks SiO2 supports and is a genuine safety issue in a garage. ASSUMED, NEEDS VERIFICATION.",
+   "electronics_compatibility": "the current falls by the conductivity ratio, so the TIA is further from saturation and closer to its noise floor. That is the trade Q62 prices; nothing about an RTIL harms the electronics directly.",
+   "verdict": "WET LAB",
+   "why": "PF6- + water -> HF is not a garage chemistry."
+  }
+ ]
+}

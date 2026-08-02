@@ -1,0 +1,28 @@
+{
+ "artefact": {
+  "path": "build\\README.md",
+  "bytes": 1613,
+  "lines": 39
+ },
+ "files_in_build": [
+  "build/BENCH_PROTOCOL.md",
+  "build/BOM.md",
+  "build/DECISION_TREE.md",
+  "build/README.md",
+  "build/analysis/__pycache__/fit_conductance.cpython-312.pyc",
+  "build/analysis/__pycache__/fit_dwell.cpython-312.pyc",
+  "build/analysis/__pycache__/fit_levels.cpython-312.pyc",
+  "build/analysis/__pycache__/fit_psd.cpython-312.pyc",
+  "build/analysis/__pycache__/run_all.cpython-312.pyc",
+  "build/analysis/__pycache__/synth.cpython-312.pyc",
+  "build/analysis/fit_conductance.py",
+  "build/analysis/fit_dwell.py",
+  "build/analysis/fit_levels.py",
+  "build/analysis/fit_psd.py",
+  "build/analysis/run_all.py",
+  "build/analysis/synth.py",
+  "build/analysis/test_analysis.py"
+ ],
+ "handoff": "regenerated",
+ "reading": "build/README.md written; 17 files in build/. HANDOFF.md regenerated."
+}

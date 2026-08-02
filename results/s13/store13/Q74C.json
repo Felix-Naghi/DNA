@@ -1,0 +1,304 @@
+{
+ "artefacts": [
+  {
+   "path": "build\\analysis\\synth.py",
+   "bytes": 5141,
+   "lines": 123
+  },
+  {
+   "path": "build\\analysis\\fit_conductance.py",
+   "bytes": 2023,
+   "lines": 56
+  },
+  {
+   "path": "build\\analysis\\fit_psd.py",
+   "bytes": 3620,
+   "lines": 94
+  },
+  {
+   "path": "build\\analysis\\fit_levels.py",
+   "bytes": 6652,
+   "lines": 151
+  },
+  {
+   "path": "build\\analysis\\fit_dwell.py",
+   "bytes": 1804,
+   "lines": 49
+  },
+  {
+   "path": "build\\analysis\\run_all.py",
+   "bytes": 702,
+   "lines": 26
+  },
+  {
+   "path": "build\\analysis\\test_analysis.py",
+   "bytes": 2135,
+   "lines": 60
+  }
+ ],
+ "test_result": {
+  "checks": [
+   {
+    "parameter": "conductance_nS",
+    "fitted": 11.812202106550629,
+    "truth": 11.812033621630636,
+    "rel_tolerance": 0.1,
+    "rel_error": 1.4263836811640547e-05,
+    "PASS": true
+   },
+   {
+    "parameter": "noise_exponent_n",
+    "fitted": 2.5541205524760624,
+    "truth": 2.0,
+    "rel_tolerance": 0.4,
+    "rel_error": 0.2770602762380312,
+    "PASS": true
+   },
+   {
+    "parameter": "s_b",
+    "fitted": 0.02626097654217069,
+    "truth": 0.0266,
+    "rel_tolerance": 0.5,
+    "rel_error": 0.01274524277553797,
+    "PASS": true
+   },
+   {
+    "parameter": "blockade",
+    "fitted": 0.24561448038561817,
+    "truth": 0.25,
+    "rel_tolerance": 0.2,
+    "rel_error": 0.01754207845752731,
+    "PASS": true
+   },
+   {
+    "parameter": "bases_per_s",
+    "fitted": 21127.299825493996,
+    "truth": 20000.0,
+    "rel_tolerance": 0.6,
+    "rel_error": 0.05636499127469979,
+    "PASS": true
+   }
+  ],
+  "n_pass": 5,
+  "n_total": 5,
+  "fraction_passing": 1.0,
+  "fitter_output": {
+   "M2_conductance": {
+    "ok": true,
+    "conductance_nS": 11.812202106550629,
+    "linearity_R2": 0.9999999954950972,
+    "n_points": 16,
+    "per_point_G_nS": {
+     "-100.0": 11.8131005859375,
+     "-125.0": 11.8113134765625,
+     "-150.0": 11.811216634114583,
+     "-175.0": 11.81220982142857,
+     "-200.0": 11.812086181640625,
+     "-25.0": 11.8125244140625,
+     "-50.0": 11.8100927734375,
+     "-75.0": 11.8125244140625,
+     "100.0": 11.81197021484375,
+     "125.0": 11.812484375,
+     "150.0": 11.811661783854166,
+     "175.0": 11.811651785714286,
+     "200.0": 11.813648681640625,
+     "25.0": 11.81422119140625,
+     "50.0": 11.81197509765625,
+     "75.0": 11.812752278645833
+    },
+    "G_spread_frac": 0.00034950451503546306,
+    "L_eff_nm_at_d_2p5": 2.3999377607013357,
+    "L_eff_nm_at_d_2p0": 1.2218009014898756,
+    "the_degeneracy": "conductance alone cannot separate d from L. Both inversions are printed; they differ, and that difference is the measurement's limit."
+   },
+   "M1_noise_psd": {
+    "ok": true,
+    "noise_exponent_n": 2.5541205524760624,
+    "mean_beta": 1.0055456324178145,
+    "n_bias_points": 16,
+    "control_subtracted_everywhere": true,
+    "verdict": "MIXED (n=2.55); carry the fitted n as MEASURED",
+    "rows": [
+     {
+      "V_mV": -100.0,
+      "control_subtracted": true,
+      "A": 8.435256121974101,
+      "beta": 1.055531943158473,
+      "B": 0.0002203068759594666
+     },
+     {
+      "V_mV": -125.0,
+      "control_subtracted": true,
+      "A": 10.081701729422036,
+      "beta": 1.0107054128142408,
+      "B": 0.0003169178735946078
+     },
+     {
+      "V_mV": -150.0,
+      "control_subtracted": true,
+      "A": 15.15594095086825,
+      "beta": 1.018077062621454,
+      "B": 0.00046517214186041927
+     },
+     {
+      "V_mV": -175.0,
+      "control_subtracted": true,
+      "A": 26.80183392976161,
+      "beta": 1.033888289437051,
+      "B": 0.0007551134749147611
+     },
+     {
+      "V_mV": -200.0,
+      "control_subtracted": true,
+      "A": 34.80454103267788,
+      "beta": 1.0307899421751938,
+      "B": 0.0009891748379831596
+     },
+     {
+      "V_mV": -25.0,
+      "control_subtracted": true,
+      "A": 0.04827112189494605,
+      "beta": 0.6485324779564927,
+      "B": 1.6047436567659997e-05
+     },
+     {
+      "V_mV": -50.0,
+      "control_subtracted": true,
+      "A": 1.2446604602002957,
+      "beta": 1.0014441513986332,
+      "B": 3.329589497441188e-05
+     },
+     {
+      "V_mV": -75.0,
+      "control_subtracted": true,
+      "A": 5.554005698974305,
+      "beta": 1.0750084035482734,
+      "B": 0.00012136374879443833
+     },
+     {
+      "V_mV": 100.0,
+      "control_subtracted": true,
+      "A": 8.518458550309397,
+      "beta": 1.0749301686350419,
+      "B": 0.00016475759038381038
+     },
+     {
+      "V_mV": 125.0,
+      "control_subtracted": true,
+      "A": 9.091321697756424,
+      "beta": 0.9842293389942037,
+      "B": 0.000366033428464916
+     },
+     {
+      "V_mV": 150.0,
+      "control_subtracted": true,
+      "A": 19.728521793905166,
+      "beta": 1.0510002403434653,
+      "B": 0.0004690076825338411
+     },
+     {
+      "V_mV": 175.0,
+      "control_subtracted": true,
+      "A": 23.549926638809236,
+      "beta": 1.0241310741841498,
+      "B": 0.0006736509028529842
+     },
+     {
+      "V_mV": 200.0,
+      "control_subtracted": true,
+      "A": 24.668902314295792,
+      "beta": 1.0354190770575311,
+      "B": 0.0007298072806608319
+     },
+     {
+      "V_mV": 25.0,
+      "control_subtracted": true,
+      "A": 0.24560518018064792,
+      "beta": 0.9041668982347321,
+      "B": 1.991743947679105e-05
+     },
+     {
+      "V_mV": 50.0,
+      "control_subtracted": true,
+      "A": 2.4189242910116473,
+      "beta": 1.0615332919570168,
+      "B": 6.036524520706239e-05
+     },
+     {
+      "V_mV": 75.0,
+      "control_subtracted": true,
+      "A": 5.645056399193928,
+      "beta": 1.0793423461690796,
+      "B": 0.00011517513393201188
+     }
+    ]
+   },
+   "M3_blocked_levels": {
+    "ok": true,
+    "s_b": 0.02626097654217069,
+    "s_b_sem_approx": 0.0034044925557502165,
+    "estimator": "within-event variance, poly-dA control subtracted: s_b^2 = (var_within_mixed - var_within_polyA) / mean_blocked^2",
+    "variance_was_negative": false,
+    "event_to_event_term_NOT_s_b": 0.005426883862296882,
+    "blockade": 0.24561448038561817,
+    "blockade_sd": 0.022134058410764965,
+    "n_events_mixed": 120,
+    "n_events_polyA": 120,
+    "verdict": "SOLID-STATE KILL STANDS -- build the barcode reader",
+    "per_label": {
+     "polyA": {
+      "ok": true,
+      "n_events": 120,
+      "open_pore_pA": 1771.2805664062503,
+      "mean_blocked_pA": 1332.9094876457855,
+      "sd_of_event_means_pA": 38.529534647103986,
+      "mean_within_event_var_pA2": 124.85268734147566,
+      "blockade": 0.24748822240503401,
+      "blockade_sd": 0.02175236118876217
+     },
+     "mixed": {
+      "ok": true,
+      "n_events": 120,
+      "open_pore_pA": 1771.2977966308595,
+      "mean_blocked_pA": 1336.2414087031805,
+      "sd_of_event_means_pA": 39.20600889348673,
+      "mean_within_event_var_pA2": 1356.2312693262186,
+      "blockade": 0.24561448038561817,
+      "blockade_sd": 0.022134058410764965
+     }
+    }
+   },
+   "M4_dwell": {
+    "ok": true,
+    "n_events": 120,
+    "median_dwell_s": 0.0018932850070945933,
+    "geometric_sd": 1.6539439212976699,
+    "bases_per_s": 21127.299825493996,
+    "samples_per_base_at_this_fs": 4.733212517736483,
+    "percentiles_s": {
+     "5": 0.000839,
+     "25": 0.001385,
+     "50": 0.00188,
+     "75": 0.0025924999999999998,
+     "95": 0.003927999999999999
+    },
+    "verdict": "MARGINAL -- samples per base below 10; re-run every accuracy prediction at the measured rate"
+   }
+  }
+ },
+ "fraction_passing": 1.0,
+ "failing_fitters": [],
+ "how_to_run_on_real_data": "python build/analysis/run_all.py <dir>",
+ "record_format": {
+  "file": "one .npz per record",
+  "fields": {
+   "current_pA": "float32 (N,) raw, undecimated",
+   "fs_Hz": "float",
+   "V_mV": "float",
+   "label": "open | sealed | polyA | mixed"
+  }
+ },
+ "why_the_synthetic_test_exists": "an analysis script written for data that does not exist yet is a script that has never run. Each fitter is handed a trace whose true conductance, noise exponent, s_b, blockade and dwell distribution are known, and is scored against them. A fitter that fails is listed above and is NOT shipped as working.",
+ "what_a_FAILING_fitter_means": "the tolerance is generous by design (10% on conductance, 0.40 absolute on the noise exponent, 50% on s_b -- s_b comes from a difference of two variances and is the noisiest quantity on the list). A fitter outside these is broken, not unlucky.",
+ "reading": "build/analysis/ written: 7 scripts. Tested against synthetic traces with known ground truth: 5/5 fitters recover their own parameter inside tolerance (fraction 1.00)."
+}

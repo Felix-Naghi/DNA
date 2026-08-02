@@ -1,0 +1,108 @@
+{
+ "id": "A4",
+ "block": "A",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 6.0,
+ "control": 1.0,
+ "verdict": "MEASURED",
+ "note": "published alpha_H spans 6.0 decades -- it is a FITTED parameter, not a constant, and the spread is itself information",
+ "hypothesis": "alpha_H is empirical. Document its published spread.",
+ "prediction": "if it spans orders of magnitude it is a fitted parameter and the spread is itself information.",
+ "param_marks": {
+  "alpha_hooge": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4); range in A4 is EXTERNAL EVIDENCE (UNVERIFIED)",
+  "N_c": "DERIVED from geometry and concentration; geometry ASSUMED",
+  "pore_geometry": "ASSUMED (1-2 nm sequencing pore vs 10-20 nm published)",
+  "conductivity": "EXTERNAL EVIDENCE (KCl molar conductivity, standard tables)",
+  "tia_noise": "ASSUMED (cheap-part datasheet-class values, A6)",
+  "mult_frac": "DERIVED in A6 from the modelled additive/multiplicative split",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-26 10:16:20",
+ "detail": {
+  "span_decades": 6.0,
+  "alpha_min": 1e-07,
+  "alpha_max": 0.1,
+  "rows": [
+   {
+    "system": "SiN, as-drilled (Smeets PNAS 2008)",
+    "alpha_low": 0.00011,
+    "alpha_high": 0.00011,
+    "mark": "EXTERNAL EVIDENCE (brief)"
+   },
+   {
+    "system": "SiN, TEM-drilled, various groups",
+    "alpha_low": 1e-05,
+    "alpha_high": 0.01,
+    "mark": "EXTERNAL EVIDENCE (UNVERIFIED)"
+   },
+   {
+    "system": "SiN + surface treatment / piranha",
+    "alpha_low": 1e-06,
+    "alpha_high": 0.0001,
+    "mark": "EXTERNAL EVIDENCE (UNVERIFIED)"
+   },
+   {
+    "system": "lipid-coated solid state",
+    "alpha_low": 1e-07,
+    "alpha_high": 1e-05,
+    "mark": "EXTERNAL EVIDENCE (UNVERIFIED)"
+   },
+   {
+    "system": "graphene / 2D",
+    "alpha_low": 0.001,
+    "alpha_high": 0.1,
+    "mark": "EXTERNAL EVIDENCE (UNVERIFIED)"
+   },
+   {
+    "system": "Hooge original, semiconductors",
+    "alpha_low": 0.002,
+    "alpha_high": 0.002,
+    "mark": "EXTERNAL EVIDENCE (UNVERIFIED)"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "system": "SiN, as-drilled (Smeets PNAS 2008)",
+   "alpha_low": 0.00011,
+   "alpha_high": 0.00011,
+   "mark": "EXTERNAL EVIDENCE (brief)"
+  },
+  {
+   "system": "SiN, TEM-drilled, various groups",
+   "alpha_low": 1e-05,
+   "alpha_high": 0.01,
+   "mark": "EXTERNAL EVIDENCE (UNVERIFIED)"
+  },
+  {
+   "system": "SiN + surface treatment / piranha",
+   "alpha_low": 1e-06,
+   "alpha_high": 0.0001,
+   "mark": "EXTERNAL EVIDENCE (UNVERIFIED)"
+  },
+  {
+   "system": "lipid-coated solid state",
+   "alpha_low": 1e-07,
+   "alpha_high": 1e-05,
+   "mark": "EXTERNAL EVIDENCE (UNVERIFIED)"
+  },
+  {
+   "system": "graphene / 2D",
+   "alpha_low": 0.001,
+   "alpha_high": 0.1,
+   "mark": "EXTERNAL EVIDENCE (UNVERIFIED)"
+  },
+  {
+   "system": "Hooge original, semiconductors",
+   "alpha_low": 0.002,
+   "alpha_high": 0.002,
+   "mark": "EXTERNAL EVIDENCE (UNVERIFIED)"
+  }
+ ]
+}

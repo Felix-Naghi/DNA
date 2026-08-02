@@ -1,0 +1,120 @@
+{
+ "id": "B2f",
+ "block": "B",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.009687500000000071,
+ "control": 0.0,
+ "verdict": "MEASURED",
+ "note": "max |divide - subtract| accuracy difference at equal rho",
+ "hypothesis": "Head-to-head control: DIVIDING by a reference vs SUBTRACTING the same reference, at identical rho. If delta is small these must be nearly identical, and claiming ratiometric novelty over report9's differential subtraction would then be unfounded.",
+ "prediction": "PREDICTED near-identical (|delta acc| < 0.02) at the spec, because sigma_delta ~ 0.008.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 107.43541240692139,
+ "t": "2026-07-26 09:38:40",
+ "detail": {
+  "rows": [
+   {
+    "mult_frac": 0.5,
+    "rho": 0.5,
+    "acc_divide": 0.5209375,
+    "acc_subtract": 0.5203125,
+    "delta": 0.0006250000000000977
+   },
+   {
+    "mult_frac": 0.5,
+    "rho": 0.9,
+    "acc_divide": 0.5553125000000001,
+    "acc_subtract": 0.55296875,
+    "delta": 0.002343750000000089
+   },
+   {
+    "mult_frac": 0.5,
+    "rho": 0.98,
+    "acc_divide": 0.5553125,
+    "acc_subtract": 0.551875,
+    "delta": 0.0034374999999999822
+   },
+   {
+    "mult_frac": 1.0,
+    "rho": 0.5,
+    "acc_divide": 0.5995312500000001,
+    "acc_subtract": 0.58984375,
+    "delta": 0.009687500000000071
+   },
+   {
+    "mult_frac": 1.0,
+    "rho": 0.9,
+    "acc_divide": 0.81234375,
+    "acc_subtract": 0.808125,
+    "delta": 0.004218750000000049
+   },
+   {
+    "mult_frac": 1.0,
+    "rho": 0.98,
+    "acc_divide": 0.93671875,
+    "acc_subtract": 0.9346874999999999,
+    "delta": 0.002031250000000151
+   }
+  ]
+ },
+ "rows": [
+  {
+   "mult_frac": 0.5,
+   "rho": 0.5,
+   "acc_divide": 0.5209375,
+   "acc_subtract": 0.5203125,
+   "delta": 0.0006250000000000977
+  },
+  {
+   "mult_frac": 0.5,
+   "rho": 0.9,
+   "acc_divide": 0.5553125000000001,
+   "acc_subtract": 0.55296875,
+   "delta": 0.002343750000000089
+  },
+  {
+   "mult_frac": 0.5,
+   "rho": 0.98,
+   "acc_divide": 0.5553125,
+   "acc_subtract": 0.551875,
+   "delta": 0.0034374999999999822
+  },
+  {
+   "mult_frac": 1.0,
+   "rho": 0.5,
+   "acc_divide": 0.5995312500000001,
+   "acc_subtract": 0.58984375,
+   "delta": 0.009687500000000071
+  },
+  {
+   "mult_frac": 1.0,
+   "rho": 0.9,
+   "acc_divide": 0.81234375,
+   "acc_subtract": 0.808125,
+   "delta": 0.004218750000000049
+  },
+  {
+   "mult_frac": 1.0,
+   "rho": 0.98,
+   "acc_divide": 0.93671875,
+   "acc_subtract": 0.9346874999999999,
+   "delta": 0.002031250000000151
+  }
+ ]
+}

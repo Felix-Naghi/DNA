@@ -1,0 +1,300 @@
+{
+ "bom_ranked": [
+  {
+   "parameter": "v_bases",
+   "field": "v_bases",
+   "levels": [
+    0.5,
+    1.0,
+    2.0
+   ],
+   "EVI": 0.0,
+   "EVI_in_combined_sd": 0.0,
+   "spread_across_levels": 0.20852539062500008,
+   "action_changes_with_theta": false,
+   "settled_by_rig": true,
+   "rank": 4,
+   "rank_by_spread": 1
+  },
+  {
+   "parameter": "i_white",
+   "field": "i_white",
+   "levels": [
+    0.5,
+    1.0,
+    2.0
+   ],
+   "EVI": 0.0,
+   "EVI_in_combined_sd": 0.0,
+   "spread_across_levels": 0.11235894097222232,
+   "action_changes_with_theta": false,
+   "settled_by_rig": true,
+   "rank": 3,
+   "rank_by_spread": 2
+  },
+  {
+   "parameter": "s_b boost",
+   "field": "pore_boost",
+   "levels": [
+    1.5,
+    3.0,
+    4.5
+   ],
+   "EVI": 0.0,
+   "EVI_in_combined_sd": 0.0,
+   "spread_across_levels": 0.09646809895833319,
+   "action_changes_with_theta": false,
+   "settled_by_rig": true,
+   "rank": 1,
+   "rank_by_spread": 3
+  },
+  {
+   "parameter": "mult_frac",
+   "field": "mult_frac",
+   "levels": [
+    0.5,
+    0.75,
+    1.0
+   ],
+   "EVI": 0.0,
+   "EVI_in_combined_sd": 0.0,
+   "spread_across_levels": 0.022655164930555416,
+   "action_changes_with_theta": false,
+   "settled_by_rig": true,
+   "rank": 2,
+   "rank_by_spread": 4
+  },
+  {
+   "parameter": "level-map draw",
+   "field": "__map__",
+   "levels": [
+    0,
+    1,
+    2
+   ],
+   "EVI": 0.0,
+   "EVI_in_combined_sd": 0.0,
+   "spread_across_levels": 0.00830729166666666,
+   "action_changes_with_theta": false,
+   "settled_by_rig": false,
+   "rank": 5,
+   "rank_by_spread": 5
+  }
+ ],
+ "arch_costs_usd": {
+  "cheap (salt+geometry)": 20,
+  "session-8 spec": 0,
+  "lock-in only": 95,
+  "ratio only": 185,
+  "lock-in + ratio": 280
+ },
+ "external_check_candidates": [
+  {
+   "parameter": "mult_frac, multiplicative share of the flicker",
+   "key": "mult",
+   "value": 1.0,
+   "mark": "ASSUMED",
+   "code_sites": 442,
+   "files": 42,
+   "derivations": 0,
+   "settleable_on_bench_rig": true,
+   "external_check": "an open-pore vs blocked-pore noise spectrum: the share that scales with I is the multiplicative one. SAME rig, same afternoon.",
+   "note": "A7 makes this first-order: it sets how much of the noise is the damaging colour"
+  },
+  {
+   "parameter": "s_b boost (x3 small-pore enhancement)",
+   "key": "boost",
+   "value": 3.0,
+   "mark": "ASSUMED",
+   "code_sites": 309,
+   "files": 40,
+   "derivations": 0,
+   "settleable_on_bench_rig": true,
+   "external_check": "the blocked-level HISTOGRAM on a known template: its sd IS s_b. One afternoon on the $335 rig.",
+   "note": "report10's stated load-bearing number; session-12 Q12a found 68 code sites and 0 derivations"
+  },
+  {
+   "parameter": "f_sample",
+   "key": "f_sample",
+   "value": 16000.0,
+   "mark": "ASSUMED",
+   "code_sites": 212,
+   "files": 43,
+   "derivations": 0,
+   "settleable_on_bench_rig": true,
+   "external_check": "an instrument setting, not a physical unknown",
+   "note": "upper band edge"
+  },
+  {
+   "parameter": "v_bases, translocation speed",
+   "key": "v_bases",
+   "value": 1000.0,
+   "mark": "ASSUMED",
+   "code_sites": 209,
+   "files": 51,
+   "derivations": 0,
+   "settleable_on_bench_rig": true,
+   "external_check": "dwell-time histogram on the rig; the paper's own event durations would already constrain it",
+   "note": "sets the band, and therefore how much 1/f is admitted"
+  },
+  {
+   "parameter": "i_white, front-end white noise density",
+   "key": "i_white",
+   "value": 0.06,
+   "mark": "ASSUMED (session-9 BOM)",
+   "code_sites": 140,
+   "files": 34,
+   "derivations": 0,
+   "settleable_on_bench_rig": true,
+   "external_check": "the amplifier datasheet, then the measured open-circuit spectrum. Free.",
+   "note": "the fixed floor A7 shows deep blockade trades against"
+  },
+  {
+   "parameter": "dwell_cv, per-base dwell variability",
+   "key": "dwell_cv",
+   "value": null,
+   "mark": "ASSUMED",
+   "code_sites": 117,
+   "files": 40,
+   "derivations": 0,
+   "settleable_on_bench_rig": true,
+   "external_check": "dwell-time histogram, same measurement as v_bases",
+   "note": ""
+  },
+  {
+   "parameter": "rho, level-map idiosyncratic fraction",
+   "key": "rho",
+   "value": 0.55,
+   "mark": "ASSUMED",
+   "code_sites": 104,
+   "files": 45,
+   "derivations": 0,
+   "settleable_on_bench_rig": false,
+   "external_check": "requires a k-mer level table from a real pore of this geometry: NOT settleable on the bench rig",
+   "note": "controls how much of the level map is non-additive; the map draw lottery lives here"
+  },
+  {
+   "parameter": "p_stay / p_skip / p_back, motion",
+   "key": "p_motion",
+   "value": null,
+   "mark": "ASSUMED",
+   "code_sites": 58,
+   "files": 16,
+   "derivations": 0,
+   "settleable_on_bench_rig": false,
+   "external_check": "requires ground-truth reads through a real pore: NOT settleable on the bench rig",
+   "note": "the enzyme-free ratchet is the least constrained part of the whole model"
+  },
+  {
+   "parameter": "nc_block_exp, carrier-number exponent",
+   "key": "nc_block_exp",
+   "value": 0.0,
+   "mark": "ASSUMED",
+   "code_sites": 42,
+   "files": 14,
+   "derivations": 0,
+   "settleable_on_bench_rig": true,
+   "external_check": "blocked vs open noise scaling on the rig",
+   "note": "held at 0, i.e. the blockade does not change the fractional noise; A1's session-10 partA measured what other values do"
+  },
+  {
+   "parameter": "s0 base fractional level spread",
+   "key": "s0_base",
+   "value": 0.033,
+   "mark": "ASSUMED",
+   "code_sites": 41,
+   "files": 15,
+   "derivations": 0,
+   "settleable_on_bench_rig": true,
+   "external_check": "same histogram as the boost -- they are one measurement, not two",
+   "note": "the 0.033 and the x3 multiply; only their product is identifiable from accuracy"
+  },
+  {
+   "parameter": "drift_sigma",
+   "key": "drift_sigma",
+   "value": null,
+   "mark": "ASSUMED",
+   "code_sites": 33,
+   "files": 13,
+   "derivations": 0,
+   "settleable_on_bench_rig": true,
+   "external_check": "baseline wander on the rig over an event",
+   "note": "an OU process with tau 1 s against 0.2 s reads"
+  },
+  {
+   "parameter": "offset_sigma",
+   "key": "offset_sigma",
+   "value": 0.05,
+   "mark": "ASSUMED",
+   "code_sites": 27,
+   "files": 10,
+   "derivations": 0,
+   "settleable_on_bench_rig": true,
+   "external_check": "baseline spread on the rig",
+   "note": ""
+  },
+  {
+   "parameter": "gain_sigma",
+   "key": "gain_sigma",
+   "value": 0.05,
+   "mark": "ASSUMED",
+   "code_sites": 23,
+   "files": 10,
+   "derivations": 0,
+   "settleable_on_bench_rig": true,
+   "external_check": "pore-to-pore open current spread on the rig",
+   "note": "per-read multiplicative calibration error"
+  },
+  {
+   "parameter": "C*, blockade/enhancement crossover",
+   "key": "c_star",
+   "value": 0.37,
+   "mark": "ASSUMED",
+   "code_sites": 8,
+   "files": 3,
+   "derivations": 0,
+   "settleable_on_bench_rig": true,
+   "external_check": "a conductance-vs-salt curve on any pore; cheap, and the literature may already answer it",
+   "note": "sets the low-salt collapse; only matters below ~1 M"
+  },
+  {
+   "parameter": "per-base level contributions A/C/G/T",
+   "key": "base_c",
+   "value": null,
+   "mark": "CHOSEN",
+   "code_sites": 5,
+   "files": 3,
+   "derivations": 0,
+   "settleable_on_bench_rig": false,
+   "external_check": "a k-mer level table from a real pore: NOT settleable on the bench rig",
+   "note": "A +1.00, G +0.60, C -0.80, T -0.90, chosen so C/T sit ~3 pA apart. B4's 4-way confusion structure is a direct consequence and is therefore CHOSEN, not predicted."
+  }
+ ],
+ "n_still_chosen": 17,
+ "settleable_names": [
+  "s_b boost (x3 small-pore enhancement)",
+  "s0 base fractional level spread",
+  "C*, blockade/enhancement crossover",
+  "mult_frac, multiplicative share of the flicker",
+  "i_white, front-end white noise density",
+  "v_bases, translocation speed",
+  "f_sample",
+  "gain_sigma",
+  "offset_sigma",
+  "drift_sigma",
+  "dwell_cv, per-base dwell variability",
+  "nc_block_exp, carrier-number exponent",
+  "LiCl brake x10 and conductivity x0.52",
+  "CBD diameter 1.3 +- 0.6 nm"
+ ],
+ "not_settleable_names": [
+  "rho, level-map idiosyncratic fraction",
+  "p_stay / p_skip / p_back, motion",
+  "per-base level contributions A/C/G/T"
+ ],
+ "evi_definition": "EVI(theta) = E_theta[max_a acc(a,theta)] - max_a E_theta[acc(a,theta)], uniform prior over the three levels, actions = the re-read count",
+ "inputs_missing_when_this_ran": [],
+ "what_q34d_changed": "P3's ACTION SET was the re-read count, and P3 priced a re-read as free in accuracy terms. Q34D measured that cross-molecule coverage delivers the same accuracy as a per-molecule re-read to -0.0016764322916666648, so the action 'increase N' should be read as 'increase COVERAGE', which is priced in sample and time rather than in hardware. No EVI number changes, because EVI is computed over accuracy and the accuracies are the same; what changes is the COST of the action that the EVI ranking assumes is available.",
+ "the_finding_about_evi": "the two most influential parameters in the ledger -- the s_b boost and the level-map draw -- carry EVI = 0 in P3's sense, because the best action does not change with them. That is not a defect in the instrument: it says the parameters that matter most are the ones no purchase can address, which is an argument for measuring them on a bench rather than buying around them.",
+ "reading": "v_bases: spread 0.20852539062500008, EVI 0.0; i_white: spread 0.11235894097222232, EVI 0.0; s_b boost: spread 0.09646809895833319, EVI 0.0; mult_frac: spread 0.022655164930555416, EVI 0.0; level-map draw: spread 0.00830729166666666, EVI 0.0"
+}

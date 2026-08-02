@@ -1,0 +1,347 @@
+{
+ "id": "Q40D",
+ "block": "Q40",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.0,
+ "control": 3.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "two-state anchor: reproduces over a boost width of 3 across the swept range -- effectively unbounded, which is B3 restated as an interval. Three-state target: d' reproduces over a boost width of 0, but the SPACING test has an empty interval in s_b because the separation ratio is invariant to s_b. The binding constraint is the spacing, and no parameter value satisfies it.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "A pass/fail is not a constraint; the RANGE over which the target still reproduces is. The prediction is that the two-state anchor's range is effectively unbounded -- confirming B3 quantitatively -- while the three-state target's ratio test has a range of zero in s_b, because a scale-free observable cannot be fixed by any s_b at all.",
+ "prediction": "for each target and each of s_b, effective sensing length and blockade, sweep the parameter and record the interval over which the target still reproduces. DELIVERABLE: an interval per (target, parameter) cell, with UNBOUNDED written where the target never stops reproducing and EMPTY where it never starts. metric = the width of the s_b interval for the three-state target, in boost-equivalent units; control = the same for the two-state anchor. No gate -- the intervals are the record.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 11.019432544708252,
+ "t": "2026-07-30 04:56:52",
+ "detail": {
+  "boosts_swept": [
+   0.05,
+   0.1,
+   0.25,
+   0.5,
+   1.0,
+   2.0,
+   3.0,
+   4.0
+  ],
+  "rows": [
+   {
+    "target": "VENTA2013",
+    "boost": 0.05,
+    "s_b": 0.0023767857142857145,
+    "min_d_prime": 0.042467671441133434,
+    "reproduces_d2": false,
+    "max_d_prime_fold_error": 46.612100637389034,
+    "reproduces_reported_d_prime": false,
+    "ratio_model": 2.183919204233452,
+    "ratio_fold_error": 7.705493630818836,
+    "reproduces_ratio": false
+   },
+   {
+    "target": "VENTA2013",
+    "boost": 0.1,
+    "s_b": 0.004753571428571429,
+    "min_d_prime": 0.07160557008619312,
+    "reproduces_d2": false,
+    "max_d_prime_fold_error": 47.02950880612079,
+    "reproduces_reported_d_prime": false,
+    "ratio_model": 0.9237799744221808,
+    "ratio_fold_error": 3.722589919245745,
+    "reproduces_ratio": false
+   },
+   {
+    "target": "VENTA2013",
+    "boost": 0.25,
+    "s_b": 0.011883928571428571,
+    "min_d_prime": 0.1117795826332266,
+    "reproduces_d2": false,
+    "max_d_prime_fold_error": 33.94835714008172,
+    "reproduces_reported_d_prime": false,
+    "ratio_model": 0.9601997511974003,
+    "ratio_fold_error": 3.2412357088083823,
+    "reproduces_ratio": false
+   },
+   {
+    "target": "VENTA2013",
+    "boost": 0.5,
+    "s_b": 0.023767857142857143,
+    "min_d_prime": 0.16824416440585205,
+    "reproduces_d2": false,
+    "max_d_prime_fold_error": 22.5549171681705,
+    "reproduces_reported_d_prime": false,
+    "ratio_model": 0.9824317778389572,
+    "ratio_fold_error": 3.1365974657899534,
+    "reproduces_ratio": false
+   },
+   {
+    "target": "VENTA2013",
+    "boost": 1.0,
+    "s_b": 0.047535714285714285,
+    "min_d_prime": 0.33405737096175225,
+    "reproduces_d2": false,
+    "max_d_prime_fold_error": 11.359525405103332,
+    "reproduces_reported_d_prime": false,
+    "ratio_model": 0.9956763702029614,
+    "ratio_fold_error": 3.091627634919797,
+    "reproduces_ratio": false
+   },
+   {
+    "target": "VENTA2013",
+    "boost": 2.0,
+    "s_b": 0.09507142857142857,
+    "min_d_prime": 0.6979503959411931,
+    "reproduces_d2": false,
+    "max_d_prime_fold_error": 6.251661897153725,
+    "reproduces_reported_d_prime": false,
+    "ratio_model": 1.0028904026086094,
+    "ratio_fold_error": 3.070819173070106,
+    "reproduces_ratio": false
+   },
+   {
+    "target": "VENTA2013",
+    "boost": 3.0,
+    "s_b": 0.14260714285714288,
+    "min_d_prime": 1.1076680607086051,
+    "reproduces_d2": false,
+    "max_d_prime_fold_error": 9.195166266211418,
+    "reproduces_reported_d_prime": false,
+    "ratio_model": 1.0053881201560346,
+    "ratio_fold_error": 3.0641225101913188,
+    "reproduces_ratio": false
+   },
+   {
+    "target": "VENTA2013",
+    "boost": 4.0,
+    "s_b": 0.19014285714285714,
+    "min_d_prime": 1.5626983763231757,
+    "reproduces_d2": false,
+    "max_d_prime_fold_error": 11.91781746600296,
+    "reproduces_reported_d_prime": false,
+    "ratio_model": 1.0066549317763085,
+    "ratio_fold_error": 3.0608184229027655,
+    "reproduces_ratio": false
+   },
+   {
+    "target": "LEE2014",
+    "boost": 0.05,
+    "s_b": 0.0023767857142857145,
+    "min_d_prime": 0.17764452432919542,
+    "reproduces_d2": false,
+    "max_d_prime_fold_error": null,
+    "reproduces_reported_d_prime": null,
+    "ratio_model": null,
+    "ratio_fold_error": null,
+    "reproduces_ratio": null
+   },
+   {
+    "target": "LEE2014",
+    "boost": 0.1,
+    "s_b": 0.004753571428571429,
+    "min_d_prime": 0.3282668204226271,
+    "reproduces_d2": false,
+    "max_d_prime_fold_error": null,
+    "reproduces_reported_d_prime": null,
+    "ratio_model": null,
+    "ratio_fold_error": null,
+    "reproduces_ratio": null
+   },
+   {
+    "target": "LEE2014",
+    "boost": 0.25,
+    "s_b": 0.011883928571428571,
+    "min_d_prime": 0.7794425230051849,
+    "reproduces_d2": false,
+    "max_d_prime_fold_error": null,
+    "reproduces_reported_d_prime": null,
+    "ratio_model": null,
+    "ratio_fold_error": null,
+    "reproduces_ratio": null
+   },
+   {
+    "target": "LEE2014",
+    "boost": 0.5,
+    "s_b": 0.023767857142857143,
+    "min_d_prime": 1.5284192806161951,
+    "reproduces_d2": false,
+    "max_d_prime_fold_error": null,
+    "reproduces_reported_d_prime": null,
+    "ratio_model": null,
+    "ratio_fold_error": null,
+    "reproduces_ratio": null
+   },
+   {
+    "target": "LEE2014",
+    "boost": 1.0,
+    "s_b": 0.047535714285714285,
+    "min_d_prime": 3.0102428880864647,
+    "reproduces_d2": true,
+    "max_d_prime_fold_error": null,
+    "reproduces_reported_d_prime": null,
+    "ratio_model": null,
+    "ratio_fold_error": null,
+    "reproduces_ratio": null
+   },
+   {
+    "target": "LEE2014",
+    "boost": 2.0,
+    "s_b": 0.09507142857142857,
+    "min_d_prime": 5.873914881625993,
+    "reproduces_d2": true,
+    "max_d_prime_fold_error": null,
+    "reproduces_reported_d_prime": null,
+    "ratio_model": null,
+    "ratio_fold_error": null,
+    "reproduces_ratio": null
+   },
+   {
+    "target": "LEE2014",
+    "boost": 3.0,
+    "s_b": 0.14260714285714288,
+    "min_d_prime": 8.54734437779533,
+    "reproduces_d2": true,
+    "max_d_prime_fold_error": null,
+    "reproduces_reported_d_prime": null,
+    "ratio_model": null,
+    "ratio_fold_error": null,
+    "reproduces_ratio": null
+   },
+   {
+    "target": "LEE2014",
+    "boost": 4.0,
+    "s_b": 0.19014285714285714,
+    "min_d_prime": 10.981244221824074,
+    "reproduces_d2": true,
+    "max_d_prime_fold_error": null,
+    "reproduces_reported_d_prime": null,
+    "ratio_model": null,
+    "ratio_fold_error": null,
+    "reproduces_ratio": null
+   }
+  ],
+  "cells": [
+   {
+    "target": "VENTA2013",
+    "parameter": "s_b (boost-equivalent)",
+    "observable": "min pairwise d' >= 2",
+    "interval": "EMPTY -- never reproduces",
+    "width_in_boost": 0.0,
+    "reproduces_at_derived_boost": false
+   },
+   {
+    "target": "VENTA2013",
+    "parameter": "s_b (boost-equivalent)",
+    "observable": "pairwise d' within 2x of the REPORTED d' (like-for-like)",
+    "interval": "EMPTY -- never reproduces at any swept s_b",
+    "width_in_boost": 0.0
+   },
+   {
+    "target": "VENTA2013",
+    "parameter": "s_b (boost-equivalent)",
+    "observable": "scale-free separation ratio within 2.0x",
+    "interval": "EMPTY -- no value of s_b reproduces the reported spacing, because the ratio is INVARIANT to s_b",
+    "width_in_boost": 0.0
+   },
+   {
+    "target": "LEE2014",
+    "parameter": "s_b (boost-equivalent)",
+    "observable": "min pairwise d' >= 2",
+    "interval": "[1, 4] (UNBOUNDED ABOVE -- reproduces at every boost tested)",
+    "width_in_boost": 3.0,
+    "reproduces_at_derived_boost": true
+   },
+   {
+    "target": "LEE2014",
+    "parameter": "s_b (boost-equivalent)",
+    "observable": "pairwise d' within 2x of the REPORTED d' (like-for-like)",
+    "interval": "NOT APPLICABLE -- the anchor paper reports no per-species spreads, so no reported d' exists",
+    "width_in_boost": null
+   },
+   {
+    "target": "LEE2014",
+    "parameter": "s_b (boost-equivalent)",
+    "observable": "scale-free separation ratio within 2.0x",
+    "interval": "NOT APPLICABLE -- a two-state target has no separation ratio",
+    "width_in_boost": null
+   }
+  ],
+  "derived_boost": 0.9517738986049264,
+  "boost_provenance": "EXTERNAL-DERIVED (Q38C, order-free homopolymer-spread route)",
+  "venta_s_b_width_boost": 0.0,
+  "lee_s_b_width_boost": 3.0,
+  "b3_restated": "B3 found the two-state anchor's validation survives boost /300. This is that result as an interval: the anchor reproduces across the whole swept range, so its constraint on s_b is effectively UNBOUNDED and it cannot be cited as evidence for any particular s_b -- including the historic x3.",
+  "the_real_constraint": "the three-state target's constraint is NOT its d' interval either. It is the separation RATIO, whose interval in s_b is empty by construction: the ratio does not depend on s_b at all, so the model either reproduces the published spacing or it does not, and no parameter choice changes the answer. That is the first genuinely binding external constraint the project has.",
+  "reading": "two-state anchor: reproduces over a boost width of 3 across the swept range -- effectively unbounded, which is B3 restated as an interval. Three-state target: d' reproduces over a boost width of 0, but the SPACING test has an empty interval in s_b because the separation ratio is invariant to s_b. The binding constraint is the spacing, and no parameter value satisfies it."
+ },
+ "rows": [
+  {
+   "target": "VENTA2013",
+   "parameter": "s_b (boost-equivalent)",
+   "observable": "min pairwise d' >= 2",
+   "interval": "EMPTY -- never reproduces",
+   "width_in_boost": 0.0,
+   "reproduces_at_derived_boost": false
+  },
+  {
+   "target": "VENTA2013",
+   "parameter": "s_b (boost-equivalent)",
+   "observable": "pairwise d' within 2x of the REPORTED d' (like-for-like)",
+   "interval": "EMPTY -- never reproduces at any swept s_b",
+   "width_in_boost": 0.0
+  },
+  {
+   "target": "VENTA2013",
+   "parameter": "s_b (boost-equivalent)",
+   "observable": "scale-free separation ratio within 2.0x",
+   "interval": "EMPTY -- no value of s_b reproduces the reported spacing, because the ratio is INVARIANT to s_b",
+   "width_in_boost": 0.0
+  },
+  {
+   "target": "LEE2014",
+   "parameter": "s_b (boost-equivalent)",
+   "observable": "min pairwise d' >= 2",
+   "interval": "[1, 4] (UNBOUNDED ABOVE -- reproduces at every boost tested)",
+   "width_in_boost": 3.0,
+   "reproduces_at_derived_boost": true
+  },
+  {
+   "target": "LEE2014",
+   "parameter": "s_b (boost-equivalent)",
+   "observable": "pairwise d' within 2x of the REPORTED d' (like-for-like)",
+   "interval": "NOT APPLICABLE -- the anchor paper reports no per-species spreads, so no reported d' exists",
+   "width_in_boost": null
+  },
+  {
+   "target": "LEE2014",
+   "parameter": "s_b (boost-equivalent)",
+   "observable": "scale-free separation ratio within 2.0x",
+   "interval": "NOT APPLICABLE -- a two-state target has no separation ratio",
+   "width_in_boost": null
+  }
+ ]
+}

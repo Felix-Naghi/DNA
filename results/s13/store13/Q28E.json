@@ -1,0 +1,112 @@
+{
+ "session_9_10_BOM": [
+  {
+   "rank": 1,
+   "item": "low-noise front end (TIA, shielding)",
+   "usd": 150,
+   "why": "RO10: doubling SNR bought +0.206, the largest single gradient measured"
+  },
+  {
+   "rank": 2,
+   "item": "1/f reduction (chopper / bias network)",
+   "usd": 120,
+   "why": "RO10: pink/2 bought +0.038"
+  },
+  {
+   "rank": 3,
+   "item": "braking (glycerol / LiCl / lower bias)",
+   "usd": 20,
+   "why": "RO10: +0.019, cheapest per dollar"
+  },
+  {
+   "rank": 4,
+   "item": "faster ADC",
+   "usd": 60,
+   "why": "RO10: -0.020, actively harmful"
+  }
+ ],
+ "session_13_BOM": [
+  {
+   "item": "corner/10",
+   "usd": 120.0,
+   "acc_per_100usd": 0.084035011574074,
+   "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+   "source": "Q25B"
+  },
+  {
+   "item": "snr2x",
+   "usd": 150.0,
+   "acc_per_100usd": 0.030515046296296273,
+   "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+   "source": "Q25B"
+  },
+  {
+   "item": "pinkhalf",
+   "usd": 120.0,
+   "acc_per_100usd": -0.028233506944444393,
+   "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+   "source": "Q25B"
+  },
+  {
+   "item": "adc2x",
+   "usd": 60.0,
+   "acc_per_100usd": -0.19487123842592582,
+   "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+   "source": "Q25B"
+  },
+  {
+   "item": "brake2x",
+   "usd": 20.0,
+   "acc_per_100usd": -0.6267578125000001,
+   "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+   "source": "Q25B"
+  }
+ ],
+ "surface_chemistry_line": {
+  "cheapest_any": {
+   "routes": [
+    "ALD Al2O3 or HfO2 passivation",
+    "wetting protocol (ethanol / degassing / long soak)",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.1,
+   "cost_usd_ASSUMED": 5210.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  "cheapest_garage_only": null,
+  "accuracy_at_this_target": 0.9374262152777777,
+  "delta_vs_base": 0.1008420138888888
+ },
+ "cheapest_configuration": {
+  "arm": "KCl2.0|d2.0|L1.7|s1.0|insulating",
+  "salt": "KCl",
+  "C_molar": 2.0,
+  "d_nm": 2.0,
+  "L_eff_nm": 1.7,
+  "surface": 1.0,
+  "substrate": "insulating",
+  "acc_draw_and_pool_averaged": 0.9110243055555555,
+  "sd_over_draws": 0.0036715363811554665,
+  "sem_over_draws": 0.002119762517999613,
+  "ctrl": 0.336875,
+  "draws_clearing_0.90": 3,
+  "n_draws": 3,
+  "verdict_2sem": "CLEARS",
+  "physical": true,
+  "extra_usd_ASSUMED": 95,
+  "total_usd_ASSUMED": 430,
+  "f_c_Hz": 15568.497727349019
+ },
+ "re_read_mechanism": "electrical recapture is the only mechanism that is free, garage-feasible AND produces the independent reads the N = 5 number assumes. Its cost is that P(5 successful passes) is the fifth power of a per-pass recapture probability, so the yield cost compounds. That is the number the $335 rig should measure first, because it converts N = 5 from an assumption into a specification.",
+ "the_sentence_that_changed_it": "snr() does not order accuracy, so 'doubling SNR' was never a well-defined purchase; and at the MEASURED blockade the noise is 91% pink, where buying level spread raises the multiplicative noise along with the signal and buys far less than RO10 measured in a white-dominated regime. The purchases that move the binding term alpha_H / N_c -- surface cleaning, passivation, wetting, and carrier count through salt and geometry -- were ranked third and below in the old BOM and are the whole game in the new one.",
+ "ranking_changed": true,
+ "inputs_present": {
+  "Q25B": true,
+  "Q25E": true,
+  "Q26B": true,
+  "Q26E": true,
+  "Q27E": true
+ },
+ "caveat": "every dollar figure in both BOMs is ASSUMED. The RANKING is what changed and the ranking is driven by measured accuracy differences with the costs held at their session-6 values precisely so that the change is attributable to physics."
+}

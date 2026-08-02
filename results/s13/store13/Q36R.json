@@ -1,0 +1,123 @@
+{
+ "rows": [
+  {
+   "audit": "Y2_cost",
+   "state": "CLOSED",
+   "decides": "whether Y2's exact window sweep was truncated at w = 3 by a real cost limit or by a failed probe",
+   "ids_tracked": [
+    "Q36A"
+   ],
+   "ids_done": [
+    "Q36A"
+   ],
+   "ids_missing": [],
+   "verdicts": {
+    "Q36A": "MEASURED"
+   },
+   "note": "re-run: quiet probe obtained=True, largest affordable w=7, Y2 truncation justified=False",
+   "frac_done": 1.0
+  },
+  {
+   "audit": "Q25",
+   "state": "NOT RUN",
+   "decides": "whether any scalar (snr(), price gradient, SNR contour) ORDERS accuracy, and every historical ranking that used snr() re-derived or voided",
+   "ids_tracked": [
+    "Q25A",
+    "Q25B",
+    "Q25C",
+    "Q25D",
+    "Q25E"
+   ],
+   "ids_done": [],
+   "ids_missing": [
+    "Q25A",
+    "Q25B",
+    "Q25C",
+    "Q25D",
+    "Q25E"
+   ],
+   "verdicts": {},
+   "note": "",
+   "frac_done": 0.0
+  },
+  {
+   "audit": "Q26",
+   "state": "NOT RUN",
+   "decides": "alpha_H / N_c priced, the cheapest route to f_c x0.1 and x0.01, LiCl re-optimised against accuracy, and which noise term the anchor paper's insulating substrate actually attacks -- parasitic capacitance is a DIFFERENT term from Hooge 1/f",
+   "ids_tracked": [
+    "Q26A",
+    "Q26B",
+    "Q26C",
+    "Q26D",
+    "Q26E"
+   ],
+   "ids_done": [],
+   "ids_missing": [
+    "Q26A",
+    "Q26B",
+    "Q26C",
+    "Q26D",
+    "Q26E"
+   ],
+   "verdicts": {},
+   "note": "",
+   "frac_done": 0.0
+  },
+  {
+   "audit": "Q27",
+   "state": "PARTIAL",
+   "decides": "the N = 5 claim hardened: 24 draws x 16 pools, OAT +-50%, a 2000-draw Latin hypercube, the 0.16 blockade tail, and the re-read mechanism",
+   "ids_tracked": [
+    "Q27A",
+    "Q27B",
+    "Q27C",
+    "Q27D",
+    "Q27E",
+    "Q27F"
+   ],
+   "ids_done": [
+    "Q27A"
+   ],
+   "ids_missing": [
+    "Q27B",
+    "Q27C",
+    "Q27D",
+    "Q27E",
+    "Q27F"
+   ],
+   "verdicts": {
+    "Q27A": "PASS"
+   },
+   "note": "",
+   "frac_done": 0.16666666666666666
+  },
+  {
+   "audit": "Q30E",
+   "state": "NOT RUN",
+   "decides": "whether ANY estimator reaches +0.03 of the oracle headroom on held-out data. A FAIL here is OPEN PROBLEM, never resolved-negative",
+   "ids_tracked": [
+    "Q30E"
+   ],
+   "ids_done": [],
+   "ids_missing": [
+    "Q30E"
+   ],
+   "verdicts": {},
+   "note": "",
+   "frac_done": 0.0
+  }
+ ],
+ "n_ids_present": 2,
+ "n_ids_tracked": 18,
+ "frac_present": 0.1111111111111111,
+ "open_audits": [
+  "Q25",
+  "Q26",
+  "Q27",
+  "Q30E"
+ ],
+ "n_open": 4,
+ "authoritative_copy": "report13.md section 19, regenerated after every item",
+ "no_needs_because": "a roll-up that defers on its own subjects cannot report that its subjects did not run. This is the Q32 pattern and it is deliberate.",
+ "reading": "Y2_cost CLOSED (1/1); Q25 NOT RUN (0/5); Q26 NOT RUN (0/5); Q27 PARTIAL (1/6); Q30E NOT RUN (0/1)"
+}

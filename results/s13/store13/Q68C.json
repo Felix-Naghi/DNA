@@ -1,0 +1,96 @@
+{
+ "measurement": "blocked-level histogram on a KNOWN template through a CBD-fabricated SiN pore",
+ "settles": [
+  "the blockade fraction dI_B/I_0, against Lee's MEASURED 0.25 +- 0.045 -- and against the 0.50 and 0.95 conventions this tree RETIRED",
+  "s_b, against the bench-measured solid-state bracket [0.0141, 0.0266] (Q49B). This is the FIRST DIRECT TEST of the parameter that killed the SiN path."
+ ],
+ "protocol": {
+  "templates": [
+   {
+    "template": "poly-dA 40-mer (or the longest homopolymer obtainable)",
+    "purpose": "the CONTROL. One k-mer, so the spread of its blocked levels is the event-to-event term ALONE: capture geometry, conformation, drift and amplifier noise, with no k-mer contribution.",
+    "why_it_is_first": "without it the mixed-template sd is an upper bound on s_b and quoting it as s_b would overstate the one parameter the whole project turns on -- in the favourable direction."
+   },
+   {
+    "template": "a defined mixed 40-mer of known sequence, synthesised (a standard oligo order)",
+    "purpose": "the MEASUREMENT. Its blocked-level spread carries the k-mer term AND the event-to-event term."
+   }
+  ],
+  "separation": {
+   "form": "s_b^2 = (sd_mixed^2 - sd_homopolymer^2) / mean_blocked_level^2",
+   "note": "a difference of variances. If sd_mixed is not materially above sd_homopolymer the difference is consistent with zero and the correct report is an UPPER BOUND on s_b, not a value. That outcome is explicitly allowed for and is not a failed measurement.",
+   "mark": "DERIVED, assuming the two terms add in quadrature -- which holds if the k-mer identity is independent of the capture conformation. Stated because it is the assumption the separation rests on."
+  },
+  "conditions": "4 M KCl, 200 mV, pH 8, the same pore and the same session as Q68A and Q68B, with the open-pore level re-measured immediately before and after each template so the blockade is referenced to the open current IN THE SAME TRACE (this is Lee's own observable and Q19 reproduced it that way).",
+  "event_selection": "single-file events only: pre-declare the dwell and depth acceptance windows from the homopolymer run BEFORE looking at the mixed run. Selecting events after seeing the mixed histogram is how a spread becomes whatever the operator needs.",
+  "events_needed": [
+   {
+    "n_events": 20,
+    "relative_sd_of_an_sd_estimate": 0.16222142113076254,
+    "sigma_separating_the_bracket_endpoints": 3.9127780658010995,
+    "sem_on_the_blockade_mean": 0.010062305898749053,
+    "sigma_separating_0.25_from_0.50": 24.845199749997665
+   },
+   {
+    "n_events": 50,
+    "relative_sd_of_an_sd_estimate": 0.10101525445522107,
+    "sigma_separating_the_bracket_endpoints": 6.2835699600687756,
+    "sem_on_the_blockade_mean": 0.006363961030678927,
+    "sigma_separating_0.25_from_0.50": 39.283710065919315
+   },
+   {
+    "n_events": 100,
+    "relative_sd_of_an_sd_estimate": 0.07106690545187015,
+    "sigma_separating_the_bracket_endpoints": 8.931533100641396,
+    "sem_on_the_blockade_mean": 0.0045,
+    "sigma_separating_0.25_from_0.50": 55.55555555555556
+   },
+   {
+    "n_events": 200,
+    "relative_sd_of_an_sd_estimate": 0.05012547071170855,
+    "sigma_separating_the_bracket_endpoints": 12.662951776635703,
+    "sem_on_the_blockade_mean": 0.0031819805153394634,
+    "sigma_separating_0.25_from_0.50": 78.56742013183863
+   },
+   {
+    "n_events": 500,
+    "relative_sd_of_an_sd_estimate": 0.03165444689164592,
+    "sigma_separating_the_bracket_endpoints": 20.05204578605501,
+    "sem_on_the_blockade_mean": 0.0020124611797498106,
+    "sigma_separating_0.25_from_0.50": 124.22599874998832
+   },
+   {
+    "n_events": 1000,
+    "relative_sd_of_an_sd_estimate": 0.022371868507134143,
+    "sigma_separating_the_bracket_endpoints": 28.37207889904771,
+    "sem_on_the_blockade_mean": 0.0014230249470757706,
+    "sigma_separating_0.25_from_0.50": 175.68209223157663
+   }
+  ],
+  "n_events_for_a_5_sigma_call_on_the_bracket": 50,
+  "acquisition": "16 kHz is enough HERE -- the observable is the mean blocked level of an event, not a per-base level -- and this is the reason this measurement is possible on the existing BOM while de-novo sequencing is not.",
+  "cost_usd": 120.0,
+  "cost_note": "two synthesised oligos (~$100) plus salt. The chip and the rig are already counted."
+ },
+ "PASS_FAIL": {
+  "blockade": {
+   "confirms": "0.15 <= dI_B/I_0 <= 0.40, i.e. inside Lee's measured envelope. The tree's anchor stands.",
+   "falsifies": "outside [0.15, 0.40]. Every accuracy number in session 13 is anchored at 0.25 and moves.",
+   "note": "with N = 100 events the sem on the mean blockade is 0.0045, so 0.25 and 0.50 are separated by 56 sigma. This is not a close call at any realistic N."
+  },
+  "s_b": {
+   "confirms": "s_b in [0.0141, 0.0266]. The solid-state bracket is real and the SiN de-novo kill (Q54C) stands.",
+   "falsifies_low": "s_b < 0.0141. Worse than the worst published endpoint; the kill is stronger, and Path C loses its coarse rungs too.",
+   "REOPENS_SiN_DE_NOVO": "s_b >= 0.10 on a pore this project fabricated. That is 3.8x the highest bench-measured solid-state endpoint and inside the protein bracket. It would overturn Q54C, Q54D, Q49C and the whole solid-state kill in one afternoon, and it is the ONLY result on this list that can.",
+   "the_awkward_middle": "0.0266 < s_b < 0.10 is the outcome with no pre-declared action, and it is named here so that it cannot be resolved after the fact: report it as an interval, do not re-run the session, and take the decision on the lower endpoint."
+  }
+ },
+ "why_this_is_the_first_direct_test": "s_b has been derived, bracketed, stratified, inverted from a published SNR and swept over five decades in this project. It has never been observed. Every one of those operations produced a number from someone else's measurement of someone else's pore; this one produces a number from the pore that will be used.",
+ "marks": {
+  "event_counts": "DERIVED from the sampling distribution of an sd, rel sd = 1/sqrt(2(N-1))",
+  "blockade_envelope": "MEASURED (Lee 2014)",
+  "bracket": "EXTERNAL EVIDENCE, bench-measured (Q49B)",
+  "oligo_cost": "ASSUMED, order-of-magnitude, NEEDS VERIFICATION"
+ },
+ "reading": "M3 blocked-level histogram: a poly-dA control FIRST (event-to-event term alone) then a defined mixed 40-mer, with s_b^2 = (sd_mixed^2 - sd_homopolymer^2)/mean^2. N = 50 single-file events separates the bracket endpoints [0.0141, 0.0266] at 5 sigma; N = 100 gives 8.9 sigma and pins the blockade to +-0.004. CONFIRMS at s_b in the bracket; REOPENS SiN de novo at s_b >= 0.10, which is the only result on the whole bench list that can overturn the kill. $120, one afternoon, on hardware already priced."
+}

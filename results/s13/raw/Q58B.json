@@ -1,0 +1,155 @@
+{
+ "id": "Q58B",
+ "block": "Q58",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 100.0,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "STOP SIMULATING. 3 of the 5 ranked measurements cost $0 and use hardware already priced; the top four together cost $100 and the top three take 3 days. The ranking is by the DECISION each can change: the dwell histogram is first because it is the only measurement that can invalidate every other number in the project.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "If simulation cannot change the recommendation, recommend stopping it and rank the bench measurements that are now worth more than any amount of further compute.",
+ "prediction": "an EVI-ranked list with, per measurement: what it settles, what it costs, which decision it changes, and what result would change it. A measurement that cannot change a decision ranks below one that can, however interesting it is.",
+ "param_marks": {
+  "evi": "JUDGED, with the decision each measurement changes named so the ranking can be argued with",
+  "costs": "ASSUMED"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-30 23:21:23",
+ "detail": {
+  "RECOMMENDATION": "STOP SIMULATING.",
+  "why": [
+   "the recommendation (Q57C) turns on three quantities and none of them is computable: the true s_b of a pore this project fabricates, the true unbraked translocation speed, and whether a membrane can be made repeatably. All three are properties of the physical world that the simulator TAKES AS INPUT.",
+   "the simulator has already been run at both ends of every published bracket for both pore classes, at coverages 1 to 100, with the noise type, the blockade, the sensing length, the amplifier and the kinetics all swept. The remaining freedom is in the PARAMETERS, not in the computation.",
+   "every large correction in the history above came from a measurement someone else made, and the two largest (the blockade and s_b) each moved the headline further than every internal audit combined. The pattern is not an accident: an internal audit can only find inconsistencies, and a parameter that is consistently wrong everywhere is invisible to it -- which is exactly what Q59A's device-class check exists to catch and what it caught again in the kinetics block.",
+   "the one structural risk that remains -- that the model's level table is wrong in a way nothing measured has caught (Q51D failed structurally; Q44E attributed 61% of it to the contrast vector's SHAPE) -- is also not fixable by more simulation. Fixing it needs a k-mer level table from a real pore."
+  ],
+  "evi_ranked": [
+   {
+    "rank": 1,
+    "measurement": "the DWELL-TIME HISTOGRAM of unbraked ssDNA through a 1.5 nm pore at the operating salt and bias",
+    "settles": "the translocation speed and the dwell dispersion -- the three parameters Q59A found describe a motor the BOM does not contain",
+    "cost_usd": 0.0,
+    "days": 1,
+    "decision_it_changes": "ALL of them. Q59B measured accuracy reaching the shuffled control between 1e4 and 1e5 bases/s. If the real speed is above that, every rung on every ladder in this report fails and the answer is PATH C.",
+    "result_that_changes_it": "an implied speed at or above 1e5 bases/s with no accessible brake -> STOP. Below ~2e3 -> path B is real and the report's numbers stand.",
+    "why_it_is_first": "it is the only measurement that can invalidate every other number in the project, it costs nothing, and it is one afternoon on hardware already priced."
+   },
+   {
+    "rank": 2,
+    "measurement": "the BLOCKED-LEVEL HISTOGRAM on a known template: sd(I_blocked) / mean(I_blocked) IS s_b",
+    "settles": "s_b, the parameter every headline in fourteen sessions rested on and which has never been measured",
+    "cost_usd": 0.0,
+    "days": 1,
+    "decision_it_changes": "the size of the surviving product. It cannot revive de-novo base resolution (Q54D: that needs an s_b above the PROTEIN bracket) but it decides where in the coarse ladder the device sits.",
+    "result_that_changes_it": "s_b at or above the top of the solid-state bracket -> the mid/high rungs are real. At or below the bottom -> even the coarse rungs need re-scoring downward.",
+    "why_it_is_second": "same trace set as measurement 1, so it is free once that is done, and it collapses the interval that dominates every number in the report."
+   },
+   {
+    "rank": 3,
+    "measurement": "the NOISE POWER SPECTRUM, open and blocked, on the same traces",
+    "settles": "the white floor, the 1/f corner and mult_frac -- three of the five highest-influence still-ASSUMED parameters, and the ones A7 showed order accuracy",
+    "cost_usd": 0.0,
+    "days": 1,
+    "decision_it_changes": "whether the protein path's amplifier constraint (Q55F) is real on this bench, and whether the solid-state pink term is as damaging as modelled",
+    "result_that_changes_it": "a measured mult_frac well below 1.0 would make the solid-state case less bad; it would not reach the gate.",
+    "why_it_is_third": "free with the first two, but it calibrates rather than decides."
+   },
+   {
+    "rank": 4,
+    "measurement": "READ THE DESIGNED BARCODES on the bench: 16 words at minimum edit distance 6, decoded by nearest codeword",
+    "settles": "the surviving product, end to end, on real data",
+    "cost_usd": 100.0,
+    "days": 3,
+    "decision_it_changes": "whether path B has a product at all",
+    "result_that_changes_it": "identification below ~90% at depth 5 on a 16-word codebook -> PATH C",
+    "why_it_is_fourth": "it depends on 1 and 2 being acceptable; running it first would measure the wrong thing if the kinetics are wrong."
+   },
+   {
+    "rank": 5,
+    "measurement": "a K-MER LEVEL TABLE from a real pore of this geometry",
+    "settles": "the one structural risk no interval in this report covers: that the level table's SHAPE is wrong (Q51D failed; Q44E attributed 61% of it to the contrast vector)",
+    "cost_usd": null,
+    "days": null,
+    "decision_it_changes": "the validity of every simulated number, in either direction",
+    "result_that_changes_it": "any measured table materially different in shape from the chosen contrast vector",
+    "why_it_is_fifth": "it requires ground-truth reads through a working pore, which is the whole device. It ranks last on EVI per dollar and first on scientific importance, and those are different rankings."
+   }
+  ],
+  "n_free_measurements": 3,
+  "total_cost_of_the_top_four_usd": 100.0,
+  "days_to_the_top_three": 3,
+  "the_ranking_rule": "a measurement ranks by the DECISION it can change, not by the parameter it settles. That is why the dwell histogram -- which settles a parameter nobody thought was in question -- outranks s_b, which is the parameter this project has been arguing about for six sessions.",
+  "what_stopping_means_concretely": [
+   "no further accuracy sweeps at any s_b, any coverage, any pore class. The curves are measured at both ends of every published bracket for both classes and the verdicts do not move.",
+   "no further estimator or decoder work. Q35 bounded the oracle ceiling and Q34B found alignment is not the bottleneck.",
+   "no further cost or EVI modelling. Q53D and this item rank the same four measurements and they cost $0-$100.",
+   "DO keep the report generation running: it costs seconds and the value of this session is the written negative result."
+  ],
+  "what_would_restart_simulation": "a measured level table, a measured s_b materially outside the published bracket, or a measured dwell histogram that puts the unbraked speed inside the readable band. Each of those changes an INPUT, and only then is there anything new to compute.",
+  "reading": "STOP SIMULATING. 3 of the 5 ranked measurements cost $0 and use hardware already priced; the top four together cost $100 and the top three take 3 days. The ranking is by the DECISION each can change: the dwell histogram is first because it is the only measurement that can invalidate every other number in the project."
+ },
+ "rows": [
+  {
+   "rank": 1,
+   "measurement": "the DWELL-TIME HISTOGRAM of unbraked ssDNA through a 1.5 nm pore at the operating salt and bias",
+   "settles": "the translocation speed and the dwell dispersion -- the three parameters Q59A found describe a motor the BOM does not contain",
+   "cost_usd": 0.0,
+   "days": 1,
+   "decision_it_changes": "ALL of them. Q59B measured accuracy reaching the shuffled control between 1e4 and 1e5 bases/s. If the real speed is above that, every rung on every ladder in this report fails and the answer is PATH C.",
+   "result_that_changes_it": "an implied speed at or above 1e5 bases/s with no accessible brake -> STOP. Below ~2e3 -> path B is real and the report's numbers stand.",
+   "why_it_is_first": "it is the only measurement that can invalidate every other number in the project, it costs nothing, and it is one afternoon on hardware already priced."
+  },
+  {
+   "rank": 2,
+   "measurement": "the BLOCKED-LEVEL HISTOGRAM on a known template: sd(I_blocked) / mean(I_blocked) IS s_b",
+   "settles": "s_b, the parameter every headline in fourteen sessions rested on and which has never been measured",
+   "cost_usd": 0.0,
+   "days": 1,
+   "decision_it_changes": "the size of the surviving product. It cannot revive de-novo base resolution (Q54D: that needs an s_b above the PROTEIN bracket) but it decides where in the coarse ladder the device sits.",
+   "result_that_changes_it": "s_b at or above the top of the solid-state bracket -> the mid/high rungs are real. At or below the bottom -> even the coarse rungs need re-scoring downward.",
+   "why_it_is_second": "same trace set as measurement 1, so it is free once that is done, and it collapses the interval that dominates every number in the report."
+  },
+  {
+   "rank": 3,
+   "measurement": "the NOISE POWER SPECTRUM, open and blocked, on the same traces",
+   "settles": "the white floor, the 1/f corner and mult_frac -- three of the five highest-influence still-ASSUMED parameters, and the ones A7 showed order accuracy",
+   "cost_usd": 0.0,
+   "days": 1,
+   "decision_it_changes": "whether the protein path's amplifier constraint (Q55F) is real on this bench, and whether the solid-state pink term is as damaging as modelled",
+   "result_that_changes_it": "a measured mult_frac well below 1.0 would make the solid-state case less bad; it would not reach the gate.",
+   "why_it_is_third": "free with the first two, but it calibrates rather than decides."
+  },
+  {
+   "rank": 4,
+   "measurement": "READ THE DESIGNED BARCODES on the bench: 16 words at minimum edit distance 6, decoded by nearest codeword",
+   "settles": "the surviving product, end to end, on real data",
+   "cost_usd": 100.0,
+   "days": 3,
+   "decision_it_changes": "whether path B has a product at all",
+   "result_that_changes_it": "identification below ~90% at depth 5 on a 16-word codebook -> PATH C",
+   "why_it_is_fourth": "it depends on 1 and 2 being acceptable; running it first would measure the wrong thing if the kinetics are wrong."
+  },
+  {
+   "rank": 5,
+   "measurement": "a K-MER LEVEL TABLE from a real pore of this geometry",
+   "settles": "the one structural risk no interval in this report covers: that the level table's SHAPE is wrong (Q51D failed; Q44E attributed 61% of it to the contrast vector)",
+   "cost_usd": null,
+   "days": null,
+   "decision_it_changes": "the validity of every simulated number, in either direction",
+   "result_that_changes_it": "any measured table materially different in shape from the chosen contrast vector",
+   "why_it_is_fifth": "it requires ground-truth reads through a working pore, which is the whole device. It ranks last on EVI per dollar and first on scientific importance, and those are different rankings."
+  }
+ ]
+}

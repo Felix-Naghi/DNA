@@ -1,0 +1,27 @@
+{
+ "realistic_points": [
+  0.4072,
+  0.5598
+ ],
+ "bracket_source": "Q49B",
+ "worst_realistic_endpoint": "MID (worst realistic)",
+ "highest_rung_clearing": 4,
+ "highest_task_clearing": "reading a DESIGNED barcode from a template you control",
+ "all_clearing_rungs": [
+  {
+   "rung": 4,
+   "task": "reading a DESIGNED barcode from a template you control",
+   "achieved": 0.0,
+   "required": 0.01,
+   "depth": 5,
+   "measured_at": "measured at coverage 20, codebook 4, min edit distance 4"
+  }
+ ],
+ "marginal_rungs": [],
+ "clearing_rungs_that_flip_under_the_threshold_shift": [],
+ "at_the_best_endpoint_for_comparison": 4,
+ "WHAT_IT_CAN_HONESTLY_BE_SOLD_AS": "reading a DESIGNED barcode from a template you control -- at coverage 5, measured at coverage 20, codebook 4, min edit distance 4.",
+ "WHAT_IT_IS_NOT": "not a sequencer. It does not do de-novo base resolution (Q54C), de-novo assembly, variant calling, strain typing or methylation. Any claim above the rung named here is a claim the measurements in this session contradict.",
+ "the_caveat_that_travels_with_it": "every number behind this verdict assumes the live spec's kinetics, which Q59A shows are a MOTOR's: 1000 bases/s with regularised dwells. The BOM has no motor. Q59B measured that unbraked transit at 1e4 bases/s already costs ~0.12 of accuracy and at 1e5 lands on the control. Whatever rung clears here clears ON THAT ASSUMPTION, and the assumption has never been bought.",
+ "reading": "At the WORST REALISTIC endpoint (boost 0.4072, s_b 0.0194, corrected sensing length) the highest clearing rung is 4 -- reading a DESIGNED barcode from a template you control. 1 rungs clear, 0 are marginal. At the best endpoint the highest is 4."
+}

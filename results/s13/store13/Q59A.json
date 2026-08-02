@@ -1,0 +1,246 @@
+{
+ "BOM_device_class": "SOLID-STATE SiN nanopore, CBD-drilled at ~1.5 nm in a 5-10 nm membrane, driven electrophoretically, with NO enzyme, NO motor and NO brake, read on a $335 bench rig with a 1 uA-range transimpedance front end. This is the device Q53D prices and Q57 decides about.",
+ "live_spec": {
+  "w_phys": 4,
+  "w_decoder": 4,
+  "W_WIN": 4,
+  "s0_base": 0.033,
+  "I_open_pA": 3827.2298659816784,
+  "samples_per_base": 16.0
+ },
+ "rows": [
+  {
+   "parameter": "blockade fraction",
+   "value": 0.25,
+   "mark": "MEASURED (Lee 2014)",
+   "implied_device_class": "solid_state",
+   "matches_bom": true,
+   "why_that_class": "0.25 for 40 nt ssDNA through a ~2.5 nm SiN pore. A protein pore at the same bias blocks 55-75%, so this value could not have come from one.",
+   "consequence": "none -- the parameter and the BOM agree",
+   "where": "anchor13.BLOCKADE_MEAN",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "mult_frac (noise TYPE)",
+   "value": 1.0,
+   "mark": "MODELLED (Hooge / surface-charge flicker)",
+   "implied_device_class": "solid_state",
+   "matches_bom": true,
+   "why_that_class": "multiplicative 1/f scaling with the current is the SiN surface-charge mechanism. A protein pore in a bilayer has no SiN surface; its flicker is additive dielectric loss (mult_frac 0).",
+   "consequence": "none",
+   "where": "cell38.pore_kw / partC.build_point",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "alpha_H (Hooge parameter)",
+   "value": 0.00011,
+   "mark": "EXTERNAL EVIDENCE (Smeets PNAS 2008)",
+   "implied_device_class": "solid_state",
+   "matches_bom": true,
+   "why_that_class": "measured on solid-state pores; it is the coefficient of the surface-charge flicker term that only a solid-state pore has.",
+   "consequence": "none",
+   "where": "s10.partA.ALPHA_H",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "pore diameter d",
+   "value": 1.5,
+   "mark": "CHOSEN within the CBD range",
+   "implied_device_class": "solid_state",
+   "matches_bom": true,
+   "why_that_class": "1.5 nm is a CBD-drilled SiN aperture. A protein pore's constriction is fixed by the protein (MspA ~1.2 nm, alpha-HL ~1.4 nm) and is not a free parameter at all.",
+   "consequence": "none for the class; the FABRICATION LOTTERY (1.3 +- 0.6 nm) is priced separately in Y4",
+   "where": "part_q24.WIN",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "f_sample",
+   "value": 16000.0,
+   "mark": "ASSUMED (instrument setting)",
+   "implied_device_class": "instrument (class-neutral)",
+   "matches_bom": true,
+   "why_that_class": "16 kHz is a property of the acquisition, not of the pore. It matches the BOM front end.",
+   "consequence": "none",
+   "where": "partC.build_point",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "i_white (front-end noise density)",
+   "value": 0.0625694017935234,
+   "mark": "ASSUMED (session-9 BOM amplifier)",
+   "implied_device_class": "instrument (class-neutral)",
+   "matches_bom": true,
+   "why_that_class": "an amplifier property. The same front end reads either pore class, which is why Q50 holds it fixed across the comparison.",
+   "consequence": "none",
+   "where": "partC.build_point",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "TIA linear range",
+   "value": 1000000.0,
+   "mark": "ASSUMED (session-9 BOM)",
+   "implied_device_class": "instrument (class-neutral)",
+   "matches_bom": true,
+   "why_that_class": "1 uA against a live-spec open-pore current of 3827 pA: the front end is not saturated and the margin is 261x.",
+   "consequence": "none -- checked here rather than assumed",
+   "where": "partC.I_MAX_TIA_PA",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "salt concentration C",
+   "value": 4.0,
+   "mark": "CHOSEN (swept)",
+   "implied_device_class": "solid_state (a protein pore's bilayer and enzyme do not tolerate 4 M KCl)",
+   "matches_bom": true,
+   "why_that_class": "4 M KCl is near the saturation limit (~4.6 M at 25 C) and is a solid-state-only operating point: it is one of the reasons the two classes are not interchangeable in this model.",
+   "consequence": "none for the solid-state BOM. It DOES mean the protein arm (Q55) cannot inherit this operating point, which Q55 must state rather than assume.",
+   "where": "part_q24.WIN",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "C* (blockade/enhancement crossover)",
+   "value": 0.37,
+   "mark": "ASSUMED",
+   "implied_device_class": "class-neutral (model internal)",
+   "matches_bom": true,
+   "why_that_class": "a property of the level-spread parameterisation, not of a pore.",
+   "consequence": "none",
+   "where": "cell38.C_STAR",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "rho (level-map idiosyncratic fraction)",
+   "value": 0.55,
+   "mark": "ASSUMED",
+   "implied_device_class": "class-neutral (model internal)",
+   "matches_bom": true,
+   "why_that_class": "how non-additive the k-mer level table is. Both classes have a level table; nothing in 0.55 implies which.",
+   "consequence": "none for the class. It is still the map-draw lottery and is priced in Q52C/Q54B.",
+   "where": "coh2.map_spec",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "per-base level contributions A/C/G/T",
+   "value": "A +1.0 G +0.6 C -0.8 T -0.9",
+   "mark": "CHOSEN",
+   "implied_device_class": "class-neutral (model internal)",
+   "matches_bom": true,
+   "why_that_class": "a chosen contrast vector. Q51 measured it against three published homopolymer currents and it FAILED structurally, which is a model-error finding rather than a device-class one.",
+   "consequence": "none for the class; Q51D's failure stands separately",
+   "where": "coh2 / BASE_C",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "nc_block_exp",
+   "value": 0.0,
+   "mark": "ASSUMED (held at 0)",
+   "implied_device_class": "class-neutral",
+   "matches_bom": true,
+   "why_that_class": "how the fractional noise changes when the pore is blocked; a modelling choice available to either class.",
+   "consequence": "none",
+   "where": "partC.build_point",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "effective sensing length L_eff",
+   "value": 1.36,
+   "mark": "CHOSEN (the MEASURED value is 2.4 nm, RIG['L_eff_nm'])",
+   "implied_device_class": "a solid-state pore THINNER than any published SiN measurement in this tree -- effectively a 4-base reading head",
+   "matches_bom": false,
+   "why_that_class": "1.36 nm implies w = 4 bases in the constriction. Lee's MEASURED effective length for the pore this project cites for its blockade is 2.4 nm, i.e. 7 bases. The model has been reading with a head 43% shorter than the only measurement available, and a shorter head raises the per-k-mer contrast as 1/sqrt(w).",
+   "consequence": "MEASURED in Q54A: correcting it is the last optimism in the solid-state case.",
+   "where": "part_q24.WIN['L']",
+   "already_fixed_by": "Q54A"
+  },
+  {
+   "parameter": "s_b boost (x3 small-pore enhancement)",
+   "value": 3.0,
+   "mark": "ASSUMED (retired as a headline by Q49)",
+   "implied_device_class": "PROTEIN pore",
+   "matches_bom": false,
+   "why_that_class": "x3 gives s_b = 0.1426, which sits inside the PROTEIN bracket [0.0833, 0.1500] and far above the SOLID-STATE bracket [0.0141, 0.0266]. The value implies an ONT-class protein pore while the BOM specifies SiN.",
+   "consequence": "this is THE structural fault. Fourteen sessions of accuracy numbers were protein-pore numbers quoted for a solid-state BOM.",
+   "where": "68 code sites (session-12 Q12a)",
+   "already_fixed_by": "Q49A/Q49B"
+  },
+  {
+   "parameter": "translocation speed v_bases",
+   "value": 1000.0,
+   "mark": "ASSUMED",
+   "implied_device_class": "MOTOR-CONTROLLED pore (protein/ONT class)",
+   "matches_bom": false,
+   "why_that_class": "1000 bases/s is the speed an enzyme motor ratchets DNA at. Unbraked electrophoretic ssDNA transit through a sub-2 nm solid-state pore is 1e4-1e9 bases/s -- at least 10x and plausibly 1e6x faster. The BOM contains no enzyme. EXTERNAL EVIDENCE, RANGE ONLY -- NEEDS VERIFICATION. Electrophoretic ssDNA transit through a sub-2 nm solid-state pore without an enzyme is reported at 1e4-1e9 bases/s. The sweep uses the SLOW three decades, which is the choice most favourable to the device.",
+   "consequence": "MEASURED in Q59B. At 16 kHz sampling, 1000 b/s gives 16 samples per base; 1e5 b/s gives 0.16, i.e. most bases are never sampled at all and no decoder can recover them.",
+   "where": "partC.v_bases",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "motion model",
+   "value": "braked",
+   "mark": "ASSUMED",
+   "implied_device_class": "MOTOR-CONTROLLED or strongly wall-interacting pore",
+   "matches_bom": false,
+   "why_that_class": "'braked' means gamma-distributed dwells with a CONTROLLED coefficient of variation and strictly monotone one-base steps: no stays, no skips, no backsteps. That is what a motor delivers. A free pore's dwells are exponential (cv = 1, the 'free' model) and the molecule can and does move by more than one base between samples.",
+   "consequence": "MEASURED in Q59B as a separate arm from the speed, so the two are not confounded.",
+   "where": "mchannel.MPore.motion",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "dwell_cv",
+   "value": 0.75,
+   "mark": "ASSUMED",
+   "implied_device_class": "MOTOR-CONTROLLED pore",
+   "matches_bom": false,
+   "why_that_class": "0.75 is a REGULARISED dwell distribution -- tighter than the exponential (cv = 1) that a memoryless unbraked transit gives. Session 8's RO2 found the enzyme's value is exactly this: a brake plus a dwell regulariser. Assuming 0.75 without an enzyme is assuming the enzyme's benefit without its cost.",
+   "consequence": "MEASURED in Q59B.",
+   "where": "mchannel.MPore.dwell_cv",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "p_stay / p_skip / p_back",
+   "value": "0.10 / 0.03 / 0.01",
+   "mark": "ASSUMED",
+   "implied_device_class": "ENZYME RATCHET",
+   "matches_bom": "LATENT",
+   "why_that_class": "these parameterise the 'ratchet' motion model, which is an enzyme. They are INACTIVE at the live spec (motion = 'braked'), so they are not a live mismatch -- but they are the only place in the tree where a skip or a backstep exists, and a free solid-state transit has BOTH.",
+   "consequence": "the live spec's motion model cannot skip a base. A real unbraked transit skips constantly. That is a MISSING error mode, not a mis-set parameter, and it makes the live spec optimistic in a direction no sweep in this project has ever explored.",
+   "where": "mchannel.MPore.p_stay/p_skip/p_back",
+   "already_fixed_by": null
+  },
+  {
+   "parameter": "LiCl brake x10",
+   "value": "x10 speed, x0.52 conductivity",
+   "mark": "EXTERNAL EVIDENCE (UNVERIFIED)",
+   "implied_device_class": "solid_state (this is the class-CONSISTENT brake)",
+   "matches_bom": true,
+   "why_that_class": "a salt effect, available to a solid-state pore with no enzyme. It is the only braking mechanism in the tree that does not imply a motor -- and x10 does not close a 100-1000x gap.",
+   "consequence": "it is the cheapest partial answer to the v_bases mismatch and it is not enough on its own. Q59B reports where a x10 brake lands.",
+   "where": "partC.v_bases(salt='LiCl')",
+   "already_fixed_by": null
+  }
+ ],
+ "n_parameters_audited": 19,
+ "n_matching": 13,
+ "n_mismatched": 5,
+ "n_latent": 1,
+ "mismatches": [
+  "effective sensing length L_eff",
+  "s_b boost (x3 small-pore enhancement)",
+  "translocation speed v_bases",
+  "motion model",
+  "dwell_cv"
+ ],
+ "mismatches_already_fixed_this_session": [
+  "effective sensing length L_eff (by Q54A)",
+  "s_b boost (x3 small-pore enhancement) (by Q49A/Q49B)"
+ ],
+ "NEW_mismatches": [
+  "translocation speed v_bases",
+  "motion model",
+  "dwell_cv"
+ ],
+ "THE_NEW_FINDING": "the KINETICS BLOCK. v_bases = 1000 bases/s, motion = 'braked' and dwell_cv = 0.75 are three parameters describing one thing: a MOTOR. The BOM has no motor. The report has known since session 8 that the brake is 'assumed and unbought'; what no item before this one did is state which DEVICE that value implies. An unbought assumption is a cost risk. A parameter that implies a different device class is a validity failure, and it is priced in Q59B rather than listed.",
+ "why_this_check_catches_what_the_others_missed": "part_audit's Z1 asks whether a parameter is CHOSEN or MEASURED, and Z2 asks how much accuracy moves when it is perturbed +-50%. The x3 boost passed both: it was correctly marked ASSUMED, and its influence was correctly ranked high. Neither question can detect that its VALUE describes a different object. Only the comparison against the BOM can, and this is the first item in fourteen sessions to make it.",
+ "the_standing_rule_going_forward": "no parameter enters the live spec without a stated device class, and no headline is quoted until every parameter in its chain has the SAME device class as the BOM. Q55 states this explicitly for the protein arm, where the 4 M KCl operating point does NOT transfer.",
+ "reading": "19 parameters audited against the BOM device class. 13 match, 5 MISMATCH, 1 latent. Mismatches: effective sensing length L_eff, s_b boost (x3 small-pore enhancement), translocation speed v_bases, motion model, dwell_cv. Of those, 3 are NEW this session: translocation speed v_bases, motion model, dwell_cv -- the kinetics block, which describes a motor the BOM does not contain."
+}

@@ -1,0 +1,114 @@
+{
+ "PRODUCT": "SiN nanopore designed-barcode reader",
+ "not_sold_as": "a sequencer. De-novo base resolution is Tier 3 and does not work: the best solid-state point measured anywhere is 0.7148 +- 0.0085 against a 0.90 gate.",
+ "barcodes_distinguishable": {
+  "0.001": 0,
+  "0.0001": 0,
+  "1e-06": 0
+ },
+ "codebook_design": {
+  "length": 48,
+  "composition": "wide_GC30_70_hp2",
+  "gc_band": [
+   0.3,
+   0.7
+  ],
+  "alphabet_size": 4,
+  "max_homopolymer": 2,
+  "n_codewords": 64,
+  "achieved_min_weighted_dist": 24.48603787847967
+ },
+ "payload_bits_per_read_with_ECC": {
+  "0.001": {
+   "codeword_length": 96,
+   "n_codewords": 5,
+   "bits_per_read": 2.0,
+   "outer_code": "RS(64,54) over GF(>=5)",
+   "molecules_per_message": 64,
+   "payload_bits_per_read": 1.6875,
+   "payload_bits_per_base": 0.0140625,
+   "read_bases": 120.0,
+   "block_failure_prob": 3.332813936988394e-06
+  },
+  "0.0001": {
+   "codeword_length": 96,
+   "n_codewords": 5,
+   "bits_per_read": 2.0,
+   "outer_code": "RS(64,54) over GF(>=5)",
+   "molecules_per_message": 64,
+   "payload_bits_per_read": 1.6875,
+   "payload_bits_per_base": 0.0140625,
+   "read_bases": 120.0,
+   "block_failure_prob": 3.332813936988394e-06
+  },
+  "1e-06": null
+ },
+ "coverage_needed": 50,
+ "identification_accuracy": {
+  "typical": 1.0,
+  "worst_case_over_the_ledger": 0.796875,
+  "mark": "MEASURED end-to-end; the worst case is over the s_b bracket, the +-2 sd blockade range and 8 level-map draws"
+ },
+ "read_time_per_tag": {
+  "at_1e3_bases_per_s": 0.072,
+  "at_1e5_bases_per_s": 0.00072,
+  "mark": "the translocation rate spans 1e3-1e6 bases/s and is the wall with the largest uncertainty (W2). The bench dwell histogram settles it in one afternoon."
+ },
+ "sample_needed": {
+  "reads_per_tag": 50,
+  "note": "at coverage 50 the sample requirement is set by capture rate, not by the codebook. Capture rate is not measured in this project and is marked ASSUMED wherever it appears.",
+  "mark": "ASSUMED"
+ },
+ "cost_per_run": {
+  "rig": 335,
+  "rig_mark": "the $335 SiN rig from the standing recommendation",
+  "oligos_first_measurement": 120,
+  "consumables_per_run_usd": 15,
+  "consumables_mark": "ASSUMED (salt, electrodes, one chip amortised)",
+  "note": "the $2500 front end, the MoS2 film and the ionic liquid are NOT bought until the first bench measurement is back"
+ },
+ "measured_error_profile_at_the_operating_point": {
+  "source": "Q70B",
+  "mark": "MEASURED (simulated channel, end-to-end), read from disk",
+  "w_eff": 7,
+  "s_b": 0.0266,
+  "sub_rate": 0.13046875,
+  "ins_rate": 0.138671875,
+  "del_rate": 0.20065104166666667,
+  "single_read_acc": 0.516875,
+  "acc": 0.5302083333333334
+ },
+ "applications_this_supports": [
+  {
+   "application": "sample multiplexing / provenance tags",
+   "why_it_works": "the tag is DESIGNED, so the distance between tags is a free variable and identification error falls exponentially in tag length",
+   "tier": 1
+  },
+  {
+   "application": "presence/absence assays with a designed reporter",
+   "why_it_works": "a yes/no answer needs 1 bit, and 1 bit is the easiest thing this channel delivers",
+   "tier": 1
+  },
+  {
+   "application": "counting: how many of tag A vs tag B",
+   "why_it_works": "identification is per-molecule, so counts come free with identification",
+   "tier": 1
+  },
+  {
+   "application": "reference-guided confirmation of a known sequence",
+   "why_it_works": "0.9882 consensus at coverage 20 when you already know what you are looking at (Q56)",
+   "tier": 2
+  },
+  {
+   "application": "de-novo sequencing",
+   "why_it_works": "IT DOES NOT. Do not sell this tier.",
+   "tier": 3
+  }
+ ],
+ "what_would_change_the_spec": [
+  "a bench dwell histogram: it settles read time, which currently spans three decades",
+  "a bench blocked-level histogram: it settles s_b, and s_b >= 0.10 reopens every tier",
+  "a measured capture rate: it settles sample requirement, the only ASSUMED number in the spec"
+ ],
+ "reading": "PRODUCT SPEC: a SiN designed-barcode reader. n/a distinguishable tags at 1e-6 identification error; coverage 50 reads per tag; worst-case identification 0.796875 across the whole measured ledger; 1.7 payload bits per read with the two-layer code at 1e-4 block error; $335 rig plus ~$15 consumables per run. Not a sequencer."
+}

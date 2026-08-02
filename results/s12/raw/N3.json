@@ -1,0 +1,143 @@
+{
+ "id": "N3",
+ "block": "Q3",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "at each architecture's own best N: ratio only > cheap (salt+geometry) > lock-in + ratio > session-8 spec > lock-in only; cheap arm ranks 2",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "report10's A4-vs-A1/A2/A3 EVI comparison, recomputed at the N each architecture actually wants rather than at N = 1.",
+ "prediction": "for each architecture take its best N from N1, then rank by accuracy and by accuracy per extra dollar. Report whether the ranking differs from report10's F3 (A4 salt+membrane dominating at $20).",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-26 19:20:41",
+ "detail": {
+  "rows": [
+   {
+    "architecture": "ratio only",
+    "best_N": 20,
+    "acc_at_best_N": 0.97802734375,
+    "sem_pool": 0.0006475679275895687,
+    "acc_at_N10": 0.9765625,
+    "extra_usd": 185,
+    "acc_per_100usd": 0.20769045608108105
+   },
+   {
+    "architecture": "cheap (salt+geometry)",
+    "best_N": 10,
+    "acc_at_best_N": 0.9601171875,
+    "sem_pool": 0.0004383926108948331,
+    "acc_at_N10": 0.9461132812499999,
+    "extra_usd": 20,
+    "acc_per_100usd": 1.8315859375
+   },
+   {
+    "architecture": "lock-in + ratio",
+    "best_N": 20,
+    "acc_at_best_N": 0.95029296875,
+    "sem_pool": 0.001294020329277596,
+    "acc_at_N10": 0.94740234375,
+    "extra_usd": 280,
+    "acc_per_100usd": 0.12731891741071427
+   },
+   {
+    "architecture": "session-8 spec",
+    "best_N": 20,
+    "acc_at_best_N": 0.69453125,
+    "sem_pool": 0.003423265984407288,
+    "acc_at_N10": 0.6021484375000001,
+    "extra_usd": 0,
+    "acc_per_100usd": 10.073125000000005
+   },
+   {
+    "architecture": "lock-in only",
+    "best_N": 20,
+    "acc_at_best_N": 0.67640625,
+    "sem_pool": 0.0020491995388443695,
+    "acc_at_N10": 0.5840820312499999,
+    "extra_usd": 95,
+    "acc_per_100usd": 0.08695394736842105
+   }
+  ],
+  "ranking_by_accuracy": [
+   "ratio only",
+   "cheap (salt+geometry)",
+   "lock-in + ratio",
+   "session-8 spec",
+   "lock-in only"
+  ],
+  "cheap_rank_at_own_best_N": 2,
+  "report10_F3_ranking": "A4 salt+thin membrane dominated every stratum at $20, computed at N = 1",
+  "ranking_changed_vs_report10": true,
+  "baseline_used_for_per_dollar": 0.5938
+ },
+ "rows": [
+  {
+   "architecture": "ratio only",
+   "best_N": 20,
+   "acc_at_best_N": 0.97802734375,
+   "sem_pool": 0.0006475679275895687,
+   "acc_at_N10": 0.9765625,
+   "extra_usd": 185,
+   "acc_per_100usd": 0.20769045608108105
+  },
+  {
+   "architecture": "cheap (salt+geometry)",
+   "best_N": 10,
+   "acc_at_best_N": 0.9601171875,
+   "sem_pool": 0.0004383926108948331,
+   "acc_at_N10": 0.9461132812499999,
+   "extra_usd": 20,
+   "acc_per_100usd": 1.8315859375
+  },
+  {
+   "architecture": "lock-in + ratio",
+   "best_N": 20,
+   "acc_at_best_N": 0.95029296875,
+   "sem_pool": 0.001294020329277596,
+   "acc_at_N10": 0.94740234375,
+   "extra_usd": 280,
+   "acc_per_100usd": 0.12731891741071427
+  },
+  {
+   "architecture": "session-8 spec",
+   "best_N": 20,
+   "acc_at_best_N": 0.69453125,
+   "sem_pool": 0.003423265984407288,
+   "acc_at_N10": 0.6021484375000001,
+   "extra_usd": 0,
+   "acc_per_100usd": 10.073125000000005
+  },
+  {
+   "architecture": "lock-in only",
+   "best_N": 20,
+   "acc_at_best_N": 0.67640625,
+   "sem_pool": 0.0020491995388443695,
+   "acc_at_N10": 0.5840820312499999,
+   "extra_usd": 95,
+   "acc_per_100usd": 0.08695394736842105
+  }
+ ]
+}

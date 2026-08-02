@@ -1,0 +1,344 @@
+{
+ "id": "Q54B",
+ "block": "Q54",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.9723997317057708,
+ "control": 0.923797742666006,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "LOW (worst) (s_b 0.0141): per-read error 0.5853, one-pore consensus error 0.5691, systematic fraction 97.2%, map component -0.0124, depth 20 vs 1 -0.0147; HIGH (best) (s_b 0.0266): per-read error 0.5005, one-pore consensus error 0.4624, systematic fraction 92.4%, map component -0.0004, depth 20 vs 1 +0.0061",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Q49C found de-novo consensus at coverage 20 BELOW consensus at coverage 1 at the low bracket endpoint. Depth making a consensus worse is either a bug or total systematic dominance. Diagnose it, and report the systematic fraction at each bracket endpoint.",
+ "prediction": "at each endpoint measure (i) the per-read error, (ii) the one-pore consensus error at fixed depth, (iii) the eight-pore consensus error at the same total depth, and (iv) the substitution, insertion and deletion rates and the consensus LENGTH at coverage 1 against coverage 20. The systematic fraction is (ii)/(i). If it is at or above 1 the ceiling sits at or below the single-read accuracy, no depth helps, and that is a PHYSICAL CEILING and not a tuning problem -- which is the sentence this item exists to earn or refuse.",
+ "param_marks": {
+  "systematic_split": "MEASURED at each endpoint",
+  "length_drift": "MEASURED via the consensus length and the indel rates at depth 1 against depth 20",
+  "map_draw": "SIMULATED (one level-map draw = one pore's k-mer table); systematic WITHIN a pore, averaged only by reading through several"
+ },
+ "seed": 1337,
+ "wall_s": 3400.1721391677856,
+ "t": "2026-07-30 21:42:30",
+ "detail": {
+  "pore_builder_guard": {
+   "w_phys": 4,
+   "n_fields_checked": 14,
+   "s_b_at_boost_3": 0.14260714285714288,
+   "s_b_per_unit_boost": 0.047535714285714285,
+   "verdict": "pore_kw is bit-identical to anchored_pore at the defaults",
+   "solid_state_class_builder": "bit-identical to cell38.pore_kw at boost 3.0"
+  },
+  "bracket_boost": [
+   0.2962,
+   0.5598
+  ],
+  "bracket_source": "Q49B",
+  "measured_at_the_corrected_sensing_length": {
+   "L_eff_nm": 2.4,
+   "w": 7,
+   "why": "Q54A corrects L_eff to the measured 2.4 nm, so the diagnosis is run where the device now is, not at the assumed length."
+  },
+  "rows": [
+   {
+    "boost": 0.2962,
+    "s_b": 0.014080078571428572,
+    "endpoint": "LOW (worst)",
+    "L_eff_nm": 2.4,
+    "w": 7,
+    "per_read_error": 0.585294921875,
+    "consensus_error_one_pore": 0.5691406250000001,
+    "consensus_error_eight_pores": 0.5815104166666667,
+    "map_draw_component": -0.01236979166666663,
+    "systematic_fraction": 0.9723997317057708,
+    "systematic_fraction_excluding_the_map": 0.9935340200864727,
+    "stochastic_fraction": 0.027600268294229235,
+    "systematic_exceeds_the_stochastic_share": true,
+    "systematic_at_or_above_ONE": false,
+    "ceiling_is_at_or_below_single_read": false,
+    "multi_pore_gain": -0.012369791666666671,
+    "multi_pore_sem": 0.0064059702198874845,
+    "consensus_c1": 0.44889322916666663,
+    "consensus_c20": 0.43414713541666666,
+    "single_read": 0.41812499999999997,
+    "depth_hurts": true,
+    "depth_delta_c20_minus_c1": -0.014746093749999967,
+    "depth_delta_in_combined_sd": -2.039236846686167,
+    "by_coverage": {
+     "1": {
+      "acc": 0.44889322916666663,
+      "sub_rate": 0.14010416666666667,
+      "ins_rate": 0.09257812500000001,
+      "del_rate": 0.31842447916666666,
+      "single_read_acc": 0.41812499999999997,
+      "sem_over_draws": 0.0020450526447087962
+     },
+     "5": {
+      "acc": 0.45335286458333335,
+      "sub_rate": 0.14485677083333331,
+      "ins_rate": 0.11458333333333333,
+      "del_rate": 0.28720703125,
+      "single_read_acc": 0.41791015625000005,
+      "sem_over_draws": 0.0021851500606784226
+     },
+     "20": {
+      "acc": 0.43414713541666666,
+      "sub_rate": 0.11901041666666666,
+      "ins_rate": 0.05361328125,
+      "del_rate": 0.39322916666666663,
+      "single_read_acc": 0.41994335937499994,
+      "sem_over_draws": 0.002473682971439323
+     }
+    },
+    "err_rate_hp3": null,
+    "err_rate_nonhp3": null,
+    "nn_mean_at_err": null,
+    "nn_mean_at_ok": null
+   },
+   {
+    "boost": 0.5598,
+    "s_b": 0.026610492857142856,
+    "endpoint": "HIGH (best)",
+    "L_eff_nm": 2.4,
+    "w": 7,
+    "per_read_error": 0.5005097656249999,
+    "consensus_error_one_pore": 0.4623697916666667,
+    "consensus_error_eight_pores": 0.46276041666666656,
+    "map_draw_component": -0.0003906249999998668,
+    "systematic_fraction": 0.923797742666006,
+    "systematic_fraction_excluding_the_map": 0.9245781969684552,
+    "stochastic_fraction": 0.076202257333994,
+    "systematic_exceeds_the_stochastic_share": true,
+    "systematic_at_or_above_ONE": false,
+    "ceiling_is_at_or_below_single_read": false,
+    "multi_pore_gain": -0.0003906249999999943,
+    "multi_pore_sem": 0.007120077958677753,
+    "consensus_c1": 0.5363932291666667,
+    "consensus_c20": 0.54248046875,
+    "single_read": 0.5075195312499999,
+    "depth_hurts": false,
+    "depth_delta_c20_minus_c1": 0.006087239583333348,
+    "depth_delta_in_combined_sd": 0.8418041729146026,
+    "by_coverage": {
+     "1": {
+      "acc": 0.5363932291666667,
+      "sub_rate": 0.13180338541666664,
+      "ins_rate": 0.13209635416666668,
+      "del_rate": 0.19970703125,
+      "single_read_acc": 0.5075195312499999,
+      "sem_over_draws": 0.004733198927180574
+     },
+     "5": {
+      "acc": 0.5277018229166666,
+      "sub_rate": 0.13053385416666666,
+      "ins_rate": 0.17145182291666666,
+      "del_rate": 0.17031249999999998,
+      "single_read_acc": 0.50409765625,
+      "sem_over_draws": 0.00401417666267023
+     },
+     "20": {
+      "acc": 0.54248046875,
+      "sub_rate": 0.10218098958333334,
+      "ins_rate": 0.07652994791666666,
+      "del_rate": 0.27880859375,
+      "single_read_acc": 0.501703125,
+      "sem_over_draws": 0.003293832426302815
+     }
+    },
+    "err_rate_hp3": null,
+    "err_rate_nonhp3": null,
+    "nn_mean_at_err": null,
+    "nn_mean_at_ok": null
+   }
+  ],
+  "systematic_fraction_per_endpoint": {
+   "LOW (worst)": 0.9723997317057708,
+   "HIGH (best)": 0.923797742666006
+  },
+  "IS_IT_A_PHYSICAL_CEILING": {
+   "answer": false,
+   "criterion": "systematic fraction >= 1 means the one-pore consensus error at depth is at or above the per-read error: averaging removes none of it, so no coverage and no depth can help. That is a property of the channel and the level table, not of the pipeline.",
+   "what_would_change_it": "only a change that makes the per-read errors INDEPENDENT across reads -- a different level table (a different pore) or a larger level contrast (a larger s_b). Neither is a tuning knob and neither is free."
+  },
+  "why_depth_can_make_it_WORSE": "soft consensus votes over reads that share a level table and a geometry. When the errors are systematic, the vote does not cancel them -- it ENTRENCHES them, and it also fixes the consensus LENGTH, so a systematic deletion that a single read sometimes escapes becomes a deletion in every consensus. The indel rates and the accuracy at coverage 1, 5 and 20 are on the row so the mechanism is visible rather than asserted.",
+  "comparison_at_the_assumed_length_Q52B": {
+   "systematic_fraction_low_endpoint": 1.1642729982150248,
+   "rows": [
+    {
+     "boost": 0.2962,
+     "s_b": 0.014080078571428572,
+     "endpoint": "LOW (worst)",
+     "per_read_error": 0.5489251302083333,
+     "consensus_error_one_pore_at_c30": 0.6252604166666667,
+     "consensus_error_eight_pores_at_c30": 0.6508463541666667,
+     "map_draw_component": -0.025585937500000044,
+     "systematic_fraction_of_the_per_read_error": 1.1390632023521345,
+     "systematic_fraction_excluding_the_map": 1.1856741809573397,
+     "stochastic_fraction": -0.13906320235213454,
+     "err_rate_hp3": 0.6246688741721854,
+     "err_rate_nonhp3": 0.6031199351701783,
+     "nn_mean_at_err": 0.01101320626251623,
+     "nn_mean_at_ok": 0.014584826263699412,
+     "n_curve_points": 9,
+     "fitted_asymptote": 0.007044507332352875,
+     "fit_exponent_p": 0.2,
+     "fit_K": -0.5540574792596431,
+     "fit_rms_residual": 0.10226457806251309,
+     "asymptotic_error_floor": 0.9929554926676472,
+     "deepest_measured": {
+      "coverage": 100,
+      "accuracy": 0.028841145833333342
+     }
+    },
+    {
+     "boost": 0.5598,
+     "s_b": 0.026610492857142856,
+     "endpoint": "HIGH (best)",
+     "per_read_error": 0.4263541666666668,
+     "consensus_error_one_pore_at_c30": 0.4171223958333332,
+     "consensus_error_eight_pores_at_c30": 0.4462239583333334,
+     "map_draw_component": -0.029101562500000178,
+     "systematic_fraction_of_the_per_read_error": 0.9783471781089659,
+     "systematic_fraction_excluding_the_map": 1.0466039579770336,
+     "stochastic_fraction": 0.021652821891034124,
+     "err_rate_hp3": 0.3587748344370861,
+     "err_rate_nonhp3": 0.38788492706645056,
+     "nn_mean_at_err": 0.009603818648961112,
+     "nn_mean_at_ok": 0.014154781132769583,
+     "n_curve_points": 9,
+     "fitted_asymptote": 0.3691841591913592,
+     "fit_exponent_p": 0.2,
+     "fit_K": -0.26838026539063886,
+     "fit_rms_residual": 0.08242187665644957,
+     "asymptotic_error_floor": 0.6308158408086408,
+     "deepest_measured": {
+      "coverage": 100,
+      "accuracy": 0.2904947916666667
+     }
+    }
+   ],
+   "note": "Q52B measured the same split at L_eff = 1.36 nm. Both are reported; the corrected-length rows describe the device."
+  },
+  "reading": "LOW (worst) (s_b 0.0141): per-read error 0.5853, one-pore consensus error 0.5691, systematic fraction 97.2%, map component -0.0124, depth 20 vs 1 -0.0147; HIGH (best) (s_b 0.0266): per-read error 0.5005, one-pore consensus error 0.4624, systematic fraction 92.4%, map component -0.0004, depth 20 vs 1 +0.0061"
+ },
+ "rows": [
+  {
+   "boost": 0.2962,
+   "s_b": 0.014080078571428572,
+   "endpoint": "LOW (worst)",
+   "L_eff_nm": 2.4,
+   "w": 7,
+   "per_read_error": 0.585294921875,
+   "consensus_error_one_pore": 0.5691406250000001,
+   "consensus_error_eight_pores": 0.5815104166666667,
+   "map_draw_component": -0.01236979166666663,
+   "systematic_fraction": 0.9723997317057708,
+   "systematic_fraction_excluding_the_map": 0.9935340200864727,
+   "stochastic_fraction": 0.027600268294229235,
+   "systematic_exceeds_the_stochastic_share": true,
+   "systematic_at_or_above_ONE": false,
+   "ceiling_is_at_or_below_single_read": false,
+   "multi_pore_gain": -0.012369791666666671,
+   "multi_pore_sem": 0.0064059702198874845,
+   "consensus_c1": 0.44889322916666663,
+   "consensus_c20": 0.43414713541666666,
+   "single_read": 0.41812499999999997,
+   "depth_hurts": true,
+   "depth_delta_c20_minus_c1": -0.014746093749999967,
+   "depth_delta_in_combined_sd": -2.039236846686167,
+   "by_coverage": {
+    "1": {
+     "acc": 0.44889322916666663,
+     "sub_rate": 0.14010416666666667,
+     "ins_rate": 0.09257812500000001,
+     "del_rate": 0.31842447916666666,
+     "single_read_acc": 0.41812499999999997,
+     "sem_over_draws": 0.0020450526447087962
+    },
+    "5": {
+     "acc": 0.45335286458333335,
+     "sub_rate": 0.14485677083333331,
+     "ins_rate": 0.11458333333333333,
+     "del_rate": 0.28720703125,
+     "single_read_acc": 0.41791015625000005,
+     "sem_over_draws": 0.0021851500606784226
+    },
+    "20": {
+     "acc": 0.43414713541666666,
+     "sub_rate": 0.11901041666666666,
+     "ins_rate": 0.05361328125,
+     "del_rate": 0.39322916666666663,
+     "single_read_acc": 0.41994335937499994,
+     "sem_over_draws": 0.002473682971439323
+    }
+   },
+   "err_rate_hp3": null,
+   "err_rate_nonhp3": null,
+   "nn_mean_at_err": null,
+   "nn_mean_at_ok": null
+  },
+  {
+   "boost": 0.5598,
+   "s_b": 0.026610492857142856,
+   "endpoint": "HIGH (best)",
+   "L_eff_nm": 2.4,
+   "w": 7,
+   "per_read_error": 0.5005097656249999,
+   "consensus_error_one_pore": 0.4623697916666667,
+   "consensus_error_eight_pores": 0.46276041666666656,
+   "map_draw_component": -0.0003906249999998668,
+   "systematic_fraction": 0.923797742666006,
+   "systematic_fraction_excluding_the_map": 0.9245781969684552,
+   "stochastic_fraction": 0.076202257333994,
+   "systematic_exceeds_the_stochastic_share": true,
+   "systematic_at_or_above_ONE": false,
+   "ceiling_is_at_or_below_single_read": false,
+   "multi_pore_gain": -0.0003906249999999943,
+   "multi_pore_sem": 0.007120077958677753,
+   "consensus_c1": 0.5363932291666667,
+   "consensus_c20": 0.54248046875,
+   "single_read": 0.5075195312499999,
+   "depth_hurts": false,
+   "depth_delta_c20_minus_c1": 0.006087239583333348,
+   "depth_delta_in_combined_sd": 0.8418041729146026,
+   "by_coverage": {
+    "1": {
+     "acc": 0.5363932291666667,
+     "sub_rate": 0.13180338541666664,
+     "ins_rate": 0.13209635416666668,
+     "del_rate": 0.19970703125,
+     "single_read_acc": 0.5075195312499999,
+     "sem_over_draws": 0.004733198927180574
+    },
+    "5": {
+     "acc": 0.5277018229166666,
+     "sub_rate": 0.13053385416666666,
+     "ins_rate": 0.17145182291666666,
+     "del_rate": 0.17031249999999998,
+     "single_read_acc": 0.50409765625,
+     "sem_over_draws": 0.00401417666267023
+    },
+    "20": {
+     "acc": 0.54248046875,
+     "sub_rate": 0.10218098958333334,
+     "ins_rate": 0.07652994791666666,
+     "del_rate": 0.27880859375,
+     "single_read_acc": 0.501703125,
+     "sem_over_draws": 0.003293832426302815
+    }
+   },
+   "err_rate_hp3": null,
+   "err_rate_nonhp3": null,
+   "nn_mean_at_err": null,
+   "nn_mean_at_ok": null
+  }
+ ]
+}

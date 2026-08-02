@@ -1,0 +1,70 @@
+{
+ "id": "D0",
+ "block": "1",
+ "gate": [
+  "ge",
+  1.0
+ ],
+ "gate_value_used": 1.0,
+ "metric": 1.0,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": null,
+ "verdict": "PASS",
+ "note": "D1_separate_processes_identical=PASS; D2_declared_seed_changes_output=PASS; D3_pool_digest_stable=PASS; D4_pythonhashseed_has_no_effect=PASS; D5_no_hash_seed_sites_remain=PASS",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "After the repair, the declared seed controls the realisation everywhere: a fixed job is bit-identical across processes, the molecule pool digest is stable, PYTHONHASHSEED has no effect, and no `abs(hash(` seed site survives in src/ -- while a CHANGED declared seed still changes the answer.",
+ "prediction": "metric = 1.0 only if all five assertions in tests/determinism.py pass (D1 separate processes identical, D2 declared seed still live, D3 pool digest stable, D4 PYTHONHASHSEED inert, D5 no seed site remains). Control = 0.0. This gate is evaluated FIRST and common12.record refuses to score anything else while it fails.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 80.7768452167511,
+ "t": "2026-07-26 15:27:29",
+ "detail": {
+  "checks": {
+   "D1_separate_processes_identical": true,
+   "D2_declared_seed_changes_output": true,
+   "D3_pool_digest_stable": true,
+   "D4_pythonhashseed_has_no_effect": true,
+   "D5_no_hash_seed_sites_remain": true
+  },
+  "detail": {
+   "D1_differing_keys": [],
+   "D2": {
+    "acc_seedA": "0.8958333333333334",
+    "acc_seedB": "0.9075000000000001"
+   },
+   "D3": {
+    "build_reads8_digests": [
+     "dc450d930dadc0f5"
+    ],
+    "s11_pool_digests": [
+     "c5177bfc0d682d094d548d267a867ce1"
+    ]
+   },
+   "D4_differing_keys": [],
+   "D4_hash_of_str_differed_between_the_two_processes": true,
+   "D4_hash_of_str": {
+    "seed0": 3759662357460548333,
+    "seed12345": -4905653658616300471
+   },
+   "D5_offenders": []
+  },
+  "harness": "tests/determinism.py",
+  "verdict_file": "results\\s12\\determinism.json"
+ },
+ "rows": []
+}

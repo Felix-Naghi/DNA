@@ -1,0 +1,133 @@
+{
+ "catalogue": [
+  {
+   "id": "VENTA2013",
+   "citation": "Venta, Shemer, Puster, Rodriguez-Manzo, Balan, Rosenstein, Shepard, Drndic, ACS Nano 7(5):4629-4636 (2013), doi 10.1021/nn4014388",
+   "pore": "solid-state SiN, 0.8-2 nm diameter, 5-8 nm membrane, 1.7 nm effective thickness (example pore 9.9 nS)",
+   "task": "3-way homopolymer discrimination, 30-base ssDNA",
+   "n_states": 3,
+   "reported": "poly(dA) 5.1 +- 0.4 nA, poly(dC) 4.2 +- 0.1 nA, poly(dT) 4.8 +- 0.2 nA blockade amplitude; SNR > 10 at 1 MHz bandwidth; up to 1 V",
+   "values_verified": true,
+   "verification_required": [
+    "that the three amplitudes and the 9.9 nS / 1 V example are the same pore and voltage (ASSUMED-PAIRING)",
+    "whether the +- are event sd, sem, or pore-to-pore"
+   ],
+   "runnable_in_this_model": true,
+   "mark": "EXTERNAL EVIDENCE (MEASURED in the cited work)"
+  },
+  {
+   "id": "LEE2014",
+   "citation": "Lee et al., Sci Rep 4:7448 (2014)",
+   "pore": "solid-state SiN, 1.5 nm in 5 nm membrane, 2.4 nm effective, quartz substrate",
+   "task": "2-way homopolymer discrimination, poly-A40 vs poly-T40",
+   "n_states": 2,
+   "reported": "discriminated; blockade 25.3 +- 3.3% at 5 nm; sub-10 pA RMS; 200 mV. The two LEVELS are not reported.",
+   "values_verified": true,
+   "verification_required": [
+    "the two level values, or the histogram peak separation -- see Q38B"
+   ],
+   "runnable_in_this_model": true,
+   "mark": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+   "note": "THE INCUMBENT, and B3 showed it constrains nothing: the validation survives f_c x1e5 and boost /300. It is kept in the catalogue as the negative control for Q40D's sensitivity ranges -- a target whose range is unbounded is a target that constrains nothing, and showing that quantitatively is the point."
+  },
+  {
+   "id": "SCIREP2017_HOMOPOLYMER",
+   "citation": "'Discrimination of three types of homopolymers in single-stranded DNA with solid-state nanopores through external control of the DNA motion', Scientific Reports 7 (2017), nature.com/articles/s41598-017-08290-6",
+   "pore": "solid-state, with external control of DNA motion",
+   "task": "3-way homopolymer discrimination",
+   "n_states": 3,
+   "reported": "NOT READ IN THIS SESSION -- the title and venue were confirmed, the quantitative levels were not.",
+   "values_verified": false,
+   "verification_required": [
+    "the reported per-homopolymer blockade levels and their spreads",
+    "the pore geometry and the salt",
+    "the motion-control mechanism, which may make the dwell far longer than this model assumes"
+   ],
+   "runnable_in_this_model": true,
+   "mark": "EXTERNAL EVIDENCE (UNVERIFIED NUMERICS -- title/venue only)"
+  },
+  {
+   "id": "ACSNANO2025_QUAD",
+   "citation": "'Quad-Nanopore Array Enables High-Resolution Identification of Four Single-Stranded DNA Homopolymers', ACS Nano (2025), doi 10.1021/acsnano.5c00823",
+   "pore": "solid-state quad-nanopore array",
+   "task": "4-WAY homopolymer identification -- the strongest solid-state target in the catalogue, and the only one that measures all four points of the level table's extremes",
+   "n_states": 4,
+   "reported": "NOT READ IN THIS SESSION -- title and venue confirmed only.",
+   "values_verified": false,
+   "verification_required": [
+    "the four homopolymer levels including poly(dG), which is the ONE value missing from Venta and the reason Q38C's k_hp has to be computed on a 3-base subset",
+    "the array geometry and whether the four pores are read simultaneously on one molecule or independently"
+   ],
+   "runnable_in_this_model": true,
+   "mark": "EXTERNAL EVIDENCE (UNVERIFIED NUMERICS -- title/venue only)",
+   "note": "HIGHEST-VALUE UNREAD TARGET. Four homopolymer levels would close Q38's largest remaining gap outright."
+  },
+  {
+   "id": "LASZLO2014_QUADROMER",
+   "citation": "Laszlo, Derrington, Ross, Brinkerhoff, Adey, Nova, Craig, Langford, Samson, Daza, Doering, Shendure, Gundlach, 'Decoding long nanopore sequencing reads of natural DNA', Nature Biotechnology 32:829-833 (2014)",
+   "pore": "MspA protein pore with phi29 DNA polymerase ratcheting",
+   "task": "THE LEVEL TABLE ITSELF -- ion current measured for all 256 quadromers, shown predictive of unmeasured phi X 174 sequence",
+   "n_states": 256,
+   "reported": "all 256 quadromer currents measured; the map predicts levels of previously unmeasured sequence; reads up to 4,500 bases aligned unambiguously",
+   "values_verified": false,
+   "verification_required": [
+    "the SPREAD of the 256-level map in pA and the open/blocked current it is a fraction of -- that single number is a DIRECT measurement of s_b for that pore"
+   ],
+   "runnable_in_this_model": false,
+   "why_not_runnable": "a protein pore with an enzyme ratchet. Its sensing geometry, dwell time and level map are not this model's. Running it would test the transfer assumption, not the model.",
+   "mark": "EXTERNAL EVIDENCE (UNVERIFIED NUMERICS)",
+   "note": "STRONGEST CONSTRAINT IN THE CATALOGUE IF THE TRANSFER IS MADE. It is the only published object that IS a level table. Its spread is s_b for that pore, by definition, with no k_hp conversion and no homopolymer extremes to correct for."
+  },
+  {
+   "id": "MANRAO2012",
+   "citation": "Manrao, Derrington, Laszlo, Langford, Hopper, Gillgren, Pavlenok, Niederweis, Gundlach, Nature Biotechnology 30:349-353 (2012)",
+   "pore": "MspA + phi29 DNA polymerase",
+   "task": "single-nucleotide resolution reading of DNA",
+   "n_states": 4,
+   "reported": "single-nucleotide resolution demonstrated",
+   "values_verified": false,
+   "verification_required": [
+    "the per-level current separations and the noise they were resolved against"
+   ],
+   "runnable_in_this_model": false,
+   "why_not_runnable": "protein pore plus enzyme ratchet, as above.",
+   "mark": "EXTERNAL EVIDENCE (UNVERIFIED NUMERICS)"
+  },
+  {
+   "id": "SCHREIBER2013_METHYL",
+   "citation": "Schreiber et al., PNAS 110:18910 (2013) -- methylcytosine discrimination in a nanopore",
+   "pore": "protein pore",
+   "task": "methylated vs unmethylated cytosine discrimination",
+   "n_states": 3,
+   "reported": "5mC / 5hmC discriminated from C",
+   "values_verified": false,
+   "verification_required": [
+    "the reported level separations and the pore used"
+   ],
+   "runnable_in_this_model": false,
+   "why_not_runnable": "the model has no modified-base chemistry at all. There is no parameter in it that a methylation result would constrain.",
+   "mark": "EXTERNAL EVIDENCE (UNVERIFIED NUMERICS)"
+  }
+ ],
+ "n_targets": 7,
+ "n_more_than_two_states": 6,
+ "n_runnable_in_this_model": 4,
+ "n_with_verified_values": 2,
+ "runnable_ids": [
+  "VENTA2013",
+  "LEE2014",
+  "SCIREP2017_HOMOPOLYMER",
+  "ACSNANO2025_QUAD"
+ ],
+ "verified_ids": [
+  "VENTA2013",
+  "LEE2014"
+ ],
+ "highest_value_unread": {
+  "id": "ACSNANO2025_QUAD",
+  "why": "four homopolymer levels including poly(dG). Venta gives three, which is why Q38C's k_hp has to be computed on a 3-base subset and why the c-vector falsification cannot yet be turned into a REPLACEMENT c-vector. One paper closes both.",
+  "second": "LASZLO2014_QUADROMER -- the 256-level map. Its spread IS s_b for that pore with no conversion at all, and it is the only published object in the catalogue that is literally a level table."
+ },
+ "no_network_note": "the driver makes no network call. Two rows (VENTA2013, LEE2014) carry numbers read off the published record; every other row carries `values_verified: false` and is used for RANKING and for the shopping list only, never in a computation.",
+ "reading": "6 of 7 catalogued targets discriminate more than two states, against the single two-state anchor the session has been relying on. 4 are runnable in this model and 2 carry verified numbers. The strongest constraints in the literature -- the MspA quadromer map, single-nucleotide resolution, methylation -- are protein-pore and are NOT run: the transfer assumption would be larger than anything they test. The highest-value unread target is the 2025 four-homopolymer array, because poly(dG) is the one level Q38 is missing."
+}

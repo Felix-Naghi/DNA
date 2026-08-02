@@ -1,0 +1,562 @@
+{
+ "id": "Q25C",
+ "block": "Q25",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 1.0368645485214019,
+ "control": 1.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "the 0.90 contour spans a factor of 1.04 in snr() -- if snr() ordered accuracy that factor would be 1.00",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Session 8's SNR-requirement contours (14 -> 9.9 with a better decoder -> 3.4 with clock recovery) are not well defined. If snr() does not order accuracy then there is no scalar SNR at which a requirement can be stated, and the real requirement is a SURFACE over (relative white noise, relative pink noise) -- or, if a replacement scalar exists, a contour in that.",
+ "prediction": "re-derive the three contours in accuracy terms on the (white multiplier x pink multiplier) grid at the measured blockade: for each decoder generation, the locus of points reaching 0.90. DELIVERABLE: the restated requirement -- what the requirement is a function OF -- the spread of snr() values along each 0.90 contour (if snr() ordered accuracy that spread would be zero), and the honest statement of what sessions 8's three numbers can and cannot still be used for. No gate.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 268.4848120212555,
+ "t": "2026-07-30 02:13:07",
+ "detail": {
+  "rows": [
+   {
+    "white_mult": 0.5,
+    "pink_mult": 0.02,
+    "white_rel": 0.006833672347613816,
+    "pink_rel": 0.003151299275167498,
+    "total_rel": 0.007525275069803954,
+    "snr_model_VOID": 132.88550793480186,
+    "pink_frac_of_variance": 0.17536161669360098,
+    "acc_draw_and_pool_averaged": 0.9530078125000001,
+    "sd_over_draws": 0.004096040429551522,
+    "sem_over_draws": 0.0016722015030352763,
+    "ctrl": 0.3569921875
+   },
+   {
+    "white_mult": 0.5,
+    "pink_mult": 0.2,
+    "white_rel": 0.006833672347613816,
+    "pink_rel": 0.009965283298366986,
+    "total_rel": 0.012083292141269021,
+    "snr_model_VOID": 82.75890281462459,
+    "pink_frac_of_variance": 0.6801563355220818,
+    "acc_draw_and_pool_averaged": 0.9321657986111113,
+    "sd_over_draws": 0.0055743138987019375,
+    "sem_over_draws": 0.0022757041196540175,
+    "ctrl": 0.3502517361111111
+   },
+   {
+    "white_mult": 0.5,
+    "pink_mult": 1.0,
+    "white_rel": 0.006833672347613816,
+    "pink_rel": 0.022283050870191896,
+    "total_rel": 0.02330736865967717,
+    "snr_model_VOID": 42.90488620150615,
+    "pink_frac_of_variance": 0.9140349712560967,
+    "acc_draw_and_pool_averaged": 0.8853211805555555,
+    "sd_over_draws": 0.0037655805764245484,
+    "sem_over_draws": 0.00153729183292925,
+    "ctrl": 0.33609375
+   },
+   {
+    "white_mult": 0.5,
+    "pink_mult": 5.0,
+    "white_rel": 0.006833672347613816,
+    "pink_rel": 0.049826416491834925,
+    "total_rel": 0.05029285096484728,
+    "snr_model_VOID": 19.883541712498275,
+    "pink_frac_of_variance": 0.9815372753253411,
+    "acc_draw_and_pool_averaged": 0.8185590277777779,
+    "sd_over_draws": 0.003967391864439246,
+    "sem_over_draws": 0.0016196809462575605,
+    "ctrl": 0.3204340277777778
+   },
+   {
+    "white_mult": 1.0,
+    "pink_mult": 0.02,
+    "white_rel": 0.013667344695227632,
+    "pink_rel": 0.006302598550334996,
+    "total_rel": 0.015050550139607908,
+    "snr_model_VOID": 66.44275396740093,
+    "pink_frac_of_variance": 0.17536161669360098,
+    "acc_draw_and_pool_averaged": 0.9641796875,
+    "sd_over_draws": 0.0027523836536554563,
+    "sem_over_draws": 0.0011236559213055213,
+    "ctrl": 0.3616883680555556
+   },
+   {
+    "white_mult": 1.0,
+    "pink_mult": 0.2,
+    "white_rel": 0.013667344695227632,
+    "pink_rel": 0.01993056659673397,
+    "total_rel": 0.024166584282538043,
+    "snr_model_VOID": 41.379451407312295,
+    "pink_frac_of_variance": 0.6801563355220818,
+    "acc_draw_and_pool_averaged": 0.9132682291666665,
+    "sd_over_draws": 0.0032574679657278384,
+    "sem_over_draws": 0.0013298557282491877,
+    "ctrl": 0.3459418402777778
+   },
+   {
+    "white_mult": 1.0,
+    "pink_mult": 1.0,
+    "white_rel": 0.013667344695227632,
+    "pink_rel": 0.04456610174038379,
+    "total_rel": 0.04661473731935434,
+    "snr_model_VOID": 21.452443100753076,
+    "pink_frac_of_variance": 0.9140349712560967,
+    "acc_draw_and_pool_averaged": 0.8365842013888889,
+    "sd_over_draws": 0.004200559311751105,
+    "sem_over_draws": 0.00171487115801445,
+    "ctrl": 0.32536024305555555
+   },
+   {
+    "white_mult": 1.0,
+    "pink_mult": 5.0,
+    "white_rel": 0.013667344695227632,
+    "pink_rel": 0.09965283298366985,
+    "total_rel": 0.10058570192969456,
+    "snr_model_VOID": 9.941770856249137,
+    "pink_frac_of_variance": 0.9815372753253411,
+    "acc_draw_and_pool_averaged": 0.7437152777777779,
+    "sd_over_draws": 0.006928271096999489,
+    "sem_over_draws": 0.0028284548312202343,
+    "ctrl": 0.32579427083333334
+   },
+   {
+    "white_mult": 2.0,
+    "pink_mult": 0.02,
+    "white_rel": 0.027334689390455264,
+    "pink_rel": 0.012605197100669992,
+    "total_rel": 0.030101100279215816,
+    "snr_model_VOID": 33.221376983700466,
+    "pink_frac_of_variance": 0.17536161669360098,
+    "acc_draw_and_pool_averaged": 0.973728298611111,
+    "sd_over_draws": 0.0025397457236044784,
+    "sem_over_draws": 0.001036846849874435,
+    "ctrl": 0.36627604166666666
+   },
+   {
+    "white_mult": 2.0,
+    "pink_mult": 0.2,
+    "white_rel": 0.027334689390455264,
+    "pink_rel": 0.03986113319346794,
+    "total_rel": 0.048333168565076086,
+    "snr_model_VOID": 20.689725703656148,
+    "pink_frac_of_variance": 0.6801563355220818,
+    "acc_draw_and_pool_averaged": 0.8750651041666666,
+    "sd_over_draws": 0.0027002458374128517,
+    "sem_over_draws": 0.001102370746955959,
+    "ctrl": 0.3396137152777778
+   },
+   {
+    "white_mult": 2.0,
+    "pink_mult": 1.0,
+    "white_rel": 0.027334689390455264,
+    "pink_rel": 0.08913220348076759,
+    "total_rel": 0.09322947463870868,
+    "snr_model_VOID": 10.726221550376538,
+    "pink_frac_of_variance": 0.9140349712560967,
+    "acc_draw_and_pool_averaged": 0.7664539930555555,
+    "sd_over_draws": 0.004496798408576141,
+    "sem_over_draws": 0.0018358102628618293,
+    "ctrl": 0.3279861111111111
+   },
+   {
+    "white_mult": 2.0,
+    "pink_mult": 5.0,
+    "white_rel": 0.027334689390455264,
+    "pink_rel": 0.1993056659673397,
+    "total_rel": 0.20117140385938911,
+    "snr_model_VOID": 4.970885428124569,
+    "pink_frac_of_variance": 0.9815372753253411,
+    "acc_draw_and_pool_averaged": 0.6157986111111111,
+    "sd_over_draws": 0.009892826663121822,
+    "sem_over_draws": 0.004038729573074807,
+    "ctrl": 0.3613151041666666
+   },
+   {
+    "white_mult": 4.0,
+    "pink_mult": 0.02,
+    "white_rel": 0.05466937878091053,
+    "pink_rel": 0.025210394201339983,
+    "total_rel": 0.06020220055843163,
+    "snr_model_VOID": 16.610688491850233,
+    "pink_frac_of_variance": 0.17536161669360098,
+    "acc_draw_and_pool_averaged": 0.9678125,
+    "sd_over_draws": 0.0024125886030074103,
+    "sem_over_draws": 0.0009849351727703748,
+    "ctrl": 0.3665060763888888
+   },
+   {
+    "white_mult": 4.0,
+    "pink_mult": 0.2,
+    "white_rel": 0.05466937878091053,
+    "pink_rel": 0.07972226638693589,
+    "total_rel": 0.09666633713015217,
+    "snr_model_VOID": 10.344862851828074,
+    "pink_frac_of_variance": 0.6801563355220818,
+    "acc_draw_and_pool_averaged": 0.8134852430555554,
+    "sd_over_draws": 0.0053266614932322865,
+    "sem_over_draws": 0.002174600448491769,
+    "ctrl": 0.34144097222222225
+   },
+   {
+    "white_mult": 4.0,
+    "pink_mult": 1.0,
+    "white_rel": 0.05466937878091053,
+    "pink_rel": 0.17826440696153517,
+    "total_rel": 0.18645894927741735,
+    "snr_model_VOID": 5.363110775188269,
+    "pink_frac_of_variance": 0.9140349712560967,
+    "acc_draw_and_pool_averaged": 0.6416362847222222,
+    "sd_over_draws": 0.011749282177701851,
+    "sem_over_draws": 0.0047966243632243145,
+    "ctrl": 0.35424479166666667
+   },
+   {
+    "white_mult": 4.0,
+    "pink_mult": 5.0,
+    "white_rel": 0.05466937878091053,
+    "pink_rel": 0.3986113319346794,
+    "total_rel": 0.40234280771877823,
+    "snr_model_VOID": 2.4854427140622843,
+    "pink_frac_of_variance": 0.9815372753253411,
+    "acc_draw_and_pool_averaged": 0.4776822916666667,
+    "sd_over_draws": 0.005647524347003755,
+    "sem_over_draws": 0.0023055921600173275,
+    "ctrl": 0.39340277777777777
+   }
+  ],
+  "points_within_0.02_of_0.90": 2,
+  "snr_values_along_the_0.90_contour": [
+   42.90488620150615,
+   41.379451407312295
+  ],
+  "snr_spread_along_the_contour_ratio": 1.0368645485214019,
+  "matched_snr_pairs": [
+   {
+    "pair": [
+     "w2.0|p5.0",
+     "w4.0|p1.0"
+    ],
+    "snr_a": 4.970885428124569,
+    "snr_b": 5.363110775188269,
+    "acc_a": 0.6157986111111111,
+    "acc_b": 0.6416362847222222,
+    "acc_gap": 0.02583767361111111
+   },
+   {
+    "pair": [
+     "w1.0|p5.0",
+     "w4.0|p0.2"
+    ],
+    "snr_a": 9.941770856249137,
+    "snr_b": 10.344862851828074,
+    "acc_a": 0.7437152777777779,
+    "acc_b": 0.8134852430555554,
+    "acc_gap": 0.06976996527777746
+   },
+   {
+    "pair": [
+     "w4.0|p0.2",
+     "w2.0|p1.0"
+    ],
+    "snr_a": 10.344862851828074,
+    "snr_b": 10.726221550376538,
+    "acc_a": 0.8134852430555554,
+    "acc_b": 0.7664539930555555,
+    "acc_gap": 0.04703124999999986
+   },
+   {
+    "pair": [
+     "w0.5|p5.0",
+     "w2.0|p0.2"
+    ],
+    "snr_a": 19.883541712498275,
+    "snr_b": 20.689725703656148,
+    "acc_a": 0.8185590277777779,
+    "acc_b": 0.8750651041666666,
+    "acc_gap": 0.056506076388888715
+   },
+   {
+    "pair": [
+     "w2.0|p0.2",
+     "w1.0|p1.0"
+    ],
+    "snr_a": 20.689725703656148,
+    "snr_b": 21.452443100753076,
+    "acc_a": 0.8750651041666666,
+    "acc_b": 0.8365842013888889,
+    "acc_gap": 0.038480902777777715
+   },
+   {
+    "pair": [
+     "w1.0|p0.2",
+     "w0.5|p1.0"
+    ],
+    "snr_a": 41.379451407312295,
+    "snr_b": 42.90488620150615,
+    "acc_a": 0.9132682291666665,
+    "acc_b": 0.8853211805555555,
+    "acc_gap": 0.02794704861111097
+   }
+  ],
+  "worst_matched_pair": {
+   "pair": [
+    "w1.0|p5.0",
+    "w4.0|p0.2"
+   ],
+   "snr_a": 9.941770856249137,
+   "snr_b": 10.344862851828074,
+   "acc_a": 0.7437152777777779,
+   "acc_b": 0.8134852430555554,
+   "acc_gap": 0.06976996527777746
+  },
+  "the_restatement": "an 'SNR requirement' is not a well-defined object in this model. The requirement is a SURFACE over (relative white rms, relative pink rms) and the same accuracy is reached at snr() values spanning a factor of 1.04. What session 8's three numbers still mean is this: 14 -> 9.9 was a DECODER improvement measured at fixed colour and remains a valid statement about that decoder at that colour; 9.9 -> 3.4 was clock recovery, likewise. Neither can be transported to the current operating point, because the colour there is different and the scalar they are expressed in does not survive the change.",
+  "what_the_requirement_is_a_function_of": [
+   "relative white rms (white_pA / sigma_level)",
+   "relative pink rms (pink_pA / sigma_level)",
+   "the decoder generation",
+   "and NOT their quadrature sum"
+  ],
+  "session8_numbers": {
+   "iid HMM": 14.0,
+   "tuned + AR": 9.9,
+   "clock recovery": 3.4,
+   "mark": "MEASURED, but in a scalar that does not order accuracy -- valid as decoder comparisons at fixed colour, void as requirements"
+  }
+ },
+ "rows": [
+  {
+   "white_mult": 0.5,
+   "pink_mult": 0.02,
+   "white_rel": 0.006833672347613816,
+   "pink_rel": 0.003151299275167498,
+   "total_rel": 0.007525275069803954,
+   "snr_model_VOID": 132.88550793480186,
+   "pink_frac_of_variance": 0.17536161669360098,
+   "acc_draw_and_pool_averaged": 0.9530078125000001,
+   "sd_over_draws": 0.004096040429551522,
+   "sem_over_draws": 0.0016722015030352763,
+   "ctrl": 0.3569921875
+  },
+  {
+   "white_mult": 0.5,
+   "pink_mult": 0.2,
+   "white_rel": 0.006833672347613816,
+   "pink_rel": 0.009965283298366986,
+   "total_rel": 0.012083292141269021,
+   "snr_model_VOID": 82.75890281462459,
+   "pink_frac_of_variance": 0.6801563355220818,
+   "acc_draw_and_pool_averaged": 0.9321657986111113,
+   "sd_over_draws": 0.0055743138987019375,
+   "sem_over_draws": 0.0022757041196540175,
+   "ctrl": 0.3502517361111111
+  },
+  {
+   "white_mult": 0.5,
+   "pink_mult": 1.0,
+   "white_rel": 0.006833672347613816,
+   "pink_rel": 0.022283050870191896,
+   "total_rel": 0.02330736865967717,
+   "snr_model_VOID": 42.90488620150615,
+   "pink_frac_of_variance": 0.9140349712560967,
+   "acc_draw_and_pool_averaged": 0.8853211805555555,
+   "sd_over_draws": 0.0037655805764245484,
+   "sem_over_draws": 0.00153729183292925,
+   "ctrl": 0.33609375
+  },
+  {
+   "white_mult": 0.5,
+   "pink_mult": 5.0,
+   "white_rel": 0.006833672347613816,
+   "pink_rel": 0.049826416491834925,
+   "total_rel": 0.05029285096484728,
+   "snr_model_VOID": 19.883541712498275,
+   "pink_frac_of_variance": 0.9815372753253411,
+   "acc_draw_and_pool_averaged": 0.8185590277777779,
+   "sd_over_draws": 0.003967391864439246,
+   "sem_over_draws": 0.0016196809462575605,
+   "ctrl": 0.3204340277777778
+  },
+  {
+   "white_mult": 1.0,
+   "pink_mult": 0.02,
+   "white_rel": 0.013667344695227632,
+   "pink_rel": 0.006302598550334996,
+   "total_rel": 0.015050550139607908,
+   "snr_model_VOID": 66.44275396740093,
+   "pink_frac_of_variance": 0.17536161669360098,
+   "acc_draw_and_pool_averaged": 0.9641796875,
+   "sd_over_draws": 0.0027523836536554563,
+   "sem_over_draws": 0.0011236559213055213,
+   "ctrl": 0.3616883680555556
+  },
+  {
+   "white_mult": 1.0,
+   "pink_mult": 0.2,
+   "white_rel": 0.013667344695227632,
+   "pink_rel": 0.01993056659673397,
+   "total_rel": 0.024166584282538043,
+   "snr_model_VOID": 41.379451407312295,
+   "pink_frac_of_variance": 0.6801563355220818,
+   "acc_draw_and_pool_averaged": 0.9132682291666665,
+   "sd_over_draws": 0.0032574679657278384,
+   "sem_over_draws": 0.0013298557282491877,
+   "ctrl": 0.3459418402777778
+  },
+  {
+   "white_mult": 1.0,
+   "pink_mult": 1.0,
+   "white_rel": 0.013667344695227632,
+   "pink_rel": 0.04456610174038379,
+   "total_rel": 0.04661473731935434,
+   "snr_model_VOID": 21.452443100753076,
+   "pink_frac_of_variance": 0.9140349712560967,
+   "acc_draw_and_pool_averaged": 0.8365842013888889,
+   "sd_over_draws": 0.004200559311751105,
+   "sem_over_draws": 0.00171487115801445,
+   "ctrl": 0.32536024305555555
+  },
+  {
+   "white_mult": 1.0,
+   "pink_mult": 5.0,
+   "white_rel": 0.013667344695227632,
+   "pink_rel": 0.09965283298366985,
+   "total_rel": 0.10058570192969456,
+   "snr_model_VOID": 9.941770856249137,
+   "pink_frac_of_variance": 0.9815372753253411,
+   "acc_draw_and_pool_averaged": 0.7437152777777779,
+   "sd_over_draws": 0.006928271096999489,
+   "sem_over_draws": 0.0028284548312202343,
+   "ctrl": 0.32579427083333334
+  },
+  {
+   "white_mult": 2.0,
+   "pink_mult": 0.02,
+   "white_rel": 0.027334689390455264,
+   "pink_rel": 0.012605197100669992,
+   "total_rel": 0.030101100279215816,
+   "snr_model_VOID": 33.221376983700466,
+   "pink_frac_of_variance": 0.17536161669360098,
+   "acc_draw_and_pool_averaged": 0.973728298611111,
+   "sd_over_draws": 0.0025397457236044784,
+   "sem_over_draws": 0.001036846849874435,
+   "ctrl": 0.36627604166666666
+  },
+  {
+   "white_mult": 2.0,
+   "pink_mult": 0.2,
+   "white_rel": 0.027334689390455264,
+   "pink_rel": 0.03986113319346794,
+   "total_rel": 0.048333168565076086,
+   "snr_model_VOID": 20.689725703656148,
+   "pink_frac_of_variance": 0.6801563355220818,
+   "acc_draw_and_pool_averaged": 0.8750651041666666,
+   "sd_over_draws": 0.0027002458374128517,
+   "sem_over_draws": 0.001102370746955959,
+   "ctrl": 0.3396137152777778
+  },
+  {
+   "white_mult": 2.0,
+   "pink_mult": 1.0,
+   "white_rel": 0.027334689390455264,
+   "pink_rel": 0.08913220348076759,
+   "total_rel": 0.09322947463870868,
+   "snr_model_VOID": 10.726221550376538,
+   "pink_frac_of_variance": 0.9140349712560967,
+   "acc_draw_and_pool_averaged": 0.7664539930555555,
+   "sd_over_draws": 0.004496798408576141,
+   "sem_over_draws": 0.0018358102628618293,
+   "ctrl": 0.3279861111111111
+  },
+  {
+   "white_mult": 2.0,
+   "pink_mult": 5.0,
+   "white_rel": 0.027334689390455264,
+   "pink_rel": 0.1993056659673397,
+   "total_rel": 0.20117140385938911,
+   "snr_model_VOID": 4.970885428124569,
+   "pink_frac_of_variance": 0.9815372753253411,
+   "acc_draw_and_pool_averaged": 0.6157986111111111,
+   "sd_over_draws": 0.009892826663121822,
+   "sem_over_draws": 0.004038729573074807,
+   "ctrl": 0.3613151041666666
+  },
+  {
+   "white_mult": 4.0,
+   "pink_mult": 0.02,
+   "white_rel": 0.05466937878091053,
+   "pink_rel": 0.025210394201339983,
+   "total_rel": 0.06020220055843163,
+   "snr_model_VOID": 16.610688491850233,
+   "pink_frac_of_variance": 0.17536161669360098,
+   "acc_draw_and_pool_averaged": 0.9678125,
+   "sd_over_draws": 0.0024125886030074103,
+   "sem_over_draws": 0.0009849351727703748,
+   "ctrl": 0.3665060763888888
+  },
+  {
+   "white_mult": 4.0,
+   "pink_mult": 0.2,
+   "white_rel": 0.05466937878091053,
+   "pink_rel": 0.07972226638693589,
+   "total_rel": 0.09666633713015217,
+   "snr_model_VOID": 10.344862851828074,
+   "pink_frac_of_variance": 0.6801563355220818,
+   "acc_draw_and_pool_averaged": 0.8134852430555554,
+   "sd_over_draws": 0.0053266614932322865,
+   "sem_over_draws": 0.002174600448491769,
+   "ctrl": 0.34144097222222225
+  },
+  {
+   "white_mult": 4.0,
+   "pink_mult": 1.0,
+   "white_rel": 0.05466937878091053,
+   "pink_rel": 0.17826440696153517,
+   "total_rel": 0.18645894927741735,
+   "snr_model_VOID": 5.363110775188269,
+   "pink_frac_of_variance": 0.9140349712560967,
+   "acc_draw_and_pool_averaged": 0.6416362847222222,
+   "sd_over_draws": 0.011749282177701851,
+   "sem_over_draws": 0.0047966243632243145,
+   "ctrl": 0.35424479166666667
+  },
+  {
+   "white_mult": 4.0,
+   "pink_mult": 5.0,
+   "white_rel": 0.05466937878091053,
+   "pink_rel": 0.3986113319346794,
+   "total_rel": 0.40234280771877823,
+   "snr_model_VOID": 2.4854427140622843,
+   "pink_frac_of_variance": 0.9815372753253411,
+   "acc_draw_and_pool_averaged": 0.4776822916666667,
+   "sd_over_draws": 0.005647524347003755,
+   "sem_over_draws": 0.0023055921600173275,
+   "ctrl": 0.39340277777777777
+  }
+ ]
+}

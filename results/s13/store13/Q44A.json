@@ -1,0 +1,161 @@
+{
+ "the_test": [
+  "1. Q38C fitted ONE scalar: sd({b_A, b_C, b_T}) as a fraction of the blocked current, divided by k_hp. Everything else about Venta's three numbers -- their order, their pairwise pattern, their spacing ratio -- was NOT fitted.",
+  "2. The round trip therefore has a well-defined target: put the derived s_b back in, generate the model's homopolymer levels, convert them to blockade amplitudes at Venta's own I_0 and bbar, and recover sd({dI}) in nA. Published value 0.4583 nA.",
+  "3. Two legs, because either alone is weak: the ALGEBRA on the code's own level tables, and the SIMULATOR (simulate_mult over 30 nt homopolymers, 3 noise realisations per draw, open-pore level estimated from the flanks of the same record as an experimenter would). If the two disagree, the code does not implement the algebra the derivation used.",
+  "4. The pairwise PATTERN is reported beside it as the thing that does NOT round-trip, which is Q40C restated at the level of the fit rather than of the validation."
+ ],
+ "pore_builder_guard": {
+  "w_phys": 4,
+  "n_fields_checked": 14,
+  "s_b_at_boost_3": 0.14260714285714288,
+  "s_b_per_unit_boost": 0.047535714285714285,
+  "verdict": "pore_kw is bit-identical to anchored_pore at the defaults"
+ },
+ "derived": {
+  "b": {
+   "A": 0.5151515151515151,
+   "C": 0.42424242424242425,
+   "T": 0.4848484848484848
+  },
+  "bbar": 0.47474747474747475,
+  "sd_of_b": 0.04628864338339231,
+  "sd_frac_of_blocked": 0.08812645567222765,
+  "k_hp": 1.9478364521747604,
+  "s_b": 0.045243252108684184,
+  "boost_equiv": 0.9517738986049264
+ },
+ "derived_source": "read from Q38C on disk",
+ "s_b_used": 0.045243252108684184,
+ "boost_equiv_used": 0.9517738986049264,
+ "published": {
+  "I_open_nA": 9.9,
+  "dI_nA": {
+   "A": 5.1,
+   "C": 4.2,
+   "T": 4.8
+  },
+  "dI_sd_nA": {
+   "A": 0.4,
+   "C": 0.1,
+   "T": 0.2
+  },
+  "b": {
+   "A": 0.5151515151515151,
+   "C": 0.42424242424242425,
+   "T": 0.4848484848484848
+  },
+  "sd_of_dI_nA": 0.45825756949558377,
+  "sd_of_b": 0.04628864338339231,
+  "bbar": 0.47474747474747475,
+  "reported_pairwise_dprime": {
+   "A/C": 3.086974532565157,
+   "A/T": 0.9486832980505132,
+   "C/T": 3.794733192202053
+  },
+  "dprime_note": "d' = |dI_x - dI_y| / sqrt((sd_x^2 + sd_y^2)/2), from the paper's own quoted means and spreads. NEEDS VERIFICATION: the +- figures' kind is not stated in the source, so if they are sem rather than event-to-event sd every reported d' here is too LARGE by sqrt(n_events).",
+  "marks": {
+   "dI_nA": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+   "I_open_nA": "ASSUMED-PAIRING (G x V from the paper's 9.9 nS / 1 V example)"
+  }
+ },
+ "algebraic_leg": {
+  "n_draws": 128,
+  "recovered_sd_of_dI_nA_mean": 0.4562606126407156,
+  "recovered_sd_of_dI_nA_p5": 0.3042643996033939,
+  "recovered_sd_of_dI_nA_p95": 0.5897438731502538,
+  "published_sd_of_dI_nA": 0.45825756949558377,
+  "fold_error": 1.0043767899300147,
+  "fold_error_p5_p95": [
+   0.6639593535537357,
+   1.2869266377845117
+  ],
+  "k_hp_empirical_ACT": 1.9393483319248013,
+  "k_hp_analytic_ACT": 1.9478364521747604
+ },
+ "control_naive_no_k_hp": {
+  "s_b": 0.08812645567222765,
+  "recovered_sd_of_dI_nA": 0.8887210529931742,
+  "fold_error": 1.9393483319248015,
+  "why": "the derivation WITHOUT the homopolymers-are-extremes correction. It is the control because it is the naive reading the brief suspects was used."
+ },
+ "simulated_leg": {
+  "pore_spec": {
+   "boost": 1.3710076396570965,
+   "blockade": 0.47474747474747475,
+   "d": 1.4,
+   "L": 1.7,
+   "C": 1.0
+  },
+  "s_b_held_fixed_at": 0.045243252108684184,
+  "boost_at_this_rig_for_that_s_b": 1.3710076396570965,
+  "boost_at_the_LIVE_spec_for_that_s_b": 0.9517738986049264,
+  "the_trap_this_avoids": {
+   "what": "carrying the derived BOOST to a rig at a different salt instead of the derived s_b",
+   "s_b_that_would_have_been_simulated": 0.03140853865396257,
+   "fold_error_it_introduces": 1.4404761904761907,
+   "note": "a first cut of this item did exactly that and the simulated round trip missed by that factor while the algebra closed to 1.001 -- which is how the discrepancy in Q44F was found."
+  },
+  "pore_diag": {
+   "s_b": 0.045243252108684184,
+   "i_white_pA": 0.06083874113005121,
+   "f_c_Hz": 9234.401221405737,
+   "blockade": 0.47474747474747475,
+   "w_dec": 4
+  },
+  "n_draws": 32,
+  "n_reps": 3,
+  "n_nt": 30,
+  "recovered_sd_of_dI_nA_mean": 0.4489263178793923,
+  "recovered_sd_of_dI_nA_sd_over_draws": 0.09527895178513422,
+  "fold_error": 1.020785708577456,
+  "algebra_vs_simulator_fold": 1.01633741322177,
+  "published_order_by_blockade": "ATC",
+  "frac_draws_reproducing_the_order": 0.0,
+  "recovered_amplitudes_example_draw0": {
+   "A": 4.36987993861014,
+   "C": 4.856189945907674,
+   "T": 4.73090859951837
+  },
+  "published_amplitudes": {
+   "A": 5.1,
+   "C": 4.2,
+   "T": 4.8
+  },
+  "the_sign_of_the_contrast_vector": {
+   "convention": "in this model a higher level is a higher current, so a base with a HIGH contrast blocks LESS. BASE_C puts A highest, so the model has A blocking least; Venta measures A blocking most.",
+   "pair_orderings_correct_as_is": 1,
+   "pair_orderings_correct_under_a_pure_sign_flip": 2,
+   "n_pairs": 3,
+   "what_a_flip_would_cost": "nothing measurable. Simulator and decoder share one level table, and negating it mirrors the trace about the blocked current, which the decoder is invariant to up to the multiplicative-noise asymmetry (delta scales with dc + sig). EXPECTED-INVARIANT, NOT MEASURED here -- it is a cheap follow-up that would improve external consistency for free."
+  }
+ },
+ "lee_leg": {
+  "what_lee_published": "poly-A40 vs poly-T40, 1.5 nm pore in 5 nm SiN, 2.4 nm effective, 200 mV",
+  "what_lee_did_not_publish": "the two blockade LEVELS for poly-A40 and poly-T40 separately -- equivalently, the peak separation of the two event histograms in pA, or the d' / resolution figure quoted for the discrimination. Any ONE of those three published numbers pins s_b outright; without one, Lee bounds it and no more.",
+  "model_dprime_A40_vs_T40_mean": 23.251767082735473,
+  "model_dprime_p5_p95": [
+   14.678188983950712,
+   31.538958917464466
+  ],
+  "frac_draws_dprime_ge_2": 1.0,
+  "event_mean_noise_pA": 5.478609508211875,
+  "noise_diag": {
+   "I_open_pA": 1106.2881951987713,
+   "i_white_pA": 0.06075387051989868,
+   "f_c_Hz": 5040.215719266413,
+   "dwell_s": 0.04,
+   "one_over_T_Hz": 25.0,
+   "f_lo_Hz": 5.0,
+   "f_hi_band_Hz": 8000.0,
+   "sigma_in_band_pA": 12.913663053266419,
+   "sigma_on_event_mean_pA": 5.478609508211875,
+   "N_carriers": 7.23656078771612,
+   "band_mark": "ASSUMED -- the published RMS is quoted without a band, so the model's own 5 Hz - f_s/2 band is used; the event-mean figure uses 5 Hz - 1/T."
+  },
+  "verdict": "the discrimination Lee reports IS reproduced at the derived s_b (median d' >= 2)",
+  "caveat": "Lee published the FACT of the discrimination and not its separation, so this leg is a bound that the derivation must not violate, not a target it must hit. It cannot confirm the derivation."
+ },
+ "verdict": "ROUND TRIP CLOSES on the fitted quantity",
+ "reading": "The derivation fitted sd({b_A,b_C,b_T})/k_hp and nothing else. Round-tripped, it recovers sd(dI) = 0.4563 nA in the algebra and 0.4489 nA through the simulator against a published 0.4583 nA -- fold errors 1.004 and 1.021 against a gate of 1.25, with the naive no-k_hp control at 1.939. ROUND TRIP CLOSES on the fitted quantity. The pairwise pattern does NOT: the published blockade order is ATC and the model reproduces it on 0% of level-map draws -- it gets 1/3 pair orderings right as it stands and 2/3 under a pure SIGN FLIP of BASE_C, which the pipeline should be invariant to and which is therefore a free gain in external consistency. Lee's poly-A40/poly-T40 discrimination survives at the derived s_b (d' 23.25, 100% of draws at d' >= 2). So the fit round-trips and the UNFITTED pattern does not: Q40C failed on quantities Q38C never constrained, which is a different fault from a mis-fitted parameter and Q44E splits it."
+}

@@ -1,0 +1,295 @@
+{
+ "id": "S3",
+ "block": "Q5",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "top: L_eff S_T=1.0334; pool rank 10 S_T=0.0041; floor (dummy) 0.0000; 11 factors clear it",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "Sobol on the COHERENT parameterisation, with pool as an explicit factor and a sampled-never-used dummy as the empirical floor.",
+ "prediction": "Saltelli/Jansen, N = 128 over 12 factors (d, L_eff, C, boost, mult_frac, f_c-offset, i_white, nc_block_exp, dwell_cv, v_bases, pool, dummy), 16 reads. Report S_1, S_T and bootstrap CIs. A factor whose S_T CI overlaps the dummy's is NOT distinguishable from noise.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 1414.6747117042542,
+ "t": "2026-07-26 21:04:20",
+ "detail": {
+  "rows": [
+   {
+    "parameter": "L_eff",
+    "S1_first_order": 0.8888348479697468,
+    "ST_total_effect": 1.0333914502956991,
+    "ST_ci_lo": 0.7124193093818392,
+    "ST_ci_hi": 1.3960847491747455,
+    "interaction_share": 0.14455660232595235,
+    "rank": 1,
+    "above_noise_floor": true
+   },
+   {
+    "parameter": "i_white",
+    "S1_first_order": -0.1338835781411225,
+    "ST_total_effect": 0.09912163217395001,
+    "ST_ci_lo": 0.06885461162263573,
+    "ST_ci_hi": 0.1479120110486867,
+    "interaction_share": 0.23300521031507251,
+    "rank": 2,
+    "above_noise_floor": true
+   },
+   {
+    "parameter": "f_c_mult",
+    "S1_first_order": 0.10442881656785022,
+    "ST_total_effect": 0.08586436704502787,
+    "ST_ci_lo": 0.05504116131691413,
+    "ST_ci_hi": 0.12654762048689858,
+    "interaction_share": 0.0,
+    "rank": 3,
+    "above_noise_floor": true
+   },
+   {
+    "parameter": "v_bases",
+    "S1_first_order": 0.15219123985548585,
+    "ST_total_effect": 0.07061842542361202,
+    "ST_ci_lo": 0.03400528856004556,
+    "ST_ci_hi": 0.11788526553828983,
+    "interaction_share": 0.0,
+    "rank": 4,
+    "above_noise_floor": true
+   },
+   {
+    "parameter": "d",
+    "S1_first_order": -0.07862818696152608,
+    "ST_total_effect": 0.04898987773892791,
+    "ST_ci_lo": 0.03168835940482004,
+    "ST_ci_hi": 0.07397293508148811,
+    "interaction_share": 0.127618064700454,
+    "rank": 5,
+    "above_noise_floor": true
+   },
+   {
+    "parameter": "C",
+    "S1_first_order": -0.04920294398679621,
+    "ST_total_effect": 0.04766322072475864,
+    "ST_ci_lo": 0.035007831667167935,
+    "ST_ci_hi": 0.0627440455263665,
+    "interaction_share": 0.09686616471155485,
+    "rank": 6,
+    "above_noise_floor": true
+   },
+   {
+    "parameter": "dwell_cv",
+    "S1_first_order": -0.029568668892555584,
+    "ST_total_effect": 0.034740259724045194,
+    "ST_ci_lo": 0.025636985780003466,
+    "ST_ci_hi": 0.045825915114252824,
+    "interaction_share": 0.06430892861660079,
+    "rank": 7,
+    "above_noise_floor": true
+   },
+   {
+    "parameter": "mult_frac",
+    "S1_first_order": -0.016785697609172433,
+    "ST_total_effect": 0.006433374562017968,
+    "ST_ci_lo": 0.0035826196637855404,
+    "ST_ci_hi": 0.00992850214131111,
+    "interaction_share": 0.023219072171190402,
+    "rank": 8,
+    "above_noise_floor": true
+   },
+   {
+    "parameter": "blockade_mult",
+    "S1_first_order": -0.009636109778157733,
+    "ST_total_effect": 0.0056598585590436155,
+    "ST_ci_lo": 0.0036429158647088658,
+    "ST_ci_hi": 0.007934601876055745,
+    "interaction_share": 0.015295968337201349,
+    "rank": 9,
+    "above_noise_floor": true
+   },
+   {
+    "parameter": "pool",
+    "S1_first_order": -0.044713171693629074,
+    "ST_total_effect": 0.004051138572770568,
+    "ST_ci_lo": 0.0029291890298347775,
+    "ST_ci_hi": 0.00546672979170944,
+    "interaction_share": 0.048764310266399644,
+    "rank": 10,
+    "above_noise_floor": true
+   },
+   {
+    "parameter": "nc_block_exp",
+    "S1_first_order": -0.026146300467600365,
+    "ST_total_effect": 0.002923421204432492,
+    "ST_ci_lo": 0.0017886811507546777,
+    "ST_ci_hi": 0.004365563394376653,
+    "interaction_share": 0.029069721672032856,
+    "rank": 11,
+    "above_noise_floor": true
+   },
+   {
+    "parameter": "dummy_inert",
+    "S1_first_order": 0.0,
+    "ST_total_effect": 0.0,
+    "ST_ci_lo": 0.0,
+    "ST_ci_hi": 0.0,
+    "interaction_share": 0.0,
+    "rank": 12,
+    "above_noise_floor": false
+   }
+  ],
+  "N": 128,
+  "n_reads": 16,
+  "n_evaluations": 1792,
+  "var_Y": 0.03496971845030784,
+  "mean_acc": 0.46766113281249994,
+  "noise_floor_dummy_ST": 0.0,
+  "noise_floor_dummy_ci": [
+   0.0,
+   0.0
+  ],
+  "pool_ST": 0.004051138572770568,
+  "pool_rank": 10,
+  "n_above_floor": 11
+ },
+ "rows": [
+  {
+   "parameter": "L_eff",
+   "S1_first_order": 0.8888348479697468,
+   "ST_total_effect": 1.0333914502956991,
+   "ST_ci_lo": 0.7124193093818392,
+   "ST_ci_hi": 1.3960847491747455,
+   "interaction_share": 0.14455660232595235,
+   "rank": 1,
+   "above_noise_floor": true
+  },
+  {
+   "parameter": "i_white",
+   "S1_first_order": -0.1338835781411225,
+   "ST_total_effect": 0.09912163217395001,
+   "ST_ci_lo": 0.06885461162263573,
+   "ST_ci_hi": 0.1479120110486867,
+   "interaction_share": 0.23300521031507251,
+   "rank": 2,
+   "above_noise_floor": true
+  },
+  {
+   "parameter": "f_c_mult",
+   "S1_first_order": 0.10442881656785022,
+   "ST_total_effect": 0.08586436704502787,
+   "ST_ci_lo": 0.05504116131691413,
+   "ST_ci_hi": 0.12654762048689858,
+   "interaction_share": 0.0,
+   "rank": 3,
+   "above_noise_floor": true
+  },
+  {
+   "parameter": "v_bases",
+   "S1_first_order": 0.15219123985548585,
+   "ST_total_effect": 0.07061842542361202,
+   "ST_ci_lo": 0.03400528856004556,
+   "ST_ci_hi": 0.11788526553828983,
+   "interaction_share": 0.0,
+   "rank": 4,
+   "above_noise_floor": true
+  },
+  {
+   "parameter": "d",
+   "S1_first_order": -0.07862818696152608,
+   "ST_total_effect": 0.04898987773892791,
+   "ST_ci_lo": 0.03168835940482004,
+   "ST_ci_hi": 0.07397293508148811,
+   "interaction_share": 0.127618064700454,
+   "rank": 5,
+   "above_noise_floor": true
+  },
+  {
+   "parameter": "C",
+   "S1_first_order": -0.04920294398679621,
+   "ST_total_effect": 0.04766322072475864,
+   "ST_ci_lo": 0.035007831667167935,
+   "ST_ci_hi": 0.0627440455263665,
+   "interaction_share": 0.09686616471155485,
+   "rank": 6,
+   "above_noise_floor": true
+  },
+  {
+   "parameter": "dwell_cv",
+   "S1_first_order": -0.029568668892555584,
+   "ST_total_effect": 0.034740259724045194,
+   "ST_ci_lo": 0.025636985780003466,
+   "ST_ci_hi": 0.045825915114252824,
+   "interaction_share": 0.06430892861660079,
+   "rank": 7,
+   "above_noise_floor": true
+  },
+  {
+   "parameter": "mult_frac",
+   "S1_first_order": -0.016785697609172433,
+   "ST_total_effect": 0.006433374562017968,
+   "ST_ci_lo": 0.0035826196637855404,
+   "ST_ci_hi": 0.00992850214131111,
+   "interaction_share": 0.023219072171190402,
+   "rank": 8,
+   "above_noise_floor": true
+  },
+  {
+   "parameter": "blockade_mult",
+   "S1_first_order": -0.009636109778157733,
+   "ST_total_effect": 0.0056598585590436155,
+   "ST_ci_lo": 0.0036429158647088658,
+   "ST_ci_hi": 0.007934601876055745,
+   "interaction_share": 0.015295968337201349,
+   "rank": 9,
+   "above_noise_floor": true
+  },
+  {
+   "parameter": "pool",
+   "S1_first_order": -0.044713171693629074,
+   "ST_total_effect": 0.004051138572770568,
+   "ST_ci_lo": 0.0029291890298347775,
+   "ST_ci_hi": 0.00546672979170944,
+   "interaction_share": 0.048764310266399644,
+   "rank": 10,
+   "above_noise_floor": true
+  },
+  {
+   "parameter": "nc_block_exp",
+   "S1_first_order": -0.026146300467600365,
+   "ST_total_effect": 0.002923421204432492,
+   "ST_ci_lo": 0.0017886811507546777,
+   "ST_ci_hi": 0.004365563394376653,
+   "interaction_share": 0.029069721672032856,
+   "rank": 11,
+   "above_noise_floor": true
+  },
+  {
+   "parameter": "dummy_inert",
+   "S1_first_order": 0.0,
+   "ST_total_effect": 0.0,
+   "ST_ci_lo": 0.0,
+   "ST_ci_hi": 0.0,
+   "interaction_share": 0.0,
+   "rank": 12,
+   "above_noise_floor": false
+  }
+ ]
+}

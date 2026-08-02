@@ -1,0 +1,170 @@
+{
+ "pore_builder_guard": {
+  "w_phys": 4,
+  "n_fields_checked": 14,
+  "s_b_at_boost_3": 0.14260714285714288,
+  "s_b_per_unit_boost": 0.047535714285714285,
+  "verdict": "pore_kw is bit-identical to anchored_pore at the defaults"
+ },
+ "arm": "cross_span_denovo",
+ "coverage": 30,
+ "boost": 0.9518,
+ "s_b": 0.04524449285714286,
+ "n_pools": 8,
+ "n_draws": 8,
+ "n_sites": 8,
+ "the_argument": [
+  "At depth 30 the stochastic term is already suppressed ~30x, so what is left in the ONE-PORE arm is systematic WITHIN that pore.",
+  "The EIGHT-PORE arm reads the same region at the same total coverage through eight level-map draws, which is the only term it averages over. Its residual error is therefore the systematic part that is NOT the map: k-mer degeneracy that survives averaging, homopolymer miscounts, and the decoder's own floor.",
+  "The difference between the two is the MAP component -- systematic for one pore, stochastic across pores. That is the quantity Q45E prices as a second pore."
+ ],
+ "rows": [
+  {
+   "n_pores": 1,
+   "coverage": 30,
+   "acc": 0.8418294270833333,
+   "ctrl": 0.4654459635416667,
+   "sd_over_draws": 0.015295501160905738,
+   "sem_over_draws": 0.005407776296261578,
+   "sd_over_pools": 0.010734490613763598,
+   "sd_over_sites": 0.005755212541745961,
+   "n_draws": 8,
+   "n_pools": 8,
+   "n_cells": 512,
+   "n_draws_clearing_090": 0,
+   "frac_draws_clearing_090": 0.0,
+   "per_draw_acc": [
+    0.815234375,
+    0.8545572916666666,
+    0.8526041666666666,
+    0.824609375,
+    0.8354166666666666,
+    0.8537760416666667,
+    0.8436197916666667,
+    0.8548177083333333
+   ],
+   "single_read_acc": 0.6909215494791667,
+   "sub_rate": 0.024186197916666666,
+   "ins_rate": 0.041845703124999994,
+   "del_rate": 0.092138671875,
+   "counts": {
+    "n_target_pos": 61440,
+    "n_err_pos": 7147,
+    "n_ins_ops": 2571,
+    "n_hp3": 11064,
+    "n_err_in_hp3": 1310,
+    "n_nonhp3": 50376,
+    "n_err_in_nonhp3": 5837,
+    "n_nn_err": 7147,
+    "n_nn_ok": 54293
+   },
+   "err_rate_pos": 0.11632486979166666,
+   "err_rate_hp3": 0.11840202458423717,
+   "err_rate_nonhp3": 0.11586866761950135,
+   "nn_mean_at_err": 0.009822951103838852,
+   "nn_mean_at_ok": 0.012792645522767956
+  },
+  {
+   "n_pores": 8,
+   "coverage": 30,
+   "acc": 0.8569173177083333,
+   "ctrl": 0.4651204427083333,
+   "sd_over_draws": 0.008411854967014116,
+   "sem_over_draws": 0.002974039844766712,
+   "sd_over_pools": 0.010575527268857727,
+   "sd_over_sites": 0.012341944198551842,
+   "n_draws": 8,
+   "n_pools": 8,
+   "n_cells": 512,
+   "n_draws_clearing_090": 0,
+   "frac_draws_clearing_090": 0.0,
+   "per_draw_acc": [
+    0.8561197916666667,
+    0.8411458333333334,
+    0.8645833333333334,
+    0.8592447916666668,
+    0.859765625,
+    0.8600260416666667,
+    0.8662760416666666,
+    0.8481770833333333
+   ],
+   "single_read_acc": 0.689740234375,
+   "sub_rate": 0.018603515624999997,
+   "ins_rate": 0.032210286458333334,
+   "del_rate": 0.09226888020833333,
+   "counts": {
+    "n_target_pos": 61440,
+    "n_err_pos": 6812,
+    "n_ins_ops": 1979,
+    "n_hp3": 11064,
+    "n_err_in_hp3": 1177,
+    "n_nonhp3": 50376,
+    "n_err_in_nonhp3": 5635,
+    "n_nn_err": 6812,
+    "n_nn_ok": 54628
+   },
+   "err_rate_pos": 0.11087239583333333,
+   "err_rate_hp3": 0.10638105567606652,
+   "err_rate_nonhp3": 0.11185882166110847,
+   "nn_mean_at_err": 0.01303019436503508,
+   "nn_mean_at_ok": 0.012374497526765723
+  }
+ ],
+ "per_read_error_at_this_anchor": 0.30907845052083327,
+ "consensus_error_one_pore_at_c30": 0.1581705729166667,
+ "consensus_error_eight_pores_at_c30": 0.14308268229166665,
+ "map_draw_component": 0.015087890625000044,
+ "paired_gain_8_pores_vs_1": {
+  "mean": 0.015087890624999996,
+  "n_cells": 512,
+  "sd_over_draws": 0.014066880500905477,
+  "sem_over_draws": 0.0049733932961655404,
+  "n_draws": 8,
+  "frac_cells_positive": 0.578125
+ },
+ "systematic_fraction_of_the_per_read_error": 0.5117489512780035,
+ "systematic_fraction_excluding_the_map": 0.46293321986879266,
+ "stochastic_fraction": 0.48825104872199654,
+ "what_the_systematic_part_is_made_of": {
+  "one_pore": {
+   "error_rate_in_homopolymer_runs_ge_3": 0.11840202458423717,
+   "error_rate_outside_them": 0.11586866761950135,
+   "homopolymer_enrichment": 1.0218640381112782,
+   "mean_nn_level_distance_at_error_positions": 0.009822951103838852,
+   "mean_nn_level_distance_at_correct_positions": 0.012792645522767956,
+   "degeneracy_signal": 1.302322019883468,
+   "counts": {
+    "n_target_pos": 61440,
+    "n_err_pos": 7147,
+    "n_ins_ops": 2571,
+    "n_hp3": 11064,
+    "n_err_in_hp3": 1310,
+    "n_nonhp3": 50376,
+    "n_err_in_nonhp3": 5837,
+    "n_nn_err": 7147,
+    "n_nn_ok": 54293
+   }
+  },
+  "eight_pores": {
+   "error_rate_in_homopolymer_runs_ge_3": 0.10638105567606652,
+   "error_rate_outside_them": 0.11185882166110847,
+   "mean_nn_level_distance_at_error_positions": 0.01303019436503508,
+   "mean_nn_level_distance_at_correct_positions": 0.012374497526765723,
+   "counts": {
+    "n_target_pos": 61440,
+    "n_err_pos": 6812,
+    "n_ins_ops": 1979,
+    "n_hp3": 11064,
+    "n_err_in_hp3": 1177,
+    "n_nonhp3": 50376,
+    "n_err_in_nonhp3": 5635,
+    "n_nn_err": 6812,
+    "n_nn_ok": 54628
+   }
+  },
+  "how_to_read_the_degeneracy_signal": "a ratio above 1 means error positions sit at k-mers with CLOSER level neighbours than correct positions do, i.e. degeneracy is implicated. No threshold is chosen anywhere.",
+  "the_nn_caveat": "the nearest-neighbour distance is computed on the FIRST draw of each cell's pore set, so for the eight-pore arm it describes only one of the eight tables. It is a diagnostic there, not a measurement."
+ },
+ "why_this_is_the_ceiling": "no amount of depth removes the one-pore systematic term, and no amount of depth through ONE pore removes the map component. Q45C reads the asymptote off the curve; this item says what it is made of.",
+ "reading": "At the derived s_b the per-read error is 0.3091. At coverage 30 through ONE pore the consensus error is 0.1582, so 51.2% of the per-read error is systematic within a pore and 48.8% averages out. Spreading the same total coverage over 8 pores leaves 0.1431, so the MAP DRAW alone accounts for 0.0151 of error -- 10% of the one-pore floor and 4.9% of the per-read error. Homopolymer runs of >= 3 carry an error rate of 0.11840202458423717 against 0.11586866761950135 outside them; error positions sit at k-mers whose nearest level neighbour is 0.009822951103838852 away against 0.012792645522767956 at correct positions."
+}

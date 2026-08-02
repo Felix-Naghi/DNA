@@ -1,0 +1,78 @@
+{
+ "anchor": {
+  "blockade_mean": 0.25,
+  "blockade_sd": 0.045,
+  "blockade_sweep": [
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4
+  ],
+  "mark": "MEASURED",
+  "citation": "Lee et al., Sci Rep 4:7448 (2014), Table/Fig blockade fractions for 40 nt ssDNA through ~2.5 nm pores",
+  "reported_rows": {
+   "20 nm SiN": [
+    0.295,
+    0.057
+   ],
+   "10 nm SiN": [
+    0.254,
+    0.045
+   ],
+   "5 nm SiN": [
+    0.253,
+    0.033
+   ]
+  },
+  "thickness_independence": "the three rows overlap within 1 sd, so the blockade fraction is near-independent of membrane thickness over 5-20 nm",
+  "retired": {
+   "0.95": "session-10/11 `blk_of`: clip((2.2/d)^2 * 0.5, 0.02, 0.95). 3.8x the measured 0.25. RETIRED 2026-07-29.",
+   "0.5": "session-12 `coherent_pore`: clip(min(1,(2.2/d)^2) * 0.5, ...). 2.0x the measured 0.25. RETIRED 2026-07-29."
+  },
+  "ratio_retired_to_measured": {
+   "0.95": 3.8,
+   "0.50": 2.0
+  },
+  "L_eff_ratio_measured": 0.48,
+  "L_eff_ratio_source": "2.4 nm effective from 5 nm physical SiN, estimated from the ionic current (Lee 2014)",
+  "rig": {
+   "d_nm": 1.5,
+   "membrane_nm": 5.0,
+   "L_eff_nm": 2.4,
+   "v_bias_V": 0.2,
+   "rms_noise_pA_max": 10.0,
+   "n_nt": 40,
+   "blockade": 0.25
+  }
+ },
+ "pore_at_anchor": {
+  "I_open_pA": 3827.2298659816784,
+  "I_blocked_pA": 2870.4223994862587,
+  "blockade": 0.25,
+  "spread_frac": 0.14260714285714288,
+  "spread_ref": "blocked",
+  "f_c_Hz": 20483.892203583313,
+  "i_white_pA": 0.0625694017935234,
+  "sigma_level_pA_at_0.25": 409.3427371838797,
+  "sigma_level_pA_at_0.95": 27.289515812258674,
+  "w": 4
+ },
+ "propagation_assertions": {
+  "blocked_current_is_I_open_x_(1-b)": true,
+  "spread_referenced_to_blocked_current": true,
+  "changing_blockade_changes_level_sigma": true,
+  "retired_constants_refused": {
+   "0.95": true,
+   "0.5": true
+  },
+  "measured_value_allowed": true,
+  "all_pass": true
+ },
+ "what_the_correction_costs_the_prior_headlines": "every accuracy number in sessions 6-12 was measured at a blockade of either 0.50 or 0.95. Neither is inside the measured envelope 0.15-0.40. The session-12 blockade sweep (W6) put accuracy at 0.8378 at blockade 0.30 and 0.8482 at 0.50, so the direction of the correction is DOWNWARD and A2 is expected to fail its gate.",
+ "marks": {
+  "blockade": "MEASURED",
+  "prior_conventions": "RETIRED"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "high_rows": [
+  {
+   "id": "B2",
+   "block": "Q19",
+   "metric": 1.0,
+   "control": 0.48,
+   "note": "poly-A40 vs poly-T40 at the published rig: held-out 1.0000 (matched filter 1.0000), control 0.4800 against a chance rate of 0.50, d' = 141.30 -> REPRODUCES the published experiment (gate ge 0.75)"
+  },
+  {
+   "id": "Y3",
+   "block": "Q20",
+   "metric": 1.0,
+   "control": 1.0,
+   "note": "1/1 Y2 rows separate from their shuffled control by at least 3x the combined sd of 0.00723; no row is an artefact"
+  }
+ ],
+ "n_above_098": 2,
+ "oracle_calibration": {
+  "acc_oracle": 0.8364171006944444,
+  "acc_blind": 0.15409939236111111,
+  "sd_oracle": 0.003159278326095828,
+  "sd_blind": 0.016813068374507703,
+  "oracle_worth": 0.6823177083333333,
+  "oracle_worth_in_combined_sd": 94.35769469319978,
+  "what_it_is": "`prepare` calls oracle_calibration(xn, clean), which regresses the normalised trace on the SIMULATOR'S TRUE clean level sequence to recover (sigma, scale, shift), and prep_stats(oracle=True) fits the decoder's noise model to the TRUE residual. `prepare_blind` estimates all three from the trace alone.",
+  "verdict": "the oracle is worth more than the combined sd, so every headline in this project is quoted with a calibration a real instrument does not have"
+ },
+ "second_leakage_route": {
+  "what": "the level table is shared between the simulator and the decoder: the decoder knows the pore's exact k-mer map.",
+  "priced": "NOT priced here. A real basecaller trains its map on known sequence through the same pore, so some of this is legitimate; the part that is not is that the map is exact rather than estimated from finite training data. This is the largest un-audited optimism left in the model and it is named rather than quietly carried."
+ },
+ "rule": "anything above 0.98 is a bug until proven otherwise"
+}

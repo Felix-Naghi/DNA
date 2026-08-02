@@ -1,0 +1,32 @@
+{
+ "the_rung_that_matters": {
+  "rung": null,
+  "required_accuracy": null,
+  "required_depth": null,
+  "why_this_rung": "the highest rung that clears ANYWHERE in the bracket. P is then the probability that a fabricated device actually reaches it, which is the question a buyer asks. The WORST-endpoint rung (Q52D's headline) is what the device can be SOLD as with no probability attached at all.",
+  "worst_endpoint_rung": null
+ },
+ "P_by_bracket_endpoint": {
+  "0.2962": null,
+  "0.5598": null
+ },
+ "P_useful_device": null,
+ "n_draw_x_endpoint_cells": 0,
+ "the_two_sources_of_variation_included": [
+  "WHERE IN THE BRACKET the true s_b sits -- averaged over the measured endpoints with equal weight, which is a log-uniform prior over the bracket and is a CHOSEN prior, named as one.",
+  "WHICH LEVEL-MAP DRAW the fabricated pore gets -- the measured 8-draw distribution at the required depth. This is the fabrication lottery and it is the term coverage cannot buy out of unless multi-pore averaging works (Q52C)."
+ ],
+ "what_this_probability_does_NOT_cover": [
+  "the chance the MODEL is wrong. Two external structural validations have failed (Q40C, Q51D) and 61% of that failure is scale-free shape. No number here prices that.",
+  "fabrication yield -- whether a pore of the modelled geometry is produced at all.",
+  "the brake: 1000 bases/s is assumed and unbought.",
+  "8 draws is a small sample for a tail statement, so P is reported as k/8 per endpoint rather than as a smooth probability with a confidence interval it cannot support."
+ ],
+ "bracket": [
+  0.296151179168909,
+  0.5597910632161168
+ ],
+ "bracket_source": "Q49B",
+ "items_not_run": [],
+ "reading": "P(useful device) = - for the highest rung that clears anywhere in the bracket (rung None, requiring - at depth None), over the fabrication lottery and a log-uniform prior on where in the solid-state bracket the true s_b sits. Per endpoint: {'0.2962': None, '0.5598': None}. This is NOT a probability that the model is right -- two external structural validations have failed and nothing here prices that."
+}

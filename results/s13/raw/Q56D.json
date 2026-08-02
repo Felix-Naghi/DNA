@@ -1,0 +1,71 @@
+{
+ "id": "Q56D",
+ "block": "Q56",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 4.0,
+ "control": 4.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "At the WORST REALISTIC endpoint (boost 0.4072, s_b 0.0194, corrected sensing length) the highest clearing rung is 4 -- reading a DESIGNED barcode from a template you control. 1 rungs clear, 0 are marginal. At the best endpoint the highest is 4.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The highest rung that clears at the WORST REALISTIC endpoint. That is what a cheap solid-state device can honestly be sold as.",
+ "prediction": "the worst of the two realistic endpoints, on the +-2 sem rule, with the required coverage, the threshold-robustness check, and an explicit statement of what the device is NOT. No rung is claimed on the best endpoint.",
+ "param_marks": {
+  "headline": "the WORST realistic endpoint, stated so it cannot be quietly upgraded later"
+ },
+ "seed": 1337,
+ "wall_s": 0.001001119613647461,
+ "t": "2026-07-30 23:21:04",
+ "detail": {
+  "realistic_points": [
+   0.4072,
+   0.5598
+  ],
+  "bracket_source": "Q49B",
+  "worst_realistic_endpoint": "MID (worst realistic)",
+  "highest_rung_clearing": 4,
+  "highest_task_clearing": "reading a DESIGNED barcode from a template you control",
+  "all_clearing_rungs": [
+   {
+    "rung": 4,
+    "task": "reading a DESIGNED barcode from a template you control",
+    "achieved": 0.0,
+    "required": 0.01,
+    "depth": 5,
+    "measured_at": "measured at coverage 20, codebook 4, min edit distance 4"
+   }
+  ],
+  "marginal_rungs": [],
+  "clearing_rungs_that_flip_under_the_threshold_shift": [],
+  "at_the_best_endpoint_for_comparison": 4,
+  "WHAT_IT_CAN_HONESTLY_BE_SOLD_AS": "reading a DESIGNED barcode from a template you control -- at coverage 5, measured at coverage 20, codebook 4, min edit distance 4.",
+  "WHAT_IT_IS_NOT": "not a sequencer. It does not do de-novo base resolution (Q54C), de-novo assembly, variant calling, strain typing or methylation. Any claim above the rung named here is a claim the measurements in this session contradict.",
+  "the_caveat_that_travels_with_it": "every number behind this verdict assumes the live spec's kinetics, which Q59A shows are a MOTOR's: 1000 bases/s with regularised dwells. The BOM has no motor. Q59B measured that unbraked transit at 1e4 bases/s already costs ~0.12 of accuracy and at 1e5 lands on the control. Whatever rung clears here clears ON THAT ASSUMPTION, and the assumption has never been bought.",
+  "reading": "At the WORST REALISTIC endpoint (boost 0.4072, s_b 0.0194, corrected sensing length) the highest clearing rung is 4 -- reading a DESIGNED barcode from a template you control. 1 rungs clear, 0 are marginal. At the best endpoint the highest is 4."
+ },
+ "rows": [
+  {
+   "rung": 4,
+   "task": "reading a DESIGNED barcode from a template you control",
+   "metric": "barcode",
+   "required": 0.01,
+   "required_depth": 5,
+   "achieved": 0.0,
+   "sem": 0.0,
+   "measured_at": "measured at coverage 20, codebook 4, min edit distance 4",
+   "verdict": "CLEARS",
+   "verdict_flips_if_threshold_moves": null,
+   "mark": "ASSUMED threshold (1% mis-identification); the RATE is MEASURED"
+  }
+ ]
+}

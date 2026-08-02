@@ -1,0 +1,29 @@
+{
+ "spec": {
+  "what_it_reads": "double-stranded DNA fragments of ~200 bases, de novo (no reference), assembled to a 120-base consensus per site",
+  "accuracy_at_chosen_s_b": 0.9229,
+  "accuracy_at_derived_s_b": 0.76552734375,
+  "accuracy_source": "Q38D at the DERIVED s_b -- this, not the 0.9229, is the number the device can honestly claim",
+  "coverage_for_090": 2,
+  "coverage_for_095": 8,
+  "coverage_for_099": "NOT REACHABLE de novo",
+  "time_for_5kb_at_090_coverage_h": [
+   0.003968253968253968,
+   1.984126984126984
+  ],
+  "throughput_binding_term": "capture rate, not translocation and not the amplifier",
+  "array_needed": "NO ARRAY NEEDED",
+  "sample_ng_lightest_row": 3.25,
+  "sample_utilisation": 8.302695335869234e-09,
+  "hardware_cost_usd": "~$20 for the pore-and-salt arm as priced in Q24/Q37; the BOM items this block strikes (rolling circle, recapture, shuttling) were already removed by Q34D",
+  "coverage_below_5_at_re_anchored_noise": 1
+ },
+ "honest_statement": [
+  "At the EXTERNAL-DERIVED s_b the de novo accuracy is 0.7655, not the 0.9229 the project has been quoting. The quoted figure rested on a chosen x3 boost that Q38 replaces.",
+  "Time is not the constraint: one $20 pore reaches the required coverage on a 5 kb target in 0.00-1.98 h, and no array is needed.",
+  "Sample IS the constraint: the device must be given 3.2 ng at the lightest row and reads about one molecule in a billion of it. That rules out unamplified clinical and single-cell work.",
+  "What it would be good for at each accuracy: at 0.90, presence/absence and coarse identification -- telling one organism from another, or confirming a construct is roughly what was ordered. At 0.95, resequencing-grade comparison against a known reference, which is the arm that reaches it cheaply. At 0.99 de novo, nothing -- the de novo arm saturates below it and no coverage removes the systematic floor."
+ ],
+ "degraded_fields": [],
+ "reading": "At the EXTERNAL-DERIVED s_b the de novo accuracy is 0.7655, not the 0.9229 the project has been quoting. The quoted figure rested on a chosen x3 boost that Q38 replaces. Time is not the constraint: one $20 pore reaches the required coverage on a 5 kb target in 0.00-1.98 h, and no array is needed. Sample IS the constraint: the device must be given 3.2 ng at the lightest row and reads about one molecule in a billion of it. That rules out unamplified clinical and single-cell work. What it would be good for at each accuracy: at 0.90, presence/absence and coarse identification -- telling one organism from another, or confirming a construct is roughly what was ordered. At 0.95, resequencing-grade comparison against a known reference, which is the arm that reaches it cheaply. At 0.99 de novo, nothing -- the de novo arm saturates below it and no coverage removes the systematic floor."
+}

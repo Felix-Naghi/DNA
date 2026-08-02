@@ -1,0 +1,49 @@
+{
+ "id": "D2",
+ "block": "1",
+ "gate": [
+  "ge",
+  1.0
+ ],
+ "gate_value_used": 1.0,
+ "metric": 1.0,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": null,
+ "verdict": "PASS",
+ "note": "runner12 == session-10 runner, bit-for-bit, on pools 0 and 3",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "The pool-aware runner introduced this session changes NOTHING about the physics: a job on pool p through runner12 is bit-identical to the same job through the session-10 runner given pool p's reads.",
+ "prediction": "metric = 1.0 only if accuracy, shuffled control and residual sd all match exactly on two different pools. Control = 0.0. If this fails, every pool-averaged number this session is measured on a different channel from session 10 and is not comparable.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 14.530214786529541,
+ "t": "2026-07-26 15:27:44",
+ "detail": {
+  "acc_pool0": [
+   "0.864375",
+   "0.864375"
+  ],
+  "identical_pool0": true,
+  "acc_pool3": [
+   "0.89",
+   "0.89"
+  ],
+  "identical_pool3": true
+ },
+ "rows": []
+}

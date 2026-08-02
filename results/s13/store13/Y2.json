@@ -1,0 +1,55 @@
+{
+ "rows": [
+  {
+   "w": 3,
+   "L_eff_nm": 1.02,
+   "N": 3,
+   "n_reads": 96,
+   "decoder_exact": true,
+   "blockade": 0.25,
+   "acc_draw_and_pool_averaged": 0.88383056640625,
+   "sd_over_draws": 0.011484040161827136,
+   "sem_over_draws": 0.004060221336923312,
+   "lower_2sem": 0.8757101237324034,
+   "ctrl": 0.3553304036458333,
+   "beats_control_by": 0.5285001627604167,
+   "control_margin_in_combined_sd": 73.08627109336535,
+   "mean_sd_pool": 0.0027771025484125333,
+   "n_draws_clearing_090": 1,
+   "n_draws": 8,
+   "frac_draws_clearing_090": 0.125,
+   "wilson_95": [
+    0.02241690886329618,
+    0.4708948057698615
+   ],
+   "clears_on_mean": false,
+   "clears_at_lower_2sem": false,
+   "verdict": "FAILS"
+  }
+ ],
+ "cost_probes": [
+  {
+   "w": 3,
+   "contention_damaged": true,
+   "attempts_used": 3,
+   "note": "no quiet probe obtainable; the sweep top is set from the conservative default instead"
+  }
+ ],
+ "N": 3,
+ "w_swept": [
+  3
+ ],
+ "w_exact_max_affordable": 3,
+ "budget_s_per_read": 4.0,
+ "blockade": 0.25,
+ "blockade_mark": "MEASURED",
+ "lengths_clearing_on_mean": [],
+ "lengths_clearing_strict": [],
+ "window_width_nm_on_mean": 0.0,
+ "window_width_nm_strict": 0.0,
+ "window_closed_inside_the_sweep": true,
+ "window_still_open_at_top": false,
+ "truncated_by_cost": true,
+ "accuracy_trend_with_length": "falling",
+ "reading": "1.02nm 0.8838+-0.0041 [1/8]"
+}

@@ -1,0 +1,214 @@
+{
+ "points": {
+  "v10000_snr2": {
+   "joint": 0.29750000000000004,
+   "registry_free": 0.47000000000000003,
+   "discrim_free": 0.48187499999999994,
+   "gain_registry": 0.1725,
+   "gain_discrim": 0.1843749999999999,
+   "binding": "both/neither"
+  },
+  "v10000_snr3": {
+   "joint": 0.348125,
+   "registry_free": 0.6343749999999999,
+   "discrim_free": 0.5818749999999999,
+   "gain_registry": 0.2862499999999999,
+   "gain_discrim": 0.2337499999999999,
+   "binding": "REGISTRY"
+  },
+  "v10000_snr5": {
+   "joint": 0.408125,
+   "registry_free": 0.764375,
+   "discrim_free": 0.6975,
+   "gain_registry": 0.35625,
+   "gain_discrim": 0.289375,
+   "binding": "REGISTRY"
+  },
+  "v10000_snr10": {
+   "joint": 0.54375,
+   "registry_free": 0.8775,
+   "discrim_free": 0.7737499999999999,
+   "gain_registry": 0.33375,
+   "gain_discrim": 0.22999999999999998,
+   "binding": "REGISTRY"
+  },
+  "v10000_snr20": {
+   "joint": 0.704375,
+   "registry_free": 0.960625,
+   "discrim_free": 0.796875,
+   "gain_registry": 0.25625,
+   "gain_discrim": 0.09250000000000003,
+   "binding": "REGISTRY"
+  },
+  "v3000_snr2": {
+   "joint": 0.31125,
+   "registry_free": 0.525,
+   "discrim_free": 0.630625,
+   "gain_registry": 0.21375,
+   "gain_discrim": 0.31937499999999996,
+   "binding": "DISCRIMINATION"
+  },
+  "v3000_snr3": {
+   "joint": 0.37,
+   "registry_free": 0.6268750000000001,
+   "discrim_free": 0.73875,
+   "gain_registry": 0.2568750000000001,
+   "gain_discrim": 0.36875,
+   "binding": "DISCRIMINATION"
+  },
+  "v3000_snr5": {
+   "joint": 0.498125,
+   "registry_free": 0.77125,
+   "discrim_free": 0.845,
+   "gain_registry": 0.273125,
+   "gain_discrim": 0.346875,
+   "binding": "DISCRIMINATION"
+  },
+  "v3000_snr10": {
+   "joint": 0.7056250000000001,
+   "registry_free": 0.825625,
+   "discrim_free": 0.86,
+   "gain_registry": 0.12,
+   "gain_discrim": 0.15437499999999993,
+   "binding": "DISCRIMINATION"
+  },
+  "v3000_snr20": {
+   "joint": 0.85,
+   "registry_free": 0.9075,
+   "discrim_free": 0.9149999999999999,
+   "gain_registry": 0.057499999999999996,
+   "gain_discrim": 0.06499999999999995,
+   "binding": "both/neither"
+  },
+  "v1000_snr2": {
+   "joint": 0.358125,
+   "registry_free": 0.5662499999999999,
+   "discrim_free": 0.6793750000000001,
+   "gain_registry": 0.2081249999999999,
+   "gain_discrim": 0.32125000000000004,
+   "binding": "DISCRIMINATION"
+  },
+  "v1000_snr3": {
+   "joint": 0.44625,
+   "registry_free": 0.651875,
+   "discrim_free": 0.78625,
+   "gain_registry": 0.205625,
+   "gain_discrim": 0.34,
+   "binding": "DISCRIMINATION"
+  },
+  "v1000_snr5": {
+   "joint": 0.5650000000000001,
+   "registry_free": 0.77375,
+   "discrim_free": 0.848125,
+   "gain_registry": 0.20875,
+   "gain_discrim": 0.28312499999999996,
+   "binding": "DISCRIMINATION"
+  },
+  "v1000_snr10": {
+   "joint": 0.7537499999999999,
+   "registry_free": 0.774375,
+   "discrim_free": 0.868125,
+   "gain_registry": 0.020625000000000115,
+   "gain_discrim": 0.11437500000000012,
+   "binding": "DISCRIMINATION"
+  },
+  "v1000_snr20": {
+   "joint": 0.845,
+   "registry_free": 0.8106249999999999,
+   "discrim_free": 0.886875,
+   "gain_registry": -0.034375000000000044,
+   "gain_discrim": 0.041874999999999996,
+   "binding": "DISCRIMINATION"
+  },
+  "v300_snr2": {
+   "joint": 0.39499999999999996,
+   "registry_free": 0.591875,
+   "discrim_free": 0.724375,
+   "gain_registry": 0.19687500000000008,
+   "gain_discrim": 0.32937500000000003,
+   "binding": "DISCRIMINATION"
+  },
+  "v300_snr3": {
+   "joint": 0.503125,
+   "registry_free": 0.680625,
+   "discrim_free": 0.735625,
+   "gain_registry": 0.1775,
+   "gain_discrim": 0.23249999999999993,
+   "binding": "DISCRIMINATION"
+  },
+  "v300_snr5": {
+   "joint": 0.594375,
+   "registry_free": 0.7418750000000001,
+   "discrim_free": 0.839375,
+   "gain_registry": 0.14750000000000008,
+   "gain_discrim": 0.245,
+   "binding": "DISCRIMINATION"
+  },
+  "v300_snr10": {
+   "joint": 0.7406250000000001,
+   "registry_free": 0.775625,
+   "discrim_free": 0.801875,
+   "gain_registry": 0.03499999999999992,
+   "gain_discrim": 0.061249999999999916,
+   "binding": "DISCRIMINATION"
+  },
+  "v300_snr20": {
+   "joint": 0.785,
+   "registry_free": 0.7887500000000001,
+   "discrim_free": 0.78125,
+   "gain_registry": 0.003750000000000031,
+   "gain_discrim": -0.003750000000000031,
+   "binding": "both/neither"
+  },
+  "v100_snr2": {
+   "joint": 0.42437499999999995,
+   "registry_free": 0.575,
+   "discrim_free": 0.724375,
+   "gain_registry": 0.150625,
+   "gain_discrim": 0.30000000000000004,
+   "binding": "DISCRIMINATION"
+  },
+  "v100_snr3": {
+   "joint": 0.50125,
+   "registry_free": 0.635,
+   "discrim_free": 0.77125,
+   "gain_registry": 0.13375000000000004,
+   "gain_discrim": 0.27,
+   "binding": "DISCRIMINATION"
+  },
+  "v100_snr5": {
+   "joint": 0.62,
+   "registry_free": 0.7375,
+   "discrim_free": 0.7193750000000001,
+   "gain_registry": 0.11750000000000005,
+   "gain_discrim": 0.0993750000000001,
+   "binding": "both/neither"
+  },
+  "v100_snr10": {
+   "joint": 0.75,
+   "registry_free": 0.786875,
+   "discrim_free": 0.7725,
+   "gain_registry": 0.03687499999999999,
+   "gain_discrim": 0.022499999999999964,
+   "binding": "both/neither"
+  },
+  "v100_snr20": {
+   "joint": 0.7537499999999999,
+   "registry_free": 0.74875,
+   "discrim_free": 0.7168749999999999,
+   "gain_registry": -0.004999999999999893,
+   "gain_discrim": -0.03687499999999999,
+   "binding": "REGISTRY"
+  }
+ },
+ "n_registry_bound": 5,
+ "n_discrim_bound": 15,
+ "cheap_point": {
+  "joint": 0.348125,
+  "registry_free": 0.6343749999999999,
+  "discrim_free": 0.5818749999999999,
+  "gain_registry": 0.2862499999999999,
+  "gain_discrim": 0.2337499999999999,
+  "binding": "REGISTRY"
+ }
+}

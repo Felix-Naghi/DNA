@@ -1,0 +1,105 @@
+{
+ "supersedes": "Q55B",
+ "why_it_supersedes": "Q55B applied the 0.90 gate to Q55A, which measured the protein bracket at the solid-state front end. That is the right comparison of PORES and the wrong description of the protein DEVICE: at 77 pA of blocked current the 0.060 pA/rtHz floor is the binding constraint, and every Q55A row sat on its own control. Q55F re-measures with the front end the protein path would actually be built with. Q55B is not edited and its number stands as what it measured.",
+ "Q55B_number": [
+  0.42262369791666665,
+  0.4746744791666667
+ ],
+ "Q55B_verdict": "DOES NOT CLEAR ANYWHERE",
+ "rows": [
+  {
+   "s_b": 0.08333,
+   "endpoint": "LOW (worst)",
+   "shallowest_clearing_coverage": null,
+   "first_unresolved_coverage": null,
+   "best_accuracy": 0.6218424479166667,
+   "best_coverage": 20,
+   "control_at_best": 0.46308593750000004,
+   "still_climbing_at_the_deepest_point": false,
+   "verdict": "FAILS"
+  },
+  {
+   "s_b": 0.1118,
+   "endpoint": "MID",
+   "shallowest_clearing_coverage": null,
+   "first_unresolved_coverage": null,
+   "best_accuracy": 0.7981770833333333,
+   "best_coverage": 20,
+   "control_at_best": 0.46588541666666666,
+   "still_climbing_at_the_deepest_point": false,
+   "verdict": "FAILS"
+  },
+  {
+   "s_b": 0.15,
+   "endpoint": "HIGH (best)",
+   "shallowest_clearing_coverage": 20,
+   "first_unresolved_coverage": null,
+   "best_accuracy": 0.9116536458333334,
+   "best_coverage": 20,
+   "control_at_best": 0.47516276041666666,
+   "still_climbing_at_the_deepest_point": false,
+   "verdict": "CLEARS"
+  }
+ ],
+ "accuracy_interval_at_the_quiet_front_end": [
+  0.6218424479166667,
+  0.9116536458333334
+ ],
+ "coverage_interval_to_clear": [
+  20,
+  20
+ ],
+ "amplifier_threshold": 0.03,
+ "amplifier_sweep": [
+  {
+   "i_white_amp": 0.01,
+   "acc": 0.9576171874999999,
+   "ctrl": 0.4739908854166666,
+   "single_read": 0.85014453125,
+   "noise_to_level": 0.1385930498492158,
+   "above_control_by": 0.4836263020833333
+  },
+  {
+   "i_white_amp": 0.02,
+   "acc": 0.7981770833333333,
+   "ctrl": 0.4658854166666667,
+   "single_read": 0.68179296875,
+   "noise_to_level": 0.26076694377860327,
+   "above_control_by": 0.33229166666666654
+  },
+  {
+   "i_white_amp": 0.03,
+   "acc": 0.5648763020833334,
+   "ctrl": 0.45208333333333334,
+   "single_read": 0.5482236328125001,
+   "noise_to_level": 0.3864173151781761,
+   "above_control_by": 0.11279296875000006
+  },
+  {
+   "i_white_amp": 0.045,
+   "acc": 0.4311197916666667,
+   "ctrl": 0.41917317708333335,
+   "single_read": 0.44631445312499995,
+   "noise_to_level": 0.5764425054580313,
+   "above_control_by": 0.011946614583333348
+  },
+  {
+   "i_white_amp": 0.06,
+   "acc": 0.3888671875,
+   "ctrl": 0.38069661458333337,
+   "single_read": 0.39074511718750005,
+   "noise_to_level": 0.7670988404238689,
+   "above_control_by": 0.008170572916666619
+  }
+ ],
+ "VERDICT": "CLEARS AT PART OF THE BRACKET",
+ "revised_BOM_delta_usd": 4000.0,
+ "revised_total_usd": 9165.0,
+ "revised_blocking_item": "the ENZYME MOTOR remains the blocking item (Q55D), and the LOW-NOISE FRONT END is now a second hard requirement rather than an optional upgrade. Neither is impossible; together they are a molecular-biology programme plus a patch-clamp-class instrument, which is a different project from the one this BOM describes.",
+ "what_would_still_have_to_be_true": [
+  "the protein s_b bracket [0.0833, 0.1500] is EXTERNAL EVIDENCE, RANGE ONLY, NEEDS VERIFICATION -- it was never re-read from a primary source in this run.",
+  "the 0.020 pA/rtHz front end is ASSUMED at that noise density in the band the protein path uses. It is a specification, not a measurement of an instrument this project owns.",
+  "the blockade range 0.55-0.75 is ASSUMED and is consistent with the protein s_b endpoint BY CONSTRUCTION, so it is not independent evidence for it."
+ ],
+ "reading": "PROTEIN PATH AT A QUIET FRONT END (0.020 pA/rtHz): CLEARS AT PART OF THE BRACKET. Accuracy over the bracket [0.6218, 0.9117], clearing at coverage 20-20. This SUPERSEDES Q55B, which measured the same pores behind the solid-state front end and found every row on its own control."
+}

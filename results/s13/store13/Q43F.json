@@ -1,0 +1,55 @@
+{
+ "closing_numbers": {
+  "accuracy_at_derived_s_b": 0.76552734375,
+  "accuracy_at_chosen_x3": 0.9294921875000001,
+  "drop": -0.15737265625000008,
+  "derived_boost_interval": [
+   0.296151179168909,
+   1.5377543015358777
+  ],
+  "smallest_coverage_clearing_090": {
+   "chosen x3 / model": 2,
+   "chosen x3 / re-anchored": 1,
+   "derived / model": null,
+   "derived / re-anchored": 2
+  },
+  "derived_s_b_rescued_by_re_anchored_corner": true,
+  "external_validation_verdict": [
+   "NOT REPRODUCED",
+   "NOT REPRODUCED"
+  ],
+  "coverage_for_090_at_chosen_x3": 2,
+  "sample_ng_lightest": 3.25,
+  "sample_utilisation": 8.302695335869234e-09,
+  "hours_5kb": [
+   0.003968253968253968,
+   1.984126984126984
+  ],
+  "bom_total_usd": 420,
+  "kill_straddles": true
+ },
+ "supersedes": [
+  {
+   "id": "Q43B",
+   "why": "ran before Q38D and Q39F existed"
+  },
+  {
+   "id": "Q43E",
+   "why": "ran before Q38D and Q39F existed"
+  },
+  {
+   "id": "Q41E",
+   "why": "ran before Q38D existed"
+  }
+ ],
+ "why_supersession_rather_than_re_scoring": "re-running Q43B/Q43E would append a SECOND findings row under an existing gate id, and restarting the driver to clear their state would cost whatever legacy item is in flight. A new id that explicitly names what it supersedes keeps one gate to one measurement and leaves the earlier, honestly-degraded rows on the record.",
+ "statement": [
+  "THE NUMBER TO QUOTE is 0.7655 at the EXTERNAL-DERIVED s_b, not the 0.9229 the project has been quoting and not the 0.9295 the chosen x3 reproduces. The replacement cost -0.1574.",
+  "Coverage to 0.90, by cell: {'chosen x3 / model': 2, 'chosen x3 / re-anchored': 1, 'derived / model': None, 'derived / re-anchored': 2}. A quieter corner does rescue the derived s_b -- and Q39B calls that corner a requirement rather than a measurement, while Q39E finds no purchase that attacks the term it would need.",
+  "The external validation FAILED on both tests it was given: pairwise d' NOT REPRODUCED, scale-free spacing NOT REPRODUCED. The spacing failure is invariant to s_b, sensing length and blockade, so it is not a tuning problem.",
+  "Sample, not time, is the cost: 3.25 ng at the lightest row, utilisation 8.302695335869234e-09, [0.003968253968253968, 1.984126984126984] h for 5 kb on one $20 pore."
+ ],
+ "degraded": [],
+ "prior_handoff": "Q43E, superseded on the numbers it rendered as NOT RUN; its buy list, first measurement and kill criteria stand unchanged.",
+ "reading": "THE NUMBER TO QUOTE is 0.7655 at the EXTERNAL-DERIVED s_b, not the 0.9229 the project has been quoting and not the 0.9295 the chosen x3 reproduces. The replacement cost -0.1574. Coverage to 0.90, by cell: {'chosen x3 / model': 2, 'chosen x3 / re-anchored': 1, 'derived / model': None, 'derived / re-anchored': 2}. A quieter corner does rescue the derived s_b -- and Q39B calls that corner a requirement rather than a measurement, while Q39E finds no purchase that attacks the term it would need. The external validation FAILED on both tests it was given: pairwise d' NOT REPRODUCED, scale-free spacing NOT REPRODUCED. The spacing failure is invariant to s_b, sensing length and blockade, so it is not a tuning problem. Sample, not time, is the cost: 3.25 ng at the lightest row, utilisation 8.302695335869234e-09, [0.003968253968253968, 1.984126984126984] h for 5 kb on one $20 pore."
+}

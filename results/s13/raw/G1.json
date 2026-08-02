@@ -1,0 +1,128 @@
+{
+ "id": "G1",
+ "block": "Q22",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "staged plan: (0) $335 measure s_b and the noise SPECTRUM, which carries the kill criterion; (1) 5 nm membranes, the binding constraint on the measured length ratio; (2) re-reads rather than electronics, because the ceiling is set by the map and the decoder",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The staged plan rebuilt on the session-13 numbers: what to buy, in what order, with the decision each stage turns on.",
+ "prediction": "assemble from P2 (the measurement), P4 (the kill criterion), Y5 (the membrane lever), N1/N2 (the re-read ceilings) and Y4 (the joint yield) a staged plan in which every stage has a cost, a decision, and a stated outcome on each branch. No gate.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 0.001998424530029297,
+ "t": "2026-07-30 08:26:35",
+ "detail": {
+  "stages": [
+   {
+    "stage": 0,
+    "name": "STOP AND MEASURE",
+    "cost_usd": 335,
+    "what": "the P2 histogram-plus-spectrum on this project's own pores, raw trace at >= 250 kHz",
+    "decision": "s_b and the 1/f corner against the P2 thresholds",
+    "if_kill": "stop; publish the negative result and the measurement",
+    "if_pass": "proceed to stage 1",
+    "why_first": "it settles four of the five highest-EVI unsettled parameters from one dataset and it contains the kill criterion"
+   },
+   {
+    "stage": 1,
+    "name": "THIN MEMBRANES",
+    "cost_usd": null,
+    "what": "5 nm SiN windows instead of 10 nm",
+    "decision": "does the measured effective sensing length land inside the Y2 window",
+    "if_kill": "the geometry cannot be reached with CBD on any membrane this project can buy; stop",
+    "if_pass": "proceed to stage 2",
+    "why_second": "on the MEASURED 0.48 ratio the 10 nm membranes the project has been costing give ~4.8 nm of effective sensing length, far outside any window that clears. No amount of care in drilling fixes a membrane that is twice too thick.",
+    "cost_note": "UNPRICED in this run -- no vendor quote was available and none was invented"
+   },
+   {
+    "stage": 2,
+    "name": "RE-READS, NOT ELECTRONICS",
+    "cost_usd": 0,
+    "what": "N = 3 to 5 re-reads on the cheap arm",
+    "decision": "does the per-architecture ceiling from N1/N2 clear 0.90",
+    "if_kill": "no N clears; the ceiling is set by the level map and the decoder, and more front end does not move it",
+    "if_pass": "the spec is reachable and the BOM is the cheap arm",
+    "why_third": "N1/N2 measure the ceiling each architecture approaches; if the cheap arm's ceiling and the $280 arm's ceiling are within a combined sd of each other, the electronics are not what is missing"
+   }
+  ],
+  "built_from": [
+   "A2",
+   "A4",
+   "A5",
+   "Y2",
+   "Y4",
+   "Y5",
+   "P2",
+   "P4",
+   "N1",
+   "N2",
+   "B2",
+   "B5",
+   "S1"
+  ],
+  "missing_inputs": [],
+  "headline": "the cheap $20 arm at N = 3 scores 0.8974 +-0.0014 at the MEASURED blockade of 0.25, against 0.9078 at the retired 0.50. It DOES NOT CLEAR 0.90 (2/8 draws clear; -0.4 combined sd from the gate).",
+  "principle": "every stage has a cost, a decision, and a stated outcome on BOTH branches. A stage whose failure branch is not written down is not a stage, it is a purchase."
+ },
+ "rows": [
+  {
+   "stage": 0,
+   "name": "STOP AND MEASURE",
+   "cost_usd": 335,
+   "what": "the P2 histogram-plus-spectrum on this project's own pores, raw trace at >= 250 kHz",
+   "decision": "s_b and the 1/f corner against the P2 thresholds",
+   "if_kill": "stop; publish the negative result and the measurement",
+   "if_pass": "proceed to stage 1",
+   "why_first": "it settles four of the five highest-EVI unsettled parameters from one dataset and it contains the kill criterion"
+  },
+  {
+   "stage": 1,
+   "name": "THIN MEMBRANES",
+   "cost_usd": null,
+   "what": "5 nm SiN windows instead of 10 nm",
+   "decision": "does the measured effective sensing length land inside the Y2 window",
+   "if_kill": "the geometry cannot be reached with CBD on any membrane this project can buy; stop",
+   "if_pass": "proceed to stage 2",
+   "why_second": "on the MEASURED 0.48 ratio the 10 nm membranes the project has been costing give ~4.8 nm of effective sensing length, far outside any window that clears. No amount of care in drilling fixes a membrane that is twice too thick.",
+   "cost_note": "UNPRICED in this run -- no vendor quote was available and none was invented"
+  },
+  {
+   "stage": 2,
+   "name": "RE-READS, NOT ELECTRONICS",
+   "cost_usd": 0,
+   "what": "N = 3 to 5 re-reads on the cheap arm",
+   "decision": "does the per-architecture ceiling from N1/N2 clear 0.90",
+   "if_kill": "no N clears; the ceiling is set by the level map and the decoder, and more front end does not move it",
+   "if_pass": "the spec is reachable and the BOM is the cheap arm",
+   "why_third": "N1/N2 measure the ceiling each architecture approaches; if the cheap arm's ceiling and the $280 arm's ceiling are within a combined sd of each other, the electronics are not what is missing"
+  }
+ ]
+}

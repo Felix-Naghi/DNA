@@ -1,0 +1,139 @@
+{
+ "H3b": {
+  "rows": [
+   {
+    "w": 3,
+    "L_eff_nm": 1.02,
+    "profile": "s10",
+    "acc": 0.84708984375,
+    "sd_pool": 0.002468401104917334,
+    "sem_pool": 0.0008727115799877067,
+    "ctrl": 0.34998046875,
+    "beats_control": true,
+    "N_carriers": 17.19747387198419,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 31515.578366651484
+   },
+   {
+    "w": 3,
+    "L_eff_nm": 1.02,
+    "profile": "span",
+    "acc": 0.8524283854166668,
+    "sd_pool": 0.0032599741897950136,
+    "sem_pool": 0.0011525749280485876,
+    "ctrl": 0.3481966145833333,
+    "beats_control": true,
+    "N_carriers": 17.19747387198419,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 31515.578366651484
+   },
+   {
+    "w": 4,
+    "L_eff_nm": 1.36,
+    "profile": "s10",
+    "acc": 0.8484570312499999,
+    "sd_pool": 0.004524868719251788,
+    "sem_pool": 0.0015997826776809137,
+    "ctrl": 0.33067708333333334,
+    "beats_control": true,
+    "N_carriers": 20.092098187070643,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 20483.892203583313
+   },
+   {
+    "w": 4,
+    "L_eff_nm": 1.36,
+    "profile": "span",
+    "acc": 0.8436002604166666,
+    "sd_pool": 0.0033830048070727665,
+    "sem_pool": 0.0011960728199339205,
+    "ctrl": 0.32961588541666664,
+    "beats_control": true,
+    "N_carriers": 20.092098187070643,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 20483.892203583313
+   }
+  ],
+  "w_used": [
+   3,
+   4
+  ],
+  "probe_seconds_per_read": {
+   "3": 1.3053913116455078,
+   "4": 1.485923409461975,
+   "5": 1.5690733194351196,
+   "6": 2.5799766778945923,
+   "7": 6.329498767852783
+  },
+  "budget_seconds_per_read": 1.5,
+  "anchor": "level_spec ('s10', 0) is byte-identical to levels.level_table, the map sessions 6-12 all used",
+  "report11_headline_same_map": 0.9097,
+  "accuracy_rises_with_length_in_matched_region": true,
+  "crossing_of_0.90_inside_matched_region": null,
+  "max_L_eff_tested_nm": 1.36,
+  "tolerance_statement": "no crossing inside the decoder-matched region: within L_eff <= 1.36 nm accuracy RISES with length, so the binding constraint on the first pore is not the length at which accuracy decays -- it is the length beyond which an exact k-mer decoder stops being computable, which is a property of the ANALYSIS, not of the pore."
+ },
+ "H4b": {
+  "rows": [
+   {
+    "w": 3,
+    "L_eff_nm": 1.02,
+    "profile": "s10",
+    "acc": 0.84708984375,
+    "sd_pool": 0.002468401104917334,
+    "sem_pool": 0.0008727115799877067,
+    "ctrl": 0.34998046875,
+    "beats_control": true,
+    "N_carriers": 17.19747387198419,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 31515.578366651484
+   },
+   {
+    "w": 3,
+    "L_eff_nm": 1.02,
+    "profile": "span",
+    "acc": 0.8524283854166668,
+    "sd_pool": 0.0032599741897950136,
+    "sem_pool": 0.0011525749280485876,
+    "ctrl": 0.3481966145833333,
+    "beats_control": true,
+    "N_carriers": 17.19747387198419,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 31515.578366651484
+   },
+   {
+    "w": 4,
+    "L_eff_nm": 1.36,
+    "profile": "s10",
+    "acc": 0.8484570312499999,
+    "sd_pool": 0.004524868719251788,
+    "sem_pool": 0.0015997826776809137,
+    "ctrl": 0.33067708333333334,
+    "beats_control": true,
+    "N_carriers": 20.092098187070643,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 20483.892203583313
+   },
+   {
+    "w": 4,
+    "L_eff_nm": 1.36,
+    "profile": "span",
+    "acc": 0.8436002604166666,
+    "sd_pool": 0.0033830048070727665,
+    "sem_pool": 0.0011960728199339205,
+    "ctrl": 0.32961588541666664,
+    "beats_control": true,
+    "N_carriers": 20.092098187070643,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 20483.892203583313
+   }
+  ],
+  "span_fixed_width_profile": 0.0013671874999999778,
+  "span_spanning_profile": 0.008828125000000187,
+  "ratio": 6.457142857143099,
+  "h4_ratio_on_ondemand_map": 1.94,
+  "c4b_reported_span": 0.025,
+  "paired": "both profiles share level draw 0, so the only difference between the two sweeps is the profile",
+  "verdict": "the fixed-width profile materially understated the length dependence and C4b's conclusion is withdrawn"
+ }
+}

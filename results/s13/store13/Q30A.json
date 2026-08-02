@@ -1,0 +1,55 @@
+{
+ "q24_status": "FAIL-BUT-HEADROOM-OPEN",
+ "oracle_headroom_at_91pc_pink": 0.12096354166666679,
+ "oracle_headroom_at_5pc_pink": 0.0009635416666666785,
+ "q24d_paired_gain": 0.0042773437500000094,
+ "q24d_paired_sem": 0.0013912698833272196,
+ "q24d_verdict": "FAILS",
+ "q24d_declared_decoder": "dft|W8.0|it3",
+ "why_this_is_not_closed": "Q24G's oracle arm takes its AR coefficients from `st['rho']`, which is exactly what every other Q24 arm uses. The oracle's only advantage is that it applies the whitening filter to the NOISE and leaves the signal untouched. Substituting an estimate s_hat for the signal reduces to the oracle when s_hat = s, so the whole gap is the quality of s_hat -- an ESTIMATION problem with a known target, not a statement that the physics is absent.",
+ "what_q24_never_tried": "EM over the complete decoded path. `dfw_*` feeds back a greedy per-sample argmax; `dft` removes a running mean of the residual and never whitens; `whiten` assumes the state is constant over the lag window (wrong on 0.50 of samples at p = 8, Q24A).",
+ "structural_checks": [
+  {
+   "read": 0,
+   "iid_check": "eta=0 == hmm_tuned",
+   "iid_identical": true,
+   "iid_n_a": 218,
+   "iid_n_b": 218,
+   "oracle_check": "se_source='truth' == Q24G oracle arm",
+   "oracle_max_abs_z_difference": 1.3322676295501878e-15,
+   "oracle_z_identical_to_1e-9": true,
+   "oracle_acc_reference": 1.0,
+   "oracle_acc_reconstructed": 1.0,
+   "oracle_note": "the first p samples are held at the unfiltered value in both paths, so the comparison is over the whole trace"
+  },
+  {
+   "read": 1,
+   "iid_check": "eta=0 == hmm_tuned",
+   "iid_identical": true,
+   "iid_n_a": 214,
+   "iid_n_b": 214,
+   "oracle_check": "se_source='truth' == Q24G oracle arm",
+   "oracle_max_abs_z_difference": 1.3322676295501878e-15,
+   "oracle_z_identical_to_1e-9": true,
+   "oracle_acc_reference": 1.0,
+   "oracle_acc_reconstructed": 1.0,
+   "oracle_note": "the first p samples are held at the unfiltered value in both paths, so the comparison is over the whole trace"
+  },
+  {
+   "read": 2,
+   "iid_check": "eta=0 == hmm_tuned",
+   "iid_identical": true,
+   "iid_n_a": 208,
+   "iid_n_b": 208,
+   "oracle_check": "se_source='truth' == Q24G oracle arm",
+   "oracle_max_abs_z_difference": 8.881784197001252e-16,
+   "oracle_z_identical_to_1e-9": true,
+   "oracle_acc_reference": 0.985,
+   "oracle_acc_reconstructed": 0.985,
+   "oracle_note": "the first p samples are held at the unfiltered value in both paths, so the comparison is over the whole trace"
+  }
+ ],
+ "contains_hmm_tuned_exactly": true,
+ "contains_q24g_oracle_exactly": true,
+ "reading": "Q24D FAILS at +0.0043 against a +0.03 gate, beside an oracle headroom of +0.1210. Logged as FAIL-BUT-HEADROOM-OPEN. The Q30 construction contains `hmm_tuned` and Q24G's oracle as exact special cases, both asserted on 3 reads."
+}

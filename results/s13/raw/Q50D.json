@@ -1,0 +1,76 @@
+{
+ "id": "Q50D",
+ "block": "Q50",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "NEITHER CLASS WINS OUTRIGHT -- the accuracy brackets overlap. the class decision is NOT DECIDABLE on the current evidence, and the reason is the protein bracket's quality rather than the measurement. Keep solid-state on feasibility alone -- which is a legitimate tie-break -- and record that the accuracy argument was never available.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "If protein wins on accuracy but fails on feasibility, say so and state what specifically blocks it. That is the fork the project has never examined.",
+ "prediction": "the verdict is derived from Q50A and Q50B rather than asserted, and the item states explicitly which of the four possible corners (protein wins/loses x feasible/not) the evidence actually lands in, plus what the project should do in that corner.",
+ "param_marks": {
+  "verdict": "DERIVED from Q50A and Q50B"
+ },
+ "seed": 1337,
+ "wall_s": 0.0010025501251220703,
+ "t": "2026-07-30 14:20:53",
+ "detail": {
+  "winner_on_accuracy_at_c20": "OVERLAPPING -- the brackets cross and no class wins outright at coverage 20",
+  "accuracy_intervals": {
+   "solid_state": [
+    0.44169921875,
+    0.6166666666666667
+   ],
+   "protein": [
+    0.33906250000000004,
+    0.4423502604166667
+   ]
+  },
+  "n_blocking_feasibility_requirements": 2,
+  "blocking_requirements": [
+   "stability and lifetime",
+   "the motor enzyme"
+  ],
+  "THE_CORNER": "NEITHER CLASS WINS OUTRIGHT -- the accuracy brackets overlap",
+  "what_the_project_should_do": "the class decision is NOT DECIDABLE on the current evidence, and the reason is the protein bracket's quality rather than the measurement. Keep solid-state on feasibility alone -- which is a legitimate tie-break -- and record that the accuracy argument was never available.",
+  "what_specifically_blocks_protein": [
+   {
+    "requirement": "stability and lifetime",
+    "blocking_step": "membrane lifetime against the run length free coverage needs",
+    "cost_usd": 0
+   },
+   {
+    "requirement": "the motor enzyme",
+    "blocking_step": "enzyme sourcing, loading chemistry, and knowing whether it worked",
+    "cost_usd": 800
+   }
+  ],
+  "why_this_fork_was_never_examined": "because D4 closed it in session 8 on a level-spread comparison at a common s_b, and no later session re-opened a decision that had already been made. Five sessions of work then ran downstream of it. The lesson is the same one Q44F taught about parameter transfer: a decision inherits the axis it was made on, and when the axis changes the decision has to be re-made rather than re-cited.",
+  "not_run": [],
+  "reading": "NEITHER CLASS WINS OUTRIGHT -- the accuracy brackets overlap. the class decision is NOT DECIDABLE on the current evidence, and the reason is the protein bracket's quality rather than the measurement. Keep solid-state on feasibility alone -- which is a legitimate tie-break -- and record that the accuracy argument was never available."
+ },
+ "rows": [
+  {
+   "requirement": "stability and lifetime",
+   "blocking_step": "membrane lifetime against the run length free coverage needs",
+   "cost_usd": 0
+  },
+  {
+   "requirement": "the motor enzyme",
+   "blocking_step": "enzyme sourcing, loading chemistry, and knowing whether it worked",
+   "cost_usd": 800
+  }
+ ]
+}

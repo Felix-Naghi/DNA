@@ -1,0 +1,92 @@
+{
+ "rows": [
+  {
+   "configuration": "winner",
+   "n_reads_total": 768,
+   "acc_overall": 0.8449218749999999,
+   "slope_acc_per_homopolymer_fraction": -0.06268096248756806,
+   "by_max_run_length": [
+    {
+     "max_run_lo": 0,
+     "max_run_hi": 4,
+     "n_reads": 41,
+     "acc": 0.8459756097560974,
+     "sem": 0.009411363642730257
+    },
+    {
+     "max_run_lo": 4,
+     "max_run_hi": 5,
+     "n_reads": 277,
+     "acc": 0.8466064981949458,
+     "sem": 0.0030358479001700144
+    },
+    {
+     "max_run_lo": 5,
+     "max_run_hi": 6,
+     "n_reads": 260,
+     "acc": 0.848326923076923,
+     "sem": 0.002956589222865765
+    },
+    {
+     "max_run_lo": 6,
+     "max_run_hi": 7,
+     "n_reads": 119,
+     "acc": 0.8402941176470587,
+     "sem": 0.00491535463053067
+    },
+    {
+     "max_run_lo": 7,
+     "max_run_hi": 99,
+     "n_reads": 71,
+     "acc": 0.8330281690140845,
+     "sem": 0.005632507396338972
+    }
+   ]
+  },
+  {
+   "configuration": "session-8 spec",
+   "n_reads_total": 768,
+   "acc_overall": 0.5937760416666666,
+   "slope_acc_per_homopolymer_fraction": -0.10812894884699045,
+   "by_max_run_length": [
+    {
+     "max_run_lo": 0,
+     "max_run_hi": 4,
+     "n_reads": 41,
+     "acc": 0.6062195121951218,
+     "sem": 0.010291158423684296
+    },
+    {
+     "max_run_lo": 4,
+     "max_run_hi": 5,
+     "n_reads": 277,
+     "acc": 0.5949277978339351,
+     "sem": 0.003556372628192625
+    },
+    {
+     "max_run_lo": 5,
+     "max_run_hi": 6,
+     "n_reads": 260,
+     "acc": 0.6003076923076923,
+     "sem": 0.00395817415340471
+    },
+    {
+     "max_run_lo": 6,
+     "max_run_hi": 7,
+     "n_reads": 119,
+     "acc": 0.578529411764706,
+     "sem": 0.005592749996028432
+    },
+    {
+     "max_run_lo": 7,
+     "max_run_hi": 99,
+     "n_reads": 71,
+     "acc": 0.5837323943661973,
+     "sem": 0.008145877177353137
+    }
+   ]
+  }
+ ],
+ "definition": "homopolymer fraction = share of a read's bases inside runs of length >= 3; reads binned by their LONGEST run",
+ "reading": "a steep negative slope means the homopolymer ceiling, not the noise floor, is what limits this operating point"
+}

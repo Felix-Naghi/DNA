@@ -1,0 +1,9 @@
+{
+ "computation": "NONE. There is no remaining computation whose result would change the Q57C recommendation.",
+ "the_closest_candidate": "re-running the reference-guided arm (Q52E) at the CORRECTED sensing length. It is the one MEASURED number in this report still quoted at the assumed L = 1.36 nm, and Q56C flags it as optimistic by roughly the size of Q54A's correction.",
+ "why_even_that_does_not_qualify": "reference-guided resequencing requires a known reference, so it cannot lift any rung the device is actually sold on, and Q56C already reports its rungs separately with the caveat attached. Correcting it would sharpen a number that changes no decision -- which is the definition of the work this item exists to stop.",
+ "expected_value": 0.0,
+ "if_it_is_run_anyway": "it costs about an hour and it removes the last known-optimistic number from the report. That is a housekeeping argument, not a decision argument, and it should be stated as one.",
+ "simulation_can_change_the_recommendation": false,
+ "reading": "NONE. There is no remaining computation whose result would change the Q57C recommendation."
+}

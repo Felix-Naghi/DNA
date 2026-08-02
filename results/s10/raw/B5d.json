@@ -1,0 +1,36 @@
+{
+ "id": "B5d",
+ "block": "B",
+ "gate": [
+  "lt_control",
+  0.05
+ ],
+ "gate_value_used": 0.9906770833333335,
+ "metric": 0.5819791666666667,
+ "control": 0.9406770833333334,
+ "verdict": "PASS",
+ "note": "live 0.9407 -> ablated 0.5820",
+ "hypothesis": "TRUE ABLATION: remove the ratiometric reference and nothing else. No non-ablated arm is left in the comparison.",
+ "prediction": "ablated accuracy must fall back to the 'none' control.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 36.00206708908081,
+ "t": "2026-07-26 09:42:33",
+ "detail": {
+  "live": 0.9406770833333334,
+  "ablated": 0.5819791666666667,
+  "note": "the ONLY difference between the two arms is the presence of the reference channel; no other mechanism is in either arm"
+ },
+ "rows": []
+}

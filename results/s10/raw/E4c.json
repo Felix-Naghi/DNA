@@ -1,0 +1,150 @@
+{
+ "id": "E4c",
+ "block": "E",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.9043749999999999,
+ "control": 0.5471875,
+ "verdict": "MEASURED",
+ "note": "at mult_frac=1, fractional modulation 0.125 (protein-pore class) gives 0.9044 against 0.5472 at 0.033 (SiN class)",
+ "hypothesis": "The figure of merit that replaces blockade depth: fractional modulation of the RESIDUAL current.",
+ "prediction": "sweep spread_of_blocked from 0.02 to 0.15 at mult_frac=1 and report the accuracy. ONT-class protein pores sit at 0.10-0.15 and solid-state SiN at ~0.033 [EXTERNAL EVIDENCE], so the gap between those two points is the whole Part D question.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "f_delta": "ASSUMED (E1: mechanism bandwidth, 1e3-1e9 Hz, never measured)",
+  "kmer_noise_coupling": "ASSUMED (E2: swept 0-1, never measured)"
+ },
+ "seed": 1337,
+ "wall_s": 14.999121189117432,
+ "t": "2026-07-26 10:13:00",
+ "detail": {
+  "solid_state_SiN_0.033": {
+   "spread_of_blocked": 0.033,
+   "acc_mult1": 0.5471875,
+   "acc_mult0": 0.3656249999999999,
+   "headroom": 30.3030303030303,
+   "physical": true
+  },
+  "protein_pore_0.125": {
+   "spread_of_blocked": 0.125,
+   "acc_mult1": 0.9043749999999999,
+   "acc_mult0": 0.6261458333333333,
+   "headroom": 8.0,
+   "physical": true
+  },
+  "rows": [
+   {
+    "spread_of_blocked": 0.02,
+    "acc_mult1": 0.42437499999999995,
+    "acc_mult0": 0.29531250000000003,
+    "headroom": 50.0,
+    "physical": true
+   },
+   {
+    "spread_of_blocked": 0.033,
+    "acc_mult1": 0.5471875,
+    "acc_mult0": 0.3656249999999999,
+    "headroom": 30.3030303030303,
+    "physical": true
+   },
+   {
+    "spread_of_blocked": 0.05,
+    "acc_mult1": 0.6796875,
+    "acc_mult0": 0.4445833333333333,
+    "headroom": 20.0,
+    "physical": true
+   },
+   {
+    "spread_of_blocked": 0.075,
+    "acc_mult1": 0.8153125,
+    "acc_mult0": 0.5210416666666666,
+    "headroom": 13.333333333333336,
+    "physical": true
+   },
+   {
+    "spread_of_blocked": 0.1,
+    "acc_mult1": 0.8751041666666666,
+    "acc_mult0": 0.5719791666666666,
+    "headroom": 10.0,
+    "physical": true
+   },
+   {
+    "spread_of_blocked": 0.125,
+    "acc_mult1": 0.9043749999999999,
+    "acc_mult0": 0.6261458333333333,
+    "headroom": 8.0,
+    "physical": true
+   },
+   {
+    "spread_of_blocked": 0.15,
+    "acc_mult1": 0.9257291666666667,
+    "acc_mult0": 0.6746875000000001,
+    "headroom": 6.666666666666668,
+    "physical": true
+   }
+  ]
+ },
+ "rows": [
+  {
+   "spread_of_blocked": 0.02,
+   "acc_mult1": 0.42437499999999995,
+   "acc_mult0": 0.29531250000000003,
+   "headroom": 50.0,
+   "physical": true
+  },
+  {
+   "spread_of_blocked": 0.033,
+   "acc_mult1": 0.5471875,
+   "acc_mult0": 0.3656249999999999,
+   "headroom": 30.3030303030303,
+   "physical": true
+  },
+  {
+   "spread_of_blocked": 0.05,
+   "acc_mult1": 0.6796875,
+   "acc_mult0": 0.4445833333333333,
+   "headroom": 20.0,
+   "physical": true
+  },
+  {
+   "spread_of_blocked": 0.075,
+   "acc_mult1": 0.8153125,
+   "acc_mult0": 0.5210416666666666,
+   "headroom": 13.333333333333336,
+   "physical": true
+  },
+  {
+   "spread_of_blocked": 0.1,
+   "acc_mult1": 0.8751041666666666,
+   "acc_mult0": 0.5719791666666666,
+   "headroom": 10.0,
+   "physical": true
+  },
+  {
+   "spread_of_blocked": 0.125,
+   "acc_mult1": 0.9043749999999999,
+   "acc_mult0": 0.6261458333333333,
+   "headroom": 8.0,
+   "physical": true
+  },
+  {
+   "spread_of_blocked": 0.15,
+   "acc_mult1": 0.9257291666666667,
+   "acc_mult0": 0.6746875000000001,
+   "headroom": 6.666666666666668,
+   "physical": true
+  }
+ ]
+}

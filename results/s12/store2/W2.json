@@ -1,0 +1,134 @@
+{
+ "grand_mean": 0.8418531177662038,
+ "sd_draw": 0.0030778046885852578,
+ "sd_seed": 0.0007502205112279393,
+ "sd_pool": 0.0007095727627731873,
+ "sd_resid": 0.0038115201446412093,
+ "var_draw": 9.472881701077397e-06,
+ "var_seed": 5.628308154671106e-07,
+ "var_pool": 5.034935056695739e-07,
+ "var_resid": 1.4527685813005744e-05,
+ "ms": {
+  "draw": 0.00024187684663886326,
+  "seed": 6.855944409784836e-05,
+  "pool": 3.26534520171104e-05,
+  "resid": 1.4527685813005744e-05
+ },
+ "df": {
+  "draw": 11,
+  "seed": 2,
+  "pool": 7,
+  "resid": 267
+ },
+ "n": {
+  "draws": 12,
+  "seeds": 3,
+  "pools": 8
+ },
+ "naive_sd_of_draw_means": 0.003174618393332649,
+ "draw_means": [
+  0.8489388020833334,
+  0.8421115451388889,
+  0.8444314236111111,
+  0.8432530381944444,
+  0.8412499999999999,
+  0.8401475694444445,
+  0.8386783854166667,
+  0.8402256944444444,
+  0.8393771701388889,
+  0.8390646701388889,
+  0.8390993923611111,
+  0.8456597222222223
+ ],
+ "seed_means": [
+  0.8413080512152776,
+  0.8414246961805555,
+  0.8428266059027779
+ ],
+ "pool_means": [
+  0.8430280671296297,
+  0.8413917824074075,
+  0.8411328125,
+  0.8413961226851853,
+  0.8427488425925929,
+  0.841304976851852,
+  0.8407031250000001,
+  0.843119212962963
+ ],
+ "rows": [
+  {
+   "draw": 0,
+   "acc_mean_over_seeds_and_pools": 0.8489388020833334,
+   "is_the_historical_map": true
+  },
+  {
+   "draw": 1,
+   "acc_mean_over_seeds_and_pools": 0.8421115451388889,
+   "is_the_historical_map": false
+  },
+  {
+   "draw": 2,
+   "acc_mean_over_seeds_and_pools": 0.8444314236111111,
+   "is_the_historical_map": false
+  },
+  {
+   "draw": 3,
+   "acc_mean_over_seeds_and_pools": 0.8432530381944444,
+   "is_the_historical_map": false
+  },
+  {
+   "draw": 4,
+   "acc_mean_over_seeds_and_pools": 0.8412499999999999,
+   "is_the_historical_map": false
+  },
+  {
+   "draw": 5,
+   "acc_mean_over_seeds_and_pools": 0.8401475694444445,
+   "is_the_historical_map": false
+  },
+  {
+   "draw": 6,
+   "acc_mean_over_seeds_and_pools": 0.8386783854166667,
+   "is_the_historical_map": false
+  },
+  {
+   "draw": 7,
+   "acc_mean_over_seeds_and_pools": 0.8402256944444444,
+   "is_the_historical_map": false
+  },
+  {
+   "draw": 8,
+   "acc_mean_over_seeds_and_pools": 0.8393771701388889,
+   "is_the_historical_map": false
+  },
+  {
+   "draw": 9,
+   "acc_mean_over_seeds_and_pools": 0.8390646701388889,
+   "is_the_historical_map": false
+  },
+  {
+   "draw": 10,
+   "acc_mean_over_seeds_and_pools": 0.8390993923611111,
+   "is_the_historical_map": false
+  },
+  {
+   "draw": 11,
+   "acc_mean_over_seeds_and_pools": 0.8456597222222223,
+   "is_the_historical_map": false
+  }
+ ],
+ "control": 0.33184027777777775,
+ "seeds": [
+  1337,
+  60013,
+  70241
+ ],
+ "map_family": "s10 (the historical map family; draw 0 IS levels.level_table at seed 1337)",
+ "sem_sd_draw_jackknife": 0.0008619748848729574,
+ "sd_pool_V1_prior": 0.0034,
+ "sd_seed_V1_prior": 0.0014,
+ "ratio_draw_over_pool": 4.337546267357317,
+ "ratio_draw_over_seed": 4.102533378549722,
+ "unresolved_against_gate": true,
+ "reading": "pool and seed variance are MEASUREMENT noise: more pools and more seeds shrink them as 1/sqrt(n). The draw component is the pore's own k-mer map. Averaging over maps describes a POPULATION of pores; it does not shrink the uncertainty about the one pore on the bench."
+}

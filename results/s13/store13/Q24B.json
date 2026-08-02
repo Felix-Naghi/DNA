@@ -1,0 +1,303 @@
+{
+ "rows": [
+  {
+   "arm": "dft|W8.0|it3",
+   "acc_sel": 0.8399218749999999,
+   "sd_over_draws": 0.007390490110643635,
+   "sem_over_draws": 0.0036952450553218177,
+   "ctrl": 0.322333984375,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": 0.01156249999999992
+  },
+  {
+   "arm": "dft|W8.0|it2",
+   "acc_sel": 0.83345703125,
+   "sd_over_draws": 0.007061602600157583,
+   "sem_over_draws": 0.0035308013000787913,
+   "ctrl": 0.320556640625,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": 0.005097656250000027
+  },
+  {
+   "arm": "dft|W4.0|it3",
+   "acc_sel": 0.833095703125,
+   "sd_over_draws": 0.006856878267966078,
+   "sem_over_draws": 0.003428439133983039,
+   "ctrl": 0.316279296875,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": 0.004736328125000022
+  },
+  {
+   "arm": "dft|W16.0|it3",
+   "acc_sel": 0.8323632812499999,
+   "sd_over_draws": 0.006645563421079794,
+   "sem_over_draws": 0.003322781710539897,
+   "ctrl": 0.31958984375,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": 0.004003906249999911
+  },
+  {
+   "arm": "dft|W4.0|it2",
+   "acc_sel": 0.8289746093750001,
+   "sd_over_draws": 0.007051718976193363,
+   "sem_over_draws": 0.0035258594880966817,
+   "ctrl": 0.3151953125,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": 0.0006152343750001066
+  },
+  {
+   "arm": "dft_ar1|W4.0",
+   "acc_sel": 0.82814453125,
+   "sd_over_draws": 0.007618589614544413,
+   "sem_over_draws": 0.0038092948072722065,
+   "ctrl": 0.32326171875,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.00021484375000002665
+  },
+  {
+   "arm": "dft|W16.0|it2",
+   "acc_sel": 0.8277929687500001,
+   "sd_over_draws": 0.007317557734956872,
+   "sem_over_draws": 0.003658778867478436,
+   "ctrl": 0.319111328125,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.0005664062499999289
+  },
+  {
+   "arm": "dft_ar1|W2.0",
+   "acc_sel": 0.827353515625,
+   "sd_over_draws": 0.007349453057593307,
+   "sem_over_draws": 0.0036747265287966533,
+   "ctrl": 0.321787109375,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.0010058593749999734
+  },
+  {
+   "arm": "dft_ar1|W8.0",
+   "acc_sel": 0.82734375,
+   "sd_over_draws": 0.007402867656811858,
+   "sem_over_draws": 0.003701433828405929,
+   "ctrl": 0.32412109375000003,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.0010156249999999645
+  },
+  {
+   "arm": "dft|W2.0|it3",
+   "acc_sel": 0.827333984375,
+   "sd_over_draws": 0.009021739276974599,
+   "sem_over_draws": 0.004510869638487299,
+   "ctrl": 0.319462890625,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.0010253906249999556
+  },
+  {
+   "arm": "dft|W2.0|it2",
+   "acc_sel": 0.8262988281249999,
+   "sd_over_draws": 0.009430250334884057,
+   "sem_over_draws": 0.004715125167442029,
+   "ctrl": 0.31827148437499997,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.0020605468750001243
+  },
+  {
+   "arm": "dft|W8.0|it1",
+   "acc_sel": 0.8248046875,
+   "sd_over_draws": 0.006986620514307175,
+   "sem_over_draws": 0.0034933102571535874,
+   "ctrl": 0.3171484375,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.0035546874999999867
+  },
+  {
+   "arm": "dft|W2.0|it1",
+   "acc_sel": 0.824306640625,
+   "sd_over_draws": 0.008841618041666749,
+   "sem_over_draws": 0.0044208090208333745,
+   "ctrl": 0.319306640625,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.004052734374999978
+  },
+  {
+   "arm": "dft|W4.0|it1",
+   "acc_sel": 0.8237207031249999,
+   "sd_over_draws": 0.0072355571135306355,
+   "sem_over_draws": 0.0036177785567653178,
+   "ctrl": 0.314931640625,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.004638671875000111
+  },
+  {
+   "arm": "dft|W16.0|it1",
+   "acc_sel": 0.8216796875000001,
+   "sd_over_draws": 0.007606797133498963,
+   "sem_over_draws": 0.0038033985667494815,
+   "ctrl": 0.3155078125,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.00667968749999992
+  },
+  {
+   "arm": "dfw_ar1",
+   "acc_sel": 0.7899902343749999,
+   "sd_over_draws": 0.016075073071160927,
+   "sem_over_draws": 0.008037536535580463,
+   "ctrl": 0.32396484375,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.038369140625000075
+  },
+  {
+   "arm": "dfw_ar4",
+   "acc_sel": 0.7851660156250001,
+   "sd_over_draws": 0.010576125286043096,
+   "sem_over_draws": 0.005288062643021548,
+   "ctrl": 0.32146484375,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.04319335937499991
+  },
+  {
+   "arm": "dfw_ar8",
+   "acc_sel": 0.7824609375,
+   "sd_over_draws": 0.008301309725824187,
+   "sem_over_draws": 0.0041506548629120935,
+   "ctrl": 0.32036132812500007,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.0458984375
+  },
+  {
+   "arm": "dfw_ar2",
+   "acc_sel": 0.778515625,
+   "sd_over_draws": 0.011051811500152145,
+   "sem_over_draws": 0.005525905750076073,
+   "ctrl": 0.320673828125,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.049843749999999964
+  },
+  {
+   "arm": "gls_ar1|m2",
+   "acc_sel": 0.43787109375,
+   "sd_over_draws": 0.007031647847540652,
+   "sem_over_draws": 0.003515823923770326,
+   "ctrl": 0.128759765625,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.39048828125
+  },
+  {
+   "arm": "gls_band|m2",
+   "acc_sel": 0.43787109375,
+   "sd_over_draws": 0.007031647847540644,
+   "sem_over_draws": 0.003515823923770322,
+   "ctrl": 0.12875976562500002,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.39048828125
+  },
+  {
+   "arm": "gls_band|m8",
+   "acc_sel": 0.3323828125,
+   "sd_over_draws": 0.006753709315496884,
+   "sem_over_draws": 0.003376854657748442,
+   "ctrl": 0.18558593750000002,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.4959765625
+  },
+  {
+   "arm": "gls_band|m4",
+   "acc_sel": 0.323681640625,
+   "sd_over_draws": 0.010759828081802,
+   "sem_over_draws": 0.005379914040901,
+   "ctrl": 0.09878906250000001,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.504677734375
+  },
+  {
+   "arm": "gls_ar1|m8",
+   "acc_sel": 0.274111328125,
+   "sd_over_draws": 0.006584889803355168,
+   "sem_over_draws": 0.003292444901677584,
+   "ctrl": 0.14241210937499998,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.554248046875
+  },
+  {
+   "arm": "gls_ar1|m4",
+   "acc_sel": 0.25734375,
+   "sd_over_draws": 0.017590880788467128,
+   "sem_over_draws": 0.008795440394233564,
+   "ctrl": 0.05716796875000001,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -0.571015625
+  },
+  {
+   "arm": "whiten",
+   "acc_sel": -1.211455078125,
+   "sd_over_draws": 0.3544575308400573,
+   "sem_over_draws": 0.17722876542002866,
+   "ctrl": -1.21533203125,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": -2.039814453125
+  },
+  {
+   "arm": "hmm_tuned",
+   "acc_sel": 0.828359375,
+   "sd_over_draws": 0.007547524665791351,
+   "sem_over_draws": 0.0037737623328956754,
+   "ctrl": 0.324892578125,
+   "n_draws": 4,
+   "gain_over_iid_on_SELECTION_SET": 0.0
+  }
+ ],
+ "declared_per_family": {
+  "gls_ar1": "gls_ar1|m2",
+  "gls_band": "gls_band|m2",
+  "dft": "dft|W8.0|it3",
+  "dft_ar1": "dft_ar1|W4.0",
+  "dfw_ar1": "dfw_ar1",
+  "dfw_ar2": "dfw_ar2",
+  "dfw_ar4": "dfw_ar4",
+  "dfw_ar8": "dfw_ar8"
+ },
+ "declared_overall": "dft|W8.0|it3",
+ "selection_set": {
+  "pools": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "draws": [
+   10,
+   11,
+   12,
+   13
+  ],
+  "n_reads": 16
+ },
+ "scoring_set": {
+  "pools": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "draws": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "disjoint": true,
+ "selection_bias_note": "the maximum over 27 arms on a selection set is an OPTIMISTIC estimate of that arm's gain -- the winner's advantage here is partly the noise it was selected on. That is the entire reason the gate is scored on a disjoint set in Q24D. An interactive probe of this construction moved by +0.021 on one pool/draw and +0.005 on another, i.e. by the size of the effect being claimed.",
+ "best_gain_on_selection_set": 0.01156249999999992,
+ "reading": "dft|W8.0|it3 0.8399 (+0.0116); dft|W8.0|it2 0.8335 (+0.0051); dft|W4.0|it3 0.8331 (+0.0047); dft|W16.0|it3 0.8324 (+0.0040); dft|W4.0|it2 0.8290 (+0.0006); dft_ar1|W4.0 0.8281 (-0.0002); dft|W16.0|it2 0.8278 (-0.0006); dft_ar1|W2.0 0.8274 (-0.0010)"
+}

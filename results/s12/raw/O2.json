@@ -1,0 +1,216 @@
+{
+ "id": "O2",
+ "block": "Q7",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "winner slope -0.06268096248756806; session-8 spec slope -0.10812894884699045",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "The homopolymer ceiling at the winning configuration.",
+ "prediction": "measure per-base accuracy inside homopolymer runs of length 1-8 at the winner, 96 reads x 8 pools, against the same at the session-8 spec pore.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 36.47247099876404,
+ "t": "2026-07-26 21:10:34",
+ "detail": {
+  "rows": [
+   {
+    "configuration": "winner",
+    "n_reads_total": 768,
+    "acc_overall": 0.8449218749999999,
+    "slope_acc_per_homopolymer_fraction": -0.06268096248756806,
+    "by_max_run_length": [
+     {
+      "max_run_lo": 0,
+      "max_run_hi": 4,
+      "n_reads": 41,
+      "acc": 0.8459756097560974,
+      "sem": 0.009411363642730257
+     },
+     {
+      "max_run_lo": 4,
+      "max_run_hi": 5,
+      "n_reads": 277,
+      "acc": 0.8466064981949458,
+      "sem": 0.0030358479001700144
+     },
+     {
+      "max_run_lo": 5,
+      "max_run_hi": 6,
+      "n_reads": 260,
+      "acc": 0.848326923076923,
+      "sem": 0.002956589222865765
+     },
+     {
+      "max_run_lo": 6,
+      "max_run_hi": 7,
+      "n_reads": 119,
+      "acc": 0.8402941176470587,
+      "sem": 0.00491535463053067
+     },
+     {
+      "max_run_lo": 7,
+      "max_run_hi": 99,
+      "n_reads": 71,
+      "acc": 0.8330281690140845,
+      "sem": 0.005632507396338972
+     }
+    ]
+   },
+   {
+    "configuration": "session-8 spec",
+    "n_reads_total": 768,
+    "acc_overall": 0.5937760416666666,
+    "slope_acc_per_homopolymer_fraction": -0.10812894884699045,
+    "by_max_run_length": [
+     {
+      "max_run_lo": 0,
+      "max_run_hi": 4,
+      "n_reads": 41,
+      "acc": 0.6062195121951218,
+      "sem": 0.010291158423684296
+     },
+     {
+      "max_run_lo": 4,
+      "max_run_hi": 5,
+      "n_reads": 277,
+      "acc": 0.5949277978339351,
+      "sem": 0.003556372628192625
+     },
+     {
+      "max_run_lo": 5,
+      "max_run_hi": 6,
+      "n_reads": 260,
+      "acc": 0.6003076923076923,
+      "sem": 0.00395817415340471
+     },
+     {
+      "max_run_lo": 6,
+      "max_run_hi": 7,
+      "n_reads": 119,
+      "acc": 0.578529411764706,
+      "sem": 0.005592749996028432
+     },
+     {
+      "max_run_lo": 7,
+      "max_run_hi": 99,
+      "n_reads": 71,
+      "acc": 0.5837323943661973,
+      "sem": 0.008145877177353137
+     }
+    ]
+   }
+  ],
+  "definition": "homopolymer fraction = share of a read's bases inside runs of length >= 3; reads binned by their LONGEST run",
+  "reading": "a steep negative slope means the homopolymer ceiling, not the noise floor, is what limits this operating point"
+ },
+ "rows": [
+  {
+   "configuration": "winner",
+   "n_reads_total": 768,
+   "acc_overall": 0.8449218749999999,
+   "slope_acc_per_homopolymer_fraction": -0.06268096248756806,
+   "by_max_run_length": [
+    {
+     "max_run_lo": 0,
+     "max_run_hi": 4,
+     "n_reads": 41,
+     "acc": 0.8459756097560974,
+     "sem": 0.009411363642730257
+    },
+    {
+     "max_run_lo": 4,
+     "max_run_hi": 5,
+     "n_reads": 277,
+     "acc": 0.8466064981949458,
+     "sem": 0.0030358479001700144
+    },
+    {
+     "max_run_lo": 5,
+     "max_run_hi": 6,
+     "n_reads": 260,
+     "acc": 0.848326923076923,
+     "sem": 0.002956589222865765
+    },
+    {
+     "max_run_lo": 6,
+     "max_run_hi": 7,
+     "n_reads": 119,
+     "acc": 0.8402941176470587,
+     "sem": 0.00491535463053067
+    },
+    {
+     "max_run_lo": 7,
+     "max_run_hi": 99,
+     "n_reads": 71,
+     "acc": 0.8330281690140845,
+     "sem": 0.005632507396338972
+    }
+   ]
+  },
+  {
+   "configuration": "session-8 spec",
+   "n_reads_total": 768,
+   "acc_overall": 0.5937760416666666,
+   "slope_acc_per_homopolymer_fraction": -0.10812894884699045,
+   "by_max_run_length": [
+    {
+     "max_run_lo": 0,
+     "max_run_hi": 4,
+     "n_reads": 41,
+     "acc": 0.6062195121951218,
+     "sem": 0.010291158423684296
+    },
+    {
+     "max_run_lo": 4,
+     "max_run_hi": 5,
+     "n_reads": 277,
+     "acc": 0.5949277978339351,
+     "sem": 0.003556372628192625
+    },
+    {
+     "max_run_lo": 5,
+     "max_run_hi": 6,
+     "n_reads": 260,
+     "acc": 0.6003076923076923,
+     "sem": 0.00395817415340471
+    },
+    {
+     "max_run_lo": 6,
+     "max_run_hi": 7,
+     "n_reads": 119,
+     "acc": 0.578529411764706,
+     "sem": 0.005592749996028432
+    },
+    {
+     "max_run_lo": 7,
+     "max_run_hi": 99,
+     "n_reads": 71,
+     "acc": 0.5837323943661973,
+     "sem": 0.008145877177353137
+    }
+   ]
+  }
+ ]
+}

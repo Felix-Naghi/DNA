@@ -1,0 +1,27 @@
+{
+ "s_b_at_boost_3": 0.14260714285714288,
+ "s_b_at_boost_1": 0.047535714285714285,
+ "threshold_boost_from_Z2": null,
+ "s_b_at_threshold": 0.07130357142857144,
+ "relative_gap_to_resolve": 0.5,
+ "n_level_samples_needed_3sigma": 19,
+ "reads_needed": 0.09693877551020408,
+ "levels_per_read": 196,
+ "bandwidth_needed_Hz": 5000.0,
+ "translocation_speed_bases_per_s": 1000.0,
+ "i_open_pA": 3827.2298659816784,
+ "i_white_pA_per_rtHz": 0.0625694017935234,
+ "rms_noise_in_band_pA": 4.4243248302986125,
+ "fractional_noise_in_band": 0.0011560123079160233,
+ "noise_below_s_b": true,
+ "snr_of_the_measurement": 61.680633450272204,
+ "measurement": "one known template, one blocked-level histogram: s_b is the histogram's sd over its mean. It needs no reference pore, no lock-in and no second channel.",
+ "rig_verdict": "the measurement needs 19 blocked-level samples (0.1 reads of 200 bases) at 5.0 kHz, where the front end's own noise is 0.12% of the open-pore current against an s_b of 7.1%. The staged $335 rig delivers this: the noise floor is well inside the effect.",
+ "cost_usd": 335,
+ "hours": 6,
+ "marks": {
+  "s_b": "DERIVED from the assumed boost -- that is the point: the bench measurement REPLACES the assumption",
+  "i_white": "ASSUMED (session-8 spec front end)",
+  "v_bases": "ASSUMED (salt-braked translocation speed)"
+ }
+}

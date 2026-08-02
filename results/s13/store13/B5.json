@@ -1,0 +1,74 @@
+{
+ "rungs": [
+  {
+   "rung": "2-way homopolymer (the published task)",
+   "accuracy": 1.0,
+   "chance": 0.5,
+   "control": 0.48,
+   "task_classes": 2,
+   "note": "one bit per MOLECULE, and the two easiest bases"
+  },
+  {
+   "rung": "4-way homopolymer",
+   "accuracy": 0.9575,
+   "chance": 0.25,
+   "control": 0.24625,
+   "task_classes": 4,
+   "note": "two bits per MOLECULE; still one decision per molecule"
+  },
+  {
+   "rung": "de-novo per-base read, N=1",
+   "accuracy": 0.8637586805555557,
+   "chance": 0.25,
+   "control": 0.3258224826388889,
+   "task_classes": 4,
+   "note": "two bits per BASE, 48 real genome molecules x 6 map draws x 8 pools; every base is a decision in sequence context with motion, skips and stays"
+  },
+  {
+   "rung": "de-novo per-base read, N=3",
+   "accuracy": 0.9389388020833334,
+   "chance": 0.25,
+   "control": 0.3510308159722222,
+   "task_classes": 4,
+   "note": "the project's operating point"
+  }
+ ],
+ "drops": [
+  {
+   "from": "2-way homopolymer (the published task)",
+   "to": "4-way homopolymer",
+   "drop": 0.04249999999999998
+  },
+  {
+   "from": "4-way homopolymer",
+   "to": "de-novo per-base read, N=1",
+   "drop": 0.0937413194444443
+  },
+  {
+   "from": "de-novo per-base read, N=1",
+   "to": "de-novo per-base read, N=3",
+   "drop": -0.07518012152777764
+  }
+ ],
+ "denovo": {
+  "1": {
+   "acc": 0.8637586805555557,
+   "sd_over_draws": 0.0016278159584425305,
+   "sem_over_draws": 0.0006645530822239578,
+   "ctrl": 0.3258224826388889,
+   "n_draws_clearing_090": 0,
+   "verdict": "FAILS"
+  },
+  "3": {
+   "acc": 0.9389388020833334,
+   "sd_over_draws": 0.0021690496398332365,
+   "sem_over_draws": 0.0008855108073931767,
+   "ctrl": 0.3510308159722222,
+   "n_draws_clearing_090": 6,
+   "verdict": "CLEARS"
+  }
+ },
+ "configuration": "the B1 published rig, identical across all rungs",
+ "reading": "2-way homopolymer (the published task) 1.0000 -> 4-way homopolymer 0.9575 -> de-novo per-base read, N=1 0.8638 -> de-novo per-base read, N=3 0.9389",
+ "the_point": "a demonstrated 2-way homopolymer discrimination is NOT a demonstrated sequencer. The published experiment sits on the first rung; the project's goal sits on the last, and the gap between them is measured here at one fixed configuration so it cannot be confused with a difference of hardware."
+}

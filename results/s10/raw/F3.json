@@ -1,0 +1,202 @@
+{
+ "id": "F3",
+ "block": "F",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 3.3306690738754696e-16,
+ "control": 0.0,
+ "verdict": "MEASURED",
+ "note": "best action with no measurement at all: A4 salt + thin membrane (+$20) (0.7284); highest-EVI parameter v_bases (+0.0000)",
+ "hypothesis": "Expected value of information per candidate first purchase.",
+ "prediction": "EVI = expected gain in P(right build decision) once the purchase's measurement resolves its parameter. Rank the purchases.",
+ "param_marks": {
+  "alpha_hooge": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4); range in A4 is EXTERNAL EVIDENCE (UNVERIFIED)",
+  "N_c": "DERIVED from geometry and concentration; geometry ASSUMED",
+  "pore_geometry": "ASSUMED (1-2 nm sequencing pore vs 10-20 nm published)",
+  "conductivity": "EXTERNAL EVIDENCE (KCl molar conductivity, standard tables)",
+  "tia_noise": "ASSUMED (cheap-part datasheet-class values, A6)",
+  "mult_frac": "DERIVED in A6 from the modelled additive/multiplicative split",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode)"
+ },
+ "seed": 1337,
+ "wall_s": 53.83630323410034,
+ "t": "2026-07-26 10:37:06",
+ "detail": {
+  "best_action_under_prior": "A4 salt + thin membrane (+$20)",
+  "value_under_prior": 0.7283723958333331,
+  "mean_accuracy_by_action": {
+   "A0 nothing (+$0)": 0.5799479166666667,
+   "A1 lock-in (+$95)": 0.6247265624999999,
+   "A2 reference channel (+$185)": 0.5704166666666667,
+   "A3 both (+$280)": 0.6187890625,
+   "A4 salt + thin membrane (+$20)": 0.7283723958333331
+  },
+  "rows": [
+   {
+    "parameter": "v_bases",
+    "value_with_info": 0.7283723958333335,
+    "evi_accuracy_points": 3.3306690738754696e-16,
+    "action_if_low": "A4 salt + thin membrane (+$20)",
+    "action_if_high": "A4 salt + thin membrane (+$20)",
+    "action_changes": false
+   },
+   {
+    "parameter": "blockade",
+    "value_with_info": 0.7283723958333334,
+    "evi_accuracy_points": 2.220446049250313e-16,
+    "action_if_low": "A4 salt + thin membrane (+$20)",
+    "action_if_high": "A4 salt + thin membrane (+$20)",
+    "action_changes": false
+   },
+   {
+    "parameter": "i_open",
+    "value_with_info": 0.7283723958333334,
+    "evi_accuracy_points": 2.220446049250313e-16,
+    "action_if_low": "A4 salt + thin membrane (+$20)",
+    "action_if_high": "A4 salt + thin membrane (+$20)",
+    "action_changes": false
+   },
+   {
+    "parameter": "mult_frac",
+    "value_with_info": 0.7283723958333332,
+    "evi_accuracy_points": 1.1102230246251565e-16,
+    "action_if_low": "A4 salt + thin membrane (+$20)",
+    "action_if_high": "A4 salt + thin membrane (+$20)",
+    "action_changes": false
+   },
+   {
+    "parameter": "rho",
+    "value_with_info": 0.7283723958333332,
+    "evi_accuracy_points": 1.1102230246251565e-16,
+    "action_if_low": "A4 salt + thin membrane (+$20)",
+    "action_if_high": "A4 salt + thin membrane (+$20)",
+    "action_changes": false
+   },
+   {
+    "parameter": "f_c",
+    "value_with_info": 0.7283723958333332,
+    "evi_accuracy_points": 1.1102230246251565e-16,
+    "action_if_low": "A4 salt + thin membrane (+$20)",
+    "action_if_high": "A4 salt + thin membrane (+$20)",
+    "action_changes": false
+   },
+   {
+    "parameter": "s_b",
+    "value_with_info": 0.7283723958333332,
+    "evi_accuracy_points": 1.1102230246251565e-16,
+    "action_if_low": "A4 salt + thin membrane (+$20)",
+    "action_if_high": "A4 salt + thin membrane (+$20)",
+    "action_changes": false
+   },
+   {
+    "parameter": "i_white",
+    "value_with_info": 0.7283723958333332,
+    "evi_accuracy_points": 1.1102230246251565e-16,
+    "action_if_low": "A4 salt + thin membrane (+$20)",
+    "action_if_high": "A4 salt + thin membrane (+$20)",
+    "action_changes": false
+   },
+   {
+    "parameter": "nc_block_exp",
+    "value_with_info": 0.7283723958333332,
+    "evi_accuracy_points": 1.1102230246251565e-16,
+    "action_if_low": "A4 salt + thin membrane (+$20)",
+    "action_if_high": "A4 salt + thin membrane (+$20)",
+    "action_changes": false
+   },
+   {
+    "parameter": "dwell_cv",
+    "value_with_info": 0.7283723958333332,
+    "evi_accuracy_points": 1.1102230246251565e-16,
+    "action_if_low": "A4 salt + thin membrane (+$20)",
+    "action_if_high": "A4 salt + thin membrane (+$20)",
+    "action_changes": false
+   }
+  ]
+ },
+ "rows": [
+  {
+   "parameter": "v_bases",
+   "value_with_info": 0.7283723958333335,
+   "evi_accuracy_points": 3.3306690738754696e-16,
+   "action_if_low": "A4 salt + thin membrane (+$20)",
+   "action_if_high": "A4 salt + thin membrane (+$20)",
+   "action_changes": false
+  },
+  {
+   "parameter": "blockade",
+   "value_with_info": 0.7283723958333334,
+   "evi_accuracy_points": 2.220446049250313e-16,
+   "action_if_low": "A4 salt + thin membrane (+$20)",
+   "action_if_high": "A4 salt + thin membrane (+$20)",
+   "action_changes": false
+  },
+  {
+   "parameter": "i_open",
+   "value_with_info": 0.7283723958333334,
+   "evi_accuracy_points": 2.220446049250313e-16,
+   "action_if_low": "A4 salt + thin membrane (+$20)",
+   "action_if_high": "A4 salt + thin membrane (+$20)",
+   "action_changes": false
+  },
+  {
+   "parameter": "mult_frac",
+   "value_with_info": 0.7283723958333332,
+   "evi_accuracy_points": 1.1102230246251565e-16,
+   "action_if_low": "A4 salt + thin membrane (+$20)",
+   "action_if_high": "A4 salt + thin membrane (+$20)",
+   "action_changes": false
+  },
+  {
+   "parameter": "rho",
+   "value_with_info": 0.7283723958333332,
+   "evi_accuracy_points": 1.1102230246251565e-16,
+   "action_if_low": "A4 salt + thin membrane (+$20)",
+   "action_if_high": "A4 salt + thin membrane (+$20)",
+   "action_changes": false
+  },
+  {
+   "parameter": "f_c",
+   "value_with_info": 0.7283723958333332,
+   "evi_accuracy_points": 1.1102230246251565e-16,
+   "action_if_low": "A4 salt + thin membrane (+$20)",
+   "action_if_high": "A4 salt + thin membrane (+$20)",
+   "action_changes": false
+  },
+  {
+   "parameter": "s_b",
+   "value_with_info": 0.7283723958333332,
+   "evi_accuracy_points": 1.1102230246251565e-16,
+   "action_if_low": "A4 salt + thin membrane (+$20)",
+   "action_if_high": "A4 salt + thin membrane (+$20)",
+   "action_changes": false
+  },
+  {
+   "parameter": "i_white",
+   "value_with_info": 0.7283723958333332,
+   "evi_accuracy_points": 1.1102230246251565e-16,
+   "action_if_low": "A4 salt + thin membrane (+$20)",
+   "action_if_high": "A4 salt + thin membrane (+$20)",
+   "action_changes": false
+  },
+  {
+   "parameter": "nc_block_exp",
+   "value_with_info": 0.7283723958333332,
+   "evi_accuracy_points": 1.1102230246251565e-16,
+   "action_if_low": "A4 salt + thin membrane (+$20)",
+   "action_if_high": "A4 salt + thin membrane (+$20)",
+   "action_changes": false
+  },
+  {
+   "parameter": "dwell_cv",
+   "value_with_info": 0.7283723958333332,
+   "evi_accuracy_points": 1.1102230246251565e-16,
+   "action_if_low": "A4 salt + thin membrane (+$20)",
+   "action_if_high": "A4 salt + thin membrane (+$20)",
+   "action_changes": false
+  }
+ ]
+}

@@ -1,0 +1,352 @@
+{
+ "id": "P1f",
+ "block": "1",
+ "gate": [
+  "ge",
+  0.9
+ ],
+ "gate_value_used": 0.9,
+ "metric": 0.90966796875,
+ "control": 0.38409505208333333,
+ "verdict": "PASS",
+ "note": "corrected headline: 0.9097 +- 0.0034 (sd over 8 pools), range 0.9053-0.9154; sd over 8 channel seeds on one pool = 0.0014; report10's 0.9124 is above 7/8 of the pools",
+ "artefact_check": true,
+ "hypothesis": "THE CORRECTED HEADLINE. C5b's winning configuration, measured over molecule pools rather than on one accidental pool, still clears 0.90 -- and 0.9124 is one draw from that distribution, not a point value.",
+ "prediction": "metric = MEAN accuracy of the C5b winner over 8 fixed, distinct molecule pools at 96 reads and seed 1337. Report sd over pools against the sd over 8 channel seeds on one pool, so the two variance components can be compared, and state where report10's 0.9124 falls in the pool distribution. Control = mean shuffled control over the same 8 runs.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "mult_frac": "ASSUMED (held at 1.0 -- the literature's own case)",
+  "s_b_x3_enhancement": "ASSUMED (report10's single most load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (this session's new axis)"
+ },
+ "seed": 1337,
+ "wall_s": 615.3596279621124,
+ "t": "2026-07-26 13:39:26",
+ "detail": {
+  "pool_ids": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "accs_over_pools": [
+   0.9154166666666667,
+   0.9053125,
+   0.9058333333333334,
+   0.9114062500000001,
+   0.9086458333333334,
+   0.9082291666666666,
+   0.91046875,
+   0.9120312500000001
+  ],
+  "mean_over_pools": 0.90966796875,
+  "sd_over_pools": 0.0033612273985667894,
+  "min_over_pools": 0.9053125,
+  "max_over_pools": 0.9154166666666667,
+  "seed_ladder": [
+   1337,
+   60013,
+   70241,
+   80809,
+   91127,
+   10247,
+   20359,
+   30491
+  ],
+  "accs_over_seeds": [
+   0.9154166666666667,
+   0.9172916666666667,
+   0.915625,
+   0.9132812499999999,
+   0.9160416666666666,
+   0.9161979166666668,
+   0.9178645833333334,
+   0.9156770833333333
+  ],
+  "mean_over_seeds": 0.9159244791666667,
+  "sd_over_seeds": 0.0013688959705089123,
+  "report10_headline": 0.9123958333333334,
+  "report10_sem_within_pool": 0.003475156095573195,
+  "pools_below_report10_headline": 7,
+  "headline_percentile_in_pool_distribution": 87.5,
+  "config": {
+   "d_nm": 1.5,
+   "L_nm": 1.4,
+   "w": 4,
+   "c_molar": 4.0,
+   "N_carriers": 20.43264222413963,
+   "f_c_Hz": 19546.70470344358,
+   "s_b": 0.14260714285714288,
+   "I_open_pA": 3767.8491754625525
+  },
+  "rows": [
+   {
+    "axis": "pool",
+    "pool": 0,
+    "seed": 1337,
+    "acc": 0.9154166666666667,
+    "sem": 0.00432803829803518,
+    "ctrl": 0.3825
+   },
+   {
+    "axis": "pool",
+    "pool": 1,
+    "seed": 1337,
+    "acc": 0.9053125,
+    "sem": 0.0037105948306701223,
+    "ctrl": 0.3882812500000001
+   },
+   {
+    "axis": "pool",
+    "pool": 2,
+    "seed": 1337,
+    "acc": 0.9058333333333334,
+    "sem": 0.003452984903727552,
+    "ctrl": 0.38322916666666673
+   },
+   {
+    "axis": "pool",
+    "pool": 3,
+    "seed": 1337,
+    "acc": 0.9114062500000001,
+    "sem": 0.0037061258096171084,
+    "ctrl": 0.37947916666666665
+   },
+   {
+    "axis": "pool",
+    "pool": 4,
+    "seed": 1337,
+    "acc": 0.9086458333333334,
+    "sem": 0.003991418180294872,
+    "ctrl": 0.38786458333333335
+   },
+   {
+    "axis": "pool",
+    "pool": 5,
+    "seed": 1337,
+    "acc": 0.9082291666666666,
+    "sem": 0.00344536597390685,
+    "ctrl": 0.38437499999999997
+   },
+   {
+    "axis": "pool",
+    "pool": 6,
+    "seed": 1337,
+    "acc": 0.91046875,
+    "sem": 0.004042470740597274,
+    "ctrl": 0.3858333333333333
+   },
+   {
+    "axis": "pool",
+    "pool": 7,
+    "seed": 1337,
+    "acc": 0.9120312500000001,
+    "sem": 0.003831987227561723,
+    "ctrl": 0.38119791666666664
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 1337,
+    "acc": 0.9154166666666667,
+    "sem": 0.00432803829803518,
+    "ctrl": 0.3825
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 60013,
+    "acc": 0.9172916666666667,
+    "sem": 0.003213939793904451,
+    "ctrl": 0.3721354166666666
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 70241,
+    "acc": 0.915625,
+    "sem": 0.0031528705092211855,
+    "ctrl": 0.3773437500000001
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 80809,
+    "acc": 0.9132812499999999,
+    "sem": 0.0036642600744824566,
+    "ctrl": 0.3807291666666666
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 91127,
+    "acc": 0.9160416666666666,
+    "sem": 0.003747045035603734,
+    "ctrl": 0.3848958333333334
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 10247,
+    "acc": 0.9161979166666668,
+    "sem": 0.0029917283170174933,
+    "ctrl": 0.38203125
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 20359,
+    "acc": 0.9178645833333334,
+    "sem": 0.004276384090828228,
+    "ctrl": 0.37671875
+   },
+   {
+    "axis": "seed",
+    "pool": 0,
+    "seed": 30491,
+    "acc": 0.9156770833333333,
+    "sem": 0.003918120707260532,
+    "ctrl": 0.3786458333333334
+   }
+  ]
+ },
+ "rows": [
+  {
+   "axis": "pool",
+   "pool": 0,
+   "seed": 1337,
+   "acc": 0.9154166666666667,
+   "sem": 0.00432803829803518,
+   "ctrl": 0.3825
+  },
+  {
+   "axis": "pool",
+   "pool": 1,
+   "seed": 1337,
+   "acc": 0.9053125,
+   "sem": 0.0037105948306701223,
+   "ctrl": 0.3882812500000001
+  },
+  {
+   "axis": "pool",
+   "pool": 2,
+   "seed": 1337,
+   "acc": 0.9058333333333334,
+   "sem": 0.003452984903727552,
+   "ctrl": 0.38322916666666673
+  },
+  {
+   "axis": "pool",
+   "pool": 3,
+   "seed": 1337,
+   "acc": 0.9114062500000001,
+   "sem": 0.0037061258096171084,
+   "ctrl": 0.37947916666666665
+  },
+  {
+   "axis": "pool",
+   "pool": 4,
+   "seed": 1337,
+   "acc": 0.9086458333333334,
+   "sem": 0.003991418180294872,
+   "ctrl": 0.38786458333333335
+  },
+  {
+   "axis": "pool",
+   "pool": 5,
+   "seed": 1337,
+   "acc": 0.9082291666666666,
+   "sem": 0.00344536597390685,
+   "ctrl": 0.38437499999999997
+  },
+  {
+   "axis": "pool",
+   "pool": 6,
+   "seed": 1337,
+   "acc": 0.91046875,
+   "sem": 0.004042470740597274,
+   "ctrl": 0.3858333333333333
+  },
+  {
+   "axis": "pool",
+   "pool": 7,
+   "seed": 1337,
+   "acc": 0.9120312500000001,
+   "sem": 0.003831987227561723,
+   "ctrl": 0.38119791666666664
+  },
+  {
+   "axis": "seed",
+   "pool": 0,
+   "seed": 1337,
+   "acc": 0.9154166666666667,
+   "sem": 0.00432803829803518,
+   "ctrl": 0.3825
+  },
+  {
+   "axis": "seed",
+   "pool": 0,
+   "seed": 60013,
+   "acc": 0.9172916666666667,
+   "sem": 0.003213939793904451,
+   "ctrl": 0.3721354166666666
+  },
+  {
+   "axis": "seed",
+   "pool": 0,
+   "seed": 70241,
+   "acc": 0.915625,
+   "sem": 0.0031528705092211855,
+   "ctrl": 0.3773437500000001
+  },
+  {
+   "axis": "seed",
+   "pool": 0,
+   "seed": 80809,
+   "acc": 0.9132812499999999,
+   "sem": 0.0036642600744824566,
+   "ctrl": 0.3807291666666666
+  },
+  {
+   "axis": "seed",
+   "pool": 0,
+   "seed": 91127,
+   "acc": 0.9160416666666666,
+   "sem": 0.003747045035603734,
+   "ctrl": 0.3848958333333334
+  },
+  {
+   "axis": "seed",
+   "pool": 0,
+   "seed": 10247,
+   "acc": 0.9161979166666668,
+   "sem": 0.0029917283170174933,
+   "ctrl": 0.38203125
+  },
+  {
+   "axis": "seed",
+   "pool": 0,
+   "seed": 20359,
+   "acc": 0.9178645833333334,
+   "sem": 0.004276384090828228,
+   "ctrl": 0.37671875
+  },
+  {
+   "axis": "seed",
+   "pool": 0,
+   "seed": 30491,
+   "acc": 0.9156770833333333,
+   "sem": 0.003918120707260532,
+   "ctrl": 0.3786458333333334
+  }
+ ]
+}

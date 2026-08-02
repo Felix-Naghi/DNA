@@ -1,0 +1,115 @@
+{
+ "terms": [
+  {
+   "term": "thermal, sqrt(4 k T G)",
+   "published_value": "none needed -- it is fixed by the conductance and the temperature, both of which are set by the geometry and the electrolyte",
+   "mark": "DERIVED (no free parameter)",
+   "re_anchored": true,
+   "changed": false
+  },
+  {
+   "term": "amplifier white, 0.060 pA/rtHz",
+   "published_value": "Lee et al. quote a composite sub-10 pA RMS and no per-term figure. Venta et al. quote SNR > 10 at 1 MHz, which implies a far better front end but gives no pA/rtHz either.",
+   "mark": "ASSUMED -- NOT RE-ANCHORABLE from the record in hand",
+   "re_anchored": false,
+   "changed": false
+  },
+  {
+   "term": "Hooge 1/f, alpha_H / N_c",
+   "published_value": "alpha_H = 1.1e-4 (Smeets et al., PNAS 2008) -- ALREADY the external value. N_c is derived from the pore volume and the concentration.",
+   "mark": "EXTERNAL EVIDENCE (already anchored)",
+   "re_anchored": true,
+   "changed": false
+  },
+  {
+   "term": "measurement band",
+   "published_value": "the published RMS is quoted WITHOUT a band. The model uses 5 Hz to f_s/2.",
+   "mark": "ASSUMED -- NOT RE-ANCHORABLE; swept in Q39A instead",
+   "re_anchored": false,
+   "changed": false
+  },
+  {
+   "term": "electrolyte concentration of the published rig",
+   "published_value": "not in the record in hand. The model's 12.1 pA is quoted at 4.0 M, which is the LIVE SPEC's salt, not a salt the paper reports running.",
+   "mark": "ASSUMED -- and this is the mismatch",
+   "re_anchored": false,
+   "changed": false
+  },
+  {
+   "term": "parasitic / dielectric capacitance",
+   "published_value": "the paper's whole contribution -- a quartz substrate. There is NO term in the model for it.",
+   "mark": "ABSENT FROM THE MODEL",
+   "re_anchored": false,
+   "changed": false
+  }
+ ],
+ "n_terms_re_anchorable": 2,
+ "n_terms_changed_by_re_anchoring": 0,
+ "salt_rows": [
+  {
+   "salt_M": 0.5,
+   "white_pA": 5.398694615426639,
+   "pink_pA": 6.21308090133285,
+   "total_pA": 8.230934201969033,
+   "meets_published": true
+  },
+  {
+   "salt_M": 1.0,
+   "white_pA": 5.432292987429265,
+   "pink_pA": 8.78662327478617,
+   "total_pA": 10.330273746338342,
+   "meets_published": false
+  },
+  {
+   "salt_M": 2.0,
+   "white_pA": 5.475854905332424,
+   "pink_pA": 10.269555208814626,
+   "total_pA": 11.638245191228135,
+   "meets_published": false
+  },
+  {
+   "salt_M": 4.0,
+   "white_pA": 5.528836197282017,
+   "pink_pA": 10.781132852498368,
+   "total_pA": 12.116140279791889,
+   "meets_published": false
+  }
+ ],
+ "salts_meeting_published": [
+  0.5
+ ],
+ "re_anchored_total_pA": 12.116140279791889,
+ "re_anchored_total_note": "UNCHANGED. Every term for which a published value exists was ALREADY at it. The re-anchoring recovered nothing, because there was nothing mis-anchored: the 12.1 pA was the model at the LIVE SPEC's 4.0 M compared against a published figure taken at an unrecorded salt and an unrecorded band.",
+ "required_fc_mult_live": 0.206430618063986,
+ "required_fc_mult_rig": 0.5973525116956973,
+ "required_fc_mult_mark": "DERIVED-REQUIREMENT, not a measurement. It is the factor by which the corner would HAVE to fall for the model to meet the published RMS at that configuration. Nothing published says it can.",
+ "live_decomposition": {
+  "spec": {},
+  "I_open_pA": 3827.2298659816784,
+  "i_dc_pA": 2870.4223994862587,
+  "N_carriers": 20.092098187070643,
+  "i_thermal_pA_per_rtHz": 0.017746268362654985,
+  "i_white_amp_pA_per_rtHz": 0.06,
+  "f_c_Hz": 20483.892203583313,
+  "thermal_pA": 1.5867783954260775,
+  "amplifier_pA": 5.364885832895235,
+  "white_pA": 5.594628287580057,
+  "pink_pA": 18.242810072023968,
+  "total_pA": 19.081404167412053,
+  "pink_frac_of_variance": 0.9140349712560967,
+  "sigma_level_pA": 409.3427371838797,
+  "snr_model": 21.452443100753076,
+  "total_rel": 0.04661473731935434,
+  "meets_published_rms": false,
+  "dominant_term": "pink (Hooge 1/f)",
+  "capacitive_term_pA": 0.0,
+  "capacitive_note": "THE MODEL HAS NO DIELECTRIC / PARASITIC-CAPACITANCE NOISE TERM. Its noise is thermal + amplifier white + Hooge number fluctuation, and nothing else. A capacitive term would rise with frequency and would dominate a wide band; its absence means the model UNDERSTATES the noise of a real high-bandwidth rig and cannot represent the benefit of the published insulating substrate at all."
+ },
+ "white_floor_blocks_target_at_live": false,
+ "what_would_close_this": [
+  "the electrolyte concentration and the measurement band behind the published sub-10 pA figure -- two numbers, and the comparison becomes like-for-like",
+  "any published pA/rtHz for the front end used",
+  "a published 1/f corner or PSD for a small SiN pore at the operating salt, which would test alpha_H / N_c directly instead of through a composite RMS"
+ ],
+ "reading": "the re-anchoring changes NOTHING: 0 of 6 terms moved, because every term with a published value was already at it. The model meets the published RMS at salts [0.5] and not at 4.0 M. The apparent pessimism is a configuration mismatch, not headroom. For the LIVE spec to meet sub-10 pA the corner would have to fall by 4.8x (fc multiplier 0.206), and that is a requirement, not a measurement."
+}

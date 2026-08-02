@@ -1,0 +1,6 @@
+{
+ "uniform_factors": [],
+ "criterion": "same sign of effect in 100% of the factorial's matched cell pairs",
+ "reading": "a flag is a prompt to look, not a verdict: a factor can be uniformly helpful over a range that simply does not contain its saturation point. What it rules OUT is the claim that the range explored has captured the trade-off.",
+ "oat_arms_below_base": 27
+}

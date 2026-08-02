@@ -1,0 +1,14 @@
+{
+ "RECOMMENDATION": "PATH B",
+ "IN_ONE_SENTENCE": "BUILD PATH B: keep the $335 solid-state rig, stop selling it as a sequencer, and sell it as reading a DESIGNED barcode from a template you control plus a designed-barcode reader of up to 4 distinguishable tags -- and spend the first bench day on the dwell histogram and the blocked-level histogram, because those two numbers decide whether even that survives.",
+ "P_works": {
+  "A": 0.024989999999999995,
+  "B": 0.09116250000000001,
+  "C": 0.95
+ },
+ "derivation": "B is recommended whenever it clears a rung at the worst realistic endpoint, because it costs $0 more than what is already owned, returns a result in days rather than months, and its blocking risk (the brake) is SHARED with A rather than specific to it. A is recommended only if B clears nothing, because A's probability is dominated by a factor -- the enzyme programme -- that no amount of money at this scale removes.",
+ "THE_STRONGEST_ARGUMENT_AGAINST_IT": "path B sells a device whose accuracy numbers all assume a brake that the BOM does not buy (Q59A/Q59B). If the real unbraked transit is 1e5 bases/s rather than 1e4, every rung on the ladder fails and path B is worth nothing. That is not a small risk and it is not priced -- it is the first thing the handoff measures, which is the only honest way to carry it.",
+ "what_would_flip_it_to_A": "a measured dwell histogram showing that unbraked transit through a 1.5 nm pore at 4 M KCl is at or below ~2e3 bases/s (i.e. the wall interaction is doing the braking), TOGETHER with a measured solid-state s_b at the top of the bracket. Then B works properly and A is unnecessary. The reverse -- a fast dwell histogram -- flips it to C, not to A, because A shares the problem.",
+ "what_would_flip_it_to_C": "a dwell histogram at 1e5 bases/s or faster with no accessible brake. Then no path this project can afford produces a readable trace, and the correct action is to write down the negative result.",
+ "reading": "PATH B. BUILD PATH B: keep the $335 solid-state rig, stop selling it as a sequencer, and sell it as reading a DESIGNED barcode from a template you control plus a designed-barcode reader of up to 4 distinguishable tags -- and spend the first bench day on the dwell histogram and the blocked-level histogram, because those two numbers decide whether even that survives."
+}

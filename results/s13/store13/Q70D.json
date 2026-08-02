@@ -1,0 +1,95 @@
+{
+ "w_at_which_context_STOPS_paying": 5,
+ "per_series_last_significant_rise": {
+  "solid_state_sb0.0141_c1": 2,
+  "solid_state_sb0.0141_c5": null,
+  "solid_state_sb0.0141_c20": null,
+  "solid_state_sb0.0141_c50": null,
+  "solid_state_sb0.0266_c1": 3,
+  "solid_state_sb0.0266_c5": 2,
+  "solid_state_sb0.0266_c20": 2,
+  "solid_state_sb0.0266_c50": null,
+  "protein_2D_sb0.0833_c1": 7,
+  "protein_2D_sb0.0833_c5": 7,
+  "protein_2D_sb0.0833_c20": 7,
+  "protein_2D_sb0.0833_c50": 5,
+  "protein_2D_sb0.15_c1": 5,
+  "protein_2D_sb0.15_c5": 6,
+  "protein_2D_sb0.15_c20": 7,
+  "protein_2D_sb0.15_c50": 5
+ },
+ "the_four_candidate_walls": {
+  "state_space_size": {
+   "number": {
+    "1": 4,
+    "4": 256,
+    "7": 16384,
+    "8": 65536,
+    "10": 1048576,
+    "12": 16777216
+   },
+   "exact_decoder_runnable_to_w": 7,
+   "binds_at_w": 8,
+   "what_it_is": "the exact Viterbi's (T x 4**w) forward matrix: 1.6 GiB at w = 8, 400 GiB at w = 12. This is a COMPUTE wall, not a physics wall -- it binds the measurement, not the device."
+  },
+  "dwell_requirement": {
+   "samples_per_base_by_w": {
+    "1": 16.0,
+    "2": 16.0,
+    "3": 16.0,
+    "4": 16.0,
+    "5": 16.0,
+    "6": 16.0,
+    "7": 16.0,
+    "8": 16.0,
+    "10": 16.0
+   },
+   "binds_at_w": null,
+   "what_it_is": "samples per base does not depend on w in this channel -- it is f_sample/v_bases and both are kinetics. It cannot be the w wall."
+  },
+  "sample_rate": {
+   "binds_at_w": null,
+   "what_it_is": "identical argument: f_sample is a front-end property and is constant across the w axis, so it cannot produce a w-dependent stop."
+  },
+  "degeneracy_saturation": {
+   "g_norm2_by_w": {
+    "1": 1.0,
+    "2": 0.7071,
+    "3": 0.605,
+    "4": 0.5705,
+    "5": 0.562,
+    "6": 0.5599,
+    "7": 0.5601,
+    "8": 0.5597,
+    "9": 0.56,
+    "10": 0.5597,
+    "11": 0.56,
+    "12": 0.5597
+   },
+   "n_eff_looks_by_w": {
+    "1": 1.0,
+    "2": 2.0,
+    "3": 2.732,
+    "4": 3.073,
+    "5": 3.166,
+    "6": 3.19,
+    "7": 3.188,
+    "8": 3.193,
+    "9": 3.188,
+    "10": 3.193,
+    "11": 3.188,
+    "12": 3.193
+   },
+   "saturates_at_w": 5,
+   "binds_at_w": 5,
+   "what_it_is": "the level table is built from a position-weight profile of FIXED width (gauss, sd 0.9 bases). Past w = 5 the extra window slots carry essentially zero weight: they add 4x states per base with no new evidence, so the effective looks at each base -- 1/||g||_2^2 -- stops growing while the state space keeps growing. That is a PHYSICS wall and it is computable in closed form."
+  }
+ },
+ "WHAT_BINDS": "degeneracy saturation (the effective window closes at w = 5; past it the head is longer but no more informative)",
+ "the_closed_form": "for a sum-1 position profile g, the per-k-mer level sd is ||g||_2 x the per-base contrast and a base is effectively read 1/||g||_2^2 times. Both are functions of the PROFILE WIDTH, not of w, so once the window is wider than the profile they are constant. For the historical profile (gauss, sd 0.9 bases) ||g||_2 -> 0.5597 and 1/||g||_2^2 -> 3.19, both reached by w = 5.",
+ "the_consequence_for_a_device": "a membrane thicker than the SENSING profile buys nothing. The quantity a fabricator can move is the profile width, not the membrane thickness -- and the profile width is set by the electrostatic focusing of the constriction, which is a pore-shape question and not a thickness one.",
+ "marks": {
+  "walls": "three ANALYTIC, one MEASURED (the w at which the surface stops rising)"
+ },
+ "reading": "Context stops paying at w = 5 (median over 12 series). What binds: degeneracy saturation (the effective window closes at w = 5; past it the head is longer but no more informative)."
+}

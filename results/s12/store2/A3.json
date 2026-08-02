@@ -1,0 +1,63 @@
+{
+ "rows": [
+  {
+   "draw": 0,
+   "acc_hmm_tuned": 0.8484570312499999,
+   "acc_hmm_baseline": 0.8454622395833333,
+   "delta": 0.0029947916666666075,
+   "sd_pool_tuned": 0.004524868719251788,
+   "ctrl": 0.33067708333333334
+  },
+  {
+   "draw": 1,
+   "acc_hmm_tuned": 0.8420963541666666,
+   "acc_hmm_baseline": 0.8366536458333332,
+   "delta": 0.005442708333333379,
+   "sd_pool_tuned": 0.001819565371829476,
+   "ctrl": 0.33401041666666664
+  },
+  {
+   "draw": 2,
+   "acc_hmm_tuned": 0.84447265625,
+   "acc_hmm_baseline": 0.8441471354166666,
+   "delta": 0.00032552083333337034,
+   "sd_pool_tuned": 0.005863973889662651,
+   "ctrl": 0.32965494791666666
+  },
+  {
+   "draw": 3,
+   "acc_hmm_tuned": 0.8418294270833333,
+   "acc_hmm_baseline": 0.8341080729166668,
+   "delta": 0.0077213541666665275,
+   "sd_pool_tuned": 0.0036199589396945456,
+   "ctrl": 0.33089192708333337
+  },
+  {
+   "draw": 4,
+   "acc_hmm_tuned": 0.8404622395833332,
+   "acc_hmm_baseline": 0.8356184895833334,
+   "delta": 0.0048437499999998135,
+   "sd_pool_tuned": 0.004155345249642328,
+   "ctrl": 0.33069010416666667
+  },
+  {
+   "draw": 5,
+   "acc_hmm_tuned": 0.8392903645833333,
+   "acc_hmm_baseline": 0.8365494791666667,
+   "delta": 0.0027408854166666163,
+   "sd_pool_tuned": 0.0021693438523839453,
+   "ctrl": 0.32971354166666667
+  }
+ ],
+ "mean_hmm_tuned": 0.8427680121527777,
+ "mean_hmm_baseline": 0.8387565104166668,
+ "delta_mean": 0.004011501736111052,
+ "delta_sd_over_draws": 0.002558851889632027,
+ "delta_over_pool_sd": 1.086487137136234,
+ "interacts_with_map_draw": true,
+ "priors": "hmm_tuned hard-codes q_step 0.969 / q_skip 0.030 / q_back 0.001; the pore's own p_stay/p_skip/p_back are channel fields, so the priors are FIXED, not fitted per pore",
+ "verdict": "the decoder choice moves accuracy by +0.0040 (1.1x the pool sd). It is a FIXED input with an effect larger than two of the three variance components this session reports, and it has never been varied at the current operating point. Not a fault -- the same decoder is used everywhere -- but it is a lever the project has never priced.",
+ "marks": {
+  "decoder": "FIXED (session-8 tuned HMM), now measured against the session-6 baseline"
+ }
+}

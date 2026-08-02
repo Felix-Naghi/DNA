@@ -1,0 +1,134 @@
+{
+ "the_partition": {
+  "Venta et al. 2013 -- solid-state homopolymer levels": {
+   "class": "solid_state",
+   "argument": "the source is a SiN solid-state nanopore measurement of homopolymer blockade amplitudes; the endpoint's own title says so."
+  },
+  "Lee et al. 2014 -- solid-state blockade envelope and the fact of the poly-A40/poly-T40 discrimination": {
+   "class": "solid_state",
+   "argument": "SiN membrane on a quartz substrate, ~2.5 nm pores. The session's own blockade anchor comes from this paper."
+  },
+  "protein-pore k-mer level tables (ONT R9 generation, 6-mer models as distributed with the basecallers)": {
+   "class": "protein",
+   "argument": "a protein pore with an engineered reading head. The endpoint's own transfer caveat already says it is expected to be an UPPER anchor rather than a like-for-like one -- Q44D wrote that down and then intersected it with the solid-state sources anyway."
+  },
+  "methylation (5mC vs C) discrimination in a nanopore": {
+   "class": "protein",
+   "argument": "routine methylation calling is done in PROTEIN pores; no solid-state pore has demonstrated it. NOT INDEPENDENT of the protein endpoint: it divides by the SAME 60-120 pA blocked-current range, so the two protein endpoints share a denominator and their agreement is partly construction. Stated here rather than discovered later."
+  }
+ },
+ "endpoints_with_class": [
+  {
+   "endpoint": "Venta et al. 2013 -- solid-state homopolymer levels",
+   "pore_class": "solid_state",
+   "boost": [
+    0.296151179168909,
+    1.5377543015358777
+   ],
+   "s_b": [
+    0.014077757838350637,
+    0.07309824911943762
+   ],
+   "kind": "PIN (an interval, not a point)",
+   "mark": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+   "argument": "the source is a SiN solid-state nanopore measurement of homopolymer blockade amplitudes; the endpoint's own title says so."
+  },
+  {
+   "endpoint": "Lee et al. 2014 -- solid-state blockade envelope and the fact of the p",
+   "pore_class": "solid_state",
+   "boost": [
+    0.042003365943800136,
+    0.5597910632161168
+   ],
+   "s_b": [
+    0.0019966600025427854,
+    0.026610068040737556
+   ],
+   "kind": "BOUND (the levels themselves were not published)",
+   "mark": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+   "argument": "SiN membrane on a quartz substrate, ~2.5 nm pores. The session's own blockade anchor comes from this paper."
+  },
+  {
+   "endpoint": "protein-pore k-mer level tables (ONT R9 generation, 6-mer models as di",
+   "pore_class": "protein",
+   "boost": [
+    1.753067868770348,
+    8.76533934385174
+   ],
+   "s_b": [
+    0.08333333333333333,
+    0.4166666666666667
+   ],
+   "kind": "ANCHOR from a different pore class",
+   "mark": "EXTERNAL EVIDENCE, RANGE ONLY -- NEEDS VERIFICATION",
+   "argument": "a protein pore with an engineered reading head. The endpoint's own transfer caveat already says it is expected to be an UPPER anchor rather than a like-for-like one -- Q44D wrote that down and then intersected it with the solid-state sources anyway."
+  },
+  {
+   "endpoint": "methylation (5mC vs C) discrimination in a nanopore",
+   "pore_class": "protein",
+   "boost": [
+    0.5259203606311045,
+    3.1555221637866264
+   ],
+   "s_b": [
+    0.025000000000000005,
+    0.15
+   ],
+   "kind": "LOWER bound only",
+   "mark": "EXTERNAL EVIDENCE, RANGE ONLY -- NEEDS VERIFICATION",
+   "argument": "routine methylation calling is done in PROTEIN pores; no solid-state pore has demonstrated it. NOT INDEPENDENT of the protein endpoint: it divides by the SAME 60-120 pA blocked-current range, so the two protein endpoints share a denominator and their agreement is partly construction. Stated here rather than discovered later."
+  }
+ ],
+ "per_class": {
+  "protein": {
+   "n_endpoints": 2,
+   "endpoints": [
+    "protein-pore k-mer level tables (ONT R9 generation, 6-mer mo",
+    "methylation (5mC vs C) discrimination in a nanopore"
+   ],
+   "intersection_boost": [
+    1.753067868770348,
+    3.1555221637866264
+   ],
+   "union_boost": [
+    0.5259203606311045,
+    8.76533934385174
+   ],
+   "intersection_s_b": [
+    0.08333333333333333,
+    0.15
+   ],
+   "non_empty": true
+  },
+  "solid_state": {
+   "n_endpoints": 2,
+   "endpoints": [
+    "Venta et al. 2013 -- solid-state homopolymer levels",
+    "Lee et al. 2014 -- solid-state blockade envelope and the fac"
+   ],
+   "intersection_boost": [
+    0.296151179168909,
+    0.5597910632161168
+   ],
+   "union_boost": [
+    0.042003365943800136,
+    1.5377543015358777
+   ],
+   "intersection_s_b": [
+    0.014077757838350637,
+    0.026610068040737556
+   ],
+   "non_empty": true
+  }
+ },
+ "n_classes_with_non_empty_intersection": 2,
+ "cross_class_intersection": null,
+ "classes_are_disjoint": true,
+ "class_ratio_protein_over_solid_state_geometric_mean": 5.776506532783753,
+ "THE_VERDICT": "STRATIFIED -- s_b is PORE-TYPE-DEPENDENT and the empty four-way intersection is a MODELLING ERROR, not a data conflict",
+ "what_it_means_for_the_live_spec": "the live spec is a solid-state CBD pore. Under this verdict the PROTEIN endpoints are not evidence about it at all -- they are evidence about a different device -- and every accuracy number for the live spec must be quoted at the SOLID-STATE bracket alone. Q49C does exactly that. It also means Q48B's union-based interval was too WIDE at the top and its 'endpoints outside the parameterisation' were protein-class endpoints being asked to describe a solid-state pore.",
+ "what_would_falsify_it": "a solid-state measurement landing inside the protein bracket, or a protein measurement landing inside the solid-state one. Q49B's in-tree third opinion is exactly that test and it is run there rather than here, so this item cannot be accused of having chosen its own confirmation.",
+ "honest_caveat": "the two PROTEIN endpoints share a denominator (the 60-120 pA blocked-current range), so their mutual consistency is partly construction rather than independent agreement. The solid-state pair does NOT share anything: Venta is a homopolymer level spread and Lee is a blockade envelope plus a discrimination fact. The solid-state leg of this verdict is therefore the stronger one -- which is fortunate, because it is the leg the live spec stands on.",
+ "the_standing_check_this_establishes": "FAULT CLASS 12: when external sources disagree, test whether they STRATIFY by a physical variable the model treats as constant BEFORE treating the disagreement as measurement error. A parameter with an empty cross-source intersection is not identified, and no accuracy computed from it may be quoted as a headline until it is stratified or bracketed.",
+ "reading": "STRATIFIED -- s_b is PORE-TYPE-DEPENDENT and the empty four-way intersection is a MODELLING ERROR, not a data conflict. Solid-state (2 endpoints) intersect on boost [0.296151179168909, 0.5597910632161168] (s_b [0.0141, 0.0266]); protein (2 endpoints) intersect on boost [1.753067868770348, 3.1555221637866264] (s_b [0.0833, 0.1500]); the cross-class intersection is EMPTY. The classes are DISJOINT and protein sits 5.78x above solid-state on the geometric mean. CONSEQUENCE: the live spec is solid-state, so it must be quoted at the solid-state bracket and the protein endpoints are evidence about a different device."
+}

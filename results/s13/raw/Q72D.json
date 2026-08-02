@@ -1,0 +1,258 @@
+{
+ "id": "Q72D",
+ "block": "Q72",
+ "gate": [
+  "ge",
+  0.999
+ ],
+ "gate_value_used": 0.999,
+ "metric": 1.0,
+ "control": 0.66921875,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "PASS",
+ "note": "Barcode identification at the SiN operating point with a 16-word codebook: vote accuracy reaches 0.999 at coverage 50 (1.0000, single-read 0.6692); single-read base accuracy at the same point is 0.5282, which is the whole point: the tag is recognised, not sequenced.",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "BARCODES MAY NEED FAR LESS DEPTH THAN DE NOVO. Depth is time and sample, so this number is the product's speed.",
+ "prediction": "sweep coverage 1..50 for the barcode task at the designed codebook and the SiN operating point, over 8 level-map draws and every codeword. The metric is the depth-vote identification accuracy at the SHALLOWEST coverage that reaches 0.999; the control on the row is single-read identification accuracy at the same configuration. DELIVERABLE: the coverage the product needs.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)",
+  "identification": "MEASURED end-to-end"
+ },
+ "seed": 1337,
+ "wall_s": 911.6709227561951,
+ "t": "2026-08-01 07:21:33",
+ "detail": {
+  "codebook": {
+   "n_achieved": 16,
+   "n_requested": 16,
+   "length": 48,
+   "min_weighted_dist": 24.48603787847967,
+   "tries": 128,
+   "alphabet": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "gc_band": [
+    0.3,
+    0.7
+   ],
+   "max_homopolymer": 2,
+   "greedy_is_a_lower_bound": true
+  },
+  "n_codewords": 16,
+  "rows": [
+   {
+    "coverage": 1,
+    "vote_id_acc": 0.6640625,
+    "single_read_id_acc": 0.6640625,
+    "sd_over_draws": 0.13336936827044335,
+    "sem_over_draws": 0.04715319235329823,
+    "mean_margin": 5.0,
+    "frac_tied": 0.0,
+    "single_read_base_acc": 0.5282118055555556,
+    "n_cells": 128
+   },
+   {
+    "coverage": 2,
+    "vote_id_acc": 0.421875,
+    "single_read_id_acc": 0.65234375,
+    "sd_over_draws": 0.13258252147247765,
+    "sem_over_draws": 0.04687499999999999,
+    "mean_margin": 4.4296875,
+    "frac_tied": 0.5703125,
+    "single_read_base_acc": 0.5137803819444444,
+    "n_cells": 128
+   },
+   {
+    "coverage": 3,
+    "vote_id_acc": 0.6953125,
+    "single_read_id_acc": 0.65625,
+    "sd_over_draws": 0.15467960838455727,
+    "sem_over_draws": 0.05468749999999999,
+    "mean_margin": 4.598958333333333,
+    "frac_tied": 0.234375,
+    "single_read_base_acc": 0.5124782986111112,
+    "n_cells": 128
+   },
+   {
+    "coverage": 5,
+    "vote_id_acc": 0.8828125,
+    "single_read_id_acc": 0.65625,
+    "sd_over_draws": 0.0703744766537252,
+    "sem_over_draws": 0.024881134832151732,
+    "mean_margin": 4.38125,
+    "frac_tied": 0.078125,
+    "single_read_base_acc": 0.510546875,
+    "n_cells": 128
+   },
+   {
+    "coverage": 10,
+    "vote_id_acc": 0.96875,
+    "single_read_id_acc": 0.6585937500000001,
+    "sd_over_draws": 0.0472455591261534,
+    "sem_over_draws": 0.01670382761952652,
+    "mean_margin": 4.2328125000000005,
+    "frac_tied": 0.03125,
+    "single_read_base_acc": 0.5088541666666667,
+    "n_cells": 128
+   },
+   {
+    "coverage": 20,
+    "vote_id_acc": 0.9921875,
+    "single_read_id_acc": 0.6687500000000002,
+    "sd_over_draws": 0.02209708691207961,
+    "sem_over_draws": 0.0078125,
+    "mean_margin": 4.26015625,
+    "frac_tied": 0.0078125,
+    "single_read_base_acc": 0.5107259114583333,
+    "n_cells": 128
+   },
+   {
+    "coverage": 50,
+    "vote_id_acc": 1.0,
+    "single_read_id_acc": 0.66921875,
+    "sd_over_draws": 0.0,
+    "sem_over_draws": 0.0,
+    "mean_margin": 4.2865625000000005,
+    "frac_tied": 0.0,
+    "single_read_base_acc": 0.5128081597222223,
+    "n_cells": 128
+   }
+  ],
+  "SHALLOWEST_COVERAGE_REACHING_0999": 50,
+  "row_at_that_coverage": {
+   "coverage": 50,
+   "vote_id_acc": 1.0,
+   "single_read_id_acc": 0.66921875,
+   "sd_over_draws": 0.0,
+   "sem_over_draws": 0.0,
+   "mean_margin": 4.2865625000000005,
+   "frac_tied": 0.0,
+   "single_read_base_acc": 0.5128081597222223,
+   "n_cells": 128
+  },
+  "best_row": {
+   "coverage": 50,
+   "vote_id_acc": 1.0,
+   "single_read_id_acc": 0.66921875,
+   "sd_over_draws": 0.0,
+   "sem_over_draws": 0.0,
+   "mean_margin": 4.2865625000000005,
+   "frac_tied": 0.0,
+   "single_read_base_acc": 0.5128081597222223,
+   "n_cells": 128
+  },
+  "de_novo_for_comparison": {
+   "w_eff": 3,
+   "s_b": 0.0266,
+   "coverage": 20,
+   "acc": 0.6299479166666666,
+   "ctrl": 0.46380208333333334,
+   "sem_over_draws": 0.010753032719824248,
+   "single_read_acc": 0.59083984375,
+   "verdict_vs_090": "FAILS"
+  },
+  "the_product_consequence": "coverage is time and sample. A barcode task that is done at coverage 50 needs 50 reads per tag, against the 20-50 the de-novo arm needs to reach a number that still fails its gate. That is the difference between a run that takes minutes and one that takes hours, on the same rig.",
+  "reading": "Barcode identification at the SiN operating point with a 16-word codebook: vote accuracy reaches 0.999 at coverage 50 (1.0000, single-read 0.6692); single-read base accuracy at the same point is 0.5282, which is the whole point: the tag is recognised, not sequenced."
+ },
+ "rows": [
+  {
+   "coverage": 1,
+   "vote_id_acc": 0.6640625,
+   "single_read_id_acc": 0.6640625,
+   "sd_over_draws": 0.13336936827044335,
+   "sem_over_draws": 0.04715319235329823,
+   "mean_margin": 5.0,
+   "frac_tied": 0.0,
+   "single_read_base_acc": 0.5282118055555556,
+   "n_cells": 128
+  },
+  {
+   "coverage": 2,
+   "vote_id_acc": 0.421875,
+   "single_read_id_acc": 0.65234375,
+   "sd_over_draws": 0.13258252147247765,
+   "sem_over_draws": 0.04687499999999999,
+   "mean_margin": 4.4296875,
+   "frac_tied": 0.5703125,
+   "single_read_base_acc": 0.5137803819444444,
+   "n_cells": 128
+  },
+  {
+   "coverage": 3,
+   "vote_id_acc": 0.6953125,
+   "single_read_id_acc": 0.65625,
+   "sd_over_draws": 0.15467960838455727,
+   "sem_over_draws": 0.05468749999999999,
+   "mean_margin": 4.598958333333333,
+   "frac_tied": 0.234375,
+   "single_read_base_acc": 0.5124782986111112,
+   "n_cells": 128
+  },
+  {
+   "coverage": 5,
+   "vote_id_acc": 0.8828125,
+   "single_read_id_acc": 0.65625,
+   "sd_over_draws": 0.0703744766537252,
+   "sem_over_draws": 0.024881134832151732,
+   "mean_margin": 4.38125,
+   "frac_tied": 0.078125,
+   "single_read_base_acc": 0.510546875,
+   "n_cells": 128
+  },
+  {
+   "coverage": 10,
+   "vote_id_acc": 0.96875,
+   "single_read_id_acc": 0.6585937500000001,
+   "sd_over_draws": 0.0472455591261534,
+   "sem_over_draws": 0.01670382761952652,
+   "mean_margin": 4.2328125000000005,
+   "frac_tied": 0.03125,
+   "single_read_base_acc": 0.5088541666666667,
+   "n_cells": 128
+  },
+  {
+   "coverage": 20,
+   "vote_id_acc": 0.9921875,
+   "single_read_id_acc": 0.6687500000000002,
+   "sd_over_draws": 0.02209708691207961,
+   "sem_over_draws": 0.0078125,
+   "mean_margin": 4.26015625,
+   "frac_tied": 0.0078125,
+   "single_read_base_acc": 0.5107259114583333,
+   "n_cells": 128
+  },
+  {
+   "coverage": 50,
+   "vote_id_acc": 1.0,
+   "single_read_id_acc": 0.66921875,
+   "sd_over_draws": 0.0,
+   "sem_over_draws": 0.0,
+   "mean_margin": 4.2865625000000005,
+   "frac_tied": 0.0,
+   "single_read_base_acc": 0.5128081597222223,
+   "n_cells": 128
+  }
+ ]
+}

@@ -1,0 +1,249 @@
+{
+ "id": "A1",
+ "block": "A",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 1.0,
+ "control": 1.0,
+ "verdict": "MEASURED",
+ "note": "multiplicative current noise on the blocked level relative to the open pore; equals (1-b)^(1-p), so an open-pore measurement over-states it unless p = 1",
+ "hypothesis": "Smeets measured the OPEN pore. The decision variable is the fluctuation on the BLOCKADE level.",
+ "prediction": "report the ratio of blocked-level to open-level multiplicative current noise, and the bias exponent n that a sweep on each would return. If they differ, an open-pore n=2 does not settle the blocked-level question.",
+ "param_marks": {
+  "alpha_hooge": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4); range in A4 is EXTERNAL EVIDENCE (UNVERIFIED)",
+  "N_c": "DERIVED from geometry and concentration; geometry ASSUMED",
+  "pore_geometry": "ASSUMED (1-2 nm sequencing pore vs 10-20 nm published)",
+  "conductivity": "EXTERNAL EVIDENCE (KCl molar conductivity, standard tables)",
+  "tia_noise": "ASSUMED (cheap-part datasheet-class values, A6)",
+  "mult_frac": "DERIVED in A6 from the modelled additive/multiplicative split",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-26 10:16:20",
+ "detail": {
+  "rows": [
+   {
+    "blockade": 0.1,
+    "nc_block_exp": 0.0,
+    "open_mult_noise_pA": 11.523873495839048,
+    "blocked_mult_noise_pA": 10.371486146255144,
+    "blocked_over_open": 0.9,
+    "apparent_n_if_swept_by_blockade": 1.0,
+    "fractional_noise_delta_blocked_over_open": 1.0
+   },
+   {
+    "blockade": 0.1,
+    "nc_block_exp": 0.5,
+    "open_mult_noise_pA": 11.523873495839048,
+    "blocked_mult_noise_pA": 10.932506314349494,
+    "blocked_over_open": 0.948683298050514,
+    "apparent_n_if_swept_by_blockade": 0.4999999999999983,
+    "fractional_noise_delta_blocked_over_open": 1.0540925533894598
+   },
+   {
+    "blockade": 0.1,
+    "nc_block_exp": 1.0,
+    "open_mult_noise_pA": 11.523873495839048,
+    "blocked_mult_noise_pA": 11.523873495839048,
+    "blocked_over_open": 1.0,
+    "apparent_n_if_swept_by_blockade": -0.0,
+    "fractional_noise_delta_blocked_over_open": 1.1111111111111112
+   },
+   {
+    "blockade": 0.3,
+    "nc_block_exp": 0.0,
+    "open_mult_noise_pA": 11.523873495839048,
+    "blocked_mult_noise_pA": 8.066711447087334,
+    "blocked_over_open": 0.7000000000000001,
+    "apparent_n_if_swept_by_blockade": 0.9999999999999996,
+    "fractional_noise_delta_blocked_over_open": 1.0
+   },
+   {
+    "blockade": 0.3,
+    "nc_block_exp": 0.5,
+    "open_mult_noise_pA": 11.523873495839048,
+    "blocked_mult_noise_pA": 9.64156430480403,
+    "blocked_over_open": 0.8366600265340757,
+    "apparent_n_if_swept_by_blockade": 0.49999999999999956,
+    "fractional_noise_delta_blocked_over_open": 1.1952286093343938
+   },
+   {
+    "blockade": 0.3,
+    "nc_block_exp": 1.0,
+    "open_mult_noise_pA": 11.523873495839048,
+    "blocked_mult_noise_pA": 11.523873495839048,
+    "blocked_over_open": 1.0,
+    "apparent_n_if_swept_by_blockade": -0.0,
+    "fractional_noise_delta_blocked_over_open": 1.4285714285714286
+   },
+   {
+    "blockade": 0.7,
+    "nc_block_exp": 0.0,
+    "open_mult_noise_pA": 11.523873495839048,
+    "blocked_mult_noise_pA": 3.457162048751715,
+    "blocked_over_open": 0.30000000000000004,
+    "apparent_n_if_swept_by_blockade": 1.0,
+    "fractional_noise_delta_blocked_over_open": 1.0
+   },
+   {
+    "blockade": 0.7,
+    "nc_block_exp": 0.5,
+    "open_mult_noise_pA": 11.523873495839048,
+    "blocked_mult_noise_pA": 6.311885463506964,
+    "blocked_over_open": 0.5477225575051662,
+    "apparent_n_if_swept_by_blockade": 0.4999999999999999,
+    "fractional_noise_delta_blocked_over_open": 1.8257418583505536
+   },
+   {
+    "blockade": 0.7,
+    "nc_block_exp": 1.0,
+    "open_mult_noise_pA": 11.523873495839048,
+    "blocked_mult_noise_pA": 11.523873495839048,
+    "blocked_over_open": 1.0,
+    "apparent_n_if_swept_by_blockade": -0.0,
+    "fractional_noise_delta_blocked_over_open": 3.333333333333333
+   },
+   {
+    "blockade": 0.9,
+    "nc_block_exp": 0.0,
+    "open_mult_noise_pA": 11.523873495839048,
+    "blocked_mult_noise_pA": 1.1523873495839045,
+    "blocked_over_open": 0.09999999999999998,
+    "apparent_n_if_swept_by_blockade": 1.0,
+    "fractional_noise_delta_blocked_over_open": 1.0
+   },
+   {
+    "blockade": 0.9,
+    "nc_block_exp": 0.5,
+    "open_mult_noise_pA": 11.523873495839048,
+    "blocked_mult_noise_pA": 3.6441687714498303,
+    "blocked_over_open": 0.3162277660168379,
+    "apparent_n_if_swept_by_blockade": 0.5,
+    "fractional_noise_delta_blocked_over_open": 3.1622776601683795
+   },
+   {
+    "blockade": 0.9,
+    "nc_block_exp": 1.0,
+    "open_mult_noise_pA": 11.523873495839048,
+    "blocked_mult_noise_pA": 11.523873495839048,
+    "blocked_over_open": 1.0,
+    "apparent_n_if_swept_by_blockade": -0.0,
+    "fractional_noise_delta_blocked_over_open": 10.000000000000002
+   }
+  ]
+ },
+ "rows": [
+  {
+   "blockade": 0.1,
+   "nc_block_exp": 0.0,
+   "open_mult_noise_pA": 11.523873495839048,
+   "blocked_mult_noise_pA": 10.371486146255144,
+   "blocked_over_open": 0.9,
+   "apparent_n_if_swept_by_blockade": 1.0,
+   "fractional_noise_delta_blocked_over_open": 1.0
+  },
+  {
+   "blockade": 0.1,
+   "nc_block_exp": 0.5,
+   "open_mult_noise_pA": 11.523873495839048,
+   "blocked_mult_noise_pA": 10.932506314349494,
+   "blocked_over_open": 0.948683298050514,
+   "apparent_n_if_swept_by_blockade": 0.4999999999999983,
+   "fractional_noise_delta_blocked_over_open": 1.0540925533894598
+  },
+  {
+   "blockade": 0.1,
+   "nc_block_exp": 1.0,
+   "open_mult_noise_pA": 11.523873495839048,
+   "blocked_mult_noise_pA": 11.523873495839048,
+   "blocked_over_open": 1.0,
+   "apparent_n_if_swept_by_blockade": -0.0,
+   "fractional_noise_delta_blocked_over_open": 1.1111111111111112
+  },
+  {
+   "blockade": 0.3,
+   "nc_block_exp": 0.0,
+   "open_mult_noise_pA": 11.523873495839048,
+   "blocked_mult_noise_pA": 8.066711447087334,
+   "blocked_over_open": 0.7000000000000001,
+   "apparent_n_if_swept_by_blockade": 0.9999999999999996,
+   "fractional_noise_delta_blocked_over_open": 1.0
+  },
+  {
+   "blockade": 0.3,
+   "nc_block_exp": 0.5,
+   "open_mult_noise_pA": 11.523873495839048,
+   "blocked_mult_noise_pA": 9.64156430480403,
+   "blocked_over_open": 0.8366600265340757,
+   "apparent_n_if_swept_by_blockade": 0.49999999999999956,
+   "fractional_noise_delta_blocked_over_open": 1.1952286093343938
+  },
+  {
+   "blockade": 0.3,
+   "nc_block_exp": 1.0,
+   "open_mult_noise_pA": 11.523873495839048,
+   "blocked_mult_noise_pA": 11.523873495839048,
+   "blocked_over_open": 1.0,
+   "apparent_n_if_swept_by_blockade": -0.0,
+   "fractional_noise_delta_blocked_over_open": 1.4285714285714286
+  },
+  {
+   "blockade": 0.7,
+   "nc_block_exp": 0.0,
+   "open_mult_noise_pA": 11.523873495839048,
+   "blocked_mult_noise_pA": 3.457162048751715,
+   "blocked_over_open": 0.30000000000000004,
+   "apparent_n_if_swept_by_blockade": 1.0,
+   "fractional_noise_delta_blocked_over_open": 1.0
+  },
+  {
+   "blockade": 0.7,
+   "nc_block_exp": 0.5,
+   "open_mult_noise_pA": 11.523873495839048,
+   "blocked_mult_noise_pA": 6.311885463506964,
+   "blocked_over_open": 0.5477225575051662,
+   "apparent_n_if_swept_by_blockade": 0.4999999999999999,
+   "fractional_noise_delta_blocked_over_open": 1.8257418583505536
+  },
+  {
+   "blockade": 0.7,
+   "nc_block_exp": 1.0,
+   "open_mult_noise_pA": 11.523873495839048,
+   "blocked_mult_noise_pA": 11.523873495839048,
+   "blocked_over_open": 1.0,
+   "apparent_n_if_swept_by_blockade": -0.0,
+   "fractional_noise_delta_blocked_over_open": 3.333333333333333
+  },
+  {
+   "blockade": 0.9,
+   "nc_block_exp": 0.0,
+   "open_mult_noise_pA": 11.523873495839048,
+   "blocked_mult_noise_pA": 1.1523873495839045,
+   "blocked_over_open": 0.09999999999999998,
+   "apparent_n_if_swept_by_blockade": 1.0,
+   "fractional_noise_delta_blocked_over_open": 1.0
+  },
+  {
+   "blockade": 0.9,
+   "nc_block_exp": 0.5,
+   "open_mult_noise_pA": 11.523873495839048,
+   "blocked_mult_noise_pA": 3.6441687714498303,
+   "blocked_over_open": 0.3162277660168379,
+   "apparent_n_if_swept_by_blockade": 0.5,
+   "fractional_noise_delta_blocked_over_open": 3.1622776601683795
+  },
+  {
+   "blockade": 0.9,
+   "nc_block_exp": 1.0,
+   "open_mult_noise_pA": 11.523873495839048,
+   "blocked_mult_noise_pA": 11.523873495839048,
+   "blocked_over_open": 1.0,
+   "apparent_n_if_swept_by_blockade": -0.0,
+   "fractional_noise_delta_blocked_over_open": 10.000000000000002
+  }
+ ]
+}

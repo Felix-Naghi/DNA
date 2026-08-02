@@ -1,0 +1,70 @@
+{
+ "oracle_acc_at_N3": 0.99162109375,
+ "sem": 0.00027479599821378175,
+ "gate": "ge 0.9",
+ "verdict_2sem": "CLEARS",
+ "ladder": {
+  "hmm_tuned|N1": {
+   "acc": 0.8352962239583333,
+   "sem": 0.0016215283731717673,
+   "frac_draws_clearing_090": 0.0,
+   "verdict": "FAILS"
+  },
+  "hmm_tuned|N3": {
+   "acc": 0.8982779947916667,
+   "sem": 0.0016969129720099722,
+   "frac_draws_clearing_090": 0.25,
+   "verdict": "UNRESOLVED"
+  },
+  "hmm_tuned|N5": {
+   "acc": 0.9239941406250001,
+   "sem": 0.0011741353191084814,
+   "frac_draws_clearing_090": 1.0,
+   "verdict": "CLEARS"
+  },
+  "emw_em|N1": {
+   "acc": 0.8330859375,
+   "sem": 0.0014937520365306304,
+   "frac_draws_clearing_090": 0.0,
+   "verdict": "FAILS"
+  },
+  "emw_em|N3": {
+   "acc": 0.8964518229166667,
+   "sem": 0.0019080725917106686,
+   "frac_draws_clearing_090": 0.25,
+   "verdict": "UNRESOLVED"
+  },
+  "emw_em|N5": {
+   "acc": 0.9229394531249999,
+   "sem": 0.0012064733612655147,
+   "frac_draws_clearing_090": 1.0,
+   "verdict": "CLEARS"
+  },
+  "emw_oracle|N1": {
+   "acc": 0.9904361979166667,
+   "sem": 0.00036464145742031915,
+   "frac_draws_clearing_090": 1.0,
+   "verdict": "CLEARS"
+  },
+  "emw_oracle|N3": {
+   "acc": 0.99162109375,
+   "sem": 0.00027479599821378175,
+   "frac_draws_clearing_090": 1.0,
+   "verdict": "CLEARS"
+  },
+  "emw_oracle|N5": {
+   "acc": 0.991689453125,
+   "sem": 0.00033011774645969033,
+   "frac_draws_clearing_090": 1.0,
+   "verdict": "CLEARS"
+  }
+ },
+ "smallest_N_clearing_090": {
+  "hmm_tuned": 5,
+  "emw_em": 5,
+  "emw_oracle": 1
+ },
+ "this_is_an_oracle_number": true,
+ "bounds_q30f": "Q30F asks whether N = 3 clears 0.90 with the estimator it declares. The oracle bounds every estimator, so this row bounds Q30F: if the ORACLE does not clear 0.90 at N = 3, no declared estimator will either, whatever Q30B/C/D find.",
+ "reading": "ORACLE at N=3: 0.99162109375 +- 0.00027479599821378175 against 0.90 -> CLEARS. Smallest N clearing 0.90: iid 5, EM 5, ORACLE 1. This is an ORACLE number and bounds what Q30F can deliver."
+}

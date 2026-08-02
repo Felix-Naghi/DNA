@@ -1,0 +1,473 @@
+{
+ "id": "H6",
+ "block": "Q2",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.557250739774062,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "G(2 nm)/G(6 nm) differ by 55.7% at d=1.5 nm, so ~18.6% conductance precision separates them at 3 sigma; but d_min = 2.36 nm at L_eff = 6 nm gives the SAME G, so G alone is degenerate and the blockade depth is needed to break it",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Open-pore conductance is or is not a sharp enough bench proxy for effective sensing length to replace an electron microscope.",
+ "prediction": "compute G(d_min, L_eff, C) over the relevant ranges. Report (i) G at L_eff = 2 vs 6 nm at fixed d, as a fractional difference, (ii) the (d, L_eff) locus of constant G, i.e. the degeneracy, and (iii) whether adding the measured BLOCKADE DEPTH breaks it. DELIVERABLE = the conductance-measurement precision, in per cent, needed to separate 2 nm from 6 nm. No gate.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.9526712894439697,
+ "t": "2026-07-26 18:37:59",
+ "detail": {
+  "rows": [
+   {
+    "d_min_nm": 1.2,
+    "L_eff_nm": 1.0,
+    "G_nS": 16.002458878146193,
+    "I_open_pA_at_200mV": 3200.4917756292384
+   },
+   {
+    "d_min_nm": 1.2,
+    "L_eff_nm": 2.0,
+    "G_nS": 10.564029096456252,
+    "I_open_pA_at_200mV": 2112.805819291251
+   },
+   {
+    "d_min_nm": 1.2,
+    "L_eff_nm": 3.0,
+    "G_nS": 7.884488552951287,
+    "I_open_pA_at_200mV": 1576.8977105902575
+   },
+   {
+    "d_min_nm": 1.2,
+    "L_eff_nm": 4.0,
+    "G_nS": 6.289238381223748,
+    "I_open_pA_at_200mV": 1257.8476762447497
+   },
+   {
+    "d_min_nm": 1.2,
+    "L_eff_nm": 6.0,
+    "G_nS": 4.477424626550257,
+    "I_open_pA_at_200mV": 895.4849253100515
+   },
+   {
+    "d_min_nm": 1.2,
+    "L_eff_nm": 8.0,
+    "G_nS": 3.4760411781027813,
+    "I_open_pA_at_200mV": 695.2082356205563
+   },
+   {
+    "d_min_nm": 1.2,
+    "L_eff_nm": 10.0,
+    "G_nS": 2.8407113665405404,
+    "I_open_pA_at_200mV": 568.1422733081081
+   },
+   {
+    "d_min_nm": 1.5,
+    "L_eff_nm": 1.0,
+    "G_nS": 22.299008001291007,
+    "I_open_pA_at_200mV": 4459.801600258202
+   },
+   {
+    "d_min_nm": 1.5,
+    "L_eff_nm": 2.0,
+    "G_nS": 15.28254302820104,
+    "I_open_pA_at_200mV": 3056.5086056402083
+   },
+   {
+    "d_min_nm": 1.5,
+    "L_eff_nm": 3.0,
+    "G_nS": 11.62476721981407,
+    "I_open_pA_at_200mV": 2324.953443962814
+   },
+   {
+    "d_min_nm": 1.5,
+    "L_eff_nm": 4.0,
+    "G_nS": 9.37977901863204,
+    "I_open_pA_at_200mV": 1875.9558037264082
+   },
+   {
+    "d_min_nm": 1.5,
+    "L_eff_nm": 6.0,
+    "G_nS": 6.7663346201070755,
+    "I_open_pA_at_200mV": 1353.2669240214152
+   },
+   {
+    "d_min_nm": 1.5,
+    "L_eff_nm": 8.0,
+    "G_nS": 5.291882031642226,
+    "I_open_pA_at_200mV": 1058.3764063284452
+   },
+   {
+    "d_min_nm": 1.5,
+    "L_eff_nm": 10.0,
+    "G_nS": 4.3450514726284775,
+    "I_open_pA_at_200mV": 869.0102945256956
+   },
+   {
+    "d_min_nm": 2.0,
+    "L_eff_nm": 1.0,
+    "G_nS": 33.58710806350214,
+    "I_open_pA_at_200mV": 6717.421612700429
+   },
+   {
+    "d_min_nm": 2.0,
+    "L_eff_nm": 2.0,
+    "G_nS": 24.181052665867767,
+    "I_open_pA_at_200mV": 4836.210533173554
+   },
+   {
+    "d_min_nm": 2.0,
+    "L_eff_nm": 3.0,
+    "G_nS": 18.890715723021785,
+    "I_open_pA_at_200mV": 3778.143144604357
+   },
+   {
+    "d_min_nm": 2.0,
+    "L_eff_nm": 4.0,
+    "G_nS": 15.499689626418755,
+    "I_open_pA_at_200mV": 3099.937925283751
+   },
+   {
+    "d_min_nm": 2.0,
+    "L_eff_nm": 6.0,
+    "G_nS": 11.40509007377683,
+    "I_open_pA_at_200mV": 2281.0180147553665
+   },
+   {
+    "d_min_nm": 2.0,
+    "L_eff_nm": 8.0,
+    "G_nS": 9.021779493476098,
+    "I_open_pA_at_200mV": 1804.3558986952196
+   },
+   {
+    "d_min_nm": 2.0,
+    "L_eff_nm": 10.0,
+    "G_nS": 7.462374377583764,
+    "I_open_pA_at_200mV": 1492.4748755167527
+   },
+   {
+    "d_min_nm": 2.5,
+    "L_eff_nm": 1.0,
+    "G_nS": 45.52563892848509,
+    "I_open_pA_at_200mV": 9105.12778569702
+   },
+   {
+    "d_min_nm": 2.5,
+    "L_eff_nm": 2.0,
+    "G_nS": 34.03940411894668,
+    "I_open_pA_at_200mV": 6807.880823789336
+   },
+   {
+    "d_min_nm": 2.5,
+    "L_eff_nm": 3.0,
+    "G_nS": 27.181453961342456,
+    "I_open_pA_at_200mV": 5436.290792268492
+   },
+   {
+    "d_min_nm": 2.5,
+    "L_eff_nm": 4.0,
+    "G_nS": 22.623480474412496,
+    "I_open_pA_at_200mV": 4524.6960948825
+   },
+   {
+    "d_min_nm": 2.5,
+    "L_eff_nm": 6.0,
+    "G_nS": 16.941683897928513,
+    "I_open_pA_at_200mV": 3388.3367795857025
+   },
+   {
+    "d_min_nm": 2.5,
+    "L_eff_nm": 8.0,
+    "G_nS": 13.540932815434678,
+    "I_open_pA_at_200mV": 2708.1865630869356
+   },
+   {
+    "d_min_nm": 2.5,
+    "L_eff_nm": 10.0,
+    "G_nS": 11.277224366845122,
+    "I_open_pA_at_200mV": 2255.4448733690247
+   },
+   {
+    "d_min_nm": 3.0,
+    "L_eff_nm": 1.0,
+    "G_nS": 57.8862852411225,
+    "I_open_pA_at_200mV": 11577.257048224501
+   },
+   {
+    "d_min_nm": 3.0,
+    "L_eff_nm": 2.0,
+    "G_nS": 44.598016002582014,
+    "I_open_pA_at_200mV": 8919.603200516403
+   },
+   {
+    "d_min_nm": 3.0,
+    "L_eff_nm": 3.0,
+    "G_nS": 36.27157899880166,
+    "I_open_pA_at_200mV": 7254.315799760331
+   },
+   {
+    "d_min_nm": 3.0,
+    "L_eff_nm": 4.0,
+    "G_nS": 30.56508605640208,
+    "I_open_pA_at_200mV": 6113.017211280417
+   },
+   {
+    "d_min_nm": 3.0,
+    "L_eff_nm": 6.0,
+    "G_nS": 23.24953443962814,
+    "I_open_pA_at_200mV": 4649.906887925628
+   },
+   {
+    "d_min_nm": 3.0,
+    "L_eff_nm": 8.0,
+    "G_nS": 18.75955803726408,
+    "I_open_pA_at_200mV": 3751.9116074528165
+   },
+   {
+    "d_min_nm": 3.0,
+    "L_eff_nm": 10.0,
+    "G_nS": 15.723095953059374,
+    "I_open_pA_at_200mV": 3144.619190611875
+   }
+  ],
+  "C_molar": 4.0,
+  "G_at_d1.5_L2_nS": 15.28254302820104,
+  "G_at_d1.5_L6_nS": 6.7663346201070755,
+  "fractional_difference_2nm_vs_6nm": 0.557250739774062,
+  "required_measurement_precision_pct": 18.5750246591354,
+  "precision_rule": "to separate the two at 3 sigma the conductance measurement must be good to a third of the fractional difference",
+  "degeneracy_d_min_giving_same_G_at_L6": 2.3577116505549993,
+  "degeneracy_blockade_at_d1.5": 0.5,
+  "degeneracy_blockade_at_d_equiv": 0.4353454270209425,
+  "degeneracy_broken_by_blockade": true,
+  "verdict": "open-pore conductance ALONE is degenerate: a wider pore with a longer constriction has the same G. Adding the blocked-level depth, which depends on d and not on L_eff, breaks it -- so the bench proxy is the PAIR (open-pore G, blockade depth), not G alone."
+ },
+ "rows": [
+  {
+   "d_min_nm": 1.2,
+   "L_eff_nm": 1.0,
+   "G_nS": 16.002458878146193,
+   "I_open_pA_at_200mV": 3200.4917756292384
+  },
+  {
+   "d_min_nm": 1.2,
+   "L_eff_nm": 2.0,
+   "G_nS": 10.564029096456252,
+   "I_open_pA_at_200mV": 2112.805819291251
+  },
+  {
+   "d_min_nm": 1.2,
+   "L_eff_nm": 3.0,
+   "G_nS": 7.884488552951287,
+   "I_open_pA_at_200mV": 1576.8977105902575
+  },
+  {
+   "d_min_nm": 1.2,
+   "L_eff_nm": 4.0,
+   "G_nS": 6.289238381223748,
+   "I_open_pA_at_200mV": 1257.8476762447497
+  },
+  {
+   "d_min_nm": 1.2,
+   "L_eff_nm": 6.0,
+   "G_nS": 4.477424626550257,
+   "I_open_pA_at_200mV": 895.4849253100515
+  },
+  {
+   "d_min_nm": 1.2,
+   "L_eff_nm": 8.0,
+   "G_nS": 3.4760411781027813,
+   "I_open_pA_at_200mV": 695.2082356205563
+  },
+  {
+   "d_min_nm": 1.2,
+   "L_eff_nm": 10.0,
+   "G_nS": 2.8407113665405404,
+   "I_open_pA_at_200mV": 568.1422733081081
+  },
+  {
+   "d_min_nm": 1.5,
+   "L_eff_nm": 1.0,
+   "G_nS": 22.299008001291007,
+   "I_open_pA_at_200mV": 4459.801600258202
+  },
+  {
+   "d_min_nm": 1.5,
+   "L_eff_nm": 2.0,
+   "G_nS": 15.28254302820104,
+   "I_open_pA_at_200mV": 3056.5086056402083
+  },
+  {
+   "d_min_nm": 1.5,
+   "L_eff_nm": 3.0,
+   "G_nS": 11.62476721981407,
+   "I_open_pA_at_200mV": 2324.953443962814
+  },
+  {
+   "d_min_nm": 1.5,
+   "L_eff_nm": 4.0,
+   "G_nS": 9.37977901863204,
+   "I_open_pA_at_200mV": 1875.9558037264082
+  },
+  {
+   "d_min_nm": 1.5,
+   "L_eff_nm": 6.0,
+   "G_nS": 6.7663346201070755,
+   "I_open_pA_at_200mV": 1353.2669240214152
+  },
+  {
+   "d_min_nm": 1.5,
+   "L_eff_nm": 8.0,
+   "G_nS": 5.291882031642226,
+   "I_open_pA_at_200mV": 1058.3764063284452
+  },
+  {
+   "d_min_nm": 1.5,
+   "L_eff_nm": 10.0,
+   "G_nS": 4.3450514726284775,
+   "I_open_pA_at_200mV": 869.0102945256956
+  },
+  {
+   "d_min_nm": 2.0,
+   "L_eff_nm": 1.0,
+   "G_nS": 33.58710806350214,
+   "I_open_pA_at_200mV": 6717.421612700429
+  },
+  {
+   "d_min_nm": 2.0,
+   "L_eff_nm": 2.0,
+   "G_nS": 24.181052665867767,
+   "I_open_pA_at_200mV": 4836.210533173554
+  },
+  {
+   "d_min_nm": 2.0,
+   "L_eff_nm": 3.0,
+   "G_nS": 18.890715723021785,
+   "I_open_pA_at_200mV": 3778.143144604357
+  },
+  {
+   "d_min_nm": 2.0,
+   "L_eff_nm": 4.0,
+   "G_nS": 15.499689626418755,
+   "I_open_pA_at_200mV": 3099.937925283751
+  },
+  {
+   "d_min_nm": 2.0,
+   "L_eff_nm": 6.0,
+   "G_nS": 11.40509007377683,
+   "I_open_pA_at_200mV": 2281.0180147553665
+  },
+  {
+   "d_min_nm": 2.0,
+   "L_eff_nm": 8.0,
+   "G_nS": 9.021779493476098,
+   "I_open_pA_at_200mV": 1804.3558986952196
+  },
+  {
+   "d_min_nm": 2.0,
+   "L_eff_nm": 10.0,
+   "G_nS": 7.462374377583764,
+   "I_open_pA_at_200mV": 1492.4748755167527
+  },
+  {
+   "d_min_nm": 2.5,
+   "L_eff_nm": 1.0,
+   "G_nS": 45.52563892848509,
+   "I_open_pA_at_200mV": 9105.12778569702
+  },
+  {
+   "d_min_nm": 2.5,
+   "L_eff_nm": 2.0,
+   "G_nS": 34.03940411894668,
+   "I_open_pA_at_200mV": 6807.880823789336
+  },
+  {
+   "d_min_nm": 2.5,
+   "L_eff_nm": 3.0,
+   "G_nS": 27.181453961342456,
+   "I_open_pA_at_200mV": 5436.290792268492
+  },
+  {
+   "d_min_nm": 2.5,
+   "L_eff_nm": 4.0,
+   "G_nS": 22.623480474412496,
+   "I_open_pA_at_200mV": 4524.6960948825
+  },
+  {
+   "d_min_nm": 2.5,
+   "L_eff_nm": 6.0,
+   "G_nS": 16.941683897928513,
+   "I_open_pA_at_200mV": 3388.3367795857025
+  },
+  {
+   "d_min_nm": 2.5,
+   "L_eff_nm": 8.0,
+   "G_nS": 13.540932815434678,
+   "I_open_pA_at_200mV": 2708.1865630869356
+  },
+  {
+   "d_min_nm": 2.5,
+   "L_eff_nm": 10.0,
+   "G_nS": 11.277224366845122,
+   "I_open_pA_at_200mV": 2255.4448733690247
+  },
+  {
+   "d_min_nm": 3.0,
+   "L_eff_nm": 1.0,
+   "G_nS": 57.8862852411225,
+   "I_open_pA_at_200mV": 11577.257048224501
+  },
+  {
+   "d_min_nm": 3.0,
+   "L_eff_nm": 2.0,
+   "G_nS": 44.598016002582014,
+   "I_open_pA_at_200mV": 8919.603200516403
+  },
+  {
+   "d_min_nm": 3.0,
+   "L_eff_nm": 3.0,
+   "G_nS": 36.27157899880166,
+   "I_open_pA_at_200mV": 7254.315799760331
+  },
+  {
+   "d_min_nm": 3.0,
+   "L_eff_nm": 4.0,
+   "G_nS": 30.56508605640208,
+   "I_open_pA_at_200mV": 6113.017211280417
+  },
+  {
+   "d_min_nm": 3.0,
+   "L_eff_nm": 6.0,
+   "G_nS": 23.24953443962814,
+   "I_open_pA_at_200mV": 4649.906887925628
+  },
+  {
+   "d_min_nm": 3.0,
+   "L_eff_nm": 8.0,
+   "G_nS": 18.75955803726408,
+   "I_open_pA_at_200mV": 3751.9116074528165
+  },
+  {
+   "d_min_nm": 3.0,
+   "L_eff_nm": 10.0,
+   "G_nS": 15.723095953059374,
+   "I_open_pA_at_200mV": 3144.619190611875
+  }
+ ]
+}

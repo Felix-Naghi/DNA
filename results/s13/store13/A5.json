@@ -1,0 +1,55 @@
+{
+ "rows": [
+  {
+   "boost": 3.0,
+   "N": 3,
+   "n_reads": 96,
+   "blockade": 0.25,
+   "n_draws": 24,
+   "acc_draw_and_pool_averaged": 0.8975151909722222,
+   "sd_over_draws": 0.00437122070286944,
+   "sem_over_draws": 0.0008922716895933474,
+   "ctrl": 0.34186089409722226,
+   "beats_control_by": 0.555654296875,
+   "n_draws_clearing_090": 8,
+   "p_spec_works_empirical": 0.3333333333333333,
+   "wilson_95": [
+    0.17971978688379645,
+    0.5329404050591954
+   ],
+   "p_spec_works_gaussian_tail": 0.28486560750529166,
+   "z_to_gate": -0.5684473964324626,
+   "mean_sd_pool": 0.003332434263446911,
+   "verdict": "FAILS"
+  },
+  {
+   "boost": 1.5,
+   "N": 3,
+   "n_reads": 96,
+   "blockade": 0.25,
+   "n_draws": 24,
+   "acc_draw_and_pool_averaged": 0.8220220269097221,
+   "sd_over_draws": 0.004486950645478187,
+   "sem_over_draws": 0.0009158949652060984,
+   "ctrl": 0.32857231987847224,
+   "beats_control_by": 0.4934497070312499,
+   "n_draws_clearing_090": 0,
+   "p_spec_works_empirical": 0.0,
+   "wilson_95": [
+    0.0,
+    0.13798057582897535
+   ],
+   "p_spec_works_gaussian_tail": 5.967719207731875e-68,
+   "z_to_gate": -17.37883459200999,
+   "mean_sd_pool": 0.003956263002365607,
+   "verdict": "FAILS"
+  }
+ ],
+ "session12_values": {
+  "boost_x3": 0.07,
+  "boost_x1.5": 0.007,
+  "measured_at_blockade": 0.95
+ },
+ "gaussian_tail_note": "the empirical fraction cannot resolve below 1/24 = 0.042; the Gaussian tail from the draw mean and sd is quoted beside it and is ASSUMED normal in the draw distribution.",
+ "reading": "boost x3.0: acc 0.8975 +-0.0044 over 24 draws, P(spec works) = 0.333 empirical / 2.85e-01 Gaussian tail; boost x1.5: acc 0.8220 +-0.0045 over 24 draws, P(spec works) = 0.000 empirical / 5.97e-68 Gaussian tail"
+}

@@ -1,0 +1,160 @@
+{
+ "bom": [
+  {
+   "rank": 1,
+   "item": "MEASURE s_b ON ONE FABRICATED PORE",
+   "cost_usd": 335,
+   "what_it_buys": "collapses the entire solid-state bracket to a point. The bracket is the single largest source of uncertainty in every headline (Q53B), by more than an order of magnitude over the sampling sd.",
+   "how": "fabricate one pore, thread one homopolymer, histogram the blocked current, divide its sd by its mean. One afternoon.",
+   "measured_by": "Q49B/Q49C (the width it would collapse)",
+   "evi": "HIGHEST. It has been top of this ranking since session 11 and seven briefs have not bought it."
+  },
+  {
+   "rank": 2,
+   "item": "DOWNLOAD ONE PUBLISHED k-MER LEVEL TABLE",
+   "cost_usd": 0,
+   "what_it_buys": "the first real test of the level table's STRUCTURE, which Q44E says is 61% of the validation failure and which three homopolymers cannot test (Q51B).",
+   "how": "rank-correlate a published table against coh2.map_table at w = 4-6 and report the worst-ordered k-mer classes. $0, no hardware, no bench.",
+   "measured_by": "Q51B (which names it as the cheapest structural validation available)",
+   "evi": "INFINITE cost-normalised -- it costs nothing and has never been done in fourteen sessions."
+  },
+  {
+   "rank": 3,
+   "item": "A SECOND PORE (multi-pore averaging)",
+   "cost_usd": 150,
+   "what_it_buys": "a measured paired gain of -0.0067 at fixed total coverage at the bracket -- it attacks the map-draw term, which is SYSTEMATIC within one pore and which no depth averages out.",
+   "how": "read the same region through 2-5 pores at the same total coverage.",
+   "measured_by": "Q52C (at the bracket) and Q45E (at the derived s_b)",
+   "evi": "HIGH -- and higher at the bracket than at the derived s_b, if Q52C confirms the mechanism"
+  },
+  {
+   "rank": 4,
+   "item": "COVERAGE (more independent molecules)",
+   "cost_usd": 0,
+   "what_it_buys": "everything up to the systematic ceiling, and nothing past it. Q34D measured coverage substituting for per-molecule re-reads at -0.0017 +- 0.0018 -- free.",
+   "how": "run longer.",
+   "measured_by": "Q34D, Q52A, Q52B",
+   "evi": "FREE, but bounded by the ceiling Q52B measures."
+  },
+  {
+   "rank": 5,
+   "item": "A KNOWN REFERENCE (resequencing mode)",
+   "cost_usd": 0,
+   "what_it_buys": "the largest single accuracy step available, but it is a DIFFERENT PRODUCT -- it cannot discover novel sequence and it biases toward the reference.",
+   "how": "align to a reference and vote in reference coordinates.",
+   "measured_by": "Q52E",
+   "evi": "HIGH for the tasks it fits and ZERO for the tasks it does not. Never merged into a de-novo number."
+  },
+  {
+   "rank": 6,
+   "item": "SWITCH TO A PROTEIN PORE",
+   "cost_usd": 2035,
+   "what_it_buys": "NEITHER CLASS WINS OUTRIGHT -- the accuracy brackets overlap",
+   "how": "aHL or MspA in a lipid or triblock bilayer, with a motor enzyme.",
+   "measured_by": "Q50A (accuracy), Q50B (feasibility), Q50D (the fork)",
+   "evi": "the class decision is NOT DECIDABLE on the current evidence, and the reason is the protein bracket's quality rather than the measurement. Keep solid-state on feasibility alone -- which is a legitimate tie-break -- and record that the accuracy argument was never available."
+  },
+  {
+   "rank": 7,
+   "item": "A QUIETER FRONT END / LOWER 1/f CORNER",
+   "cost_usd": 200,
+   "what_it_buys": "the model is already 1.21x NOISIER than the published rig (Q47/B1), so this term is a model pessimism rather than a purchase -- buying it moves the model toward reality rather than the device toward better.",
+   "how": "quartz substrate, shorter leads, lower-capacitance head stage.",
+   "measured_by": "Q47B",
+   "evi": "LOW as a purchase, HIGH as a correction to the model."
+  },
+  {
+   "rank": 8,
+   "item": "A SMALLER OR THINNER PORE (geometry)",
+   "cost_usd": 400,
+   "what_it_buys": "NO cheap solid-state route reaches protein-like s_b. Diameter is saturated and buys nothing; membrane thinning is the only live geometric term and the model has already spent it (1.36 nm effective assumed against Lee's 2.4 nm MEASURED); surface chemistry improves noise, not s_b; and the one route that addresses the residual -- a functionalised constriction -- is not garage-feasible at any price this project can pay.",
+   "how": "pre-thinned SiN windows; CBD tuned to stop earlier.",
+   "measured_by": "Q49D, Q49E",
+   "evi": "LOW -- diameter is saturated and the model has already spent the thinning it never bought."
+  }
+ ],
+ "total_usd_for_the_top_three": 485,
+ "pore_class_decision": {
+  "corner": "NEITHER CLASS WINS OUTRIGHT -- the accuracy brackets overlap",
+  "what_to_do": "the class decision is NOT DECIDABLE on the current evidence, and the reason is the protein bracket's quality rather than the measurement. Keep solid-state on feasibility alone -- which is a legitimate tie-break -- and record that the accuracy argument was never available.",
+  "does_it_flip_the_BOM": false
+ },
+ "second_pore_gain_at_the_bracket": {
+  "0.2962": -0.00673828125,
+  "0.5598": -0.007649739583333334
+ },
+ "remaining_chosen_not_derived_parameters_ranked": [
+  {
+   "parameter": "BASE_C, the per-base contrast vector",
+   "influence": "HIGH -- Q44E attributes 63% of the external validation failure to it, and Q44A finds its SIGN disagrees with the published blockade order on 2 of 3 pairs",
+   "why_still_chosen": "no derivation anywhere; the order-free s_b route avoids its ORDER but still uses its variance through k_hp",
+   "cheapest_way_to_settle": "any published table of per-base or per-kmer blockade levels for a comparable pore; a sign flip alone is free and testable in an afternoon"
+  },
+  {
+   "parameter": "C*, the blockade/enhancement crossover (0.37 M)",
+   "influence": "HIGH -- it sets the Q44F salt transfer, which is worth a factor of up to 3.5 on s_b",
+   "why_still_chosen": "ASSUMED in report10 and never derived",
+   "cheapest_way_to_settle": "a conductance-vs-salt curve on the actual pore, which the bench measures anyway"
+  },
+  {
+   "parameter": "rho, the idiosyncratic fraction (0.55)",
+   "influence": "MEDIUM -- swept in Q38C; it changes k_hp and therefore s_b by tens of percent",
+   "why_still_chosen": "ASSUMED",
+   "cheapest_way_to_settle": "it is the fraction of the level table that is NOT predictable from base composition; any real k-mer table pins it directly"
+  },
+  {
+   "parameter": "the constriction profile shape",
+   "influence": "MEDIUM -- enters s_b only through sum_j g_j^2",
+   "why_still_chosen": "ASSUMED gaussian, sd 0.9 bases",
+   "cheapest_way_to_settle": "swept already (Q38C); a homopolymer length series would pin it"
+  },
+  {
+   "parameter": "mult_frac (1.0)",
+   "influence": "LOW-MEDIUM",
+   "why_still_chosen": "ASSUMED; the literature argues for 1.0",
+   "cheapest_way_to_settle": "open-pore noise scaling with current"
+  }
+ ],
+ "shape_parameter_note": "the shape correction moves accuracy by at most 0.0069, which is SMALLER than the combined sampling sd (0.00723). The level table's structure is wrong in a way that is worth EXTERNAL VALIDATION but is NOT worth accuracy: a table with the right spread and the wrong structure decodes the same as a correct one, because the decoder is given whichever table the simulator used and the table's degeneracy statistics are unchanged in distribution. No previous accuracy number needs restating on this account -- they need restating on the s_b account (Q49C) instead.",
+ "the_ranking_rule": "EVI = (uncertainty or accuracy it removes) / cost, with the numerator MEASURED wherever an item measured it and named as NOT RUN where it did not. Rows are kept in the table when their measurement did not run, because a dropped row reads as an absent requirement.",
+ "prior_bom": [
+  {
+   "item": "a SECOND PORE (a second device, or a second level-map draw over the same region)",
+   "buys": "averages over the level-map draw, which is SYSTEMATIC within one pore and which no amount of coverage or re-reading removes",
+   "measured_gain": 0.0077473958333333336,
+   "gain_at_5_pores": 0.013134765625,
+   "term_it_attacks": "SYSTEMATIC (the map draw)",
+   "cost_usd": null,
+   "cost_note": "a second pore is a second device or a second run on another pore of the same chip; this project has no measured price for it and Q41's BOM did not carry one",
+   "evi_rank_basis": "attacks a systematic term, so it outranks any purchase of equal gain that attacks a stochastic one -- coverage already buys the stochastic term for free (Q34D)"
+  },
+  {
+   "item": "COVERAGE (more molecules, same pore)",
+   "buys": "the stochastic part of the per-read error",
+   "measured_gain": 0.48825104872199654,
+   "term_it_attacks": "STOCHASTIC",
+   "cost_usd": 0.0,
+   "cost_note": "FREE. Q34D: cross-molecule coverage substitutes for per-molecule re-reads at -0.0017 +- 0.0018, and Q41 measured sample utilisation at 8.3e-9 of 3.25 ng.",
+   "evi_rank_basis": "free, so it is always first to spend and never the binding constraint"
+  },
+  {
+   "item": "a LOWER 1/f CORNER (4.8x) -- better dielectric, thinner membrane stack, or the published substrate trick",
+   "buys": 0.13147786458333333,
+   "measured_gain": 0.13147786458333333,
+   "term_it_attacks": "the model's only movable pessimistic term",
+   "cost_usd": null,
+   "cost_note": "Q39E swept seven mechanisms: the two that attack the Hooge term are free and the two that attack parasitic capacitance do not help at a 91%-pink operating point. So this is a REQUIREMENT with no known purchase, not a line item.",
+   "evi_rank_basis": "large gain, unknown price, and the gain is conditional -- it cannot be ranked above a purchase whose price is known"
+  },
+  {
+   "item": "VERIFY THE PUBLISHED RIG'S SALT (one line in a methods section)",
+   "buys": "collapses the Q44F transfer factor from [1.0, 3.49] to a point, which moves the derived boost over [0.95, 3.32] and the live-spec accuracy across most of the range this project has ever quoted",
+   "measured_gain": null,
+   "term_it_attacks": "the derivation's largest remaining assumption",
+   "cost_usd": 0.0,
+   "cost_note": "FREE and takes minutes. It is the highest-EVI action in this table by a wide margin and it is not hardware.",
+   "evi_rank_basis": "zero cost, largest parameter movement"
+  }
+ ],
+ "reading": "The top three are unchanged in kind and now sharper in reason: (1) $335 to MEASURE s_b, which collapses the bracket that dominates every headline; (2) $0 to download one published k-mer table, the cheapest structural validation available and never done; (3) $150 for a second pore, worth -0.0067 at the bracket. The pore-class row resolves as: NEITHER CLASS WINS OUTRIGHT -- the accuracy brackets overlap."
+}

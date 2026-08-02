@@ -1,0 +1,49 @@
+{
+ "rows": [
+  {
+   "modulation_depth_ASSUMED": 0.0,
+   "acc_draw_and_pool_averaged": 0.8365842013888889,
+   "sd_over_draws": 0.004200559311751136,
+   "sem_over_draws": 0.0017148711580144624,
+   "ctrl": 0.32536024305555555,
+   "cost_of_not_modelling_it": 0.0
+  },
+  {
+   "modulation_depth_ASSUMED": 0.1,
+   "acc_draw_and_pool_averaged": 0.8389973958333332,
+   "sd_over_draws": 0.0036965501436352203,
+   "sem_over_draws": 0.001509110276753026,
+   "ctrl": 0.32650607638888884,
+   "cost_of_not_modelling_it": 0.002413194444444322
+  },
+  {
+   "modulation_depth_ASSUMED": 0.2,
+   "acc_draw_and_pool_averaged": 0.8308289930555556,
+   "sd_over_draws": 0.003386875353480187,
+   "sem_over_draws": 0.0013826860730724783,
+   "ctrl": 0.3248654513888889,
+   "cost_of_not_modelling_it": -0.005755208333333317
+  },
+  {
+   "modulation_depth_ASSUMED": 0.4,
+   "acc_draw_and_pool_averaged": 0.8299565972222224,
+   "sd_over_draws": 0.004890918040859743,
+   "sem_over_draws": 0.0019967089289798564,
+   "ctrl": 0.32983506944444446,
+   "cost_of_not_modelling_it": -0.006627604166666523
+  },
+  {
+   "modulation_depth_ASSUMED": 0.8,
+   "acc_draw_and_pool_averaged": 0.8059071180555556,
+   "sd_over_draws": 0.005159495418738482,
+   "sem_over_draws": 0.0021063551843561188,
+   "ctrl": 0.3417491319444444,
+   "cost_of_not_modelling_it": -0.0306770833333333
+  }
+ ],
+ "structural_fact_from_R2": "dwell time carries NO base information in this model by construction: `reg/channel.motion_path` draws the per-base dwell from a base-independent distribution, and the decoder's transition model uses the same parameters.",
+ "what_this_measures": "NOT the value of a dwell channel -- the model cannot produce that number. It measures the COST of an unmodelled per-k-mer dwell modulation, i.e. how much accuracy the decoder loses if real pores have base-dependent dwells and the decoder assumes they do not. That is the same physics from the other side and it is computable without inventing an information content.",
+ "the_shape_argument": "the position of this curve depends on the invented depth; its SHAPE does not. If the cost is negligible even at 80% modulation, then a real dwell channel is not worth the experiment that would measure it, and that conclusion survives not knowing the depth.",
+ "mark": "ASSUMED depth axis throughout; the accuracy values are SIMULATED and the structural fact is STRUCTURAL",
+ "reading": "depth 0.0: 0.8366 (+0.0000); depth 0.1: 0.8390 (+0.0024); depth 0.2: 0.8308 (-0.0058); depth 0.4: 0.8300 (-0.0066); depth 0.8: 0.8059 (-0.0307)"
+}

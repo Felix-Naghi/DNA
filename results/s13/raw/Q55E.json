@@ -1,0 +1,174 @@
+{
+ "id": "Q55E",
+ "block": "Q55",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 5165.0,
+ "control": 1700.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "PROTEIN PATH: BUILDABLE WITH A WET LAB. Total BOM $5165 over 8 lines. Motor required: True. Accuracy [0.4226, 0.4747] (DOES NOT CLEAR ANYWHERE). Single blocking item: the ENZYME MOTOR. Q55D measured that free coverage does not substitute for it: depth cannot recover bases that were neve",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Total BOM and total difficulty for the protein path, with a verdict: BUILDABLE IN A GARAGE / BUILDABLE WITH A WET LAB / NOT BUILDABLE, and the single blocking item named.",
+ "prediction": "assemble the BOM from Q50B and Q55C, add the motor line only if Q55D says it is required, and derive the verdict from the row grades rather than asserting it: any BLOCKING row that a garage cannot clear forces at most BUILDABLE WITH A WET LAB, and a row nothing can clear forces NOT BUILDABLE. Name ONE blocking item.",
+ "param_marks": {
+  "bom": "assembled from Q50B (hardware) and Q55C (consumables and biology)",
+  "verdict": "DERIVED from the row grades, not asserted"
+ },
+ "seed": 1337,
+ "wall_s": 0.0020024776458740234,
+ "t": "2026-07-30 18:17:23",
+ "detail": {
+  "bom": [
+   {
+    "line": "bench rig already owned/priced (amplifier, headstage, faraday cage, chambers)",
+    "cost_usd": 335.0,
+    "source": "Q53D / session-9 BOM",
+    "mark": "ASSUMED"
+   },
+   {
+    "line": "protein-pore incremental hardware (bilayer chamber, \u4f4e-noise front end upgrade, fluidics)",
+    "cost_usd": 1700.0,
+    "source": "Q50B",
+    "mark": "ASSUMED"
+   },
+   {
+    "line": "alpha-hemolysin, lyophilised (catalogue)",
+    "cost_usd": 400.0,
+    "source": "Q55C",
+    "mark": "ASSUMED"
+   },
+   {
+    "line": "membranes: lipids + commercial bilayer chips/cartridges",
+    "cost_usd": 300.0,
+    "source": "Q55C",
+    "mark": "ASSUMED"
+   },
+   {
+    "line": "temperature control (Peltier + thermistor loop)",
+    "cost_usd": 80.0,
+    "source": "Q55C",
+    "mark": "ASSUMED"
+   },
+   {
+    "line": "cold chain (freezer thermometer/alarm; freezer assumed owned)",
+    "cost_usd": 150.0,
+    "source": "Q55C",
+    "mark": "ASSUMED"
+   },
+   {
+    "line": "buffers, salts, consumables, first year",
+    "cost_usd": 200.0,
+    "source": "Q55C",
+    "mark": "ASSUMED"
+   },
+   {
+    "line": "ENZYME MOTOR programme: phi29 DNAP or helicase, tethering chemistry, loading protocol, and the wet-lab access to use them",
+    "cost_usd": 2000.0,
+    "source": "Q55D (motor REQUIRED)",
+    "mark": "ASSUMED, and the least reliable number in this table -- the cost is not the barrier, the wet lab and the protocol development are"
+   }
+  ],
+  "total_usd": 5165.0,
+  "motor_required": true,
+  "motor_evidence": [
+   {
+    "arm_name": "no_motor_1e4",
+    "v_bases": 10000.0,
+    "accuracy_at_max_depth": 0.14759114583333333,
+    "motor_single_read": 0.4366015625,
+    "depth_recovers_motor_single_read": false,
+    "gap_to_motor_single_read": -0.28901041666666666,
+    "gap_to_motor_at_depth": -0.05904947916666667
+   },
+   {
+    "arm_name": "no_motor_1e5",
+    "v_bases": 100000.0,
+    "accuracy_at_max_depth": 0.040559895833333345,
+    "motor_single_read": 0.4366015625,
+    "depth_recovers_motor_single_read": false,
+    "gap_to_motor_single_read": -0.3960416666666666,
+    "gap_to_motor_at_depth": -0.16608072916666666
+   }
+  ],
+  "accuracy_interval": [
+   0.42262369791666665,
+   0.4746744791666667
+  ],
+  "accuracy_verdict": "DOES NOT CLEAR ANYWHERE",
+  "coverage_to_clear": null,
+  "difficulty": {
+   "n_ACHIEVABLE": 6,
+   "n_HARD": 2,
+   "n_BLOCKING": 0,
+   "the_two_hard_rows": [
+    "membrane: lipid bilayer vs triblock copolymer",
+    "membrane lifetime and stability at room temperature"
+   ]
+  },
+  "VERDICT": "BUILDABLE WITH A WET LAB",
+  "THE_SINGLE_BLOCKING_ITEM": "the ENZYME MOTOR. Q55D measured that free coverage does not substitute for it: depth cannot recover bases that were never sampled, and without a motor an unretarded transit samples almost none of them. An enzyme means expression or purchase plus a tethering and loading protocol, which is a molecular-biology programme.",
+  "what_would_change_the_verdict": "if Q55D had found that depth substitutes for the motor, the protein path would be a chemistry order: catalogue alpha-HL, bought bilayer cartridges, a Peltier stage, and no biology. The motor is the entire difference between the two verdicts, which is why it was measured rather than assumed.",
+  "honesty_note": "every cost here is ASSUMED and every feasibility grade is JUDGED. The accuracy interval is SIMULATED at a bracket whose protein endpoint is EXTERNAL EVIDENCE, RANGE ONLY, NEEDS VERIFICATION. This table is a decision aid, not a quotation.",
+  "reading": "PROTEIN PATH: BUILDABLE WITH A WET LAB. Total BOM $5165 over 8 lines. Motor required: True. Accuracy [0.4226, 0.4747] (DOES NOT CLEAR ANYWHERE). Single blocking item: the ENZYME MOTOR. Q55D measured that free coverage does not substitute for it: depth cannot recover bases that were neve"
+ },
+ "rows": [
+  {
+   "line": "bench rig already owned/priced (amplifier, headstage, faraday cage, chambers)",
+   "cost_usd": 335.0,
+   "source": "Q53D / session-9 BOM",
+   "mark": "ASSUMED"
+  },
+  {
+   "line": "protein-pore incremental hardware (bilayer chamber, \u4f4e-noise front end upgrade, fluidics)",
+   "cost_usd": 1700.0,
+   "source": "Q50B",
+   "mark": "ASSUMED"
+  },
+  {
+   "line": "alpha-hemolysin, lyophilised (catalogue)",
+   "cost_usd": 400.0,
+   "source": "Q55C",
+   "mark": "ASSUMED"
+  },
+  {
+   "line": "membranes: lipids + commercial bilayer chips/cartridges",
+   "cost_usd": 300.0,
+   "source": "Q55C",
+   "mark": "ASSUMED"
+  },
+  {
+   "line": "temperature control (Peltier + thermistor loop)",
+   "cost_usd": 80.0,
+   "source": "Q55C",
+   "mark": "ASSUMED"
+  },
+  {
+   "line": "cold chain (freezer thermometer/alarm; freezer assumed owned)",
+   "cost_usd": 150.0,
+   "source": "Q55C",
+   "mark": "ASSUMED"
+  },
+  {
+   "line": "buffers, salts, consumables, first year",
+   "cost_usd": 200.0,
+   "source": "Q55C",
+   "mark": "ASSUMED"
+  },
+  {
+   "line": "ENZYME MOTOR programme: phi29 DNAP or helicase, tethering chemistry, loading protocol, and the wet-lab access to use them",
+   "cost_usd": 2000.0,
+   "source": "Q55D (motor REQUIRED)",
+   "mark": "ASSUMED, and the least reliable number in this table -- the cost is not the barrier, the wet lab and the protocol development are"
+  }
+ ]
+}

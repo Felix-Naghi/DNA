@@ -1,0 +1,174 @@
+{
+ "entropy_rate": {
+  "0": 1.9923880460941228,
+  "1": 1.9869168828797426,
+  "2": 1.978476342221737,
+  "3": 1.9637848157202833,
+  "4": 1.9586881038173396,
+  "5": 1.9544514153195274,
+  "6": 1.9421316868019285
+ },
+ "triage": [
+  {
+   "outlet": "RO2",
+   "name": "ENZYME-AS-TIMER",
+   "passed": true,
+   "gate_value": 0.04375000000000007,
+   "effect": 3,
+   "robust": 2,
+   "cheapness": 3,
+   "novelty": 3,
+   "decisive": 3,
+   "total": 14
+  },
+  {
+   "outlet": "RO10",
+   "name": "BANDWIDTH ALLOCATION",
+   "passed": true,
+   "gate_value": "snr2x",
+   "effect": 3,
+   "robust": 2,
+   "cheapness": 3,
+   "novelty": 1,
+   "decisive": 2,
+   "total": 11
+  },
+  {
+   "outlet": "RO5",
+   "name": "ADAPTIVE VOLTAGE BRAKE",
+   "passed": true,
+   "gate_value": 1002.3333333333334,
+   "effect": 3,
+   "robust": 1,
+   "cheapness": 2,
+   "novelty": 2,
+   "decisive": 2,
+   "total": 10
+  },
+  {
+   "outlet": "RO8",
+   "name": "TWO PORES IN SERIES",
+   "passed": true,
+   "gate_value": 0.4858611825192803,
+   "effect": 3,
+   "robust": 2,
+   "cheapness": 1,
+   "novelty": 2,
+   "decisive": 2,
+   "total": 10
+  },
+  {
+   "outlet": "RO3",
+   "name": "SEQUENCE PRIOR AS FREE CAPACITY",
+   "passed": true,
+   "gate_value": 3.0,
+   "effect": 1,
+   "robust": 1,
+   "cheapness": 3,
+   "novelty": 2,
+   "decisive": 2,
+   "total": 9
+  },
+  {
+   "outlet": "RO4",
+   "name": "VELOCITY AS SELF-CLOCK",
+   "passed": false,
+   "gate_value": 0.014999999999999902,
+   "effect": 1,
+   "robust": 1,
+   "cheapness": 3,
+   "novelty": 2,
+   "decisive": 1,
+   "total": 8
+  },
+  {
+   "outlet": "RO9",
+   "name": "ASYMMETRIC ALPHABET COST",
+   "passed": false,
+   "gate_value": 0.040000000000000036,
+   "effect": 2,
+   "robust": 1,
+   "cheapness": 3,
+   "novelty": 1,
+   "decisive": 1,
+   "total": 8
+  },
+  {
+   "outlet": "RO6",
+   "name": "DESIGNED TEMPLATES WITH ERROR CORRECTION",
+   "passed": false,
+   "gate_value": 0.18541666666666665,
+   "effect": 1,
+   "robust": 1,
+   "cheapness": 2,
+   "novelty": 1,
+   "decisive": 2,
+   "total": 7
+  },
+  {
+   "outlet": "RO1",
+   "name": "PASSIVE BRAKING SUFFICIENCY",
+   "passed": false,
+   "gate_value": 0.3325,
+   "effect": 1,
+   "robust": 1,
+   "cheapness": 0,
+   "novelty": 2,
+   "decisive": 3,
+   "total": 7
+  },
+  {
+   "outlet": "RO7",
+   "name": "PERIODIC ANCHORS AS A CLOCK",
+   "passed": false,
+   "gate_value": 0.012168141592920345,
+   "effect": 1,
+   "robust": 1,
+   "cheapness": 1,
+   "novelty": 2,
+   "decisive": 1,
+   "total": 6
+  }
+ ],
+ "cheapest": {
+  "0.9": null,
+  "0.95": null,
+  "best_achievable": {
+   "v_bases": 3000.0,
+   "snr": 20.0,
+   "f_sample": 250000.0,
+   "acc": 0.8966666666666668,
+   "N": 1,
+   "slowdown": 333.3333333333333,
+   "cost": 1280.0
+  }
+ },
+ "cost_model": {
+  "pore_and_cell": 150.0,
+  "adc_30k": 25.0,
+  "adc_100k": 60.0,
+  "adc_250k": 120.0,
+  "adc_1M": 400.0,
+  "frontend_snr3": 60.0,
+  "frontend_snr5": 120.0,
+  "frontend_snr10": 300.0,
+  "frontend_snr20": 900.0,
+  "brake_passive": 20.0,
+  "brake_active": 90.0,
+  "enzyme_per_run": 60.0,
+  "reread_circular": 40.0
+ },
+ "snr_cost": {
+  "2.0": 40.0,
+  "3.0": 60.0,
+  "5.0": 120.0,
+  "10.0": 300.0,
+  "20.0": 900.0
+ },
+ "adc_cost": {
+  "30000.0": 25.0,
+  "100000.0": 60.0,
+  "250000.0": 120.0,
+  "1000000.0": 400.0
+ }
+}

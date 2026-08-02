@@ -1,0 +1,65 @@
+{
+ "corpus_entropy_by_order": {
+  "0": {
+   "conditional_entropy_bits": 1.9674467479927482,
+   "bits_available_vs_uniform": 0.03255325200725179,
+   "n_contexts": 1
+  },
+  "1": {
+   "conditional_entropy_bits": 1.951655712746612,
+   "bits_available_vs_uniform": 0.04834428725338791,
+   "n_contexts": 4
+  },
+  "2": {
+   "conditional_entropy_bits": 1.9469828961843025,
+   "bits_available_vs_uniform": 0.053017103815697464,
+   "n_contexts": 16
+  },
+  "3": {
+   "conditional_entropy_bits": 1.9333984597533236,
+   "bits_available_vs_uniform": 0.06660154024667642,
+   "n_contexts": 64
+  },
+  "4": {
+   "conditional_entropy_bits": 1.8982539122522226,
+   "bits_available_vs_uniform": 0.10174608774777738,
+   "n_contexts": 256
+  },
+  "5": {
+   "conditional_entropy_bits": 1.7412662375066643,
+   "bits_available_vs_uniform": 0.2587337624933357,
+   "n_contexts": 1024
+  },
+  "6": {
+   "conditional_entropy_bits": 1.2586772209670645,
+   "bits_available_vs_uniform": 0.7413227790329355,
+   "n_contexts": 4096
+  },
+  "7": {
+   "conditional_entropy_bits": 0.6211757520053489,
+   "bits_available_vs_uniform": 1.378824247994651,
+   "n_contexts": 16384
+  }
+ },
+ "best_order": 7,
+ "bits_the_prior_is_worth": 1.378824247994651,
+ "posterior_margin_distribution": {
+  "n_base_calls": 8727,
+  "margin_bits_percentiles": {
+   "1": 0.176505825830679,
+   "5": 0.9460626982215246,
+   "10": 1.4533260328458604,
+   "25": 2.593619523865167,
+   "50": 7.502683987518739,
+   "75": 27.714556367473456,
+   "95": 39.86313713864835
+  },
+  "mean_margin_bits": 14.80556153237596
+ },
+ "FRACTION_OF_CALLS_A_PRIOR_COULD_FLIP": 0.09109659676864902,
+ "the_bound": "a prior worth B bits can only change a call whose likelihood margin is below B bits. The fraction of calls in that band is an UPPER BOUND on the fraction a prior could flip, and only half of those would flip the right way at random, so the accuracy the prior can buy is at most half that fraction.",
+ "max_accuracy_gain": 0.04554829838432451,
+ "session_6_comparison": "session 6 measured 1.94-1.99 bits/base and dismissed the prior. This item measures 1.3788 bits available at order 7 on the SAME corpus, so the entropy finding is REPRODUCED. What is new is the second half of the argument: at this operating point the posterior margins are measured, and the question is whether the calls the channel gets wrong are calls a weak prior could reach.",
+ "VERDICT": "the prior can move at most 0.0455 of base calls, which is WORTH IMPLEMENTING against a gap to the gate of 0.2854",
+ "reading": "Corpus conditional entropy bottoms at 0.6212 bits/base at order 7, so the prior is worth 1.3788 bits. At the operating point 0.0911 of base calls have a likelihood margin smaller than that, bounding the accuracy gain at 0.0455. the prior can move at most 0.0455 of base calls, which is WORTH IMPLEMENTING against a gap to the gate of 0.2854"
+}

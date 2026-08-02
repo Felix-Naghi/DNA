@@ -1,0 +1,988 @@
+{
+ "E1a": [
+  {
+   "mechanism": "concentration_polarisation_3MHz",
+   "f_delta_Hz": 3000000.0,
+   "f_mod_Hz": 32000.0,
+   "delta_surviving_power": 0.9998862351661324,
+   "acc": 0.5976041666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "concentration_polarisation_3MHz",
+   "f_delta_Hz": 3000000.0,
+   "f_mod_Hz": 100000.0,
+   "delta_surviving_power": 0.9988901220865707,
+   "acc": 0.5854166666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "concentration_polarisation_3MHz",
+   "f_delta_Hz": 3000000.0,
+   "f_mod_Hz": 320000.0,
+   "delta_surviving_power": 0.9887502197222711,
+   "acc": 0.4852083333333333,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "concentration_polarisation_3MHz",
+   "f_delta_Hz": 3000000.0,
+   "f_mod_Hz": 1000000.0,
+   "delta_surviving_power": 0.8999999999999999,
+   "acc": 0.23760416666666664,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "concentration_polarisation_3MHz",
+   "f_delta_Hz": 3000000.0,
+   "f_mod_Hz": 3200000.0,
+   "delta_surviving_power": 0.46777546777546786,
+   "acc": 0.04250000000000004,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "concentration_polarisation_3MHz",
+   "f_delta_Hz": 3000000.0,
+   "f_mod_Hz": 10000000.0,
+   "delta_surviving_power": 0.08256880733944952,
+   "acc": 0.02322916666666669,
+   "lockin_feasible": false,
+   "flags": [
+    "TIA_SATURATED",
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "delta_follows_always",
+   "f_delta_Hz": null,
+   "f_mod_Hz": 32000.0,
+   "delta_surviving_power": 1.0,
+   "acc": 0.5976041666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "delta_follows_always",
+   "f_delta_Hz": null,
+   "f_mod_Hz": 100000.0,
+   "delta_surviving_power": 1.0,
+   "acc": 0.5854166666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "delta_follows_always",
+   "f_delta_Hz": null,
+   "f_mod_Hz": 320000.0,
+   "delta_surviving_power": 1.0,
+   "acc": 0.48447916666666674,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "delta_follows_always",
+   "f_delta_Hz": null,
+   "f_mod_Hz": 1000000.0,
+   "delta_surviving_power": 1.0,
+   "acc": 0.23802083333333335,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "delta_follows_always",
+   "f_delta_Hz": null,
+   "f_mod_Hz": 3200000.0,
+   "delta_surviving_power": 1.0,
+   "acc": 0.04177083333333337,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "delta_follows_always",
+   "f_delta_Hz": null,
+   "f_mod_Hz": 10000000.0,
+   "delta_surviving_power": 1.0,
+   "acc": 0.023333333333333355,
+   "lockin_feasible": false,
+   "flags": [
+    "TIA_SATURATED",
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_100kHz",
+   "f_delta_Hz": 100000.0,
+   "f_mod_Hz": 32000.0,
+   "delta_surviving_power": 0.90711175616836,
+   "acc": 0.6088541666666666,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_100kHz",
+   "f_delta_Hz": 100000.0,
+   "f_mod_Hz": 100000.0,
+   "delta_surviving_power": 0.4999999999999999,
+   "acc": 0.6689583333333333,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_100kHz",
+   "f_delta_Hz": 100000.0,
+   "f_mod_Hz": 320000.0,
+   "delta_surviving_power": 0.08896797153024912,
+   "acc": 0.5304166666666666,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_100kHz",
+   "f_delta_Hz": 100000.0,
+   "f_mod_Hz": 1000000.0,
+   "delta_surviving_power": 0.009900990099009901,
+   "acc": 0.2365625,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_100kHz",
+   "f_delta_Hz": 100000.0,
+   "f_mod_Hz": 3200000.0,
+   "delta_surviving_power": 0.000975609756097561,
+   "acc": 0.04145833333333337,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_100kHz",
+   "f_delta_Hz": 100000.0,
+   "f_mod_Hz": 10000000.0,
+   "delta_surviving_power": 9.99900009999e-05,
+   "acc": 0.02322916666666669,
+   "lockin_feasible": false,
+   "flags": [
+    "TIA_SATURATED",
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_10kHz",
+   "f_delta_Hz": 10000.0,
+   "f_mod_Hz": 32000.0,
+   "delta_surviving_power": 0.08896797153024912,
+   "acc": 0.8883333333333333,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_10kHz",
+   "f_delta_Hz": 10000.0,
+   "f_mod_Hz": 100000.0,
+   "delta_surviving_power": 0.009900990099009901,
+   "acc": 0.8827083333333333,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_10kHz",
+   "f_delta_Hz": 10000.0,
+   "f_mod_Hz": 320000.0,
+   "delta_surviving_power": 0.000975609756097561,
+   "acc": 0.5332291666666666,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_10kHz",
+   "f_delta_Hz": 10000.0,
+   "f_mod_Hz": 1000000.0,
+   "delta_surviving_power": 9.99900009999e-05,
+   "acc": 0.2354166666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_10kHz",
+   "f_delta_Hz": 10000.0,
+   "f_mod_Hz": 3200000.0,
+   "delta_surviving_power": 9.765529633499674e-06,
+   "acc": 0.04145833333333337,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "hypothetical_10kHz",
+   "f_delta_Hz": 10000.0,
+   "f_mod_Hz": 10000000.0,
+   "delta_surviving_power": 9.99999000001e-07,
+   "acc": 0.02322916666666669,
+   "lockin_feasible": false,
+   "flags": [
+    "TIA_SATURATED",
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "trapping_1GHz",
+   "f_delta_Hz": 1000000000.0,
+   "f_mod_Hz": 32000.0,
+   "delta_surviving_power": 0.999999998976,
+   "acc": 0.5976041666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "trapping_1GHz",
+   "f_delta_Hz": 1000000000.0,
+   "f_mod_Hz": 100000.0,
+   "delta_surviving_power": 0.9999999900000001,
+   "acc": 0.5854166666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "trapping_1GHz",
+   "f_delta_Hz": 1000000000.0,
+   "f_mod_Hz": 320000.0,
+   "delta_surviving_power": 0.9999998976000106,
+   "acc": 0.48447916666666674,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "trapping_1GHz",
+   "f_delta_Hz": 1000000000.0,
+   "f_mod_Hz": 1000000.0,
+   "delta_surviving_power": 0.999999000001,
+   "acc": 0.23802083333333335,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "trapping_1GHz",
+   "f_delta_Hz": 1000000000.0,
+   "f_mod_Hz": 3200000.0,
+   "delta_surviving_power": 0.9999897601048565,
+   "acc": 0.04177083333333337,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "trapping_1GHz",
+   "f_delta_Hz": 1000000000.0,
+   "f_mod_Hz": 10000000.0,
+   "delta_surviving_power": 0.9999000099990004,
+   "acc": 0.023333333333333355,
+   "lockin_feasible": false,
+   "flags": [
+    "TIA_SATURATED",
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "wetting_100MHz",
+   "f_delta_Hz": 100000000.0,
+   "f_mod_Hz": 32000.0,
+   "delta_surviving_power": 0.9999998976000106,
+   "acc": 0.5976041666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "wetting_100MHz",
+   "f_delta_Hz": 100000000.0,
+   "f_mod_Hz": 100000.0,
+   "delta_surviving_power": 0.999999000001,
+   "acc": 0.5854166666666667,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "wetting_100MHz",
+   "f_delta_Hz": 100000000.0,
+   "f_mod_Hz": 320000.0,
+   "delta_surviving_power": 0.9999897601048565,
+   "acc": 0.48447916666666674,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "wetting_100MHz",
+   "f_delta_Hz": 100000000.0,
+   "f_mod_Hz": 1000000.0,
+   "delta_surviving_power": 0.9999000099990004,
+   "acc": 0.23802083333333335,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "wetting_100MHz",
+   "f_delta_Hz": 100000000.0,
+   "f_mod_Hz": 3200000.0,
+   "delta_surviving_power": 0.9989770475033568,
+   "acc": 0.04177083333333337,
+   "lockin_feasible": true,
+   "flags": [
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  },
+  {
+   "mechanism": "wetting_100MHz",
+   "f_delta_Hz": 100000000.0,
+   "f_mod_Hz": 10000000.0,
+   "delta_surviving_power": 0.9900990099009903,
+   "acc": 0.023333333333333355,
+   "lockin_feasible": false,
+   "flags": [
+    "TIA_SATURATED",
+    "ADC_TOO_SLOW_FOR_BOM"
+   ]
+  }
+ ],
+ "E1b": [
+  {
+   "mechanism": "surface trapping / protonation",
+   "f_delta_Hz": 1000000000.0,
+   "carrier_needed_Hz": 3000000000.0,
+   "c_mem": 2e-12,
+   "membrane": "low-cap chip",
+   "feedthrough_A": 0.007539822368615503,
+   "x_over_TIA_range_1uA": 7539.822368615503,
+   "adc_needed_SPS": 6000000000.0,
+   "buildable": false
+  },
+  {
+   "mechanism": "surface trapping / protonation",
+   "f_delta_Hz": 1000000000.0,
+   "carrier_needed_Hz": 3000000000.0,
+   "c_mem": 5e-13,
+   "membrane": "painted 0.5 pF",
+   "feedthrough_A": 0.0018849555921538759,
+   "x_over_TIA_range_1uA": 1884.9555921538758,
+   "adc_needed_SPS": 6000000000.0,
+   "buildable": false
+  },
+  {
+   "mechanism": "concentration polarisation (access region)",
+   "f_delta_Hz": 3000000.0,
+   "carrier_needed_Hz": 9000000.0,
+   "c_mem": 2e-12,
+   "membrane": "low-cap chip",
+   "feedthrough_A": 2.261946710584651e-05,
+   "x_over_TIA_range_1uA": 22.61946710584651,
+   "adc_needed_SPS": 18000000.0,
+   "buildable": false
+  },
+  {
+   "mechanism": "concentration polarisation (access region)",
+   "f_delta_Hz": 3000000.0,
+   "carrier_needed_Hz": 9000000.0,
+   "c_mem": 5e-13,
+   "membrane": "painted 0.5 pF",
+   "feedthrough_A": 5.6548667764616275e-06,
+   "x_over_TIA_range_1uA": 5.654866776461628,
+   "adc_needed_SPS": 18000000.0,
+   "buildable": false
+  },
+  {
+   "mechanism": "wetting / nanobubble",
+   "f_delta_Hz": 100000000.0,
+   "carrier_needed_Hz": 300000000.0,
+   "c_mem": 2e-12,
+   "membrane": "low-cap chip",
+   "feedthrough_A": 0.0007539822368615503,
+   "x_over_TIA_range_1uA": 753.9822368615503,
+   "adc_needed_SPS": 600000000.0,
+   "buildable": false
+  },
+  {
+   "mechanism": "wetting / nanobubble",
+   "f_delta_Hz": 100000000.0,
+   "carrier_needed_Hz": 300000000.0,
+   "c_mem": 5e-13,
+   "membrane": "painted 0.5 pF",
+   "feedthrough_A": 0.00018849555921538757,
+   "x_over_TIA_range_1uA": 188.49555921538757,
+   "adc_needed_SPS": 600000000.0,
+   "buildable": false
+  },
+  {
+   "mechanism": "hypothetical slow mechanism",
+   "f_delta_Hz": 100000.0,
+   "carrier_needed_Hz": 300000.0,
+   "c_mem": 2e-12,
+   "membrane": "low-cap chip",
+   "feedthrough_A": 7.539822368615504e-07,
+   "x_over_TIA_range_1uA": 0.7539822368615504,
+   "adc_needed_SPS": 600000.0,
+   "buildable": true
+  },
+  {
+   "mechanism": "hypothetical slow mechanism",
+   "f_delta_Hz": 100000.0,
+   "carrier_needed_Hz": 300000.0,
+   "c_mem": 5e-13,
+   "membrane": "painted 0.5 pF",
+   "feedthrough_A": 1.884955592153876e-07,
+   "x_over_TIA_range_1uA": 0.1884955592153876,
+   "adc_needed_SPS": 600000.0,
+   "buildable": true
+  }
+ ],
+ "E2": [
+  {
+   "kappa": 0.0,
+   "level_shift": false,
+   "acc_pooled_variance": 0.5939062500000001,
+   "acc_heteroscedastic": 0.5939062500000001,
+   "gain": 0.0
+  },
+  {
+   "kappa": 0.0,
+   "level_shift": true,
+   "acc_pooled_variance": 0.5939062500000001,
+   "acc_heteroscedastic": 0.5939062500000001,
+   "gain": 0.0
+  },
+  {
+   "kappa": 0.25,
+   "level_shift": false,
+   "acc_pooled_variance": 0.6003125,
+   "acc_heteroscedastic": 0.4771875,
+   "gain": -0.12312500000000004
+  },
+  {
+   "kappa": 0.25,
+   "level_shift": true,
+   "acc_pooled_variance": 0.48515624999999996,
+   "acc_heteroscedastic": 0.46249999999999997,
+   "gain": -0.02265624999999999
+  },
+  {
+   "kappa": 0.5,
+   "level_shift": false,
+   "acc_pooled_variance": 0.60453125,
+   "acc_heteroscedastic": 0.41078125,
+   "gain": -0.19374999999999998
+  },
+  {
+   "kappa": 0.5,
+   "level_shift": true,
+   "acc_pooled_variance": 0.44625,
+   "acc_heteroscedastic": 0.43125,
+   "gain": -0.014999999999999958
+  },
+  {
+   "kappa": 1.0,
+   "level_shift": false,
+   "acc_pooled_variance": 0.57578125,
+   "acc_heteroscedastic": 0.425625,
+   "gain": -0.15015625000000005
+  },
+  {
+   "kappa": 1.0,
+   "level_shift": true,
+   "acc_pooled_variance": 0.41125,
+   "acc_heteroscedastic": 0.3990625,
+   "gain": -0.012187500000000018
+  }
+ ],
+ "E3": [
+  {
+   "v_scale": 0.5,
+   "acc_mult1": 0.586875,
+   "acc_mult0": 0.44708333333333333
+  },
+  {
+   "v_scale": 1.0,
+   "acc_mult1": 0.598125,
+   "acc_mult0": 0.5613541666666667
+  },
+  {
+   "v_scale": 2.0,
+   "acc_mult1": 0.593125,
+   "acc_mult0": 0.7247916666666666
+  },
+  {
+   "v_scale": 4.0,
+   "acc_mult1": 0.5920833333333334,
+   "acc_mult0": 0.8225000000000001
+  }
+ ],
+ "E4": [
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.02,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.05,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.1,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.25,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.5,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.7,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.85,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.95,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.02,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.05,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.1,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.25,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.5,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.7,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.85,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.95,
+   "acc": 0.5613541666666667,
+   "noise_sd_pA": 12.711477504527224,
+   "snr": 3.5401077478187046
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.0,
+   "blockade": 0.02,
+   "acc": 0.5676041666666668,
+   "noise_sd_pA": 12.60762575083863,
+   "snr": 3.5692683848112092
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.0,
+   "blockade": 0.05,
+   "acc": 0.56875,
+   "noise_sd_pA": 12.454223255833009,
+   "snr": 3.6132321603375774
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.0,
+   "blockade": 0.1,
+   "acc": 0.5745833333333333,
+   "noise_sd_pA": 12.205150249588574,
+   "snr": 3.686968130647709
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.0,
+   "blockade": 0.25,
+   "acc": 0.5870833333333333,
+   "noise_sd_pA": 11.512242815670387,
+   "snr": 3.908882111029339
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.0,
+   "blockade": 0.5,
+   "acc": 0.6120833333333334,
+   "noise_sd_pA": 10.572690656477354,
+   "snr": 4.25624861845653
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.0,
+   "blockade": 0.7,
+   "acc": 0.626875,
+   "noise_sd_pA": 10.057724140664996,
+   "snr": 4.47417321957139
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.0,
+   "blockade": 0.85,
+   "acc": 0.6392708333333333,
+   "noise_sd_pA": 9.83238660514155,
+   "snr": 4.576711820553171
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.0,
+   "blockade": 0.95,
+   "acc": 0.6393749999999999,
+   "noise_sd_pA": 9.764621331597349,
+   "snr": 4.6084736388480785
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.5,
+   "blockade": 0.02,
+   "acc": 0.5669791666666667,
+   "noise_sd_pA": 12.6591336095572,
+   "snr": 3.5547456396247044
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.5,
+   "blockade": 0.05,
+   "acc": 0.570625,
+   "noise_sd_pA": 12.580209411587678,
+   "snr": 3.577046973363602
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.5,
+   "blockade": 0.1,
+   "acc": 0.569375,
+   "noise_sd_pA": 12.447557082845478,
+   "snr": 3.615167193088551
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.5,
+   "blockade": 0.25,
+   "acc": 0.5780208333333333,
+   "noise_sd_pA": 12.040834805136601,
+   "snr": 3.7372824001208844
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.5,
+   "blockade": 0.5,
+   "acc": 0.5838541666666667,
+   "noise_sd_pA": 11.330566855240574,
+   "snr": 3.9715576965319044
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.5,
+   "blockade": 0.7,
+   "acc": 0.6029166666666667,
+   "noise_sd_pA": 10.728549726140347,
+   "snr": 4.194415941453532
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.5,
+   "blockade": 0.85,
+   "acc": 0.6195833333333334,
+   "noise_sd_pA": 10.2538677922118,
+   "snr": 4.3885878881897815
+  },
+  {
+   "mult_frac": 0.5,
+   "nc_block_exp": 0.5,
+   "blockade": 0.95,
+   "acc": 0.6234375,
+   "noise_sd_pA": 9.92480839526655,
+   "snr": 4.534092569632064
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.02,
+   "acc": 0.5785416666666666,
+   "noise_sd_pA": 12.502911412879678,
+   "snr": 3.599161708339704
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.05,
+   "acc": 0.5860416666666666,
+   "noise_sd_pA": 12.191541882147712,
+   "snr": 3.691083575400277
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.1,
+   "acc": 0.598125,
+   "noise_sd_pA": 11.676888493171559,
+   "snr": 3.853766354480067
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.25,
+   "acc": 0.6396875,
+   "noise_sd_pA": 10.172600893862258,
+   "snr": 4.42364744960664
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.5,
+   "acc": 0.7545833333333333,
+   "noise_sd_pA": 7.872859397133003,
+   "snr": 5.715839408536534
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.7,
+   "acc": 0.8758333333333335,
+   "noise_sd_pA": 6.38231693284885,
+   "snr": 7.050731023461338
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.85,
+   "acc": 0.9587499999999999,
+   "noise_sd_pA": 5.636487590497498,
+   "snr": 7.98369539141097
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.0,
+   "blockade": 0.95,
+   "acc": 0.9735416666666667,
+   "noise_sd_pA": 5.395738980980293,
+   "snr": 8.33991417276164
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.02,
+   "acc": 0.57625,
+   "noise_sd_pA": 12.606572378768929,
+   "snr": 3.569566623500748
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.05,
+   "acc": 0.5792708333333333,
+   "noise_sd_pA": 12.44755708284548,
+   "snr": 3.6151671930885505
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.1,
+   "acc": 0.58625,
+   "noise_sd_pA": 12.177918307875593,
+   "snr": 3.695212832138807
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.25,
+   "acc": 0.6058333333333333,
+   "noise_sd_pA": 11.330566855240574,
+   "snr": 3.9715576965319044
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.5,
+   "acc": 0.6593749999999999,
+   "noise_sd_pA": 9.756117576887378,
+   "snr": 4.612490536871629
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.7,
+   "acc": 0.7204166666666666,
+   "noise_sd_pA": 8.283833539155076,
+   "snr": 5.432267534988378
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.85,
+   "acc": 0.82,
+   "noise_sd_pA": 6.978678173709922,
+   "snr": 6.448212523902307
+  },
+  {
+   "mult_frac": 1.0,
+   "nc_block_exp": 0.5,
+   "blockade": 0.95,
+   "acc": 0.9061458333333334,
+   "noise_sd_pA": 5.951637003161827,
+   "snr": 7.560944993132747
+  }
+ ],
+ "E4_optima": {
+  "m0.0|p0.0": {
+   "blockade": 0.02,
+   "acc": 0.5613541666666667
+  },
+  "m0.0|p0.5": {
+   "blockade": 0.02,
+   "acc": 0.5613541666666667
+  },
+  "m0.5|p0.0": {
+   "blockade": 0.95,
+   "acc": 0.6393749999999999
+  },
+  "m0.5|p0.5": {
+   "blockade": 0.95,
+   "acc": 0.6234375
+  },
+  "m1.0|p0.0": {
+   "blockade": 0.95,
+   "acc": 0.9735416666666667
+  },
+  "m1.0|p0.5": {
+   "blockade": 0.95,
+   "acc": 0.9061458333333334
+  }
+ }
+}

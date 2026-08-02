@@ -1,0 +1,102 @@
+{
+ "id": "B1a",
+ "block": "B",
+ "gate": [
+  "le",
+  1.1
+ ],
+ "gate_value_used": 1.1,
+ "metric": 1.0728241504717038,
+ "control": 1.1741677909598465,
+ "verdict": "PASS",
+ "note": "worst-case oracle residual / analytic additive floor",
+ "hypothesis": "With a PERFECT simultaneous reference the ratio cancels delta to all orders, so the residual noise falls to the pure ADDITIVE floor and no further.",
+ "prediction": "metric = residual_sd(oracle ref) / analytic additive floor, at mult_frac=1. Predict 1.00 +- 0.10. Control = the same ratio with no reference, which must be >> 1.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 60.166051149368286,
+ "t": "2026-07-26 09:35:27",
+ "detail": {
+  "rows": [
+   {
+    "mult_frac": 0.25,
+    "add_floor_pA": 11.330566855240576,
+    "resid_none_pA": 13.303986654740683,
+    "resid_oracle_pA": 12.155705760836314,
+    "ratio_oracle_to_floor": 1.0728241504717038,
+    "ratio_none_to_floor": 1.1741677909598465,
+    "acc_none": 0.5578124999999999,
+    "acc_oracle": 0.5861458333333334,
+    "ctrl_none": 0.3766666666666667
+   },
+   {
+    "mult_frac": 0.5,
+    "add_floor_pA": 9.756117576887378,
+    "resid_none_pA": 12.950553937718055,
+    "resid_oracle_pA": 10.447890132928626,
+    "ratio_oracle_to_floor": 1.0709065415201722,
+    "ratio_none_to_floor": 1.3274290552215586,
+    "acc_none": 0.5630208333333334,
+    "acc_oracle": 0.6409375,
+    "ctrl_none": 0.3857291666666667
+   },
+   {
+    "mult_frac": 1.0,
+    "add_floor_pA": 5.364885832895235,
+    "resid_none_pA": 12.232939164337651,
+    "resid_oracle_pA": 5.64183662325614,
+    "ratio_oracle_to_floor": 1.0516228674732944,
+    "ratio_none_to_floor": 2.280186297596565,
+    "acc_none": 0.5759374999999999,
+    "acc_oracle": 0.9773958333333335,
+    "ctrl_none": 0.37385416666666665
+   }
+  ]
+ },
+ "rows": [
+  {
+   "mult_frac": 0.25,
+   "add_floor_pA": 11.330566855240576,
+   "resid_none_pA": 13.303986654740683,
+   "resid_oracle_pA": 12.155705760836314,
+   "ratio_oracle_to_floor": 1.0728241504717038,
+   "ratio_none_to_floor": 1.1741677909598465,
+   "acc_none": 0.5578124999999999,
+   "acc_oracle": 0.5861458333333334,
+   "ctrl_none": 0.3766666666666667
+  },
+  {
+   "mult_frac": 0.5,
+   "add_floor_pA": 9.756117576887378,
+   "resid_none_pA": 12.950553937718055,
+   "resid_oracle_pA": 10.447890132928626,
+   "ratio_oracle_to_floor": 1.0709065415201722,
+   "ratio_none_to_floor": 1.3274290552215586,
+   "acc_none": 0.5630208333333334,
+   "acc_oracle": 0.6409375,
+   "ctrl_none": 0.3857291666666667
+  },
+  {
+   "mult_frac": 1.0,
+   "add_floor_pA": 5.364885832895235,
+   "resid_none_pA": 12.232939164337651,
+   "resid_oracle_pA": 5.64183662325614,
+   "ratio_oracle_to_floor": 1.0516228674732944,
+   "ratio_none_to_floor": 2.280186297596565,
+   "acc_none": 0.5759374999999999,
+   "acc_oracle": 0.9773958333333335,
+   "ctrl_none": 0.37385416666666665
+  }
+ ]
+}

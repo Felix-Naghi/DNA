@@ -1,0 +1,453 @@
+{
+ "the_hard_limit_on_this_comparison": "Venta reports THREE homopolymer amplitudes (poly-A, poly-C, poly-T). Three points support exactly one ordering test and one spacing ratio, and nothing else. Rank correlation over three points takes only the values -1, -0.5, +0.5 and +1, so it is reported but it is a weak statistic and it is labelled as one. Everything below the published block is a MODEL-INTERNAL structure audit and is not external validation -- it is stated here so it can never be quoted as one.",
+ "against_the_published_three_points": {
+  "baseline": {
+   "per_draw": [
+    {
+     "draw": 0,
+     "levels": {
+      "A": 1.433292284422215,
+      "C": -0.6859843968221995,
+      "T": -0.09456091892759809
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "C",
+      "T",
+      "A"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": false,
+     "model_spacing_ratio": 0.3870944385219126,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 1.2916744603957828,
+     "rank_correlation": -1.0
+    },
+    {
+     "draw": 1,
+     "levels": {
+      "A": 1.9885587385940966,
+      "C": -1.016319709947299,
+      "T": -1.1099444487140544
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "T",
+      "C",
+      "A"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": false,
+     "model_spacing_ratio": 0.031157579373036554,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 16.04745972123543,
+     "rank_correlation": -0.5
+    },
+    {
+     "draw": 2,
+     "levels": {
+      "A": 2.4793892971137987,
+      "C": -1.0552321460263314,
+      "T": -1.379067031267797
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "T",
+      "C",
+      "A"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": false,
+     "model_spacing_ratio": 0.09161798242070676,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 5.45744390772563,
+     "rank_correlation": -0.5
+    },
+    {
+     "draw": 3,
+     "levels": {
+      "A": 1.6669209254382311,
+      "C": -0.7121477824675232,
+      "T": -1.4194466628933857
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "T",
+      "C",
+      "A"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": false,
+     "model_spacing_ratio": 0.2973007370806383,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 1.6817987231036786,
+     "rank_correlation": -0.5
+    },
+    {
+     "draw": 4,
+     "levels": {
+      "A": 2.00437947296192,
+      "C": -1.9580693993083431,
+      "T": -1.953065532254866
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "C",
+      "T",
+      "A"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": false,
+     "model_spacing_ratio": 0.0012644185950482965,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 395.438664029535,
+     "rank_correlation": -1.0
+    },
+    {
+     "draw": 5,
+     "levels": {
+      "A": 0.9548030440718652,
+      "C": -2.0133507358454827,
+      "T": -2.4583230236181817
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "T",
+      "C",
+      "A"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": false,
+     "model_spacing_ratio": 0.14991551003300432,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 3.3352119463151184,
+     "rank_correlation": -0.5
+    },
+    {
+     "draw": 6,
+     "levels": {
+      "A": 1.3912374838627366,
+      "C": -2.3983486741054643,
+      "T": -2.324842920259915
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "C",
+      "T",
+      "A"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": false,
+     "model_spacing_ratio": 0.019780453018185925,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 25.277479719008742,
+     "rank_correlation": -1.0
+    },
+    {
+     "draw": 7,
+     "levels": {
+      "A": 1.102408101221157,
+      "C": -1.9878408491149129,
+      "T": -1.6131593817699026
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "C",
+      "T",
+      "A"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": false,
+     "model_spacing_ratio": 0.1379753844055894,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 3.6238348032444034,
+     "rank_correlation": -1.0
+    }
+   ],
+   "frac_draws_with_correct_order": 0.0,
+   "mean_rank_correlation": -0.75,
+   "median_spacing_fold_error": 4.540639355485017
+  },
+  "sign_flip": {
+   "per_draw": [
+    {
+     "draw": 0,
+     "levels": {
+      "A": -2.1920822877653756,
+      "C": 2.0363987515167996,
+      "T": 2.9470366770151
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "A",
+      "C",
+      "T"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": false,
+     "model_spacing_ratio": 4.643427339102259,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 9.286854678204518,
+     "rank_correlation": 0.5
+    },
+    {
+     "draw": 1,
+     "levels": {
+      "A": -1.6353310412484705,
+      "C": 1.684613078002892,
+      "T": 1.9364867669260848
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "A",
+      "C",
+      "T"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": false,
+     "model_spacing_ratio": 13.180988190726655,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 26.36197638145331,
+     "rank_correlation": 0.5
+    },
+    {
+     "draw": 2,
+     "levels": {
+      "A": -1.1111198605723158,
+      "C": 1.678448954995502,
+      "T": 1.7030170475136617
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "A",
+      "C",
+      "T"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": false,
+     "model_spacing_ratio": 113.54437930034183,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 227.08875860068366,
+     "rank_correlation": 0.5
+    },
+    {
+     "draw": 3,
+     "levels": {
+      "A": -1.9315883749579914,
+      "C": 1.99181777319632,
+      "T": 1.6523428233398603
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": true,
+     "model_spacing_ratio": 10.557277347896349,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 21.114554695792698,
+     "rank_correlation": 1.0
+    },
+    {
+     "draw": 4,
+     "levels": {
+      "A": -1.5759070722885948,
+      "C": 0.6930720063536515,
+      "T": 1.072705971248906
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "A",
+      "C",
+      "T"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": false,
+     "model_spacing_ratio": 5.976754685973066,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 11.953509371946131,
+     "rank_correlation": 0.5
+    },
+    {
+     "draw": 5,
+     "levels": {
+      "A": -2.6718216689565217,
+      "C": 0.7563742454990547,
+      "T": 0.6727496985527843
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": true,
+     "model_spacing_ratio": 39.995091030606424,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 79.99018206121285,
+     "rank_correlation": 1.0
+    },
+    {
+     "draw": 6,
+     "levels": {
+      "A": -2.227555345221355,
+      "C": 0.25875394720321215,
+      "T": 0.6975982359290023
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "A",
+      "C",
+      "T"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": false,
+     "model_spacing_ratio": 5.665584254596797,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 11.331168509193594,
+     "rank_correlation": 0.5
+    },
+    {
+     "draw": 7,
+     "levels": {
+      "A": -2.469125290645007,
+      "C": 0.6726211229971187,
+      "T": 1.41244121846809
+     },
+     "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+     "model_BLOCKADE_order_high_to_low": [
+      "A",
+      "C",
+      "T"
+     ],
+     "published_order_high_to_low": [
+      "A",
+      "T",
+      "C"
+     ],
+     "order_matches": false,
+     "model_spacing_ratio": 4.246635679235075,
+     "published_spacing_ratio": 0.5,
+     "spacing_fold_error": 8.49327135847015,
+     "rank_correlation": 0.5
+    }
+   ],
+   "frac_draws_with_correct_order": 0.25,
+   "mean_rank_correlation": 0.625,
+   "median_spacing_fold_error": 16.534032033869416
+  }
+ },
+ "model_internal_kmer_class_structure": {
+  "baseline": {
+   "mean_level_by_GC_count": {
+    "0": 0.31951952061878514,
+    "1": -0.0470310928001003,
+    "2": 0.021921050275202452,
+    "3": -0.042833940584459856,
+    "4": -0.09158568873175918
+   },
+   "mean_level_by_purine_count": {
+    "0": -1.3207410200623588,
+    "1": -0.7633666182208039,
+    "2": 0.02808058869704679,
+    "3": 0.6723389100922018,
+    "4": 1.5163683203944864
+   },
+   "mean_level_homopolymers": 0.2961258055481597,
+   "mean_level_non_homopolymers": -0.004700409611875551,
+   "sd_homopolymers": 0.7851506025865158,
+   "sd_non_homopolymers": 1.002334229067994,
+   "correlation_level_with_GC": -0.050338863114907914,
+   "correlation_level_with_purine": 0.7135650496353574
+  },
+  "sign_flip": {
+   "mean_level_by_GC_count": {
+    "0": 0.04412717421680523,
+    "1": -0.1749765481466031,
+    "2": 0.02088741666378563,
+    "3": 0.08934888103013872,
+    "4": 0.17305899426633845
+   },
+   "mean_level_by_purine_count": {
+    "0": 1.6051233162108045,
+    "1": 0.7044220799603416,
+    "2": 0.02675651708819364,
+    "3": -0.7911575987316484,
+    "4": -1.4187203436547395
+   },
+   "mean_level_homopolymers": 0.2821627160985315,
+   "mean_level_non_homopolymers": -0.004478773271405264,
+   "sd_homopolymers": 2.2407189400734544,
+   "sd_non_homopolymers": 0.9668989793953128,
+   "correlation_level_with_GC": 0.0821978348003772,
+   "correlation_level_with_purine": -0.7518753771561907
+  }
+ },
+ "which_kmer_classes_are_mis_ordered": "cannot be determined from three homopolymers. What CAN be said: the model's level is dominated by a purine/pyrimidine axis (BASE_C puts A and G positive, C and T negative), so its k-mer classes order by purine content, and the published data does not have the resolution to confirm or refute that. A published 6-mer table -- which is a download rather than an experiment -- would settle it in an afternoon and is the single cheapest structural validation available to this project.",
+ "what_would_settle_it": "download one published k-mer level table, rank-correlate it against `coh2.map_table` at w = 4-6, and report the correlation and the worst-ordered k-mer classes. $0, no hardware, no bench. It has not been done in fourteen sessions and it is the highest value-per-dollar item on the whole list.",
+ "not_run": [],
+ "reading": "Against the three published homopolymers: the BASELINE contrast vector reproduces the blockade order on 0% of draws with median spacing fold error 4.54; the SIGN FLIP reproduces it on 25% with median spacing fold error 16.53. THREE POINTS IS THE LIMIT OF THIS TEST. The remaining structure -- which k-mer classes are mis-ordered -- needs a published k-mer table, which is a $0 download and has never been done."
+}

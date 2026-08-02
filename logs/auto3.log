@@ -1,0 +1,22 @@
+[02:27:12] ==========================================================================
+[02:27:12] SESSION 9 -- AUTONOMOUS OVERNIGHT RUN
+[02:27:12] deadline 4.00 h from now; seed 1337
+[02:27:12] ==========================================================================
+[02:27:12] lock-in mapping self-checks: ALL_PASS=True
+[02:27:12] resuming: 59/59 done
+[02:27:12]   >> P3.1 [p3_reverify] gate=['gt_control', 0.0]
+[02:32:31]   << P3.1 PASS  metric=0.9789583333333334  control=0.885  (319s)
+[02:32:31]   >> P3.2 [p3_ablate_clean] gate=['lt_control', 0.05]
+[02:33:42]   << P3.2 PASS  metric=0.605  control=0.6196875  (71s)
+[02:33:42]   >> P3.3 [p3_envelope] gate=['ge', 0.25]
+[02:33:42]     [p3env] 109 jobs on 22 workers
+[02:34:07]       [p3env] 21/109 25s eta 104s
+[02:34:27]       [p3env] 42/109 44s eta 71s
+[02:34:47]       [p3env] 63/109 65s eta 47s
+[02:35:07]       [p3env] 84/109 85s eta 25s
+[02:35:25]       [p3env] 105/109 103s eta 4s
+[02:35:26]       [p3env] 109/109 103s eta 0s
+[02:35:26]   << P3.3 PASS  metric=0.49074074074074076  control=0.0  (104s)
+[02:35:26] queue drained
+[02:35:26] all work finished in 0.14 h; writing report9.md
+[02:35:28] report9.md written

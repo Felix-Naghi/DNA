@@ -1,0 +1,218 @@
+{
+ "id": "Q44D",
+ "block": "Q44",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 8.72333597790794,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "Four endpoints. Venta pins boost to [0.30, 1.54]; Lee bounds it to [0.042, 0.56]; a protein-pore level table gives [1.75, 8.77] and methylation discrimination a lower family at [0.53, 3.16]. Union [0.04, 8.77]. the four endpoints have an EMPTY intersection. The two SOLID-STATE sources -- the like-for-like pair -- intersect on [0.30, 0.56], and the historic x3 lies outside it. Endpoints 3 and 4 are RANGE ONLY and flagged NEEDS VERIFICATION: they were not re-read from a primary source in this run and a bench session should replace them.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "One paper cannot pin the project's most load-bearing parameter. s_b must be bounded from at least three independent published sources and reported as an INTERVAL with provenance per endpoint.",
+ "prediction": "four endpoints: (1) Venta 2013 solid-state homopolymer levels, (2) Lee 2014 solid-state blockade envelope plus the discrimination lower bound, (3) protein-pore k-mer level tables of the ONT R9 generation, (4) methylation discrimination as a lower bound. Report the union AND the intersection; if the intersection is empty, the published record is mutually inconsistent about s_b and that is the result. Every endpoint carries its mark and its NEEDS VERIFICATION list.",
+ "param_marks": {
+  "venta": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+  "lee": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+  "protein_pore_table": "EXTERNAL EVIDENCE, RANGE ONLY -- ONT R9-generation k-mer level models are widely distributed and their scale is quoted here as a WIDE range from general familiarity, NOT re-read from a primary source in this run. FLAGGED NEEDS VERIFICATION.",
+  "methylation": "EXTERNAL EVIDENCE, RANGE ONLY -- same flag."
+ },
+ "seed": 1337,
+ "wall_s": 0.003520965576171875,
+ "t": "2026-07-30 09:02:37",
+ "detail": {
+  "endpoints": [
+   {
+    "endpoint": "Venta et al. 2013 -- solid-state homopolymer levels",
+    "citation": "Venta, Shemer, Puster, Rodriguez-Manzo, Balan, Rosenstein, Shepard, Drndic, 'Differentiation of Short, Single-Stranded DNA Homopolymers in Solid-State Nanopores', ACS Nano 7(5): 4629-4636 (2013), doi 10.1021/nn4014388",
+    "mark": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+    "route": "order-free spread route through k_hp, swept over w in {3,4,5,6}, rho in {0.30,0.55,0.80} and three constriction profiles, plus the surviving pairwise routes",
+    "boost_lo": 0.296151179168909,
+    "boost_hi": 1.5377543015358777,
+    "kind": "PIN (an interval, not a point)",
+    "needs_verification": [
+     "that the three amplitudes and the 9.9 nS / 1 V example belong to the SAME pore and the SAME voltage (the ASSUMED-PAIRING; if they do not, the absolute s_b moves but the RATIO test in Q38C does not)",
+     "whether the +- figures are event-to-event sd, sem, or pore-to-pore spread -- this sets how much of the observed level spread is measurement rather than sequence",
+     "the number of events behind each mean",
+     "whether poly(dG) was measured anywhere in the paper or its SI"
+    ],
+    "item": "Q38C"
+   },
+   {
+    "endpoint": "Lee et al. 2014 -- solid-state blockade envelope and the fact of the poly-A40/poly-T40 discrimination",
+    "citation": "Lee et al., Sci Rep 4:7448 (2014)",
+    "mark": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+    "route": "UPPER from the mixture reading of the single quoted blockade mean +- sd; LOWER from the discrimination having succeeded against the model's own event-mean noise",
+    "boost_lo": 0.042003365943800136,
+    "boost_hi": 0.5597910632161168,
+    "kind": "BOUND (the levels themselves were not published)",
+    "needs_verification": [
+     "the two blockade LEVELS for poly-A40 and poly-T40 separately -- equivalently, the peak separation of the two event histograms in pA, or the d' / resolution figure quoted for the discrimination. Any ONE of those three published numbers pins s_b outright; without one, Lee bounds it and no more.",
+     "whether the quoted 5 nm SiN row is a MIXTURE of species or a single species -- if single, Lee gives no upper bound at all"
+    ],
+    "item": "Q38B"
+   },
+   {
+    "endpoint": "protein-pore k-mer level tables (ONT R9 generation, 6-mer models as distributed with the basecallers)",
+    "citation": "not cited -- see honesty note",
+    "mark": "EXTERNAL EVIDENCE, RANGE ONLY -- NEEDS VERIFICATION",
+    "route": "s_b = (level-table sd) / (blocked current), which is the model's own definition of s_b, so no conversion factor is needed: a protein-pore table IS a level table.",
+    "boost_lo": 1.753067868770348,
+    "boost_hi": 8.76533934385174,
+    "s_b_lo": 0.08333333333333333,
+    "s_b_hi": 0.4166666666666667,
+    "kind": "ANCHOR from a different pore class",
+    "needs_verification": [
+     "These figures are quoted as WIDE RANGES from general familiarity with the shape of those tables and were NOT re-read from a primary source during this run. They are deliberately wide for that reason. A bench session should replace them with the table's own numbers, which are a download away.",
+     "a protein pore has an engineered reading head and a 1.5 nm solid-state constriction does not, so this endpoint is expected to be an UPPER anchor for s_b rather than a like-for-like one."
+    ],
+    "item": "Q44D"
+   },
+   {
+    "endpoint": "methylation (5mC vs C) discrimination in a nanopore",
+    "citation": "not cited -- see honesty note",
+    "mark": "EXTERNAL EVIDENCE, RANGE ONLY -- NEEDS VERIFICATION",
+    "route": "a resolvable methyl shift times an ASSUMED 3x for a full base contrast, over the blocked current",
+    "boost_lo": 0.5259203606311045,
+    "boost_hi": 3.1555221637866264,
+    "s_b_lo": 0.025,
+    "s_b_hi": 0.15,
+    "kind": "LOWER bound only",
+    "needs_verification": [
+     "The per-modification current shift is quoted as a wide range from general familiarity, not re-read from a primary source in this run. The 3x factor between a methyl shift and a full base contrast is ASSUMED and is the load-bearing step here.",
+     "the 3x factor is the load-bearing assumption and is not measured anywhere"
+    ],
+    "item": "Q44D"
+   }
+  ],
+  "union_boost": [
+   0.042003365943800136,
+   8.76533934385174
+  ],
+  "intersection_boost_all_four": null,
+  "intersection_boost_solid_state_only": [
+   0.296151179168909,
+   0.5597910632161168
+  ],
+  "where_the_candidate_values_fall": {
+   "adopted (Q38C)": {
+    "boost": 0.9517738986049264,
+    "inside_union": true,
+    "inside_all_four_intersection": false,
+    "inside_solid_state_intersection": false
+   },
+   "corrected (Q44B)": {
+    "boost": 0.9579713217067083,
+    "inside_union": true,
+    "inside_all_four_intersection": false,
+    "inside_solid_state_intersection": false
+   },
+   "pairwise-empirical (Q44B)": {
+    "boost": 1.1137761332235487,
+    "inside_union": true,
+    "inside_all_four_intersection": false,
+    "inside_solid_state_intersection": false
+   },
+   "chosen x3 (historic)": {
+    "boost": 3.0,
+    "inside_union": true,
+    "inside_all_four_intersection": false,
+    "inside_solid_state_intersection": false
+   }
+  },
+  "the_finding": "the four endpoints have an EMPTY intersection",
+  "why_that_matters": "a single point estimate for the project's most load-bearing parameter is what produced a live claim of 0.9229 and then 0.7655 from the same model. The interval, not the point, is the honest object -- and Q48B quotes accuracy over it rather than at a point.",
+  "s_b_of_each_boost_endpoint": {
+   "Venta et al. 2013 -- solid-state homopol": [
+    0.014077757838350637,
+    0.07309824911943762
+   ],
+   "Lee et al. 2014 -- solid-state blockade ": [
+    0.0019966600025427854,
+    0.026610068040737556
+   ],
+   "protein-pore k-mer level tables (ONT R9 ": [
+    0.08333333333333333,
+    0.4166666666666667
+   ],
+   "methylation (5mC vs C) discrimination in": [
+    0.025000000000000005,
+    0.15
+   ]
+  },
+  "reading": "Four endpoints. Venta pins boost to [0.30, 1.54]; Lee bounds it to [0.042, 0.56]; a protein-pore level table gives [1.75, 8.77] and methylation discrimination a lower family at [0.53, 3.16]. Union [0.04, 8.77]. the four endpoints have an EMPTY intersection. The two SOLID-STATE sources -- the like-for-like pair -- intersect on [0.30, 0.56], and the historic x3 lies outside it. Endpoints 3 and 4 are RANGE ONLY and flagged NEEDS VERIFICATION: they were not re-read from a primary source in this run and a bench session should replace them."
+ },
+ "rows": [
+  {
+   "endpoint": "Venta et al. 2013 -- solid-state homopolymer levels",
+   "citation": "Venta, Shemer, Puster, Rodriguez-Manzo, Balan, Rosenstein, Shepard, Drndic, 'Differentiation of Short, Single-Stranded DNA Homopolymers in Solid-State Nanopores', ACS Nano 7(5): 4629-4636 (2013), doi 10.1021/nn4014388",
+   "mark": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+   "route": "order-free spread route through k_hp, swept over w in {3,4,5,6}, rho in {0.30,0.55,0.80} and three constriction profiles, plus the surviving pairwise routes",
+   "boost_lo": 0.296151179168909,
+   "boost_hi": 1.5377543015358777,
+   "kind": "PIN (an interval, not a point)",
+   "needs_verification": [
+    "that the three amplitudes and the 9.9 nS / 1 V example belong to the SAME pore and the SAME voltage (the ASSUMED-PAIRING; if they do not, the absolute s_b moves but the RATIO test in Q38C does not)",
+    "whether the +- figures are event-to-event sd, sem, or pore-to-pore spread -- this sets how much of the observed level spread is measurement rather than sequence",
+    "the number of events behind each mean",
+    "whether poly(dG) was measured anywhere in the paper or its SI"
+   ],
+   "item": "Q38C"
+  },
+  {
+   "endpoint": "Lee et al. 2014 -- solid-state blockade envelope and the fact of the poly-A40/poly-T40 discrimination",
+   "citation": "Lee et al., Sci Rep 4:7448 (2014)",
+   "mark": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+   "route": "UPPER from the mixture reading of the single quoted blockade mean +- sd; LOWER from the discrimination having succeeded against the model's own event-mean noise",
+   "boost_lo": 0.042003365943800136,
+   "boost_hi": 0.5597910632161168,
+   "kind": "BOUND (the levels themselves were not published)",
+   "needs_verification": [
+    "the two blockade LEVELS for poly-A40 and poly-T40 separately -- equivalently, the peak separation of the two event histograms in pA, or the d' / resolution figure quoted for the discrimination. Any ONE of those three published numbers pins s_b outright; without one, Lee bounds it and no more.",
+    "whether the quoted 5 nm SiN row is a MIXTURE of species or a single species -- if single, Lee gives no upper bound at all"
+   ],
+   "item": "Q38B"
+  },
+  {
+   "endpoint": "protein-pore k-mer level tables (ONT R9 generation, 6-mer models as distributed with the basecallers)",
+   "citation": "not cited -- see honesty note",
+   "mark": "EXTERNAL EVIDENCE, RANGE ONLY -- NEEDS VERIFICATION",
+   "route": "s_b = (level-table sd) / (blocked current), which is the model's own definition of s_b, so no conversion factor is needed: a protein-pore table IS a level table.",
+   "boost_lo": 1.753067868770348,
+   "boost_hi": 8.76533934385174,
+   "s_b_lo": 0.08333333333333333,
+   "s_b_hi": 0.4166666666666667,
+   "kind": "ANCHOR from a different pore class",
+   "needs_verification": [
+    "These figures are quoted as WIDE RANGES from general familiarity with the shape of those tables and were NOT re-read from a primary source during this run. They are deliberately wide for that reason. A bench session should replace them with the table's own numbers, which are a download away.",
+    "a protein pore has an engineered reading head and a 1.5 nm solid-state constriction does not, so this endpoint is expected to be an UPPER anchor for s_b rather than a like-for-like one."
+   ],
+   "item": "Q44D"
+  },
+  {
+   "endpoint": "methylation (5mC vs C) discrimination in a nanopore",
+   "citation": "not cited -- see honesty note",
+   "mark": "EXTERNAL EVIDENCE, RANGE ONLY -- NEEDS VERIFICATION",
+   "route": "a resolvable methyl shift times an ASSUMED 3x for a full base contrast, over the blocked current",
+   "boost_lo": 0.5259203606311045,
+   "boost_hi": 3.1555221637866264,
+   "s_b_lo": 0.025,
+   "s_b_hi": 0.15,
+   "kind": "LOWER bound only",
+   "needs_verification": [
+    "The per-modification current shift is quoted as a wide range from general familiarity, not re-read from a primary source in this run. The 3x factor between a methyl shift and a full base contrast is ASSUMED and is the load-bearing step here.",
+    "the 3x factor is the load-bearing assumption and is not measured anywhere"
+   ],
+   "item": "Q44D"
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "id": "C5",
+ "block": "C",
+ "gate": [
+  "ge",
+  0.9
+ ],
+ "gate_value_used": 0.9,
+ "metric": 0.9834895833333333,
+ "control": 0.5980729166666666,
+ "verdict": "PASS",
+ "note": "best (salt, geometry) point at 96 reads, mult_frac = 1, with NO front-end changes",
+ "hypothesis": "THE GATE. Some (salt, geometry) point reaches >= 0.90 base accuracy at mult_frac = 1.0, with NO front-end changes.",
+ "prediction": "metric = best accuracy over the joint sweep at mult_frac=1, restricted to PHYSICAL and UNSATURATED points. Control = the session-8 spec pore at the same mult_frac.",
+ "param_marks": {
+  "alpha_hooge": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4); range in A4 is EXTERNAL EVIDENCE (UNVERIFIED)",
+  "N_c": "DERIVED from geometry and concentration; geometry ASSUMED",
+  "pore_geometry": "ASSUMED (1-2 nm sequencing pore vs 10-20 nm published)",
+  "conductivity": "EXTERNAL EVIDENCE (KCl molar conductivity, standard tables)",
+  "tia_noise": "ASSUMED (cheap-part datasheet-class values, A6)",
+  "mult_frac": "DERIVED in A6 from the modelled additive/multiplicative split",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode)"
+ },
+ "seed": 1337,
+ "wall_s": 165.52795791625977,
+ "t": "2026-07-26 10:23:13",
+ "detail": {
+  "session8_spec_pore_same_mult_frac": 0.5980729166666666,
+  "rows": [
+   {
+    "rank": 0,
+    "d_nm": 3.0,
+    "L_nm": 20.0,
+    "c_molar": 4.0,
+    "salt": "KCl",
+    "acc_96reads": 0.9834895833333333,
+    "sem": 0.0015730887593264824,
+    "ctrl": 0.3707291666666666
+   },
+   {
+    "rank": 1,
+    "d_nm": 2.0,
+    "L_nm": 10.0,
+    "c_molar": 4.0,
+    "salt": "KCl",
+    "acc_96reads": 0.9826041666666666,
+    "sem": 0.0015882926148119581,
+    "ctrl": 0.37177083333333333
+   },
+   {
+    "rank": 2,
+    "d_nm": 3.0,
+    "L_nm": 20.0,
+    "c_molar": 2.0,
+    "salt": "KCl",
+    "acc_96reads": 0.9777083333333333,
+    "sem": 0.0017319829391828244,
+    "ctrl": 0.37328125
+   },
+   {
+    "rank": 3,
+    "d_nm": 2.0,
+    "L_nm": 10.0,
+    "c_molar": 2.0,
+    "salt": "KCl",
+    "acc_96reads": 0.9736458333333333,
+    "sem": 0.0017561881641117519,
+    "ctrl": 0.37557291666666676
+   }
+  ]
+ },
+ "rows": [
+  {
+   "rank": 0,
+   "d_nm": 3.0,
+   "L_nm": 20.0,
+   "c_molar": 4.0,
+   "salt": "KCl",
+   "acc_96reads": 0.9834895833333333,
+   "sem": 0.0015730887593264824,
+   "ctrl": 0.3707291666666666
+  },
+  {
+   "rank": 1,
+   "d_nm": 2.0,
+   "L_nm": 10.0,
+   "c_molar": 4.0,
+   "salt": "KCl",
+   "acc_96reads": 0.9826041666666666,
+   "sem": 0.0015882926148119581,
+   "ctrl": 0.37177083333333333
+  },
+  {
+   "rank": 2,
+   "d_nm": 3.0,
+   "L_nm": 20.0,
+   "c_molar": 2.0,
+   "salt": "KCl",
+   "acc_96reads": 0.9777083333333333,
+   "sem": 0.0017319829391828244,
+   "ctrl": 0.37328125
+  },
+  {
+   "rank": 3,
+   "d_nm": 2.0,
+   "L_nm": 10.0,
+   "c_molar": 2.0,
+   "salt": "KCl",
+   "acc_96reads": 0.9736458333333333,
+   "sem": 0.0017561881641117519,
+   "ctrl": 0.37557291666666676
+  }
+ ]
+}

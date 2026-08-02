@@ -1,0 +1,130 @@
+{
+ "gate": [
+  "le",
+  2.0
+ ],
+ "gate_provenance": "2.0, IMPORTED UNCHANGED from Q40C. The bar was set by the item that failed, not by this one.",
+ "corrected_vector_chosen": "sign_flip",
+ "how_it_was_chosen": "on the ORDERING score, which is a different statistic from the gated fold error. Choosing it on the fold error would fit the vector to the gate and make the validation circular.",
+ "per_variant": {
+  "baseline": {
+   "contrast_vector": {
+    "A": 1.0,
+    "C": -0.8,
+    "G": 0.6,
+    "T": -0.9
+   },
+   "model_dprime": {
+    "A/C": 11.59880355353873,
+    "A/T": 12.37448888603112,
+    "C/T": 2.1795815070293343
+   },
+   "reported_dprime": {
+    "A/C": 3.086974532565157,
+    "A/T": 0.9486832980505132,
+    "C/T": 3.794733192202053
+   },
+   "homopolymer_levels_draw0": {
+    "A": 1.433292284422215,
+    "C": -0.6859843968221995,
+    "G": 0.5317562535202215,
+    "T": -0.09456091892759809
+   },
+   "orderings": {
+    "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+    "mean_pair_orderings_correct_PINNED_convention": 0.578125,
+    "mean_pair_orderings_correct_opposite_convention": 2.421875,
+    "n_pairs": 3,
+    "frac_draws_full_order_correct_PINNED": 0.0,
+    "frac_draws_full_order_correct_opposite": 0.421875
+   },
+   "n_pair_orderings_correct": 0.578125,
+   "n_spacing_orderings_correct": 0,
+   "n_spacing_orderings": 3,
+   "spacing_rank_correlation": -1.0,
+   "spacing_is_sign_flip_invariant": true,
+   "model_ranks": {
+    "A/C": 1,
+    "A/T": 2,
+    "C/T": 0
+   },
+   "reported_ranks": {
+    "A/C": 1,
+    "A/T": 0,
+    "C/T": 2
+   },
+   "worst_fold_error": 13.043856586766044,
+   "best_scale": 0.36534322507983147,
+   "residual_fold_after_best_scale": 4.765484632887909,
+   "frac_removable_by_scale": 0.3920535982652791,
+   "frac_irreducible_shape": 0.6079464017347209
+  },
+  "sign_flip": {
+   "contrast_vector": {
+    "A": -1.0,
+    "C": 0.8,
+    "G": -0.6,
+    "T": 0.9
+   },
+   "model_dprime": {
+    "A/C": 11.265954059574145,
+    "A/T": 11.752460804289672,
+    "C/T": 2.1457459529127467
+   },
+   "reported_dprime": {
+    "A/C": 3.086974532565157,
+    "A/T": 0.9486832980505132,
+    "C/T": 3.794733192202053
+   },
+   "homopolymer_levels_draw0": {
+    "A": -2.1920822877653756,
+    "C": 2.0363987515167996,
+    "G": -1.6627022763723982,
+    "T": 2.9470366770151
+   },
+   "orderings": {
+    "sign_convention": "mchannel: I = (I_dc + s)(1 + delta) + n, s proportional to the standardised level. HIGHER LEVEL = HIGHER CURRENT = SMALLER BLOCKADE. Read from the simulator, not chosen.",
+    "mean_pair_orderings_correct_PINNED_convention": 2.421875,
+    "mean_pair_orderings_correct_opposite_convention": 0.578125,
+    "n_pairs": 3,
+    "frac_draws_full_order_correct_PINNED": 0.421875,
+    "frac_draws_full_order_correct_opposite": 0.0
+   },
+   "n_pair_orderings_correct": 2.421875,
+   "n_spacing_orderings_correct": 0,
+   "n_spacing_orderings": 3,
+   "spacing_rank_correlation": -1.0,
+   "spacing_is_sign_flip_invariant": true,
+   "model_ranks": {
+    "A/C": 1,
+    "A/T": 2,
+    "C/T": 0
+   },
+   "reported_ranks": {
+    "A/C": 1,
+    "A/T": 0,
+    "C/T": 2
+   },
+   "worst_fold_error": 12.388181417803253,
+   "best_scale": 0.37783109213322985,
+   "residual_fold_after_best_scale": 4.680640114633187,
+   "frac_removable_by_scale": 0.3867331966515186,
+   "frac_irreducible_shape": 0.6132668033484814
+  }
+ },
+ "metric_worst_fold_error": 12.388181417803253,
+ "control_baseline_worst_fold_error": 13.043856586766044,
+ "improvement_factor": 1.0529274755389446,
+ "PASSES_THE_GATE": false,
+ "is_the_pass_structural": null,
+ "scale_vs_shape_at_the_corrected_vector": {
+  "frac_removable_by_scale": 0.3867331966515186,
+  "frac_irreducible_shape": 0.6132668033484814,
+  "reading": "a pass achieved when the fold error is almost entirely removable by a pure scale is a pass on the PARAMETER, not on the structure. Only a pass with a substantial shape component left standing is a structural validation."
+ },
+ "the_history": "Q40C: worst pairwise d' fold error 16.02 against a gate of 2.0, NOT REPRODUCED. Q44E: 61% of the log fold error is scale-free shape, so no parameter can fix it. This item is the third attempt and the first that changes the SHAPE rather than a parameter.",
+ "what_a_pass_would_mean": "the project's FIRST structural external validation: the model's level table would reproduce a published pairwise discrimination vector it was not fitted to. That is a much stronger claim than any accuracy number, because accuracy is measured against the model's own ground truth and this is not.",
+ "what_a_fail_means": "the sign of BASE_C was one structural error and not the only one. The next step is NOT another parameter: it is Q51B's $0 download of a published k-mer table and a rank correlation against `coh2.map_table`.",
+ "caveat_carried_forward": "the published d' vector is computed from Venta's quoted means and +- figures whose KIND is not stated. If they are sem rather than event-to-event sd, every reported d' is too LARGE by sqrt(n_events) and this gate is being scored against a moving target. That caveat has been on every d' number since Q40C and it is not resolved here.",
+ "reading": "The corrected contrast vector (sign_flip) gives a worst pairwise d' fold error of 12.39 against a gate of 2.0 and a baseline of 13.04 -- FAIL. 61% of what is left is scale-free shape, so the sign of BASE_C was one structural error and not the only one. Q51B names the $0 next step."
+}

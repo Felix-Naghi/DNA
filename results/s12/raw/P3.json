@@ -1,0 +1,147 @@
+{
+ "id": "P3",
+ "block": "Q6",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "kill #1: effective sensing length > None nm on the first pore; kill #2: implied boost < None; both on one rig, one afternoon",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "The kill criterion: the single cheapest measurement whose result should end the project.",
+ "prediction": "state the number, the instrument, the cost and the hours.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-26 21:10:34",
+ "detail": {
+  "criteria": [
+   {
+    "rank": 1,
+    "criterion": "the first CBD pore's inferred effective sensing length exceeds None nm",
+    "why": "H3: above it no salt, no N and no front end reaches 0.90",
+    "measurement": "open-pore conductance + blocked-level depth (H6: the pair, because conductance alone is degenerate)",
+    "usd": 335,
+    "hours": 4,
+    "kills": "the whole project on this route"
+   },
+   {
+    "rank": 2,
+    "criterion": "s_b on the actual pore implies a boost below None",
+    "why": "G3: the x3 boost is CHOSEN, not measured, and below the threshold the spec cannot reach 0.90",
+    "measurement": "blocked-level histogram on a known template",
+    "usd": 335,
+    "hours": 6,
+    "kills": "the whole project"
+   },
+   {
+    "rank": 3,
+    "criterion": "sigma_delta does not fall as 1/sqrt(C) between 1 and 4 M",
+    "why": "the salt lever is Hooge's 1/N_c; if fractional noise is flat in C the mechanism is not carrier-number fluctuation",
+    "measurement": "open-pore PSD at two concentrations",
+    "usd": 335,
+    "hours": 3,
+    "kills": "the salt lever"
+   }
+  ],
+  "cheapest_fastest": {
+   "rank": 3,
+   "criterion": "sigma_delta does not fall as 1/sqrt(C) between 1 and 4 M",
+   "why": "the salt lever is Hooge's 1/N_c; if fractional noise is flat in C the mechanism is not carrier-number fluctuation",
+   "measurement": "open-pore PSD at two concentrations",
+   "usd": 335,
+   "hours": 3,
+   "kills": "the salt lever"
+  },
+  "first_to_run": {
+   "rank": 1,
+   "criterion": "the first CBD pore's inferred effective sensing length exceeds None nm",
+   "why": "H3: above it no salt, no N and no front end reaches 0.90",
+   "measurement": "open-pore conductance + blocked-level depth (H6: the pair, because conductance alone is degenerate)",
+   "usd": 335,
+   "hours": 4,
+   "kills": "the whole project on this route"
+  },
+  "note": "criteria 1 and 2 are measured on the SAME pore in the same afternoon, so the project's two kill conditions cost one rig and one template between them.",
+  "s4_top3": [
+   {
+    "parameter": "L_eff",
+    "assumed": true,
+    "ST_total_effect": 1.0333914502956991,
+    "above_noise_floor": true,
+    "measurement": "same measurement as d -- the PAIR (G, blockade depth) resolves both; no electron microscope needed",
+    "bom_subset": "pore + flow cell + TIA + ADC",
+    "usd": 295,
+    "hours": 4
+   },
+   {
+    "parameter": "f_c_mult",
+    "assumed": true,
+    "ST_total_effect": 0.08586436704502787,
+    "above_noise_floor": true,
+    "measurement": "open-pore noise PSD at the working bias",
+    "bom_subset": "pore + flow cell + TIA + ADC",
+    "usd": 295,
+    "hours": 3
+   },
+   {
+    "parameter": "d",
+    "assumed": true,
+    "ST_total_effect": 0.04898987773892791,
+    "above_noise_floor": true,
+    "measurement": "open-pore conductance plus blocked-level depth on the fabricated pore (H6 shows G alone is degenerate with L_eff)",
+    "bom_subset": "pore + flow cell + TIA + ADC",
+    "usd": 295,
+    "hours": 4
+   }
+  ]
+ },
+ "rows": [
+  {
+   "rank": 1,
+   "criterion": "the first CBD pore's inferred effective sensing length exceeds None nm",
+   "why": "H3: above it no salt, no N and no front end reaches 0.90",
+   "measurement": "open-pore conductance + blocked-level depth (H6: the pair, because conductance alone is degenerate)",
+   "usd": 335,
+   "hours": 4,
+   "kills": "the whole project on this route"
+  },
+  {
+   "rank": 2,
+   "criterion": "s_b on the actual pore implies a boost below None",
+   "why": "G3: the x3 boost is CHOSEN, not measured, and below the threshold the spec cannot reach 0.90",
+   "measurement": "blocked-level histogram on a known template",
+   "usd": 335,
+   "hours": 6,
+   "kills": "the whole project"
+  },
+  {
+   "rank": 3,
+   "criterion": "sigma_delta does not fall as 1/sqrt(C) between 1 and 4 M",
+   "why": "the salt lever is Hooge's 1/N_c; if fractional noise is flat in C the mechanism is not carrier-number fluctuation",
+   "measurement": "open-pore PSD at two concentrations",
+   "usd": 335,
+   "hours": 3,
+   "kills": "the salt lever"
+  }
+ ]
+}

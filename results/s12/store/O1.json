@@ -1,0 +1,43 @@
+{
+ "rows": [
+  {
+   "dwell_cv": 0.4,
+   "acc": 0.8497005208333335,
+   "sem_pool": 0.0015342419319460585,
+   "ctrl": 0.3323893229166667
+  },
+  {
+   "dwell_cv": 0.6,
+   "acc": 0.8451041666666668,
+   "sem_pool": 0.001512691995143966,
+   "ctrl": 0.3288802083333333
+  },
+  {
+   "dwell_cv": 0.75,
+   "acc": 0.844921875,
+   "sem_pool": 0.0014770797652586345,
+   "ctrl": 0.3322981770833333
+  },
+  {
+   "dwell_cv": 1.0,
+   "acc": 0.8346744791666667,
+   "sem_pool": 0.0020183251705276684,
+   "ctrl": 0.33461588541666665
+  },
+  {
+   "dwell_cv": 1.2,
+   "acc": 0.8266080729166667,
+   "sem_pool": 0.001087685029579259,
+   "ctrl": 0.3418424479166667
+  },
+  {
+   "dwell_cv": 1.4,
+   "acc": 0.8021809895833334,
+   "sem_pool": 0.0014724628243883509,
+   "ctrl": 0.34442057291666667
+  }
+ ],
+ "slope_acc_per_unit_cv": -0.04337438438658147,
+ "cost_cv0.4_to_1.4": 0.04751953125000008,
+ "reading": "the amplitude channel is unchanged across this sweep, so any accuracy dependence is the dwell channel acting through the decoder's duration model"
+}

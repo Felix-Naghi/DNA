@@ -1,0 +1,113 @@
+{
+ "rows": [
+  {
+   "N": 1,
+   "n_reads": 96,
+   "blockade": 0.25,
+   "acc_draw_and_pool_averaged": 0.83041259765625,
+   "sd_over_draws": 0.003359744367433452,
+   "sem_over_draws": 0.0011878490126327507,
+   "ctrl": 0.32599039713541667,
+   "beats_control_by": 0.5044222005208333,
+   "mean_sd_pool": 0.004267242081642975,
+   "n_draws_clearing_090": 0,
+   "n_draws": 8,
+   "frac_draws_clearing_090": 0.0,
+   "wilson_95": [
+    0.0,
+    0.3244156195108769
+   ],
+   "margin_over_090": -0.06958740234375005,
+   "margin_over_combined_sd": -9.623239708790726,
+   "verdict": "FAILS",
+   "per_draw_acc": [
+    0.83666015625,
+    0.8316341145833333,
+    0.8326302083333332,
+    0.8304752604166667,
+    0.8288020833333334,
+    0.828671875,
+    0.8252799479166666,
+    0.8291471354166667
+   ]
+  },
+  {
+   "N": 3,
+   "n_reads": 96,
+   "blockade": 0.25,
+   "acc_draw_and_pool_averaged": 0.89737548828125,
+   "sd_over_draws": 0.0038384799527144417,
+   "sem_over_draws": 0.0013571076020065,
+   "ctrl": 0.34175537109375,
+   "beats_control_by": 0.5556201171875,
+   "mean_sd_pool": 0.0036545116518469575,
+   "n_draws_clearing_090": 2,
+   "n_draws": 8,
+   "frac_draws_clearing_090": 0.25,
+   "wilson_95": [
+    0.07147768885802765,
+    0.5907301208974108
+   ],
+   "margin_over_090": -0.00262451171875,
+   "margin_over_combined_sd": -0.3629436440708004,
+   "verdict": "UNRESOLVED",
+   "per_draw_acc": [
+    0.9045638020833333,
+    0.8939908854166667,
+    0.9003450520833334,
+    0.8986197916666667,
+    0.8949674479166667,
+    0.8984895833333333,
+    0.8940104166666667,
+    0.8940169270833334
+   ]
+  },
+  {
+   "N": 5,
+   "n_reads": 96,
+   "blockade": 0.25,
+   "acc_draw_and_pool_averaged": 0.9229166666666666,
+   "sd_over_draws": 0.0031428815502193546,
+   "sem_over_draws": 0.0011111764283130972,
+   "ctrl": 0.34955159505208333,
+   "beats_control_by": 0.5733650716145833,
+   "mean_sd_pool": 0.003117517625534698,
+   "n_draws_clearing_090": 8,
+   "n_draws": 8,
+   "frac_draws_clearing_090": 1.0,
+   "wilson_95": [
+    0.6755843804891231,
+    1.0
+   ],
+   "margin_over_090": 0.022916666666666585,
+   "margin_over_combined_sd": 3.169145121560838,
+   "verdict": "CLEARS",
+   "per_draw_acc": [
+    0.9294140625,
+    0.9209635416666666,
+    0.9247591145833334,
+    0.9236197916666667,
+    0.9224739583333333,
+    0.92234375,
+    0.9202343749999999,
+    0.9195247395833334
+   ]
+  }
+ ],
+ "variance_components": {
+  "pool": 0.0034,
+  "seed": 0.0014,
+  "draw": 0.0031,
+  "corpus": 0.0054,
+  "combined_sd": 0.00723118247591637
+ },
+ "session12_claim": {
+  "acc": 0.9078059895833334,
+  "sem": 0.0014,
+  "blockade": 0.5,
+  "draws_clearing": "8/8"
+ },
+ "delta_vs_session12": -0.01043050130208334,
+ "cheap_gain_N1_to_N3": 0.06696289062500005,
+ "answer": "the cheap $20 arm at N = 3 scores 0.8974 +-0.0014 at the MEASURED blockade of 0.25, against 0.9078 at the retired 0.50. It DOES NOT CLEAR 0.90 (2/8 draws clear; -0.4 combined sd from the gate)."
+}

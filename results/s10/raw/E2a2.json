@@ -1,0 +1,149 @@
+{
+ "id": "E2a2",
+ "block": "E",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 2.590432188333643,
+ "control": 1.7828171563613444,
+ "verdict": "MEASURED",
+ "note": "noise-amplitude channel carries at most 2.590 bits/base at kappa=1.0 against 1.783 bits/base from the level; ORACLE dwell segmentation, so this is an upper bound",
+ "hypothesis": "WITHDRAWS E2a. Decoder-free bound: how much information does the local noise AMPLITUDE carry about the k-mer, if delta's amplitude is k-mer-dependent with coupling kappa?",
+ "prediction": "metric = bits/base available from the noise-amplitude statistic. Control = bits/base available from the LEVEL statistic on the same reads, computed identically. A ratio well below 1 closes the avenue for every decoder, not just for one.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "f_delta": "ASSUMED (E1: mechanism bandwidth, 1e3-1e9 Hz, never measured)",
+  "kmer_noise_coupling": "ASSUMED (E2: swept 0-1, never measured)"
+ },
+ "seed": 1337,
+ "wall_s": 0.44158220291137695,
+ "t": "2026-07-26 10:12:18",
+ "detail": {
+  "rows": [
+   {
+    "kappa": 0.0,
+    "n_dwells": 4269,
+    "level_var_between": 40621.61823806891,
+    "level_var_within": 3408.1709984057193,
+    "level_bits": 1.7875890431492596,
+    "amp_var_between": 0.32893230712431254,
+    "amp_var_within": 0.3100750986787823,
+    "amp_bits": 0.042586521222662044,
+    "amp_over_level_bits": 0.023823440508247827
+   },
+   {
+    "kappa": 0.1,
+    "n_dwells": 4269,
+    "level_var_between": 40643.39776999279,
+    "level_var_within": 3412.135159652508,
+    "level_bits": 1.7871371578298507,
+    "amp_var_between": 0.561346513924981,
+    "amp_var_within": 0.30866909853992663,
+    "amp_bits": 0.4314152743528648,
+    "amp_over_level_bits": 0.24140020393103978
+   },
+   {
+    "kappa": 0.25,
+    "n_dwells": 4269,
+    "level_var_between": 40679.14744902505,
+    "level_var_within": 3421.2341321453355,
+    "level_bits": 1.7858503500874583,
+    "amp_var_between": 1.6575854067882216,
+    "amp_var_within": 0.3075826592211451,
+    "amp_bits": 1.2150185659321997,
+    "amp_over_level_bits": 0.6803585562881552
+   },
+   {
+    "kappa": 0.5,
+    "n_dwells": 4269,
+    "level_var_between": 40759.01266416672,
+    "level_var_within": 3444.607507827575,
+    "level_bits": 1.7823537967063863,
+    "amp_var_between": 4.720438190516982,
+    "amp_var_within": 0.3095555028173686,
+    "amp_bits": 1.965325389051878,
+    "amp_over_level_bits": 1.1026572797632015
+   },
+   {
+    "kappa": 1.0,
+    "n_dwells": 4269,
+    "level_var_between": 40938.13843648714,
+    "level_var_within": 3513.8746509549383,
+    "level_bits": 1.7711554340337683,
+    "amp_var_between": 11.669859618138016,
+    "amp_var_within": 0.3217140669999617,
+    "amp_bits": 2.590432188333643,
+    "amp_over_level_bits": 1.4625662652509215
+   }
+  ],
+  "withdraws": "E2a"
+ },
+ "rows": [
+  {
+   "kappa": 0.0,
+   "n_dwells": 4269,
+   "level_var_between": 40621.61823806891,
+   "level_var_within": 3408.1709984057193,
+   "level_bits": 1.7875890431492596,
+   "amp_var_between": 0.32893230712431254,
+   "amp_var_within": 0.3100750986787823,
+   "amp_bits": 0.042586521222662044,
+   "amp_over_level_bits": 0.023823440508247827
+  },
+  {
+   "kappa": 0.1,
+   "n_dwells": 4269,
+   "level_var_between": 40643.39776999279,
+   "level_var_within": 3412.135159652508,
+   "level_bits": 1.7871371578298507,
+   "amp_var_between": 0.561346513924981,
+   "amp_var_within": 0.30866909853992663,
+   "amp_bits": 0.4314152743528648,
+   "amp_over_level_bits": 0.24140020393103978
+  },
+  {
+   "kappa": 0.25,
+   "n_dwells": 4269,
+   "level_var_between": 40679.14744902505,
+   "level_var_within": 3421.2341321453355,
+   "level_bits": 1.7858503500874583,
+   "amp_var_between": 1.6575854067882216,
+   "amp_var_within": 0.3075826592211451,
+   "amp_bits": 1.2150185659321997,
+   "amp_over_level_bits": 0.6803585562881552
+  },
+  {
+   "kappa": 0.5,
+   "n_dwells": 4269,
+   "level_var_between": 40759.01266416672,
+   "level_var_within": 3444.607507827575,
+   "level_bits": 1.7823537967063863,
+   "amp_var_between": 4.720438190516982,
+   "amp_var_within": 0.3095555028173686,
+   "amp_bits": 1.965325389051878,
+   "amp_over_level_bits": 1.1026572797632015
+  },
+  {
+   "kappa": 1.0,
+   "n_dwells": 4269,
+   "level_var_between": 40938.13843648714,
+   "level_var_within": 3513.8746509549383,
+   "level_bits": 1.7711554340337683,
+   "amp_var_between": 11.669859618138016,
+   "amp_var_within": 0.3217140669999617,
+   "amp_bits": 2.590432188333643,
+   "amp_over_level_bits": 1.4625662652509215
+  }
+ ]
+}

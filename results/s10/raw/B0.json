@@ -1,0 +1,79 @@
+{
+ "id": "B0",
+ "block": "B",
+ "gate": [
+  "ge",
+  1.0
+ ],
+ "gate_value_used": 1.0,
+ "metric": 1.0,
+ "control": 1.0,
+ "verdict": "PASS",
+ "note": "multiplicative-channel invariants",
+ "hypothesis": "Machinery self-check.",
+ "prediction": "Every invariant in mchannel.selfcheck passes; if not, no Part B number means anything.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 0.06454062461853027,
+ "t": "2026-07-26 09:34:27",
+ "detail": {
+  "open_pore_noise_vs_mult_frac": [
+   12.711477504527224,
+   12.711477504527227,
+   12.711477504527226,
+   12.711477504527226,
+   12.711477504527226
+  ],
+  "noise_power_invariant": true,
+  "delta_var_empirical": 9.090580962083957e-05,
+  "delta_var_analytic": 9.426801655615255e-05,
+  "delta_psd_correct": true,
+  "trace_sigma_m0_emp": 15.215231614242777,
+  "trace_sigma_m0_analytic": 14.695198530300134,
+  "trace_sigma_m0_ok": true,
+  "trace_sigma_m1_emp": 15.111981588716002,
+  "trace_sigma_m1_analytic": 14.695198530300134,
+  "trace_sigma_m1_ok": true,
+  "mult_noise_pA_vs_blockade": {
+   "0.0": [
+    11.523873495839048,
+    5.761936747919524,
+    1.1523873495839045
+   ],
+   "0.5": [
+    11.523873495839048,
+    8.148609094443717,
+    3.6441687714498303
+   ],
+   "1.0": [
+    11.523873495839048,
+    11.523873495839048,
+    11.523873495839048
+   ]
+  },
+  "blockade_scaling_exact": true,
+  "blockade_helps_at_p0": true,
+  "blockade_flat_at_p1": true,
+  "resid_sd_none": 11.77521903301668,
+  "resid_sd_oracle": 5.387861928137343,
+  "additive_floor_analytic": 5.364885832895235,
+  "oracle_reaches_additive_floor": true,
+  "oracle_cancels_delta": true,
+  "resid_sd_none_m0": 12.733521183395046,
+  "resid_sd_oracle_m0": 12.733521183395046,
+  "oracle_does_nothing_at_m0": true,
+  "ALL_PASS": true
+ },
+ "rows": []
+}

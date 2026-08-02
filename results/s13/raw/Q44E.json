@@ -1,0 +1,135 @@
+{
+ "id": "Q44E",
+ "block": "Q44",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.6079464017347209,
+ "control": 1.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "The model's pairwise d' at the derived s_b is {A/C: 11.60, A/T: 12.37, C/T: 2.18} against a reported {A/C: 3.09, A/T: 0.95, C/T: 3.79}. Worst fold error 13.04. The best possible PURE SCALE (0.37x on s_b, or equivalently on the noise) only brings it to 4.77, so scale -- which is (A) and (B) together -- explains 39% of the log fold error and the known noise pessimism explains 7% of it. The remaining 61% is SHAPE: the model's per-base contrast vector, which no value of s_b or noise can fix. ATTRIBUTION: mostly (C-none-of-the-above) -- a third class. The consequence is that 0.7655 is not signed by this failure: only the noise term is, and it points to real devices being better.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Decompose the Q40C validation failure into (A) a wrong derived parameter, (B) missing physics making the model pessimistic, and (C) both. (A) and (B) have OPPOSITE implications for whether 0.7655 is a floor or an artefact and must not be reported as one verdict.",
+ "prediction": "the model's pairwise d' is proportional to s_b and inversely proportional to the noise, so BOTH candidate causes are pure SCALE changes on the d' vector. Find the scale factor that minimises the worst pairwise fold error and split the raw log fold error into the part any scale can remove (A and B together) and the irreducible SHAPE residual. PREDICTION: the residual dominates, so the failure is attributable to the level-map shape -- a third class -- and being scale-free it does not sign the error in 0.7655. The only signed term is the noise (12.1 vs sub-10 pA), which makes real devices BETTER, and Q47 prices it.",
+ "param_marks": {
+  "model_dprime": "SIMULATED",
+  "reported_dprime": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+  "noise_model_vs_published": "MEASURED (Q19/B1: 12.116 pA model vs the published sub-10 pA)"
+ },
+ "seed": 1337,
+ "wall_s": 0.011041402816772461,
+ "t": "2026-07-30 09:02:39",
+ "detail": {
+  "what_failed": "Q40C: the largest pairwise d' fold error was 16.02 against a gate of 2.0, and the scale-free spacing ratio was off by 3.05. NOT REPRODUCED on both.",
+  "the_decomposition_argument": [
+   "Both candidate causes act on the d' vector as a PURE SCALE. (A) a wrong s_b multiplies every pairwise d' by the same factor. (B) less noise divides every pairwise d' by the same factor. So any amount of either can only slide the whole vector.",
+   "Therefore the failure splits exactly: the part a best-fit scale removes is the (A)+(B) budget, and what is left is SHAPE -- the model's per-base contrast vector putting the pairs in the wrong relative positions. Shape is invariant to s_b and to the noise.",
+   "This is why (A) and (B) cannot be reported as one verdict, and why the honest answer may be NEITHER."
+  ],
+  "reported_dprime": {
+   "A/C": 3.086974532565157,
+   "A/T": 0.9486832980505132,
+   "C/T": 3.794733192202053
+  },
+  "model_dprime_at_derived_s_b": {
+   "A/C": 11.59880355353873,
+   "A/T": 12.37448888603112,
+   "C/T": 2.1795815070293343
+  },
+  "dprime_note": "d' = |dI_x - dI_y| / sqrt((sd_x^2 + sd_y^2)/2), from the paper's own quoted means and spreads. NEEDS VERIFICATION: the +- figures' kind is not stated in the source, so if they are sem rather than event-to-event sd every reported d' here is too LARGE by sqrt(n_events).",
+  "why_these_dprimes_differ_from_Q40C's": "Q40C computed its d' at one configuration and this item computes them at the PUBLISHED rig with the event-mean noise band (5 Hz to 1/T over a 30 nt dwell), so the ABSOLUTE values differ and both are 'not reproduced'. The decomposition below is unaffected: it is built from RATIOS of d' within one configuration, and every configuration choice -- pore, band, dwell, voltage -- is a pure scale on the whole d' vector and therefore falls entirely inside the 'removable by any scale' budget. That is the reason the split is stated in scale-vs-shape terms rather than in absolute d'.",
+  "dprime_config": {
+   "d_nm": 1.4,
+   "L_nm": 1.7,
+   "C_M": 1.0,
+   "n_nt": 30,
+   "event_mean_noise_pA": 8.059032368326834,
+   "I_open_pA": 1231.6990039785908
+  },
+  "ratios_model_over_reported": {
+   "A/C": 3.7573369754691726,
+   "A/T": 13.043856586766044,
+   "C/T": 0.5743701590162498
+  },
+  "raw_worst_fold_error": 13.043856586766044,
+  "best_scale_factor": 0.36534322507983147,
+  "residual_worst_fold_error_after_optimal_scaling": 4.765484632887909,
+  "attribution": {
+   "fraction_of_log_fold_error_removable_by_ANY_scale_(A_plus_B)": 0.3920535982652791,
+   "fraction_attributable_to_the_KNOWN_noise_pessimism_(B_alone)": 0.07473896660231556,
+   "fraction_irreducible_SHAPE_(neither_A_nor_B)": 0.6079464017347209,
+   "noise_terms_used": {
+    "model_in_band_rms_pA": 12.116140279791889,
+    "published_rms_pA_ceiling": 10.0,
+    "fold": 1.211614027979189,
+    "mark": "MEASURED (Q19/B1) vs EXTERNAL EVIDENCE (Lee 2014)"
+   }
+  },
+  "what_the_optimal_scale_would_mean": {
+   "s_b_implied": 0.016529315638486565,
+   "boost_implied": 0.34772414566312837,
+   "accuracy_there_interpolated_on_the_measured_boost_curve": 0.49114957911580603,
+   "boost_curve_used": [
+    [
+     0.2962,
+     0.4671875
+    ],
+    [
+     0.5598,
+     0.5897786458333334
+    ],
+    [
+     0.9518,
+     0.76552734375
+    ],
+    [
+     0.958,
+     0.7645833333333333
+    ],
+    [
+     1.0,
+     0.7831705729166667
+    ],
+    [
+     1.1138,
+     0.8087890625
+    ],
+    [
+     1.371,
+     0.849609375
+    ],
+    [
+     1.5378,
+     0.86552734375
+    ],
+    [
+     3.0,
+     0.9294921875000001
+    ],
+    [
+     3.3221,
+     0.935546875
+    ]
+   ],
+   "outside_the_measured_range": false,
+   "caveat": "interpolated on Q44C/Q38D's measured points, not measured at this boost -- it is an indication of direction, not a headline, and it is CLAMPED at the ends of the measured range rather than extrapolated."
+  },
+  "the_two_opposite_readings_kept_apart": {
+   "(A) wrong derived parameter": "would need a 0.37x change in s_b, and even then the worst pairwise fold error only falls from 13.04 to 4.77. So (A) is real but SMALL: it explains 39% of the log fold error at best, and that same 39% is all that (A) and (B) can explain BETWEEN them.",
+   "(B) missing physics / model pessimism": "the one term with a known sign: the model's in-band RMS is 12.12 pA against a published ceiling of 10 pA, a factor 1.21, which accounts for 7% of the log fold error. It makes real devices BETTER than the model, so it makes 0.7655 a FLOOR to that extent -- and only to that extent. Q47 prices it end to end.",
+   "(C) both": "both are present and both are minor. The dominant term is NEITHER: 61% of the failure is SHAPE, i.e. BASE_C, and shape is scale-free."
+  },
+  "consequence_for_0.7655": "the validation failure is dominated by a scale-free shape error, so it does NOT establish a sign for the error in 0.7655. 0.7655 is neither shown to be an artefact nor shown to be a floor by Q40C. The only signed term is the noise, worth 1.21x on d', and Q47B measures what that is worth in accuracy. Anyone quoting 0.7655 as a floor is quoting the noise term and ignoring the shape term; anyone quoting it as an artefact is asserting a sign the evidence does not carry.",
+  "reading": "The model's pairwise d' at the derived s_b is {A/C: 11.60, A/T: 12.37, C/T: 2.18} against a reported {A/C: 3.09, A/T: 0.95, C/T: 3.79}. Worst fold error 13.04. The best possible PURE SCALE (0.37x on s_b, or equivalently on the noise) only brings it to 4.77, so scale -- which is (A) and (B) together -- explains 39% of the log fold error and the known noise pessimism explains 7% of it. The remaining 61% is SHAPE: the model's per-base contrast vector, which no value of s_b or noise can fix. ATTRIBUTION: mostly (C-none-of-the-above) -- a third class. The consequence is that 0.7655 is not signed by this failure: only the noise term is, and it points to real devices being better."
+ },
+ "rows": []
+}

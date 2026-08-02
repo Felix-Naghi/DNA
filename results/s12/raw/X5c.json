@@ -1,0 +1,239 @@
+{
+ "id": "X5c",
+ "block": "audit",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.8428282335069445,
+ "control": 0.9097,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "report11's 0.9097 sits at the 100th percentile of the level-map distribution; the draw mean is 0.8428 +- 0.0009 (sem over draws)",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Where report11's 0.9097 headline sits in the distribution over level maps.",
+ "prediction": "report the percentile of 0.9097 within the 12 session-10-path draws, and the draw-mean with its own sem. No gate -- the deliverable is the corrected headline and its true error bar.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 1425.4296345710754,
+ "t": "2026-07-26 21:44:10",
+ "detail": {
+  "percentile_of_report11_headline": 100.0,
+  "draw_mean": 0.8428282335069445,
+  "draw_sem": 0.0008954828174140349,
+  "corrected_headline": 0.8428282335069445,
+  "corrected_error_bar": "+-0.0031 (sd over level maps) +-0.0034 (sd over pools) +-0.0014 (sd over seeds)",
+  "rows": [
+   {
+    "draw": 0,
+    "acc_session10_path": 0.8498567708333333,
+    "acc_spanning_path": 0.8452278645833333,
+    "paired_delta": -0.004628906250000009,
+    "sd_pool_s10": 0.004603307228286609,
+    "ctrl": 0.3311393229166667
+   },
+   {
+    "draw": 1,
+    "acc_session10_path": 0.8434895833333333,
+    "acc_spanning_path": 0.83865234375,
+    "paired_delta": -0.004837239583333375,
+    "sd_pool_s10": 0.0021391336697697875,
+    "ctrl": 0.33395833333333336
+   },
+   {
+    "draw": 2,
+    "acc_session10_path": 0.8458268229166667,
+    "acc_spanning_path": 0.8437890625,
+    "paired_delta": -0.0020377604166667007,
+    "sd_pool_s10": 0.0055913093169536205,
+    "ctrl": 0.3294791666666667
+   },
+   {
+    "draw": 3,
+    "acc_session10_path": 0.8434505208333334,
+    "acc_spanning_path": 0.83521484375,
+    "paired_delta": -0.008235677083333393,
+    "sd_pool_s10": 0.0032274561041578474,
+    "ctrl": 0.33064453125
+   },
+   {
+    "draw": 4,
+    "acc_session10_path": 0.8418294270833333,
+    "acc_spanning_path": 0.84119140625,
+    "paired_delta": -0.0006380208333333082,
+    "sd_pool_s10": 0.00447946405954874,
+    "ctrl": 0.33068359375
+   },
+   {
+    "draw": 5,
+    "acc_session10_path": 0.8409375,
+    "acc_spanning_path": 0.8430924479166666,
+    "paired_delta": 0.002154947916666594,
+    "sd_pool_s10": 0.0021647054997836323,
+    "ctrl": 0.33005859375
+   },
+   {
+    "draw": 6,
+    "acc_session10_path": 0.8386067708333332,
+    "acc_spanning_path": 0.8403255208333333,
+    "paired_delta": 0.0017187500000001021,
+    "sd_pool_s10": 0.0027716597742626506,
+    "ctrl": 0.33291015625
+   },
+   {
+    "draw": 7,
+    "acc_session10_path": 0.8427799479166667,
+    "acc_spanning_path": 0.84259765625,
+    "paired_delta": -0.0001822916666666119,
+    "sd_pool_s10": 0.00536743144893372,
+    "ctrl": 0.32944661458333335
+   },
+   {
+    "draw": 8,
+    "acc_session10_path": 0.8416080729166666,
+    "acc_spanning_path": 0.8349544270833333,
+    "paired_delta": -0.006653645833333277,
+    "sd_pool_s10": 0.0026941935004619845,
+    "ctrl": 0.3289973958333333
+   },
+   {
+    "draw": 9,
+    "acc_session10_path": 0.8401757812499999,
+    "acc_spanning_path": 0.8429622395833333,
+    "paired_delta": 0.0027864583333333526,
+    "sd_pool_s10": 0.0039565646013076375,
+    "ctrl": 0.33037109374999996
+   },
+   {
+    "draw": 10,
+    "acc_session10_path": 0.8398893229166666,
+    "acc_spanning_path": 0.83927734375,
+    "paired_delta": -0.0006119791666666652,
+    "sd_pool_s10": 0.004434249932867817,
+    "ctrl": 0.3311002604166666
+   },
+   {
+    "draw": 11,
+    "acc_session10_path": 0.84548828125,
+    "acc_spanning_path": 0.8418229166666666,
+    "paired_delta": -0.0036653645833333304,
+    "sd_pool_s10": 0.004373399783525641,
+    "ctrl": 0.3337109375
+   }
+  ]
+ },
+ "rows": [
+  {
+   "draw": 0,
+   "acc_session10_path": 0.8498567708333333,
+   "acc_spanning_path": 0.8452278645833333,
+   "paired_delta": -0.004628906250000009,
+   "sd_pool_s10": 0.004603307228286609,
+   "ctrl": 0.3311393229166667
+  },
+  {
+   "draw": 1,
+   "acc_session10_path": 0.8434895833333333,
+   "acc_spanning_path": 0.83865234375,
+   "paired_delta": -0.004837239583333375,
+   "sd_pool_s10": 0.0021391336697697875,
+   "ctrl": 0.33395833333333336
+  },
+  {
+   "draw": 2,
+   "acc_session10_path": 0.8458268229166667,
+   "acc_spanning_path": 0.8437890625,
+   "paired_delta": -0.0020377604166667007,
+   "sd_pool_s10": 0.0055913093169536205,
+   "ctrl": 0.3294791666666667
+  },
+  {
+   "draw": 3,
+   "acc_session10_path": 0.8434505208333334,
+   "acc_spanning_path": 0.83521484375,
+   "paired_delta": -0.008235677083333393,
+   "sd_pool_s10": 0.0032274561041578474,
+   "ctrl": 0.33064453125
+  },
+  {
+   "draw": 4,
+   "acc_session10_path": 0.8418294270833333,
+   "acc_spanning_path": 0.84119140625,
+   "paired_delta": -0.0006380208333333082,
+   "sd_pool_s10": 0.00447946405954874,
+   "ctrl": 0.33068359375
+  },
+  {
+   "draw": 5,
+   "acc_session10_path": 0.8409375,
+   "acc_spanning_path": 0.8430924479166666,
+   "paired_delta": 0.002154947916666594,
+   "sd_pool_s10": 0.0021647054997836323,
+   "ctrl": 0.33005859375
+  },
+  {
+   "draw": 6,
+   "acc_session10_path": 0.8386067708333332,
+   "acc_spanning_path": 0.8403255208333333,
+   "paired_delta": 0.0017187500000001021,
+   "sd_pool_s10": 0.0027716597742626506,
+   "ctrl": 0.33291015625
+  },
+  {
+   "draw": 7,
+   "acc_session10_path": 0.8427799479166667,
+   "acc_spanning_path": 0.84259765625,
+   "paired_delta": -0.0001822916666666119,
+   "sd_pool_s10": 0.00536743144893372,
+   "ctrl": 0.32944661458333335
+  },
+  {
+   "draw": 8,
+   "acc_session10_path": 0.8416080729166666,
+   "acc_spanning_path": 0.8349544270833333,
+   "paired_delta": -0.006653645833333277,
+   "sd_pool_s10": 0.0026941935004619845,
+   "ctrl": 0.3289973958333333
+  },
+  {
+   "draw": 9,
+   "acc_session10_path": 0.8401757812499999,
+   "acc_spanning_path": 0.8429622395833333,
+   "paired_delta": 0.0027864583333333526,
+   "sd_pool_s10": 0.0039565646013076375,
+   "ctrl": 0.33037109374999996
+  },
+  {
+   "draw": 10,
+   "acc_session10_path": 0.8398893229166666,
+   "acc_spanning_path": 0.83927734375,
+   "paired_delta": -0.0006119791666666652,
+   "sd_pool_s10": 0.004434249932867817,
+   "ctrl": 0.3311002604166666
+  },
+  {
+   "draw": 11,
+   "acc_session10_path": 0.84548828125,
+   "acc_spanning_path": 0.8418229166666666,
+   "paired_delta": -0.0036653645833333304,
+   "sd_pool_s10": 0.004373399783525641,
+   "ctrl": 0.3337109375
+  }
+ ]
+}

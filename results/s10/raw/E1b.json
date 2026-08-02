@@ -1,0 +1,215 @@
+{
+ "id": "E1b",
+ "block": "E",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 2.0,
+ "control": 0.0,
+ "verdict": "MEASURED",
+ "note": "2 of 8 (mechanism, membrane) combinations give an escape carrier the front end can actually pass",
+ "hypothesis": "The escape is only useful if the carrier that achieves it is buildable. Carrier feedthrough is V_pk*2*pi*f_mod*C_mem and grows linearly with f_mod.",
+ "prediction": "report, for each candidate mechanism bandwidth, the carrier needed and the feedthrough current it implies against a 1 uA TIA range. PREDICTION: every mechanism with a reachable bandwidth demands a carrier whose feedthrough saturates the front end.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "f_delta": "ASSUMED (E1: mechanism bandwidth, 1e3-1e9 Hz, never measured)",
+  "kmer_noise_coupling": "ASSUMED (E2: swept 0-1, never measured)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-26 10:05:42",
+ "detail": {
+  "escape_ratio_used": 3.0,
+  "rows": [
+   {
+    "mechanism": "surface trapping / protonation",
+    "f_delta_Hz": 1000000000.0,
+    "carrier_needed_Hz": 3000000000.0,
+    "c_mem": 2e-12,
+    "membrane": "low-cap chip",
+    "feedthrough_A": 0.007539822368615503,
+    "x_over_TIA_range_1uA": 7539.822368615503,
+    "adc_needed_SPS": 6000000000.0,
+    "buildable": false
+   },
+   {
+    "mechanism": "surface trapping / protonation",
+    "f_delta_Hz": 1000000000.0,
+    "carrier_needed_Hz": 3000000000.0,
+    "c_mem": 5e-13,
+    "membrane": "painted 0.5 pF",
+    "feedthrough_A": 0.0018849555921538759,
+    "x_over_TIA_range_1uA": 1884.9555921538758,
+    "adc_needed_SPS": 6000000000.0,
+    "buildable": false
+   },
+   {
+    "mechanism": "concentration polarisation (access region)",
+    "f_delta_Hz": 3000000.0,
+    "carrier_needed_Hz": 9000000.0,
+    "c_mem": 2e-12,
+    "membrane": "low-cap chip",
+    "feedthrough_A": 2.261946710584651e-05,
+    "x_over_TIA_range_1uA": 22.61946710584651,
+    "adc_needed_SPS": 18000000.0,
+    "buildable": false
+   },
+   {
+    "mechanism": "concentration polarisation (access region)",
+    "f_delta_Hz": 3000000.0,
+    "carrier_needed_Hz": 9000000.0,
+    "c_mem": 5e-13,
+    "membrane": "painted 0.5 pF",
+    "feedthrough_A": 5.6548667764616275e-06,
+    "x_over_TIA_range_1uA": 5.654866776461628,
+    "adc_needed_SPS": 18000000.0,
+    "buildable": false
+   },
+   {
+    "mechanism": "wetting / nanobubble",
+    "f_delta_Hz": 100000000.0,
+    "carrier_needed_Hz": 300000000.0,
+    "c_mem": 2e-12,
+    "membrane": "low-cap chip",
+    "feedthrough_A": 0.0007539822368615503,
+    "x_over_TIA_range_1uA": 753.9822368615503,
+    "adc_needed_SPS": 600000000.0,
+    "buildable": false
+   },
+   {
+    "mechanism": "wetting / nanobubble",
+    "f_delta_Hz": 100000000.0,
+    "carrier_needed_Hz": 300000000.0,
+    "c_mem": 5e-13,
+    "membrane": "painted 0.5 pF",
+    "feedthrough_A": 0.00018849555921538757,
+    "x_over_TIA_range_1uA": 188.49555921538757,
+    "adc_needed_SPS": 600000000.0,
+    "buildable": false
+   },
+   {
+    "mechanism": "hypothetical slow mechanism",
+    "f_delta_Hz": 100000.0,
+    "carrier_needed_Hz": 300000.0,
+    "c_mem": 2e-12,
+    "membrane": "low-cap chip",
+    "feedthrough_A": 7.539822368615504e-07,
+    "x_over_TIA_range_1uA": 0.7539822368615504,
+    "adc_needed_SPS": 600000.0,
+    "buildable": true
+   },
+   {
+    "mechanism": "hypothetical slow mechanism",
+    "f_delta_Hz": 100000.0,
+    "carrier_needed_Hz": 300000.0,
+    "c_mem": 5e-13,
+    "membrane": "painted 0.5 pF",
+    "feedthrough_A": 1.884955592153876e-07,
+    "x_over_TIA_range_1uA": 0.1884955592153876,
+    "adc_needed_SPS": 600000.0,
+    "buildable": true
+   }
+  ]
+ },
+ "rows": [
+  {
+   "mechanism": "surface trapping / protonation",
+   "f_delta_Hz": 1000000000.0,
+   "carrier_needed_Hz": 3000000000.0,
+   "c_mem": 2e-12,
+   "membrane": "low-cap chip",
+   "feedthrough_A": 0.007539822368615503,
+   "x_over_TIA_range_1uA": 7539.822368615503,
+   "adc_needed_SPS": 6000000000.0,
+   "buildable": false
+  },
+  {
+   "mechanism": "surface trapping / protonation",
+   "f_delta_Hz": 1000000000.0,
+   "carrier_needed_Hz": 3000000000.0,
+   "c_mem": 5e-13,
+   "membrane": "painted 0.5 pF",
+   "feedthrough_A": 0.0018849555921538759,
+   "x_over_TIA_range_1uA": 1884.9555921538758,
+   "adc_needed_SPS": 6000000000.0,
+   "buildable": false
+  },
+  {
+   "mechanism": "concentration polarisation (access region)",
+   "f_delta_Hz": 3000000.0,
+   "carrier_needed_Hz": 9000000.0,
+   "c_mem": 2e-12,
+   "membrane": "low-cap chip",
+   "feedthrough_A": 2.261946710584651e-05,
+   "x_over_TIA_range_1uA": 22.61946710584651,
+   "adc_needed_SPS": 18000000.0,
+   "buildable": false
+  },
+  {
+   "mechanism": "concentration polarisation (access region)",
+   "f_delta_Hz": 3000000.0,
+   "carrier_needed_Hz": 9000000.0,
+   "c_mem": 5e-13,
+   "membrane": "painted 0.5 pF",
+   "feedthrough_A": 5.6548667764616275e-06,
+   "x_over_TIA_range_1uA": 5.654866776461628,
+   "adc_needed_SPS": 18000000.0,
+   "buildable": false
+  },
+  {
+   "mechanism": "wetting / nanobubble",
+   "f_delta_Hz": 100000000.0,
+   "carrier_needed_Hz": 300000000.0,
+   "c_mem": 2e-12,
+   "membrane": "low-cap chip",
+   "feedthrough_A": 0.0007539822368615503,
+   "x_over_TIA_range_1uA": 753.9822368615503,
+   "adc_needed_SPS": 600000000.0,
+   "buildable": false
+  },
+  {
+   "mechanism": "wetting / nanobubble",
+   "f_delta_Hz": 100000000.0,
+   "carrier_needed_Hz": 300000000.0,
+   "c_mem": 5e-13,
+   "membrane": "painted 0.5 pF",
+   "feedthrough_A": 0.00018849555921538757,
+   "x_over_TIA_range_1uA": 188.49555921538757,
+   "adc_needed_SPS": 600000000.0,
+   "buildable": false
+  },
+  {
+   "mechanism": "hypothetical slow mechanism",
+   "f_delta_Hz": 100000.0,
+   "carrier_needed_Hz": 300000.0,
+   "c_mem": 2e-12,
+   "membrane": "low-cap chip",
+   "feedthrough_A": 7.539822368615504e-07,
+   "x_over_TIA_range_1uA": 0.7539822368615504,
+   "adc_needed_SPS": 600000.0,
+   "buildable": true
+  },
+  {
+   "mechanism": "hypothetical slow mechanism",
+   "f_delta_Hz": 100000.0,
+   "carrier_needed_Hz": 300000.0,
+   "c_mem": 5e-13,
+   "membrane": "painted 0.5 pF",
+   "feedthrough_A": 1.884955592153876e-07,
+   "x_over_TIA_range_1uA": 0.1884955592153876,
+   "adc_needed_SPS": 600000.0,
+   "buildable": true
+  }
+ ]
+}

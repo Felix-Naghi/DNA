@@ -1,0 +1,153 @@
+{
+ "id": "H4b",
+ "block": "Q2",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 6.457142857143099,
+ "control": 1.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "paired on one level map: span across L is 0.0014 with the fixed 0.9-base profile and 0.0088 with the spanning profile (6.46x); the fixed-width profile materially understated the length dependence and C4b's conclusion is withdrawn",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "C4b RE-DERIVED on the session-10 map: is 'length is close to neutral' an artefact of the fixed-width constriction profile?",
+ "prediction": "the same sweep run twice on the same level draw, once with the fixed 0.9-base profile (session 10's own code path) and once with the spanning profile, so the ONLY difference is the profile. metric = ratio of the accuracy span across L. H4 measured 1.94x using the on-demand map, just under its pre-registered 2.0x; this repeats it paired on one map. PREDICTION: the ratio stays close to H4's 1.94x. Report the outcome either way, and state plainly whether C4b's conclusion survives.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 162.54508233070374,
+ "t": "2026-07-26 21:46:53",
+ "detail": {
+  "rows": [
+   {
+    "w": 3,
+    "L_eff_nm": 1.02,
+    "profile": "s10",
+    "acc": 0.84708984375,
+    "sd_pool": 0.002468401104917334,
+    "sem_pool": 0.0008727115799877067,
+    "ctrl": 0.34998046875,
+    "beats_control": true,
+    "N_carriers": 17.19747387198419,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 31515.578366651484
+   },
+   {
+    "w": 3,
+    "L_eff_nm": 1.02,
+    "profile": "span",
+    "acc": 0.8524283854166668,
+    "sd_pool": 0.0032599741897950136,
+    "sem_pool": 0.0011525749280485876,
+    "ctrl": 0.3481966145833333,
+    "beats_control": true,
+    "N_carriers": 17.19747387198419,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 31515.578366651484
+   },
+   {
+    "w": 4,
+    "L_eff_nm": 1.36,
+    "profile": "s10",
+    "acc": 0.8484570312499999,
+    "sd_pool": 0.004524868719251788,
+    "sem_pool": 0.0015997826776809137,
+    "ctrl": 0.33067708333333334,
+    "beats_control": true,
+    "N_carriers": 20.092098187070643,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 20483.892203583313
+   },
+   {
+    "w": 4,
+    "L_eff_nm": 1.36,
+    "profile": "span",
+    "acc": 0.8436002604166666,
+    "sd_pool": 0.0033830048070727665,
+    "sem_pool": 0.0011960728199339205,
+    "ctrl": 0.32961588541666664,
+    "beats_control": true,
+    "N_carriers": 20.092098187070643,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 20483.892203583313
+   }
+  ],
+  "span_fixed_width_profile": 0.0013671874999999778,
+  "span_spanning_profile": 0.008828125000000187,
+  "ratio": 6.457142857143099,
+  "h4_ratio_on_ondemand_map": 1.94,
+  "c4b_reported_span": 0.025,
+  "paired": "both profiles share level draw 0, so the only difference between the two sweeps is the profile",
+  "verdict": "the fixed-width profile materially understated the length dependence and C4b's conclusion is withdrawn"
+ },
+ "rows": [
+  {
+   "w": 3,
+   "L_eff_nm": 1.02,
+   "profile": "s10",
+   "acc": 0.84708984375,
+   "sd_pool": 0.002468401104917334,
+   "sem_pool": 0.0008727115799877067,
+   "ctrl": 0.34998046875,
+   "beats_control": true,
+   "N_carriers": 17.19747387198419,
+   "s_b": 0.14260714285714288,
+   "f_c_Hz": 31515.578366651484
+  },
+  {
+   "w": 3,
+   "L_eff_nm": 1.02,
+   "profile": "span",
+   "acc": 0.8524283854166668,
+   "sd_pool": 0.0032599741897950136,
+   "sem_pool": 0.0011525749280485876,
+   "ctrl": 0.3481966145833333,
+   "beats_control": true,
+   "N_carriers": 17.19747387198419,
+   "s_b": 0.14260714285714288,
+   "f_c_Hz": 31515.578366651484
+  },
+  {
+   "w": 4,
+   "L_eff_nm": 1.36,
+   "profile": "s10",
+   "acc": 0.8484570312499999,
+   "sd_pool": 0.004524868719251788,
+   "sem_pool": 0.0015997826776809137,
+   "ctrl": 0.33067708333333334,
+   "beats_control": true,
+   "N_carriers": 20.092098187070643,
+   "s_b": 0.14260714285714288,
+   "f_c_Hz": 20483.892203583313
+  },
+  {
+   "w": 4,
+   "L_eff_nm": 1.36,
+   "profile": "span",
+   "acc": 0.8436002604166666,
+   "sd_pool": 0.0033830048070727665,
+   "sem_pool": 0.0011960728199339205,
+   "ctrl": 0.32961588541666664,
+   "beats_control": true,
+   "N_carriers": 20.092098187070643,
+   "s_b": 0.14260714285714288,
+   "f_c_Hz": 20483.892203583313
+  }
+ ]
+}

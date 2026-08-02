@@ -1,0 +1,70 @@
+{
+ "rows": [
+  {
+   "blockade": 0.16,
+   "sd_from_mean": -2.0,
+   "acc_draw_and_pool_averaged": 0.9221587171052632,
+   "sd_over_draws": 0.0037931960712899167,
+   "sem_over_draws": 0.0013410973321896353,
+   "ctrl": 0.3488733552631579,
+   "draws_clearing_0.90": 8,
+   "verdict_2sem": "CLEARS"
+  },
+  {
+   "blockade": 0.205,
+   "sd_from_mean": -1.0000000000000002,
+   "acc_draw_and_pool_averaged": 0.922890625,
+   "sd_over_draws": 0.0036933224081196216,
+   "sem_over_draws": 0.0013057866599448069,
+   "ctrl": 0.34943667763157893,
+   "draws_clearing_0.90": 8,
+   "verdict_2sem": "CLEARS"
+  },
+  {
+   "blockade": 0.25,
+   "sd_from_mean": 0.0,
+   "acc_draw_and_pool_averaged": 0.9235690789473685,
+   "sd_over_draws": 0.003906785430261093,
+   "sem_over_draws": 0.001381257235189211,
+   "ctrl": 0.35017269736842105,
+   "draws_clearing_0.90": 8,
+   "verdict_2sem": "CLEARS"
+  },
+  {
+   "blockade": 0.295,
+   "sd_from_mean": 0.9999999999999997,
+   "acc_draw_and_pool_averaged": 0.9247902960526315,
+   "sd_over_draws": 0.0037878129805017455,
+   "sem_over_draws": 0.001339194122189606,
+   "ctrl": 0.3505879934210526,
+   "draws_clearing_0.90": 8,
+   "verdict_2sem": "CLEARS"
+  },
+  {
+   "blockade": 0.34,
+   "sd_from_mean": 2.0000000000000004,
+   "acc_draw_and_pool_averaged": 0.9256578947368421,
+   "sd_over_draws": 0.004290570515702698,
+   "sem_over_draws": 0.00151694575340622,
+   "ctrl": 0.3500657894736842,
+   "draws_clearing_0.90": 8,
+   "verdict_2sem": "CLEARS"
+  }
+ ],
+ "at_the_mean": 0.9235690789473685,
+ "at_minus_2sd_0.16": 0.9221587171052632,
+ "survives_at_minus_2sd": true,
+ "distribution_averaged": {
+  "acc": 0.9237541118421053,
+  "sd_over_draws": 0.0038429741033724073,
+  "sem_over_draws": 0.0013586965242094607,
+  "ctrl": 0.3498684210526316,
+  "draws_clearing_0.90": 8,
+  "verdict_2sem": "CLEARS",
+  "how": "the blockade DRAWN per cell from the measured distribution rather than fixed at its mean"
+ },
+ "fraction_of_the_measured_distribution_clearing_0.90": 1.0,
+ "interpolation_note": "the fraction is computed by linear interpolation of the measured five-point curve over 20000 draws from the measured blockade distribution; it is an INTERPOLATION of measured points, not an extrapolation.",
+ "the_finding": "quoted at the mean the N = 5 arm reads 0.9236; averaged over the blockade distribution a fabricated pore actually lands in, it reads 0.9238, and only 100% of that distribution clears 0.90. A pore is a draw from this distribution, not a visit to its mean.",
+ "reading": "blockade 0.16 (-2.0 sd): 0.9222 CLEARS; blockade 0.205 (-1.0 sd): 0.9229 CLEARS; blockade 0.25 (+0.0 sd): 0.9236 CLEARS; blockade 0.295 (+1.0 sd): 0.9248 CLEARS; blockade 0.34 (+2.0 sd): 0.9257 CLEARS"
+}

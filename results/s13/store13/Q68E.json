@@ -1,0 +1,105 @@
+{
+ "factor_model": [
+  {
+   "key": "s_b",
+   "p": 0.2,
+   "what": "s_b on a pore this project fabricates is high enough for the device to do a task worth doing at base resolution",
+   "prior_mark": "JUDGED. Q49B's bench bracket says no; Q60D's MD inversion says yes; the bench bracket is the stronger evidence, so the prior is low but not negligible.",
+   "settled_by": "M3"
+  },
+  {
+   "key": "speed",
+   "p": 0.3,
+   "what": "the unbraked transit is slow enough, or brakeable enough, to give a readable trace on a 16 kHz card",
+   "prior_mark": "JUDGED, carried from Q57B's 0.30 on the same factor.",
+   "settled_by": "M4 (dwell histogram, free with M3)"
+  },
+  {
+   "key": "noise_type",
+   "p": 0.75,
+   "what": "the noise model is the right shape, so the accuracy curves mean what they say",
+   "prior_mark": "JUDGED. mult_frac = 1.0 is the literature's position and the tree's assumption; the prior is high.",
+   "settled_by": "M1"
+  },
+  {
+   "key": "geometry",
+   "p": 0.8,
+   "what": "the pore geometry is close enough to the modelled one that the curves apply to the chip in hand",
+   "prior_mark": "JUDGED. CBD size control is the project's own enabler and Y4 already priced the lottery.",
+   "settled_by": "M2"
+  },
+  {
+   "key": "fabrication",
+   "p": 0.65,
+   "what": "CBD yields a usable pore in a reasonable number of attempts",
+   "prior_mark": "JUDGED, carried from Q57B's 0.65.",
+   "settled_by": "none of these -- it is settled by trying"
+  }
+ ],
+ "P_useful_device_prior": 0.0234,
+ "form": "P(useful) = product of the factor probabilities, treated as independent. Independence is ASSUMED and is the model's main weakness: s_b and geometry are physically coupled through the pore diameter. The coupling would RAISE M2's rank slightly and cannot change the top of the list, because M3's factor has both the lowest prior and the largest lever.",
+ "rows": [
+  {
+   "measurement": "M3 -- blocked-level histogram (s_b + blockade)",
+   "factor": "s_b",
+   "prior_p": 0.2,
+   "P_useful_prior": 0.0234,
+   "P_useful_if_favourable": 0.11699999999999999,
+   "P_useful_if_unfavourable": 0.0,
+   "EVI_expected_movement_in_P": 0.03744,
+   "variance_in_P_resolved": 0.00219024,
+   "cost_usd": 120.0,
+   "EVI_per_dollar": 0.000312,
+   "rank": 1
+  },
+  {
+   "measurement": "M4 -- dwell histogram (FREE with M3)",
+   "factor": "speed",
+   "prior_p": 0.3,
+   "P_useful_prior": 0.0234,
+   "P_useful_if_favourable": 0.07800000000000001,
+   "P_useful_if_unfavourable": 0.0,
+   "EVI_expected_movement_in_P": 0.03276,
+   "variance_in_P_resolved": 0.0012776400000000002,
+   "cost_usd": 0.0,
+   "EVI_per_dollar": null,
+   "rank": 2
+  },
+  {
+   "measurement": "M1 -- noise PSD vs bias (mult_frac)",
+   "factor": "noise_type",
+   "prior_p": 0.75,
+   "P_useful_prior": 0.0234,
+   "P_useful_if_favourable": 0.031200000000000002,
+   "P_useful_if_unfavourable": 0.0,
+   "EVI_expected_movement_in_P": 0.011700000000000002,
+   "variance_in_P_resolved": 0.00018252000000000003,
+   "cost_usd": 0.0,
+   "EVI_per_dollar": null,
+   "rank": 3
+  },
+  {
+   "measurement": "M2 -- open-pore conductance (geometry)",
+   "factor": "geometry",
+   "prior_p": 0.8,
+   "P_useful_prior": 0.0234,
+   "P_useful_if_favourable": 0.029249999999999998,
+   "P_useful_if_unfavourable": 0.0,
+   "EVI_expected_movement_in_P": 0.009359999999999997,
+   "variance_in_P_resolved": 0.00013688999999999997,
+   "cost_usd": 0.0,
+   "EVI_per_dollar": null,
+   "rank": 4
+  }
+ ],
+ "THE_ANSWER": "M3 -- blocked-level histogram (s_b + blockade)",
+ "why": "s_b has the lowest prior (0.20) of any factor a measurement on this list can settle, and the lowest prior on a multiplicative factor is where the variance lives: resolving it moves P(useful device) from 0.0234 to 0.1170 or to 0.0000. No other single measurement spans that range.",
+ "why_every_unfavourable_branch_is_0.000": "the factors are NECESSARY, not contributory: the product form means any one of them coming back false takes P(useful device) to zero. That is deliberate and it is what makes the ranking legible -- with all unfavourable branches equal, the ordering is set entirely by p(1-p) times the favourable branch, i.e. by which factor is BOTH most doubtful and most load-bearing. It also means every one of these measurements can end the project, which is the correct shape for a project at this stage.",
+ "the_ranking_rule": "a measurement ranks by the variance in P(useful device) it resolves, not by the precision of the parameter it settles. That is why the conductance measurement -- which is the most precise of the three by an order of magnitude -- ranks last: it settles a factor whose prior is already 0.80 and whose unfavourable outcome the device could survive.",
+ "the_free_one": "M4, the dwell histogram, costs $0 and is a different column of M3's own recording. It ranks second on variance resolved and FIRST on EVI per dollar, and Q58B independently ranked it first of five. Anyone taking M3 and not extracting M4 from the same trace is discarding the second-most-valuable measurement in the project for nothing.",
+ "marks": {
+  "priors": "JUDGED, every value stated; two are carried from Q57B's own factor decomposition",
+  "independence": "ASSUMED and named as the model's weakness"
+ },
+ "reading": "EVI ranking over an explicit factor model (P(useful device) = 0.0234 prior): 1. M3 (var resolved 0.0022, P -> 0.117 / 0.000); 2. M4 (var resolved 0.0013, P -> 0.078 / 0.000); 3. M1 (var resolved 0.0002, P -> 0.031 / 0.000); 4. M2 (var resolved 0.0001, P -> 0.029 / 0.000). THE SINGLE MEASUREMENT: M3 -- blocked-level histogram (s_b + blockade) -- it settles the factor with the lowest prior and the largest lever, and it is the only one whose favourable outcome reopens SiN de novo. The dwell histogram is FREE from the same trace and ranks second."
+}

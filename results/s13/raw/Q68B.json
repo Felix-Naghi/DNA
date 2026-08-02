@@ -1,0 +1,200 @@
+{
+ "id": "Q68B",
+ "block": "Q68",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 2.258614728096199,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "M2 open-pore conductance: the required PRECISION is trivial -- L = 2 nm and L = 6 nm differ by 126% in G (15.3 vs 6.8 nS) and a 1 s average at 200 mV resolves G to 0.33%. But conductance ALONE CANNOT do it: (d 1.5 nm, L 2 nm) and (d 2.36 nm, L 6 nm) have the same G exactly. The degeneracy is broken for $0 by the blockade fraction from the same trace (Q68C), which depends on d and not on L. Pass/fail: G within 10% of the L = 2.4 nm prediction PASSES; rising G between records is pore growth and invalidates everything measured that day.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "EFFECTIVE SENSING LENGTH. L_eff is on Q59A's MISMATCH list: the tree carried 1.36 nm CHOSEN beside Lee's 2.4 nm MEASURED for a whole session. Open-pore conductance is the cheapest observable that touches it.",
+ "prediction": "the required conductance precision to distinguish L_eff = 2 nm from 6 nm, with the protocol and pass/fail thresholds. PREDICTION, stated so it can be wrong: the required PRECISION is easy (a few percent) and the measurement still does not work, because conductance depends on d and L jointly and the (d, L) locus at fixed G is exactly the ambiguity being asked about. The item must report the degeneracy explicitly and name what breaks it.",
+ "param_marks": {
+  "conductance_model": "geom11.conductance_eff -- the same access-plus-channel model the tree already uses",
+  "degeneracy": "COMPUTED here, not asserted"
+ },
+ "seed": 1337,
+ "wall_s": 0.0009987354278564453,
+ "t": "2026-07-31 22:58:09",
+ "detail": {
+  "measurement": "open-pore conductance G = I/V at a known bias, on a wetted pore in 4 M KCl",
+  "settles": "L_eff -- but only JOINTLY with d, which is the whole difficulty and is reported below rather than hidden",
+  "model": "geom11.conductance_eff: G = sigma / (4 L / (pi d^2) + 1/d), the access-plus-channel form already used everywhere in this tree",
+  "rows": [
+   {
+    "L_eff_nm": 1.0,
+    "G_nS": 22.299008001291007,
+    "I_at_200mV_pA": 4459.801600258202,
+    "w_implied": 3
+   },
+   {
+    "L_eff_nm": 2.0,
+    "G_nS": 15.28254302820104,
+    "I_at_200mV_pA": 3056.5086056402083,
+    "w_implied": 6
+   },
+   {
+    "L_eff_nm": 2.4,
+    "G_nS": 13.574088284647502,
+    "I_at_200mV_pA": 2714.8176569295006,
+    "w_implied": 7
+   },
+   {
+    "L_eff_nm": 4.0,
+    "G_nS": 9.37977901863204,
+    "I_at_200mV_pA": 1875.9558037264082,
+    "w_implied": 12
+   },
+   {
+    "L_eff_nm": 6.0,
+    "G_nS": 6.7663346201070755,
+    "I_at_200mV_pA": 1353.2669240214152,
+    "w_implied": 18
+   },
+   {
+    "L_eff_nm": 10.0,
+    "G_nS": 4.3450514726284775,
+    "I_at_200mV_pA": 869.0102945256956,
+    "w_implied": 29
+   }
+  ],
+  "REQUIRED_PRECISION_IF_d_IS_KNOWN": {
+   "G_at_L2_nS": 15.28254302820104,
+   "G_at_L6_nS": 6.7663346201070755,
+   "ratio_G2_over_G6": 2.258614728096199,
+   "separation_pct": 125.8614728096199,
+   "precision_needed_for_a_5_sigma_call_pct": 12.58614728096199,
+   "achievable_precision_pct": 0.3271706803490392,
+   "verdict": "TRIVIALLY ACHIEVABLE. At d = 1.5 nm the two lengths differ by 126% in conductance, and a 1 s average at 200 mV with a 10 pA rms front end resolves G to 0.33%. The precision is not the problem."
+  },
+  "THE_DEGENERACY_THAT_IS_THE_REAL_ANSWER": {
+   "locus_at_fixed_G": [
+    {
+     "L_eff_nm": 2.0,
+     "d_nm_giving_the_same_G": 1.5,
+     "area_ratio_blockade_proxy": 0.3755555555555556,
+     "distinguishable_by_blockade": true
+    },
+    {
+     "L_eff_nm": 2.4,
+     "d_nm_giving_the_same_G": 1.6108453142364336,
+     "area_ratio_blockade_proxy": 0.32564846298305833,
+     "distinguishable_by_blockade": true
+    },
+    {
+     "L_eff_nm": 4.0,
+     "d_nm_giving_the_same_G": 1.9836507289605994,
+     "area_ratio_blockade_proxy": 0.21474659999836937,
+     "distinguishable_by_blockade": true
+    },
+    {
+     "L_eff_nm": 6.0,
+     "d_nm_giving_the_same_G": 2.3577116505549993,
+     "area_ratio_blockade_proxy": 0.15201110984822166,
+     "distinguishable_by_blockade": true
+    },
+    {
+     "L_eff_nm": 10.0,
+     "d_nm_giving_the_same_G": 2.9532769739373315,
+     "area_ratio_blockade_proxy": 0.09688317221437222,
+     "distinguishable_by_blockade": true
+    }
+   ],
+   "statement": "conductance alone CANNOT distinguish 2 nm from 6 nm. A pore at (d = 1.5 nm, L = 2 nm) and one at (d = 2.36 nm, L = 6 nm) have the SAME conductance to the last digit. Since neither d nor L is known after a CBD ramp, a single conductance number is one equation in two unknowns and the item that treats it as a sensing-length measurement is making the same class of error this project has already made twice.",
+   "what_breaks_it": [
+    {
+     "handle": "the BLOCKADE FRACTION from the same recording",
+     "how": "the blocked-level depth is set by how much of the constriction the polymer occupies, i.e. by d, not by L. Along the fixed-G locus the area-ratio blockade proxy runs from 0.376 at L = 2 nm to 0.152 at L = 6 nm -- a factor of 2.5. Conductance plus blockade is two equations in two unknowns and it closes.",
+     "cost": "$0 -- it is Q68C, taken from the same trace",
+     "mark": "DERIVED"
+    },
+    {
+     "handle": "conductance versus salt concentration",
+     "how": "at low C the pore conductance saturates on surface charge rather than bulk conductivity, and the saturation level scales with the pore SURFACE, i.e. with d L, while the high-C limit scales as above. Two regimes, two combinations of d and L.",
+     "cost": "$0 -- a dilution series with salt already bought; one evening",
+     "mark": "ASSUMED mechanism, standard in the literature, NOT re-read in this run"
+    },
+    {
+     "handle": "TEM imaging of the pore",
+     "how": "measures d directly",
+     "cost": "a lab. NOT AVAILABLE.",
+     "mark": "EXTERNAL EVIDENCE that it works; out of scope"
+    }
+   ]
+  },
+  "PASS_FAIL": [
+   {
+    "threshold": "G within 10% of the value predicted for the CBD target d at L = 2.4 nm (Lee's MEASURED effective length for a 5 nm membrane)",
+    "verdict": "PASS -- the tree's geometry is right and L_eff 2.4 nm is confirmed as the anchor"
+   },
+   {
+    "threshold": "G more than 2x the L = 2.4 nm prediction",
+    "verdict": "the pore is bigger than intended, or shorter. Re-run with the blockade to separate them. A pore much bigger than 2 nm reads nothing at single-base resolution regardless."
+   },
+   {
+    "threshold": "G less than half the prediction, or drifting upward between records",
+    "verdict": "FAIL -- incomplete wetting (low, stable) or pore growth (rising). Both invalidate every other measurement taken the same day."
+   },
+   {
+    "threshold": "G not linear in V over 25-200 mV",
+    "verdict": "FAIL -- rectification means surface charge dominates and the ohmic model this whole tree uses does not apply at this geometry."
+   }
+  ],
+  "cost_usd": 0.0,
+  "marks": {
+   "conductance_model": "the tree's own (geom11)",
+   "degeneracy": "COMPUTED here",
+   "10_pA_rms": "EXTERNAL EVIDENCE (Lee 2014, quartz substrate)"
+  },
+  "reading": "M2 open-pore conductance: the required PRECISION is trivial -- L = 2 nm and L = 6 nm differ by 126% in G (15.3 vs 6.8 nS) and a 1 s average at 200 mV resolves G to 0.33%. But conductance ALONE CANNOT do it: (d 1.5 nm, L 2 nm) and (d 2.36 nm, L 6 nm) have the same G exactly. The degeneracy is broken for $0 by the blockade fraction from the same trace (Q68C), which depends on d and not on L. Pass/fail: G within 10% of the L = 2.4 nm prediction PASSES; rising G between records is pore growth and invalidates everything measured that day."
+ },
+ "rows": [
+  {
+   "L_eff_nm": 1.0,
+   "G_nS": 22.299008001291007,
+   "I_at_200mV_pA": 4459.801600258202,
+   "w_implied": 3
+  },
+  {
+   "L_eff_nm": 2.0,
+   "G_nS": 15.28254302820104,
+   "I_at_200mV_pA": 3056.5086056402083,
+   "w_implied": 6
+  },
+  {
+   "L_eff_nm": 2.4,
+   "G_nS": 13.574088284647502,
+   "I_at_200mV_pA": 2714.8176569295006,
+   "w_implied": 7
+  },
+  {
+   "L_eff_nm": 4.0,
+   "G_nS": 9.37977901863204,
+   "I_at_200mV_pA": 1875.9558037264082,
+   "w_implied": 12
+  },
+  {
+   "L_eff_nm": 6.0,
+   "G_nS": 6.7663346201070755,
+   "I_at_200mV_pA": 1353.2669240214152,
+   "w_implied": 18
+  },
+  {
+   "L_eff_nm": 10.0,
+   "G_nS": 4.3450514726284775,
+   "I_at_200mV_pA": 869.0102945256956,
+   "w_implied": 29
+  }
+ ]
+}

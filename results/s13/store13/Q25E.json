@@ -1,0 +1,108 @@
+{
+ "rows": [
+  {
+   "purchase": "snr2x",
+   "delta_acc": 0.04577256944444441,
+   "cost_usd": 150.0,
+   "acc_per_100usd": 0.030515046296296273,
+   "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+   "source": "Q25B"
+  },
+  {
+   "purchase": "brake2x",
+   "delta_acc": -0.1253515625,
+   "cost_usd": 20.0,
+   "acc_per_100usd": -0.6267578125000001,
+   "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+   "source": "Q25B"
+  },
+  {
+   "purchase": "adc2x",
+   "delta_acc": -0.1169227430555555,
+   "cost_usd": 60.0,
+   "acc_per_100usd": -0.19487123842592582,
+   "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+   "source": "Q25B"
+  },
+  {
+   "purchase": "corner/10",
+   "delta_acc": 0.1008420138888888,
+   "cost_usd": 120.0,
+   "acc_per_100usd": 0.084035011574074,
+   "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+   "source": "Q25B"
+  },
+  {
+   "purchase": "pinkhalf",
+   "delta_acc": -0.03388020833333327,
+   "cost_usd": 120.0,
+   "acc_per_100usd": -0.028233506944444393,
+   "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+   "source": "Q25B"
+  }
+ ],
+ "ranked": [
+  {
+   "purchase": "corner/10",
+   "delta_acc": 0.1008420138888888,
+   "cost_usd": 120.0,
+   "acc_per_100usd": 0.084035011574074,
+   "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+   "source": "Q25B"
+  },
+  {
+   "purchase": "snr2x",
+   "delta_acc": 0.04577256944444441,
+   "cost_usd": 150.0,
+   "acc_per_100usd": 0.030515046296296273,
+   "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+   "source": "Q25B"
+  },
+  {
+   "purchase": "pinkhalf",
+   "delta_acc": -0.03388020833333327,
+   "cost_usd": 120.0,
+   "acc_per_100usd": -0.028233506944444393,
+   "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+   "source": "Q25B"
+  },
+  {
+   "purchase": "adc2x",
+   "delta_acc": -0.1169227430555555,
+   "cost_usd": 60.0,
+   "acc_per_100usd": -0.19487123842592582,
+   "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+   "source": "Q25B"
+  },
+  {
+   "purchase": "brake2x",
+   "delta_acc": -0.1253515625,
+   "cost_usd": 20.0,
+   "acc_per_100usd": -0.6267578125000001,
+   "ordered_by": "DIRECT MEASUREMENT at the measured blockade and the measured colour",
+   "source": "Q25B"
+  }
+ ],
+ "ordering_basis": "DIRECT MEASUREMENT ONLY -- Q25D found no scalar that orders accuracy out of sample, so no shortcut is used anywhere in this ranking",
+ "session6_ranking": [
+  "snr2x (level spread)",
+  "pinkhalf",
+  "brake2x",
+  "adc2x"
+ ],
+ "session13_ranking": [
+  "corner/10",
+  "snr2x",
+  "pinkhalf",
+  "adc2x",
+  "brake2x"
+ ],
+ "diff": "the session-6 ranking put level spread first because it was measured at 5% pink where the white floor dominates. At the measured blockade the noise is 91% pink and the binding term is alpha_H / N_c, which level spread does not touch: raising the current raises the multiplicative noise with it.",
+ "inputs_present": {
+  "Q25B": true,
+  "Q25D": true,
+  "K1": false,
+  "Q26E": false
+ },
+ "reading": "corner/10 +0.0840/$100; snr2x +0.0305/$100; pinkhalf -0.0282/$100; adc2x -0.1949/$100; brake2x -0.6268/$100"
+}

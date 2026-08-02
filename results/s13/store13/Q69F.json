@@ -1,0 +1,81 @@
+{
+ "ANSWER": "NO. Further simulation cannot change the recommendation.",
+ "why": [
+  "the recommendation turns on three quantities and none of them is computable: the s_b of a pore this project fabricates, the unbraked translocation speed on this rig, and whether a membrane can be made reproducibly by the person building it. Every one is an observation, not a derivation.",
+  "Q58A measured the pattern directly: across 7 recorded moves of the headline, the 3 driven by EXTERNAL measurements moved it by 0.1385 on average and the 4 driven by internal audits by 0.0368. The marginal value of simulation in this project is measurably about a quarter of the marginal value of a measurement, and it has been falling.",
+  "the tenth brief's own three findings all ran unfavourable -- the thin-membrane 1/f cost, the viscosity series cap, and CBD not transferring to a monolayer. A model that only produces unfavourable results when pushed is not broken; it is out of favourable slack. There is nothing left for a sweep to find.",
+  "Q67B's surviving point is held up by four independent ASSUMED conditions. No simulation can convert an assumption into an observation, and each of the four alone empties the region."
+ ],
+ "the_one_exception_stated_honestly": "a simulation COULD change the recommendation if it corrected a structural error in the model rather than exploring the parameter space -- which is what the two largest of this session's thirteen faults were. Q67D names the specific one still open: the level table is standardised to unit spread at every w, so contrast is imposed rather than derived. Rebuilding it costs a re-run of every w-dependent item in the session. The SAME question is settled by two chips and an afternoon (Q68C). That is the whole argument.",
+ "measurements_now_worth_more_than_any_compute": [
+  {
+   "rank": 1,
+   "measurement": "M3 -- blocked-level histogram (s_b + blockade)",
+   "settles": "s_b",
+   "cost_usd": 120.0,
+   "variance_in_P_resolved": 0.00219024
+  },
+  {
+   "rank": 2,
+   "measurement": "M4 -- dwell histogram (FREE with M3)",
+   "settles": "speed",
+   "cost_usd": 0.0,
+   "variance_in_P_resolved": 0.0012776400000000002
+  },
+  {
+   "rank": 3,
+   "measurement": "M1 -- noise PSD vs bias (mult_frac)",
+   "settles": "noise_type",
+   "cost_usd": 0.0,
+   "variance_in_P_resolved": 0.00018252000000000003
+  },
+  {
+   "rank": 4,
+   "measurement": "M2 -- open-pore conductance (geometry)",
+   "settles": "geometry",
+   "cost_usd": 0.0,
+   "variance_in_P_resolved": 0.00013688999999999997
+  },
+  {
+   "rank": null,
+   "measurement": "DWELL-TIME HISTOGRAM of the same events as M3",
+   "settles": "translocation speed v_bases -- the W2 wall",
+   "cost_usd": 0.0,
+   "variance_in_P_resolved": null,
+   "note": "free by-product; ranked inside Q68F"
+  },
+  {
+   "rank": null,
+   "measurement": "CAPTURE RATE versus DNA concentration",
+   "settles": "events per second per nM -- the term Q41B found binding at every concentration tested",
+   "cost_usd": 0.0,
+   "variance_in_P_resolved": null,
+   "note": "free by-product; ranked inside Q68F"
+  },
+  {
+   "rank": null,
+   "measurement": "PORE STABILITY: open-pore current logged for 6 h under continuous bias",
+   "settles": "pore growth under bias, which Q64C named as the failure mode specific to the 2D route and which nothing in the tree has ever bounded for SiN either",
+   "cost_usd": 0.0,
+   "variance_in_P_resolved": null,
+   "note": "free by-product; ranked inside Q68F"
+  }
+ ],
+ "the_top_three_in_plain_order": [
+  "1. BLOCKED-LEVEL HISTOGRAM on a known template ($120, one afternoon). Settles s_b -- the parameter the entire negative result was computed on -- and the blockade at the same time. The only measurement that can reopen de-novo base resolution.",
+  "2. DWELL HISTOGRAM from the same events ($0). Settles the translocation speed, five decades of published spread against a three-fold tolerance. Q58B ranked it first of five and it is free with (1).",
+  "3. NOISE PSD VERSUS BIAS ($0, one evening). Settles mult_frac, which is ASSUMED = 1.0 on every row in the tree and which decides whether the amplifier is the cheapest lever or the third one."
+ ],
+ "what_would_restart_simulation": "a measured level table, a measured s_b materially outside the published bracket, or a measured dwell histogram that puts the unbraked speed inside the readable band. Any of the three makes the curves worth recomputing; none of them can be produced by recomputing the curves.",
+ "external_move_vs_internal_move": {
+  "external_mean_abs_move": 0.1385,
+  "internal_mean_abs_move": 0.0368,
+  "ratio": 3.7635869565217397,
+  "mark": "MEASURED (Q58A) over the session's own recorded headline moves"
+ },
+ "marks": {
+  "answer": "DERIVED",
+  "ranking": "from Q68E's factor model"
+ },
+ "reading": "NO -- further simulation cannot change the recommendation. Q58A measured the exchange rate directly: external measurements moved the headline 0.1385 on average and internal audits 0.0368, a factor of 3.8. The measurements now worth more than any compute, in order: (1) blocked-level histogram, $120, settles s_b and can reopen de-novo; (2) dwell histogram, $0, free from the same events, settles the five-decade speed; (3) noise PSD vs bias, $0, settles mult_frac. The one exception is stated: a STRUCTURAL fix to the level table (Q67D) could matter, and the same question is answered by two chips and an afternoon instead of a session re-run."
+}

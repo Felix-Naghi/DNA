@@ -1,0 +1,138 @@
+{
+ "id": "N2",
+ "block": "Q3",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.11519531249999992,
+ "control": 0.06251953124999998,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "cheap arm gains +0.1152 from N=1 to N=10, combined arm +0.0625; at N=10 cheap 0.9601 vs combined 0.9434 (margin +0.0167)",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The cheap arm gains at least as much from re-reads as the combined arm's measured +0.059.",
+ "prediction": "metric = accuracy(N=10) - accuracy(N=1) per architecture, pool-averaged, with the paired per-pool sd. Report all five. No gate -- the deliverable is the comparison.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-26 19:20:41",
+ "detail": {
+  "rows": [
+   {
+    "architecture": "cheap (salt+geometry)",
+    "acc_N1": 0.844921875,
+    "acc_N10": 0.9601171875,
+    "gain_N1_to_N10": 0.11519531249999992,
+    "N_hi": 10,
+    "sem_pool_N10": 0.0004383926108948331,
+    "extra_usd": 20
+   },
+   {
+    "architecture": "session-8 spec",
+    "acc_N1": 0.5937760416666666,
+    "acc_N10": 0.6793098958333335,
+    "gain_N1_to_N10": 0.08553385416666681,
+    "N_hi": 10,
+    "sem_pool_N10": 0.0020571915945371915,
+    "extra_usd": 0
+   },
+   {
+    "architecture": "lock-in only",
+    "acc_N1": 0.5897330729166668,
+    "acc_N10": 0.6683854166666667,
+    "gain_N1_to_N10": 0.07865234374999996,
+    "N_hi": 10,
+    "sem_pool_N10": 0.0024548920690499773,
+    "extra_usd": 95
+   },
+   {
+    "architecture": "lock-in + ratio",
+    "acc_N1": 0.8809049479166666,
+    "acc_N10": 0.9434244791666666,
+    "gain_N1_to_N10": 0.06251953124999998,
+    "N_hi": 10,
+    "sem_pool_N10": 0.0012407328697207419,
+    "extra_usd": 280
+   },
+   {
+    "architecture": "ratio only",
+    "acc_N1": 0.9409374999999999,
+    "acc_N10": 0.974375,
+    "gain_N1_to_N10": 0.03343750000000012,
+    "N_hi": 10,
+    "sem_pool_N10": 0.0006162583107395307,
+    "extra_usd": 185
+   }
+  ],
+  "cheap_gain": 0.11519531249999992,
+  "combined_gain": 0.06251953124999998,
+  "report12_2e_combined_gain_measured": 0.0589,
+  "cheap_gains_at_least_as_much": true,
+  "cheap_beats_combined_at_N10": true,
+  "margin_at_N10": 0.01669270833333336
+ },
+ "rows": [
+  {
+   "architecture": "cheap (salt+geometry)",
+   "acc_N1": 0.844921875,
+   "acc_N10": 0.9601171875,
+   "gain_N1_to_N10": 0.11519531249999992,
+   "N_hi": 10,
+   "sem_pool_N10": 0.0004383926108948331,
+   "extra_usd": 20
+  },
+  {
+   "architecture": "session-8 spec",
+   "acc_N1": 0.5937760416666666,
+   "acc_N10": 0.6793098958333335,
+   "gain_N1_to_N10": 0.08553385416666681,
+   "N_hi": 10,
+   "sem_pool_N10": 0.0020571915945371915,
+   "extra_usd": 0
+  },
+  {
+   "architecture": "lock-in only",
+   "acc_N1": 0.5897330729166668,
+   "acc_N10": 0.6683854166666667,
+   "gain_N1_to_N10": 0.07865234374999996,
+   "N_hi": 10,
+   "sem_pool_N10": 0.0024548920690499773,
+   "extra_usd": 95
+  },
+  {
+   "architecture": "lock-in + ratio",
+   "acc_N1": 0.8809049479166666,
+   "acc_N10": 0.9434244791666666,
+   "gain_N1_to_N10": 0.06251953124999998,
+   "N_hi": 10,
+   "sem_pool_N10": 0.0012407328697207419,
+   "extra_usd": 280
+  },
+  {
+   "architecture": "ratio only",
+   "acc_N1": 0.9409374999999999,
+   "acc_N10": 0.974375,
+   "gain_N1_to_N10": 0.03343750000000012,
+   "N_hi": 10,
+   "sem_pool_N10": 0.0006162583107395307,
+   "extra_usd": 185
+  }
+ ]
+}

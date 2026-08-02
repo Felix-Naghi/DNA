@@ -1,0 +1,50 @@
+{
+ "id": "Q66B",
+ "block": "Q66",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "report13.md head pointer to HANDOFF.md: PRESENT. Line: > **DO NOT ORIENT FROM THIS FILE. Read `HANDOFF.md` (under 150 lines, regenerated after every queue item) and come back here only for a specific number, by section.** (Q66b)",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "A session that opens report13.md should be told in its first lines that it is in the wrong file.",
+ "prediction": "report13.md's head carries a one-line pointer to HANDOFF.md within its first 6 lines. Verified by reading the file back, not by asserting the edit was made.",
+ "param_marks": {
+  "pointer": "VERIFIED by reading report13.md after it is written"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-31 22:57:45",
+ "detail": {
+  "report_head": [
+   "# Report 13 - the blockade re-anchored to a measurement",
+   "",
+   "> **DO NOT ORIENT FROM THIS FILE. Read `HANDOFF.md` (under 150 lines, regenerated after every queue item) and come back here only for a specific number, by section.** (Q66b)",
+   "",
+   "_Generated 2026-07-31 22:57:45 from results/s13/findings13.jsonl (218 scored findings). Figures in plots13/, numbers in results/s13/._",
+   "",
+   "**External evidence this session is built on.** Lee, Ahn, Kim, Jeon, Lee, Kim, Yoon, Kim, Ha, Kim, _A Low-Noise Solid-State Nanopore Platform Based on a Highly Insulating Substrate_, Scientific Reports **4**:7448 (2014). MEASURED blockade fraction dI_B/I_0 for 40 nt ssDNA through ~2.5 nm pores: 29.5 +- 5.7% at 20 nm SiN, 25.4 +- 4.5% at 10 nm, 25.3 +- 3.3% at 5 nm -- near-independent of membrane thickness. A 1.5 nm pore in 5 nm SiN, effective thickness 2.4 nm estimated from the ionic current, discriminated poly-A40 from poly-T40. A quartz substrate held ionic-current RMS below 10 pA.",
+   ""
+  ],
+  "pointer_line": "> **DO NOT ORIENT FROM THIS FILE. Read `HANDOFF.md` (under 150 lines, regenerated after every queue item) and come back here only for a specific number, by section.** (Q66b)",
+  "pointer_present": true,
+  "where": "src/s13/report13.py, in the `head` list, so it is rewritten every time the report is regenerated and cannot drift out",
+  "why_a_pointer_and_not_a_move": "report13.md stays exactly where it is and keeps every number. The pointer costs one line and changes where a session STARTS, which is the only thing that was expensive. Deleting or splitting the report would lose the audit trail that makes the numbers checkable.",
+  "marks": {
+   "pointer": "VERIFIED by reading report13.md back after it was written, not by asserting the edit"
+  },
+  "reading": "report13.md head pointer to HANDOFF.md: PRESENT. Line: > **DO NOT ORIENT FROM THIS FILE. Read `HANDOFF.md` (under 150 lines, regenerated after every queue item) and come back here only for a specific number, by section.** (Q66b)"
+ },
+ "rows": []
+}

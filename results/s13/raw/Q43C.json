@@ -1,0 +1,314 @@
+{
+ "id": "Q43C",
+ "block": "Q43",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 7.0,
+ "control": 13.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "BOM is $420 with the three highest-EVI actions at $0 (all of them reading a published number). EXTERNAL-DERIVED as of Q38C -- it is no longer on the CHOSEN list, and it was the largest entry on it. 7 remaining CHOSEN parameters have above-noise influence; the top three are ['v_bases, translocation speed', 'f_sample', 's_b boost (x3 small-pore enhancement)'].",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The BOM should now be short, because Q34D struck the exotic items and Q39E found no purchase that attacks the binding noise term. The prediction is that the highest-EVI remaining action is not a purchase at all but an EXTERNAL CHECK -- reading two more published numbers.",
+ "prediction": "the BOM ranked by expected value of information, and every remaining CHOSEN-not-derived-or-cited parameter listed as an external-check candidate sorted by Z2's influence ranking. DELIVERABLE: both tables, with the mark on every row. metric = the number of remaining CHOSEN parameters with above-noise influence; control = the number at the start of the session. No gate.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0019986629486083984,
+ "t": "2026-07-30 04:57:27",
+ "detail": {
+  "bom": [
+   {
+    "action": "READ the 2025 four-homopolymer paper (ACS Nano, doi 10.1021/acsnano.5c00823)",
+    "usd": 0,
+    "kind": "external check",
+    "evi": "HIGHEST. It supplies poly(dG), the one homopolymer level Q38 is missing, which (a) completes the level-table subset and (b) turns Q40C's falsification of the per-base contrast vector into a REPLACEMENT vector rather than just a refutation.",
+    "mark": "action"
+   },
+   {
+    "action": "READ the MspA quadromer map (Laszlo et al. 2014) for the SPREAD of its 256 levels as a fraction of blocked current",
+    "usd": 0,
+    "kind": "external check",
+    "evi": "VERY HIGH. That single number IS s_b for that pore, with no k_hp conversion and no homopolymer-extreme correction. It is the only published object in the catalogue that is literally a level table.",
+    "mark": "action"
+   },
+   {
+    "action": "READ the salt and the measurement band behind Lee et al.'s sub-10 pA RMS",
+    "usd": 0,
+    "kind": "external check",
+    "evi": "HIGH. Q39B shows the whole 'the model is pessimistic' correction is a configuration mismatch; two numbers settle whether there is any headroom at all.",
+    "mark": "action"
+   },
+   {
+    "action": "solid-state nanopore chip, 1.5 nm in 5 nm SiN",
+    "usd": 150,
+    "kind": "purchase",
+    "evi": "the only way to measure s_b on THIS project's pores rather than inferring it from someone else's.",
+    "mark": "ASSUMED price"
+   },
+   {
+    "action": "low-noise transimpedance amplifier / headstage",
+    "usd": 180,
+    "kind": "purchase",
+    "evi": "needed to make any measurement at all; it does NOT attack the binding noise term (Q39E: that is Hooge 1/f and no purchase on the list touches it).",
+    "mark": "ASSUMED price"
+   },
+   {
+    "action": "salts + poly-A / poly-C / poly-G / poly-T oligos, consumables",
+    "usd": 70,
+    "kind": "purchase",
+    "evi": "the four homopolymers are what turn the bench into a measurement of the level table rather than a demo. Buying all FOUR, not two, is the change Q38/Q40 make to the shopping list.",
+    "mark": "ASSUMED price"
+   },
+   {
+    "action": "smaller cis chamber (Q41D)",
+    "usd": 20,
+    "kind": "purchase",
+    "evi": "halving the chamber halves the sample requirement and changes nothing else. Highest sample-leverage item on the list and almost free.",
+    "mark": "ASSUMED price"
+   }
+  ],
+  "bom_total_usd": 420,
+  "struck_by_Q34D": [
+   "rolling circle amplification",
+   "recapture",
+   "shuttling"
+  ],
+  "no_purchase_attacks_the_binding_noise_term": "THE PUBLISHED RIG'S TRICK DOES NOT TRANSFER. The insulating substrate attacks parasitic capacitance; the operating point is bound by Hooge number fluctuation. They are different terms, and no amount of substrate money moves the second. The two candidates that DO attack the binding term cost nothing and are geometry and chemistry choices, not purchases -- which means there is no purchase on this list that buys the operating point.",
+  "external_check_candidates": [
+   {
+    "parameter": "v_bases, translocation speed",
+    "field": "v_bases",
+    "max_abs_delta_acc": 0.13944010416666663,
+    "in_combined_sd": 19.283167674315415,
+    "above_noise": true,
+    "code_sites": 209,
+    "settleable_on_bench_rig": true,
+    "mark": "ASSUMED",
+    "external_check": "a published value for this parameter at a comparable pore. $0 if it exists."
+   },
+   {
+    "parameter": "f_sample",
+    "field": "f_sample",
+    "max_abs_delta_acc": 0.07292534722222221,
+    "in_combined_sd": 10.084844002360867,
+    "above_noise": true,
+    "code_sites": 212,
+    "settleable_on_bench_rig": true,
+    "mark": "ASSUMED",
+    "external_check": "a published value for this parameter at a comparable pore. $0 if it exists."
+   },
+   {
+    "parameter": "s_b boost (x3 small-pore enhancement)",
+    "field": "pore_boost",
+    "max_abs_delta_acc": 0.06917534722222218,
+    "in_combined_sd": 9.566256618832725,
+    "above_noise": true,
+    "code_sites": 309,
+    "settleable_on_bench_rig": true,
+    "mark": "ASSUMED",
+    "external_check": "a published value for this parameter at a comparable pore. $0 if it exists."
+   },
+   {
+    "parameter": "s0 base fractional level spread",
+    "field": "spread_frac",
+    "max_abs_delta_acc": 0.06917534722222218,
+    "in_combined_sd": 9.566256618832725,
+    "above_noise": true,
+    "code_sites": 41,
+    "settleable_on_bench_rig": true,
+    "mark": "ASSUMED",
+    "external_check": "a published value for this parameter at a comparable pore. $0 if it exists."
+   },
+   {
+    "parameter": "i_white, front-end white noise density",
+    "field": "i_white",
+    "max_abs_delta_acc": 0.04480685763888892,
+    "in_combined_sd": 6.196338951218457,
+    "above_noise": true,
+    "code_sites": 140,
+    "settleable_on_bench_rig": true,
+    "mark": "ASSUMED (session-9 BOM)",
+    "external_check": "a published value for this parameter at a comparable pore. $0 if it exists."
+   },
+   {
+    "parameter": "mult_frac, multiplicative share of the flicker",
+    "field": "mult_frac",
+    "max_abs_delta_acc": 0.025177951388888786,
+    "in_combined_sd": 3.4818581155633357,
+    "above_noise": true,
+    "code_sites": 442,
+    "settleable_on_bench_rig": true,
+    "mark": "ASSUMED",
+    "external_check": "a published value for this parameter at a comparable pore. $0 if it exists."
+   },
+   {
+    "parameter": "dwell_cv, per-base dwell variability",
+    "field": "dwell_cv",
+    "max_abs_delta_acc": 0.013511284722222183,
+    "in_combined_sd": 1.868475144586912,
+    "above_noise": true,
+    "code_sites": 117,
+    "settleable_on_bench_rig": true,
+    "mark": "ASSUMED",
+    "external_check": "a published value for this parameter at a comparable pore. $0 if it exists."
+   },
+   {
+    "parameter": "rho, level-map idiosyncratic fraction",
+    "field": "rho_lv",
+    "max_abs_delta_acc": 0.0,
+    "in_combined_sd": 0.0,
+    "above_noise": false,
+    "code_sites": 104,
+    "settleable_on_bench_rig": false,
+    "mark": "ASSUMED",
+    "external_check": "a published value for this parameter at a comparable pore. $0 if it exists."
+   },
+   {
+    "parameter": "gain_sigma",
+    "field": "gain_sigma",
+    "max_abs_delta_acc": 0.0,
+    "in_combined_sd": 0.0,
+    "above_noise": false,
+    "code_sites": 23,
+    "settleable_on_bench_rig": true,
+    "mark": "ASSUMED",
+    "external_check": "a published value for this parameter at a comparable pore. $0 if it exists."
+   },
+   {
+    "parameter": "offset_sigma",
+    "field": "offset_sigma",
+    "max_abs_delta_acc": 0.0,
+    "in_combined_sd": 0.0,
+    "above_noise": false,
+    "code_sites": 27,
+    "settleable_on_bench_rig": true,
+    "mark": "ASSUMED",
+    "external_check": "a published value for this parameter at a comparable pore. $0 if it exists."
+   },
+   {
+    "parameter": "drift_sigma",
+    "field": "drift_sigma",
+    "max_abs_delta_acc": 0.0,
+    "in_combined_sd": 0.0,
+    "above_noise": false,
+    "code_sites": 33,
+    "settleable_on_bench_rig": true,
+    "mark": "ASSUMED",
+    "external_check": "a published value for this parameter at a comparable pore. $0 if it exists."
+   },
+   {
+    "parameter": "p_stay / p_skip / p_back, motion",
+    "field": "p_skip",
+    "max_abs_delta_acc": 0.0,
+    "in_combined_sd": 0.0,
+    "above_noise": false,
+    "code_sites": 58,
+    "settleable_on_bench_rig": false,
+    "mark": "ASSUMED",
+    "external_check": "a published value for this parameter at a comparable pore. $0 if it exists."
+   },
+   {
+    "parameter": "nc_block_exp, carrier-number exponent",
+    "field": "nc_block_exp",
+    "max_abs_delta_acc": 0.0,
+    "in_combined_sd": 0.0,
+    "above_noise": false,
+    "code_sites": 42,
+    "settleable_on_bench_rig": true,
+    "mark": "ASSUMED",
+    "external_check": "a published value for this parameter at a comparable pore. $0 if it exists."
+   }
+  ],
+  "n_chosen_params": 13,
+  "n_chosen_above_noise": 7,
+  "s_b_now_derived": true,
+  "s_b_status": "EXTERNAL-DERIVED as of Q38C -- it is no longer on the CHOSEN list, and it was the largest entry on it",
+  "top_three_remaining_chosen": [
+   "v_bases, translocation speed",
+   "f_sample",
+   "s_b boost (x3 small-pore enhancement)"
+  ],
+  "evi_note": "the top three EVI actions cost $0 and are all reading. That is the direct consequence of the standing rule that the marginal value of internal simulation is falling and the marginal value of external anchors is rising -- and Q38 is the proof: it replaced the project's largest chosen parameter for nothing.",
+  "unread_targets": {
+   "id": "ACSNANO2025_QUAD",
+   "why": "four homopolymer levels including poly(dG). Venta gives three, which is why Q38C's k_hp has to be computed on a 3-base subset and why the c-vector falsification cannot yet be turned into a REPLACEMENT c-vector. One paper closes both.",
+   "second": "LASZLO2014_QUADROMER -- the 256-level map. Its spread IS s_b for that pore with no conversion at all, and it is the only published object in the catalogue that is literally a level table."
+  },
+  "reading": "BOM is $420 with the three highest-EVI actions at $0 (all of them reading a published number). EXTERNAL-DERIVED as of Q38C -- it is no longer on the CHOSEN list, and it was the largest entry on it. 7 remaining CHOSEN parameters have above-noise influence; the top three are ['v_bases, translocation speed', 'f_sample', 's_b boost (x3 small-pore enhancement)']."
+ },
+ "rows": [
+  {
+   "action": "READ the 2025 four-homopolymer paper (ACS Nano, doi 10.1021/acsnano.5c00823)",
+   "usd": 0,
+   "kind": "external check",
+   "evi": "HIGHEST. It supplies poly(dG), the one homopolymer level Q38 is missing, which (a) completes the level-table subset and (b) turns Q40C's falsification of the per-base contrast vector into a REPLACEMENT vector rather than just a refutation.",
+   "mark": "action"
+  },
+  {
+   "action": "READ the MspA quadromer map (Laszlo et al. 2014) for the SPREAD of its 256 levels as a fraction of blocked current",
+   "usd": 0,
+   "kind": "external check",
+   "evi": "VERY HIGH. That single number IS s_b for that pore, with no k_hp conversion and no homopolymer-extreme correction. It is the only published object in the catalogue that is literally a level table.",
+   "mark": "action"
+  },
+  {
+   "action": "READ the salt and the measurement band behind Lee et al.'s sub-10 pA RMS",
+   "usd": 0,
+   "kind": "external check",
+   "evi": "HIGH. Q39B shows the whole 'the model is pessimistic' correction is a configuration mismatch; two numbers settle whether there is any headroom at all.",
+   "mark": "action"
+  },
+  {
+   "action": "solid-state nanopore chip, 1.5 nm in 5 nm SiN",
+   "usd": 150,
+   "kind": "purchase",
+   "evi": "the only way to measure s_b on THIS project's pores rather than inferring it from someone else's.",
+   "mark": "ASSUMED price"
+  },
+  {
+   "action": "low-noise transimpedance amplifier / headstage",
+   "usd": 180,
+   "kind": "purchase",
+   "evi": "needed to make any measurement at all; it does NOT attack the binding noise term (Q39E: that is Hooge 1/f and no purchase on the list touches it).",
+   "mark": "ASSUMED price"
+  },
+  {
+   "action": "salts + poly-A / poly-C / poly-G / poly-T oligos, consumables",
+   "usd": 70,
+   "kind": "purchase",
+   "evi": "the four homopolymers are what turn the bench into a measurement of the level table rather than a demo. Buying all FOUR, not two, is the change Q38/Q40 make to the shopping list.",
+   "mark": "ASSUMED price"
+  },
+  {
+   "action": "smaller cis chamber (Q41D)",
+   "usd": 20,
+   "kind": "purchase",
+   "evi": "halving the chamber halves the sample requirement and changes nothing else. Highest sample-leverage item on the list and almost free.",
+   "mark": "ASSUMED price"
+  }
+ ]
+}

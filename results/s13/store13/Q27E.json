@@ -1,0 +1,177 @@
+{
+ "mechanisms": {
+  "rolling-circle amplification (RCA)": {
+   "how": "circularise the target and copy it N times into one long concatemer, so the pore reads N tandem copies in a single translocation and the consensus is over copies of the same molecule",
+   "delivers_N": "N = copy number, routinely 5-50",
+   "yield_cost_ASSUMED": 0.35,
+   "why": "requires circularisation (ligase) and a strand-displacing polymerase; circularisation of a short fragment is inefficient and the step is where the molecules are lost",
+   "errors": "polymerase errors are COMMON-MODE across the copies -- an error in copy 1 is copied into every later copy. Consensus over RCA copies does NOT average them out. This is the mechanism's real cost and it is not a yield cost.",
+   "garage": true,
+   "cost_usd": 120,
+   "kind": "chemistry"
+  },
+  "electrical recapture": {
+   "how": "reverse the bias immediately after translocation and pull the same molecule back through the pore; repeat",
+   "delivers_N": "N = number of successful recaptures, typically 2-10 before the molecule diffuses out of the capture volume",
+   "yield_cost_ASSUMED": 0.55,
+   "why": "recapture probability falls steeply with the delay and with the molecule's diffusion; each pass is an independent Bernoulli and P(5 passes) is the fifth power of a per-pass probability that is well below 1",
+   "errors": "reads are INDEPENDENT -- a fresh noise realisation each pass, which is exactly what the consensus model assumes. This is the mechanism whose statistics match the simulation.",
+   "garage": true,
+   "cost_usd": 0,
+   "kind": "control software"
+  },
+  "dual-pore shuttling": {
+   "how": "two pores in series with independent bias control shuttle the molecule back and forth between them",
+   "delivers_N": "N = shuttles, demonstrated into the tens",
+   "yield_cost_ASSUMED": 0.2,
+   "why": "the capture step is the same as any single pore, but once captured the molecule is held between two pores and does not escape; the yield cost is fabrication, not per-molecule",
+   "errors": "independent reads, same as recapture",
+   "garage": false,
+   "cost_usd": 2000,
+   "kind": "fabrication"
+  }
+ },
+ "rows": [
+  {
+   "common_mode_sigma": 0.0,
+   "N": 1,
+   "acc_draw_and_pool_averaged": 0.8314789496527779,
+   "sd_over_draws": 0.0029747957237247773,
+   "sem_over_draws": 0.0012144552686898507,
+   "ctrl": 0.32630099826388886
+  },
+  {
+   "common_mode_sigma": 0.0,
+   "N": 5,
+   "acc_draw_and_pool_averaged": 0.9244901315789474,
+   "sd_over_draws": 0.003815832009744764,
+   "sem_over_draws": 0.0015578068946755868,
+   "ctrl": 0.3497313596491228
+  },
+  {
+   "common_mode_sigma": 0.05,
+   "N": 1,
+   "acc_draw_and_pool_averaged": 0.8428700086805557,
+   "sd_over_draws": 0.003942175115365752,
+   "sem_over_draws": 0.0016093862515572503,
+   "ctrl": 0.3308463541666667
+  },
+  {
+   "common_mode_sigma": 0.05,
+   "N": 5,
+   "acc_draw_and_pool_averaged": 0.9303673245614036,
+   "sd_over_draws": 0.003039688465487992,
+   "sem_over_draws": 0.0012409476195781959,
+   "ctrl": 0.34600877192982454
+  },
+  {
+   "common_mode_sigma": 0.1,
+   "N": 1,
+   "acc_draw_and_pool_averaged": 0.84287109375,
+   "sd_over_draws": 0.003941470988002065,
+   "sem_over_draws": 0.0016090987927647562,
+   "ctrl": 0.3308463541666666
+  },
+  {
+   "common_mode_sigma": 0.1,
+   "N": 5,
+   "acc_draw_and_pool_averaged": 0.9303673245614036,
+   "sd_over_draws": 0.003039688465487992,
+   "sem_over_draws": 0.0012409476195781959,
+   "ctrl": 0.34600877192982454
+  },
+  {
+   "common_mode_sigma": 0.2,
+   "N": 1,
+   "acc_draw_and_pool_averaged": 0.84287109375,
+   "sd_over_draws": 0.003941470988002119,
+   "sem_over_draws": 0.0016090987927647785,
+   "ctrl": 0.3308463541666666
+  },
+  {
+   "common_mode_sigma": 0.2,
+   "N": 5,
+   "acc_draw_and_pool_averaged": 0.9303673245614036,
+   "sd_over_draws": 0.003039688465487992,
+   "sem_over_draws": 0.0012409476195781959,
+   "ctrl": 0.34600877192982454
+  },
+  {
+   "common_mode_sigma": 0.4,
+   "N": 1,
+   "acc_draw_and_pool_averaged": 0.84287109375,
+   "sd_over_draws": 0.00394147098800208,
+   "sem_over_draws": 0.0016090987927647625,
+   "ctrl": 0.3308463541666666
+  },
+  {
+   "common_mode_sigma": 0.4,
+   "N": 5,
+   "acc_draw_and_pool_averaged": 0.9303673245614036,
+   "sd_over_draws": 0.003039688465487992,
+   "sem_over_draws": 0.0012409476195781959,
+   "ctrl": 0.34600877192982454
+  }
+ ],
+ "common_mode_curve": [
+  {
+   "common_mode_sigma": 0.0,
+   "acc_N1": 0.8314789496527779,
+   "acc_N5": 0.9244901315789474,
+   "gain_from_N5": 0.09301118192616953,
+   "N5_still_worth_it": true
+  },
+  {
+   "common_mode_sigma": 0.05,
+   "acc_N1": 0.8428700086805557,
+   "acc_N5": 0.9303673245614036,
+   "gain_from_N5": 0.08749731588084786,
+   "N5_still_worth_it": true
+  },
+  {
+   "common_mode_sigma": 0.1,
+   "acc_N1": 0.84287109375,
+   "acc_N5": 0.9303673245614036,
+   "gain_from_N5": 0.08749623081140356,
+   "N5_still_worth_it": true
+  },
+  {
+   "common_mode_sigma": 0.2,
+   "acc_N1": 0.84287109375,
+   "acc_N5": 0.9303673245614036,
+   "gain_from_N5": 0.08749623081140356,
+   "N5_still_worth_it": true
+  },
+  {
+   "common_mode_sigma": 0.4,
+   "acc_N1": 0.84287109375,
+   "acc_N5": 0.9303673245614036,
+   "gain_from_N5": 0.08749623081140356,
+   "N5_still_worth_it": true
+  }
+ ],
+ "common_mode_breakeven_sigma": null,
+ "the_decisive_distinction": "electrical recapture and dual-pore shuttling produce INDEPENDENT reads -- a fresh noise realisation each pass -- which is exactly what the consensus model in this simulator assumes. Rolling-circle amplification does not: a polymerase error in copy 1 is propagated into every later copy, so consensus over RCA copies averages the CHANNEL noise but not the AMPLIFICATION error. Reporting N = 5 without naming the mechanism would silently assume the favourable case.",
+ "yield_arithmetic": {
+  "rolling-circle amplification (RCA)": {
+   "yield_cost_ASSUMED": 0.35,
+   "molecules_needed_per_delivered_read_at_N5": 1.5384615384615383,
+   "cost_usd_ASSUMED": 120,
+   "garage": true
+  },
+  "electrical recapture": {
+   "yield_cost_ASSUMED": 0.55,
+   "molecules_needed_per_delivered_read_at_N5": 2.2222222222222223,
+   "cost_usd_ASSUMED": 0,
+   "garage": true
+  },
+  "dual-pore shuttling": {
+   "yield_cost_ASSUMED": 0.2,
+   "molecules_needed_per_delivered_read_at_N5": 1.25,
+   "cost_usd_ASSUMED": 2000,
+   "garage": false
+  }
+ },
+ "recommendation": "electrical recapture is the only mechanism that is free, garage-feasible AND produces the independent reads the N = 5 number assumes. Its cost is that P(5 successful passes) is the fifth power of a per-pass recapture probability, so the yield cost compounds. That is the number the $335 rig should measure first, because it converts N = 5 from an assumption into a specification.",
+ "reading": "common-mode sd 0.0: N=1 0.8315, N=5 0.9245, gain +0.0930; common-mode sd 0.05: N=1 0.8429, N=5 0.9304, gain +0.0875; common-mode sd 0.1: N=1 0.8429, N=5 0.9304, gain +0.0875; common-mode sd 0.2: N=1 0.8429, N=5 0.9304, gain +0.0875; common-mode sd 0.4: N=1 0.8429, N=5 0.9304, gain +0.0875"
+}

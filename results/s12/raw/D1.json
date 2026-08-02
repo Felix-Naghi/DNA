@@ -1,0 +1,296 @@
+{
+ "id": "D1",
+ "block": "1",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "19 non-deterministic seed sites replaced across 12 files; molecule pool (s8_grid.py:134) fed sessions 8, 9, 10 and 11",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "Inventory: which seed sites were non-deterministic, which code paths they fed, and which paths were never affected.",
+ "prediction": "list every site with file:line and the sessions downstream of it. No gate -- this is a record, not a test.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-26 15:27:29",
+ "detail": {
+  "n_sites_fixed": 19,
+  "replacement": "src/reg/common.stable_hash(obj, mod) -- blake2b of repr(obj), 8-byte digest, modulo. Stable across processes, machines and Python versions.",
+  "sites": [
+   {
+    "file": "src/reg/common.py",
+    "line": 42,
+    "seeded": "rng_for(*tag) -- generic tagged generator",
+    "downstream": "sessions 6-8: p1_sanity, p2_decomp, p7a"
+   },
+   {
+    "file": "src/reg/grid.py",
+    "line": 52,
+    "seeded": "per-job rng in the session-6 grid worker",
+    "downstream": "session 6"
+   },
+   {
+    "file": "src/reg/grid.py",
+    "line": 66,
+    "seeded": "build_reads (session-6 molecule pool)",
+    "downstream": "session 6"
+   },
+   {
+    "file": "src/reg/grid7.py",
+    "line": 53,
+    "seeded": "per-job rng in the session-7 grid worker",
+    "downstream": "session 7"
+   },
+   {
+    "file": "src/reg/grid7.py",
+    "line": 67,
+    "seeded": "build_reads7 (session-7 molecule pool)",
+    "downstream": "session 7"
+   },
+   {
+    "file": "src/reg/p5_homopolymer.py",
+    "line": 136,
+    "seeded": "per-job rng, homopolymer sweep",
+    "downstream": "session 6 P5"
+   },
+   {
+    "file": "src/reg/s8_ctc.py",
+    "line": 89,
+    "seeded": "CTC training-pool rng",
+    "downstream": "session 8 CTC"
+   },
+   {
+    "file": "src/reg/s8_ctc.py",
+    "line": 320,
+    "seeded": "CTC evaluation rng",
+    "downstream": "session 8 CTC"
+   },
+   {
+    "file": "src/reg/s8_grid.py",
+    "line": 57,
+    "seeded": "per-job rng in the session-8 grid worker",
+    "downstream": "session 8 (all Parts run through run_jobs8)"
+   },
+   {
+    "file": "src/reg/s8_grid.py",
+    "line": 134,
+    "seeded": "build_reads8 -- THE MOLECULE POOL",
+    "downstream": "sessions 8, 9 (via driver), 10 and 11 (via s10.runner.get_reads): every accuracy number in three sessions"
+   },
+   {
+    "file": "src/reg/s8_part0.py",
+    "line": 330,
+    "seeded": "homopolymer job rng",
+    "downstream": "session 8 Part 0"
+   },
+   {
+    "file": "src/reg/s8_partB.py",
+    "line": 368,
+    "seeded": "re-read/consensus job rng",
+    "downstream": "session 8 B"
+   },
+   {
+    "file": "src/reg/s8_partF.py",
+    "line": 76,
+    "seeded": "Part F job rng",
+    "downstream": "session 8 F"
+   },
+   {
+    "file": "src/auto/experiments.py",
+    "line": 528,
+    "seeded": "N-sweep job rng",
+    "downstream": "session 9"
+   },
+   {
+    "file": "src/auto/experiments.py",
+    "line": 1051,
+    "seeded": "experiment job rng",
+    "downstream": "session 9"
+   },
+   {
+    "file": "src/auto/pass2.py",
+    "line": 142,
+    "seeded": "pass-2 job rng",
+    "downstream": "session 9 pass 2"
+   },
+   {
+    "file": "src/auto/pass2.py",
+    "line": 263,
+    "seeded": "pass-2 N-sweep rng",
+    "downstream": "session 9 pass 2"
+   },
+   {
+    "file": "src/auto/pass3.py",
+    "line": 115,
+    "seeded": "pass-3 N-sweep rng",
+    "downstream": "session 9 pass 3"
+   },
+   {
+    "file": "src/auto/pass3.py",
+    "line": 187,
+    "seeded": "pass-3 job rng",
+    "downstream": "session 9 pass 3"
+   }
+  ],
+  "not_affected": [
+   {
+    "path": "src/s10/runner.py:_one",
+    "why": "takes an explicit INTEGER seed from the job dict; never hashed a string. Session 10/11 CHANNEL realisations were always reproducible -- only the molecule pool underneath them was not."
+   },
+   {
+    "path": "src/s10/mchannel.py",
+    "why": "every generator is derived from the passed rng; no hashing anywhere."
+   },
+   {
+    "path": "src/reg/levels.py:level_table",
+    "why": "seeds from `SEED + 991*w`, integers only. Verified byte-identical across processes (report11) and asserted in the harness (D1)."
+   },
+   {
+    "path": "src/s11/reads11.py",
+    "why": "written after the fault was found; integer-seeded by construction."
+   },
+   {
+    "path": "data/genomes.fasta -> load_genomes",
+    "why": "file order, no rng."
+   }
+  ],
+  "consequence_for_sessions_8_10": "The estimates were UNBIASED -- each draw was a valid random pool of real 200-base reads -- but every quoted uncertainty omitted the between-pool component, and no session-8/9/10 number can be reproduced exactly by re-running, then or now. The repair does not recover the old draws (they were random); it makes all FUTURE draws fixed. Sessions 8-10 outputs in results/ are left untouched.",
+  "consequence_for_session_12": "Every headline is averaged over 8 fixed pools with the between-pool sd reported separately from the between-seed sd."
+ },
+ "rows": [
+  {
+   "file": "src/reg/common.py",
+   "line": 42,
+   "seeded": "rng_for(*tag) -- generic tagged generator",
+   "downstream": "sessions 6-8: p1_sanity, p2_decomp, p7a"
+  },
+  {
+   "file": "src/reg/grid.py",
+   "line": 52,
+   "seeded": "per-job rng in the session-6 grid worker",
+   "downstream": "session 6"
+  },
+  {
+   "file": "src/reg/grid.py",
+   "line": 66,
+   "seeded": "build_reads (session-6 molecule pool)",
+   "downstream": "session 6"
+  },
+  {
+   "file": "src/reg/grid7.py",
+   "line": 53,
+   "seeded": "per-job rng in the session-7 grid worker",
+   "downstream": "session 7"
+  },
+  {
+   "file": "src/reg/grid7.py",
+   "line": 67,
+   "seeded": "build_reads7 (session-7 molecule pool)",
+   "downstream": "session 7"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 136,
+   "seeded": "per-job rng, homopolymer sweep",
+   "downstream": "session 6 P5"
+  },
+  {
+   "file": "src/reg/s8_ctc.py",
+   "line": 89,
+   "seeded": "CTC training-pool rng",
+   "downstream": "session 8 CTC"
+  },
+  {
+   "file": "src/reg/s8_ctc.py",
+   "line": 320,
+   "seeded": "CTC evaluation rng",
+   "downstream": "session 8 CTC"
+  },
+  {
+   "file": "src/reg/s8_grid.py",
+   "line": 57,
+   "seeded": "per-job rng in the session-8 grid worker",
+   "downstream": "session 8 (all Parts run through run_jobs8)"
+  },
+  {
+   "file": "src/reg/s8_grid.py",
+   "line": 134,
+   "seeded": "build_reads8 -- THE MOLECULE POOL",
+   "downstream": "sessions 8, 9 (via driver), 10 and 11 (via s10.runner.get_reads): every accuracy number in three sessions"
+  },
+  {
+   "file": "src/reg/s8_part0.py",
+   "line": 330,
+   "seeded": "homopolymer job rng",
+   "downstream": "session 8 Part 0"
+  },
+  {
+   "file": "src/reg/s8_partB.py",
+   "line": 368,
+   "seeded": "re-read/consensus job rng",
+   "downstream": "session 8 B"
+  },
+  {
+   "file": "src/reg/s8_partF.py",
+   "line": 76,
+   "seeded": "Part F job rng",
+   "downstream": "session 8 F"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 528,
+   "seeded": "N-sweep job rng",
+   "downstream": "session 9"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 1051,
+   "seeded": "experiment job rng",
+   "downstream": "session 9"
+  },
+  {
+   "file": "src/auto/pass2.py",
+   "line": 142,
+   "seeded": "pass-2 job rng",
+   "downstream": "session 9 pass 2"
+  },
+  {
+   "file": "src/auto/pass2.py",
+   "line": 263,
+   "seeded": "pass-2 N-sweep rng",
+   "downstream": "session 9 pass 2"
+  },
+  {
+   "file": "src/auto/pass3.py",
+   "line": 115,
+   "seeded": "pass-3 N-sweep rng",
+   "downstream": "session 9 pass 3"
+  },
+  {
+   "file": "src/auto/pass3.py",
+   "line": 187,
+   "seeded": "pass-3 job rng",
+   "downstream": "session 9 pass 3"
+  }
+ ]
+}

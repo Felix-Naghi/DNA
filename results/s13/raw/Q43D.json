@@ -1,0 +1,91 @@
+{
+ "id": "Q43D",
+ "block": "Q43",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.2697748157638874,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "kill threshold s_b <= 0.03. The derived interval is [0.014077757838350637, 0.07309824911943762] (boost [0.296151179168909, 1.5377543015358777]), central 0.04524325210868418. It STRADDLES the kill threshold, with 27% of the interval below it. A second, SCALE-FREE kill criterion is added from Q40C: if the published four-homopolymer spacing stands, the generative level map is refuted independently of every parameter. Cheapest route to both: read two papers ($0), then run four homopolymers through one pore ($420).",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Q37D's kill criterion is stated in s_b, and Q38 has just replaced s_b with a derived interval. The prediction is that the derived interval STRADDLES the kill threshold -- i.e. the project's own best current estimate of its most load-bearing parameter may already have crossed the line it wrote for itself.",
+ "prediction": "restate the kill criterion against the derived s_b interval, say explicitly whether the interval straddles it, and give the cheapest and fastest bench route to the measurement that settles it. DELIVERABLE: the criterion, the straddle verdict, the route. metric = the fraction of the derived s_b interval that lies below the kill threshold; control = 0. No gate.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0020003318786621094,
+ "t": "2026-07-30 04:57:29",
+ "detail": {
+  "prior_criterion_Q37D": {
+   "statement": "STOP if a single-molecule measurement on the bench rig returns a blockade fraction dI_B/I_0 at or below 0.16 together with an in-band current RMS at or above the model's own budget. Either alone is survivable; together they put the operating point below the tail the model itself says fails.",
+   "why_this_and_not_an_accuracy_run": "the two largest corrections in the project came from OUTSIDE the codebase and both were measurements of the CHANNEL, not of the decoder: the blockade re-anchor (0.50/0.95 both retired, 0.06 of accuracy between them, zero derivations behind either) and B1's finding that the model's in-band noise at the published rig is 12.1 pA against a published sub-10 pA. An accuracy run cannot kill the project because its result is a function of the same assumed parameters; a blockade-and-noise measurement can, because it is an input.",
+   "blockade_threshold": 0.16,
+   "blockade_threshold_source": "the measured envelope's lower tail: Lee et al. report 25.3 +- 3.3% at 5 nm SiN, and 0.16 is ~2.8 sd below the session anchor of 0.25 +- 0.045. Q27F is the item that scores the model at 0.16",
+   "noise_threshold_pA": 10.0,
+   "noise_threshold_source": "B1: EXTERNAL EVIDENCE, Lee et al. held ionic-current RMS below 10 pA on a quartz substrate, and the model at the same configuration sits at 12.1 pA (5.5 white + 10.8 pink) -- so the model is ALREADY noisier than the published device",
+   "b1_model_rms_pA": null
+  },
+  "threshold_s_b": 0.03,
+  "derived_s_b_interval": [
+   0.014077757838350637,
+   0.07309824911943762
+  ],
+  "derived_s_b_central": 0.04524325210868418,
+  "derived_boost_interval": [
+   0.296151179168909,
+   1.5377543015358777
+  ],
+  "fraction_of_interval_below_threshold": 0.2697748157638874,
+  "straddles_kill_threshold": true,
+  "central_below_threshold": false,
+  "restated_criterion": "THE PROJECT ENDS if the measured s_b on this project's own pores is at or below 0.03 of the blocked current, OR if the 1/f corner is at or above 50 kHz. UNCHANGED from Q37D. What changed is the best estimate it is compared against: s_b is no longer a chosen 0.1426 (boost x3) but an externally derived interval whose LOWER END sits below the threshold.",
+  "second_criterion_added_by_Q40": "A SECOND, INDEPENDENT KILL: if a four-homopolymer level measurement reproduces the published SPACING that Q40C says the model cannot -- i.e. if the real spacing is what Venta et al. report and the model's per-base contrast vector cannot be re-fitted to it while keeping the rest of the level model -- then the generative level map is wrong in a way that is invariant to every parameter the project has been tuning, and no amount of s_b, sensing length or blockade fixes it. This criterion is SCALE-FREE, which makes it cheaper and harder to argue with than the s_b one.",
+  "cheapest_fastest_route": [
+   {
+    "step": "1. READ the 2025 four-homopolymer paper and the MspA quadromer map spread",
+    "cost_usd": 0,
+    "time": "hours",
+    "settles": "both criteria, to within a transfer assumption. If the published four-level spacing matches the model's c-vector, Q40C's failure was Venta-specific; if it does not, the level model is refuted for $0."
+   },
+   {
+    "step": "2. bench: four homopolymers through one 1.5 nm pore, event-mean histograms",
+    "cost_usd": 420,
+    "time": "days once the rig runs",
+    "settles": "s_b on THIS project's pores, all four level points, and the spacing -- all three from one experiment. This is the single most informative bench measurement available and it is the same one Q37E named, with four oligos instead of two."
+   },
+   {
+    "step": "3. bench: 1/f corner from the open-pore PSD at the operating salt",
+    "cost_usd": 0,
+    "time": "same session as step 2",
+    "settles": "the second half of the original criterion, and it is free once the rig is up."
+   }
+  ],
+  "what_would_NOT_kill_it": "an accuracy shortfall at the derived s_b. That is a spec change, not a refutation: the device would still read at a lower accuracy and Q41E says what that is good for. The kill criteria are about the model being WRONG, not about the product being worse.",
+  "reading": "kill threshold s_b <= 0.03. The derived interval is [0.014077757838350637, 0.07309824911943762] (boost [0.296151179168909, 1.5377543015358777]), central 0.04524325210868418. It STRADDLES the kill threshold, with 27% of the interval below it. A second, SCALE-FREE kill criterion is added from Q40C: if the published four-homopolymer spacing stands, the generative level map is refuted independently of every parameter. Cheapest route to both: read two papers ($0), then run four homopolymers through one pore ($420)."
+ },
+ "rows": []
+}

@@ -1,0 +1,37 @@
+{
+ "rows": [
+  {
+   "coverage": 1,
+   "baseline_acc": 0.5151041666666667,
+   "corrected_acc": 0.5220052083333333,
+   "paired_difference": 0.006901041666666669,
+   "sem_over_draws": 0.005104764527060587,
+   "n_draws": 8,
+   "n_cells": 256,
+   "frac_cells_improved": 0.48828125,
+   "verdict": "INVARIANT within +-2 sem",
+   "in_units_of_the_combined_sampling_sd": 0.954344837742756,
+   "direction": "the CORRECTED table decodes BETTER"
+  },
+  {
+   "coverage": 5,
+   "baseline_acc": 0.5066080729166667,
+   "corrected_acc": 0.5017903645833333,
+   "paired_difference": -0.004817708333333331,
+   "sem_over_draws": 0.007448423954585429,
+   "n_draws": 8,
+   "n_cells": 256,
+   "frac_cells_improved": 0.4296875,
+   "verdict": "INVARIANT within +-2 sem",
+   "in_units_of_the_combined_sampling_sd": 0.6662407357826782,
+   "direction": "the CORRECTED table decodes WORSE"
+  }
+ ],
+ "largest_absolute_shift": 0.006901041666666669,
+ "combined_sampling_sd": 0.00723118247591637,
+ "is_it_material": false,
+ "THE_CONSEQUENCE": "the shape correction moves accuracy by at most 0.0069, which is SMALLER than the combined sampling sd (0.00723). The level table's structure is wrong in a way that is worth EXTERNAL VALIDATION but is NOT worth accuracy: a table with the right spread and the wrong structure decodes the same as a correct one, because the decoder is given whichever table the simulator used and the table's degeneracy statistics are unchanged in distribution. No previous accuracy number needs restating on this account -- they need restating on the s_b account (Q49C) instead.",
+ "why_a_wrong_table_can_decode_identically": "the decoder is not given the TRUE table -- it is given the SAME table the simulator used. What decides accuracy is the table's degeneracy structure (how many k-mers sit within a noise sigma of each other), and the sign flip preserves the additive/idiosyncratic budget exactly, so it preserves that structure in distribution. What it does NOT preserve is which PHYSICAL base sits where, which is exactly what an external validation tests and exactly what accuracy is blind to. That asymmetry is the whole reason a model can fail validation twice while its accuracy numbers stay reproducible.",
+ "not_run": [],
+ "reading": "the shape correction moves accuracy by at most 0.0069, which is SMALLER than the combined sampling sd (0.00723). The level table's structure is wrong in a way that is worth EXTERNAL VALIDATION but is NOT worth accuracy: a table with the right spread and the wrong structure decodes the same as a correct one, because the decoder is given whichever table the simulator used and the table's degeneracy statistics are unchanged in distribution. No previous accuracy number needs restating on this account -- they need restating on the s_b account (Q49C) instead."
+}

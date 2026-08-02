@@ -1,0 +1,138 @@
+{
+ "id": "Q49E",
+ "block": "Q49",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "NO cheap solid-state route reaches protein-like s_b. Diameter is saturated and buys nothing; membrane thinning is the only live geometric term and the model has already spent it (1.36 nm effective assumed against Lee's 2.4 nm MEASURED); surface chemistry improves noise, not s_b; and the one route that addresses the residual -- a functionalised constriction -- is not garage-feasible at any price this project can pay. the live spec stays at the SOLID-STATE bracket, boost [0.296, 0.560], and Q49C's accuracy interval stands. No purchase on this list moves it. The remaining levers are coverage (free, Q34D), multi-pore averaging (Q45E/Q52C) and reference-guided resequencing (Q46C/Q52E) -- all of which act on the CONSENSUS and none of which act on s_b.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Is there a solid-state route to protein-like s_b, and is any of it garage-feasible?",
+ "prediction": "price smaller diameter, thinner effective length, surface chemistry and a chemically functionalised constriction against Q49D's multipliers. Each gets a cost, a garage-feasible flag and the s_b it would buy. A route that cannot close the residual is reported as unable to close it however cheap it is.",
+ "param_marks": {
+  "costs": "ASSUMED (order-of-magnitude, not quoted)",
+  "garage_feasibility": "JUDGED, with the specific blocking step named on every row"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-30 14:03:22",
+ "detail": {
+  "the_question": "given Q49D, is there a solid-state route to protein-like s_b?",
+  "residual_geometry_cannot_reach": [
+   1.4179062026717615,
+   4.474462720145965
+  ],
+  "geometry_alone_closes_the_gap": false,
+  "routes": [
+   {
+    "route": "smaller pore diameter (CBD tuned to stop earlier)",
+    "s_b_multiplier": [
+     1.0,
+     1.0
+    ],
+    "cost_usd": 0,
+    "garage_feasible": "YES -- it is a control-loop threshold, not a new process",
+    "verdict": "BUYS NOTHING. The model's area ratio saturates at 2.2 nm and the live spec is already 1.5 nm. Going smaller cannot raise s_b in this parameterisation and risks a pore that will not thread ssDNA at all.",
+    "blocking_step": "none -- it is simply ineffective"
+   },
+   {
+    "route": "thinner membrane (shorter effective sensing length)",
+    "s_b_multiplier": "the (i) multiplier in Q49D, per nm of effective length removed",
+    "cost_usd": 400,
+    "garage_feasible": "NO for sub-2 nm SiN. Commercial 5 nm and 10 nm SiN windows are purchasable; 2 nm and below requires thinning (RIE or ion milling) that a garage does not have. Buying pre-thinned windows is possible and is the realistic route.",
+    "verdict": "REAL BUT BOUNDED. It is the only geometric term still available, it is worth at most the (i) multiplier, and the live spec ALREADY assumes 1.36 nm effective -- which is shorter than Lee's MEASURED 2.4 nm. So the model has already spent this improvement without buying it.",
+    "blocking_step": "sub-2 nm SiN fabrication; must be purchased, not made"
+   },
+   {
+    "route": "surface chemistry -- passivation / self-assembled monolayer on the SiN surface",
+    "s_b_multiplier": [
+     1.0,
+     1.0
+    ],
+    "cost_usd": 150,
+    "garage_feasible": "PARTLY -- silane chemistry is wet-bench but not exotic",
+    "verdict": "TARGETS THE WRONG TERM. Passivation reduces 1/f NOISE (fewer surface traps), which Q50 prices as a noise improvement. It does not add base-specific interaction and therefore does not raise s_b.",
+    "blocking_step": "none for the noise benefit; it simply is not an s_b route"
+   },
+   {
+    "route": "a chemically FUNCTIONALISED constriction -- a base-specific recognition element grafted at the pore mouth",
+    "s_b_multiplier": "the residual in Q49D, i.e. exactly the part geometry cannot reach",
+    "cost_usd": 5000,
+    "garage_feasible": "NO",
+    "verdict": "THE ONLY ROUTE THAT ADDRESSES THE RESIDUAL, and it is out of reach. Site-specific grafting inside a 1.5 nm pore, with the yield and the characterisation to know it worked, is a funded-lab programme and not a purchase.",
+    "blocking_step": "site-specific chemistry inside a sub-2 nm pore, plus the analytical chemistry to verify it"
+   },
+   {
+    "route": "give up on solid-state s_b and buy the protein pore instead",
+    "s_b_multiplier": "the whole class ratio",
+    "cost_usd": 2000,
+    "garage_feasible": "NO -- see Q50B",
+    "verdict": "THE HONEST ALTERNATIVE. It is the only route that actually reaches protein-like s_b, and Q50 prices what it costs in feasibility rather than in dollars.",
+    "blocking_step": "bilayer formation, pore insertion, stability, temperature control and a motor enzyme -- Q50B"
+   }
+  ],
+  "THE_ANSWER": "NO cheap solid-state route reaches protein-like s_b. Diameter is saturated and buys nothing; membrane thinning is the only live geometric term and the model has already spent it (1.36 nm effective assumed against Lee's 2.4 nm MEASURED); surface chemistry improves noise, not s_b; and the one route that addresses the residual -- a functionalised constriction -- is not garage-feasible at any price this project can pay.",
+  "the_consequence_for_the_project": "the live spec stays at the SOLID-STATE bracket, boost [0.296, 0.560], and Q49C's accuracy interval stands. No purchase on this list moves it. The remaining levers are coverage (free, Q34D), multi-pore averaging (Q45E/Q52C) and reference-guided resequencing (Q46C/Q52E) -- all of which act on the CONSENSUS and none of which act on s_b.",
+  "cheapest_thing_that_would_change_this_conclusion": "$335 and one afternoon: fabricate one pore, thread one homopolymer, histogram the blocked current, divide its sd by its mean. If the measured s_b lands ABOVE the solid-state bracket, everything here is superseded by one number. That measurement has been the top of the EVI ranking since session 11 and it still is.",
+  "reading": "NO cheap solid-state route reaches protein-like s_b. Diameter is saturated and buys nothing; membrane thinning is the only live geometric term and the model has already spent it (1.36 nm effective assumed against Lee's 2.4 nm MEASURED); surface chemistry improves noise, not s_b; and the one route that addresses the residual -- a functionalised constriction -- is not garage-feasible at any price this project can pay. the live spec stays at the SOLID-STATE bracket, boost [0.296, 0.560], and Q49C's accuracy interval stands. No purchase on this list moves it. The remaining levers are coverage (free, Q34D), multi-pore averaging (Q45E/Q52C) and reference-guided resequencing (Q46C/Q52E) -- all of which act on the CONSENSUS and none of which act on s_b."
+ },
+ "rows": [
+  {
+   "route": "smaller pore diameter (CBD tuned to stop earlier)",
+   "s_b_multiplier": [
+    1.0,
+    1.0
+   ],
+   "cost_usd": 0,
+   "garage_feasible": "YES -- it is a control-loop threshold, not a new process",
+   "verdict": "BUYS NOTHING. The model's area ratio saturates at 2.2 nm and the live spec is already 1.5 nm. Going smaller cannot raise s_b in this parameterisation and risks a pore that will not thread ssDNA at all.",
+   "blocking_step": "none -- it is simply ineffective"
+  },
+  {
+   "route": "thinner membrane (shorter effective sensing length)",
+   "s_b_multiplier": "the (i) multiplier in Q49D, per nm of effective length removed",
+   "cost_usd": 400,
+   "garage_feasible": "NO for sub-2 nm SiN. Commercial 5 nm and 10 nm SiN windows are purchasable; 2 nm and below requires thinning (RIE or ion milling) that a garage does not have. Buying pre-thinned windows is possible and is the realistic route.",
+   "verdict": "REAL BUT BOUNDED. It is the only geometric term still available, it is worth at most the (i) multiplier, and the live spec ALREADY assumes 1.36 nm effective -- which is shorter than Lee's MEASURED 2.4 nm. So the model has already spent this improvement without buying it.",
+   "blocking_step": "sub-2 nm SiN fabrication; must be purchased, not made"
+  },
+  {
+   "route": "surface chemistry -- passivation / self-assembled monolayer on the SiN surface",
+   "s_b_multiplier": [
+    1.0,
+    1.0
+   ],
+   "cost_usd": 150,
+   "garage_feasible": "PARTLY -- silane chemistry is wet-bench but not exotic",
+   "verdict": "TARGETS THE WRONG TERM. Passivation reduces 1/f NOISE (fewer surface traps), which Q50 prices as a noise improvement. It does not add base-specific interaction and therefore does not raise s_b.",
+   "blocking_step": "none for the noise benefit; it simply is not an s_b route"
+  },
+  {
+   "route": "a chemically FUNCTIONALISED constriction -- a base-specific recognition element grafted at the pore mouth",
+   "s_b_multiplier": "the residual in Q49D, i.e. exactly the part geometry cannot reach",
+   "cost_usd": 5000,
+   "garage_feasible": "NO",
+   "verdict": "THE ONLY ROUTE THAT ADDRESSES THE RESIDUAL, and it is out of reach. Site-specific grafting inside a 1.5 nm pore, with the yield and the characterisation to know it worked, is a funded-lab programme and not a purchase.",
+   "blocking_step": "site-specific chemistry inside a sub-2 nm pore, plus the analytical chemistry to verify it"
+  },
+  {
+   "route": "give up on solid-state s_b and buy the protein pore instead",
+   "s_b_multiplier": "the whole class ratio",
+   "cost_usd": 2000,
+   "garage_feasible": "NO -- see Q50B",
+   "verdict": "THE HONEST ALTERNATIVE. It is the only route that actually reaches protein-like s_b, and Q50 prices what it costs in feasibility rather than in dollars.",
+   "blocking_step": "bilayer formation, pore insertion, stability, temperature control and a motor enzyme -- Q50B"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "Q58C",
+ "block": "Q58",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.0,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "NONE. There is no remaining computation whose result would change the Q57C recommendation.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "If further simulation CAN change it, name the exact remaining computation and its expected value. ONE item, not a queue.",
+ "prediction": "one computation, with what it would settle, why it is the only one, and what it costs. If there is none, say so explicitly -- an empty answer here is a result and not an omission.",
+ "param_marks": {
+  "selection": "DERIVED from Q58A"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-30 23:21:27",
+ "detail": {
+  "computation": "NONE. There is no remaining computation whose result would change the Q57C recommendation.",
+  "the_closest_candidate": "re-running the reference-guided arm (Q52E) at the CORRECTED sensing length. It is the one MEASURED number in this report still quoted at the assumed L = 1.36 nm, and Q56C flags it as optimistic by roughly the size of Q54A's correction.",
+  "why_even_that_does_not_qualify": "reference-guided resequencing requires a known reference, so it cannot lift any rung the device is actually sold on, and Q56C already reports its rungs separately with the caveat attached. Correcting it would sharpen a number that changes no decision -- which is the definition of the work this item exists to stop.",
+  "expected_value": 0.0,
+  "if_it_is_run_anyway": "it costs about an hour and it removes the last known-optimistic number from the report. That is a housekeeping argument, not a decision argument, and it should be stated as one.",
+  "simulation_can_change_the_recommendation": false,
+  "reading": "NONE. There is no remaining computation whose result would change the Q57C recommendation."
+ },
+ "rows": []
+}

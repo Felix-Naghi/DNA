@@ -1,0 +1,236 @@
+{
+ "id": "H5",
+ "block": "Q2",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 23.25256604408561,
+ "control": 0.5,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "main effect L_eff +0.5137, boost +0.0077, interaction -0.1799 = 23.25x the smaller main effect -> same underlying risk: True",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The fabrication tolerance (H3) and the s_b boost (G3) are or are not the same underlying risk.",
+ "prediction": "measure accuracy on the full (L_eff x boost) grid, 5 x 5, 96 reads x 8 pools. Compute the 0.90 iso-contour and the two-factor interaction as a fraction of the smaller main effect. RULE, fixed before running: if |interaction| >= 0.5 x min(|main effect|) the two are ONE parameter and must be treated as one; if < 0.5 they are two parameters that both bind independently.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 737.7070772647858,
+ "t": "2026-07-26 18:37:58",
+ "detail": {
+  "rows": [
+   {
+    "L_eff_nm": 1.0,
+    "boost1.0": 0.7134309895833333,
+    "boost1.5": 0.7647526041666666,
+    "boost2.0": 0.7968229166666667,
+    "boost3.0": 0.8315690104166666,
+    "boost4.0": 0.8545572916666666,
+    "sem1.0": 0.002021027905362845,
+    "sem1.5": 0.0016957604694881054,
+    "sem2.0": 0.0019077822036354102,
+    "sem3.0": 0.0019455069063430087,
+    "sem4.0": 0.001764310904786885
+   },
+   {
+    "L_eff_nm": 1.4,
+    "boost1.0": 0.70849609375,
+    "boost1.5": 0.7747591145833334,
+    "boost2.0": 0.8095247395833334,
+    "boost3.0": 0.844921875,
+    "boost4.0": 0.8640950520833333,
+    "sem1.0": 0.0017875891637100703,
+    "sem1.5": 0.0007252991541975947,
+    "sem2.0": 0.0013136184551813313,
+    "sem3.0": 0.0014770797652586345,
+    "sem4.0": 0.0009631865447175768
+   },
+   {
+    "L_eff_nm": 2.0,
+    "boost1.0": 0.67919921875,
+    "boost1.5": 0.7833463541666666,
+    "boost2.0": 0.8297721354166667,
+    "boost3.0": 0.8703125,
+    "boost4.0": 0.8877604166666666,
+    "sem1.0": 0.002086120194703624,
+    "sem1.5": 0.0018200910818057837,
+    "sem2.0": 0.0021394266189035285,
+    "sem3.0": 0.0011714202159859642,
+    "sem4.0": 0.0009276829755498447
+   },
+   {
+    "L_eff_nm": 3.0,
+    "boost1.0": 0.3616666666666667,
+    "boost1.5": 0.3123828125,
+    "boost2.0": 0.2677604166666667,
+    "boost3.0": 0.18345703125,
+    "boost4.0": 0.11381510416666667,
+    "sem1.0": 0.0014213257158985821,
+    "sem1.5": 0.001560382680009273,
+    "sem2.0": 0.0012617257566209187,
+    "sem3.0": 0.001991121901733756,
+    "sem4.0": 0.0020543404370713266
+   },
+   {
+    "L_eff_nm": 4.0,
+    "boost1.0": 0.3822721354166667,
+    "boost1.5": 0.3347981770833333,
+    "boost2.0": 0.29429036458333335,
+    "boost3.0": 0.2175651041666667,
+    "boost4.0": 0.16352864583333332,
+    "sem1.0": 0.0015977223457725432,
+    "sem1.5": 0.0012563562004424735,
+    "sem2.0": 0.0015358256837891718,
+    "sem3.0": 0.0014208058813112232,
+    "sem4.0": 0.0013606526078625747
+   }
+  ],
+  "grid": [
+   [
+    0.7134309895833333,
+    0.7647526041666666,
+    0.7968229166666667,
+    0.8315690104166666,
+    0.8545572916666666
+   ],
+   [
+    0.70849609375,
+    0.7747591145833334,
+    0.8095247395833334,
+    0.844921875,
+    0.8640950520833333
+   ],
+   [
+    0.67919921875,
+    0.7833463541666666,
+    0.8297721354166667,
+    0.8703125,
+    0.8877604166666666
+   ],
+   [
+    0.3616666666666667,
+    0.3123828125,
+    0.2677604166666667,
+    0.18345703125,
+    0.11381510416666667
+   ],
+   [
+    0.3822721354166667,
+    0.3347981770833333,
+    0.29429036458333335,
+    0.2175651041666667,
+    0.16352864583333332
+   ]
+  ],
+  "L_levels": [
+   1.0,
+   1.4,
+   2.0,
+   3.0,
+   4.0
+  ],
+  "boost_levels": [
+   1.0,
+   1.5,
+   2.0,
+   3.0,
+   4.0
+  ],
+  "iso_0.90_L_eff_by_boost": {
+   "1.0": null,
+   "1.5": null,
+   "2.0": null,
+   "3.0": null,
+   "4.0": null
+  },
+  "main_effect_L": 0.5137356770833333,
+  "main_effect_boost": 0.007738281249999956,
+  "interaction": -0.17993489583333333,
+  "interaction_over_smaller_main": 23.25256604408561,
+  "rule": "one parameter if |interaction| >= 0.5 x smaller main effect",
+  "same_underlying_risk": true
+ },
+ "rows": [
+  {
+   "L_eff_nm": 1.0,
+   "boost1.0": 0.7134309895833333,
+   "boost1.5": 0.7647526041666666,
+   "boost2.0": 0.7968229166666667,
+   "boost3.0": 0.8315690104166666,
+   "boost4.0": 0.8545572916666666,
+   "sem1.0": 0.002021027905362845,
+   "sem1.5": 0.0016957604694881054,
+   "sem2.0": 0.0019077822036354102,
+   "sem3.0": 0.0019455069063430087,
+   "sem4.0": 0.001764310904786885
+  },
+  {
+   "L_eff_nm": 1.4,
+   "boost1.0": 0.70849609375,
+   "boost1.5": 0.7747591145833334,
+   "boost2.0": 0.8095247395833334,
+   "boost3.0": 0.844921875,
+   "boost4.0": 0.8640950520833333,
+   "sem1.0": 0.0017875891637100703,
+   "sem1.5": 0.0007252991541975947,
+   "sem2.0": 0.0013136184551813313,
+   "sem3.0": 0.0014770797652586345,
+   "sem4.0": 0.0009631865447175768
+  },
+  {
+   "L_eff_nm": 2.0,
+   "boost1.0": 0.67919921875,
+   "boost1.5": 0.7833463541666666,
+   "boost2.0": 0.8297721354166667,
+   "boost3.0": 0.8703125,
+   "boost4.0": 0.8877604166666666,
+   "sem1.0": 0.002086120194703624,
+   "sem1.5": 0.0018200910818057837,
+   "sem2.0": 0.0021394266189035285,
+   "sem3.0": 0.0011714202159859642,
+   "sem4.0": 0.0009276829755498447
+  },
+  {
+   "L_eff_nm": 3.0,
+   "boost1.0": 0.3616666666666667,
+   "boost1.5": 0.3123828125,
+   "boost2.0": 0.2677604166666667,
+   "boost3.0": 0.18345703125,
+   "boost4.0": 0.11381510416666667,
+   "sem1.0": 0.0014213257158985821,
+   "sem1.5": 0.001560382680009273,
+   "sem2.0": 0.0012617257566209187,
+   "sem3.0": 0.001991121901733756,
+   "sem4.0": 0.0020543404370713266
+  },
+  {
+   "L_eff_nm": 4.0,
+   "boost1.0": 0.3822721354166667,
+   "boost1.5": 0.3347981770833333,
+   "boost2.0": 0.29429036458333335,
+   "boost3.0": 0.2175651041666667,
+   "boost4.0": 0.16352864583333332,
+   "sem1.0": 0.0015977223457725432,
+   "sem1.5": 0.0012563562004424735,
+   "sem2.0": 0.0015358256837891718,
+   "sem3.0": 0.0014208058813112232,
+   "sem4.0": 0.0013606526078625747
+  }
+ ]
+}

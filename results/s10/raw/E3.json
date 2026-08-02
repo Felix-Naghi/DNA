@@ -1,0 +1,80 @@
+{
+ "id": "E3",
+ "block": "E",
+ "gate": [
+  "le",
+  0.02
+ ],
+ "gate_value_used": 0.02,
+ "metric": 0.011249999999999982,
+ "control": 0.3754166666666668,
+ "verdict": "PASS",
+ "note": "accuracy span across a 8x bias sweep: 0.0112 at mult_frac=1 vs 0.3754 at mult_frac=0",
+ "hypothesis": "THE VOLTAGE NULL. At mult_frac = 1 the signal and the noise both scale with the current, so accuracy must be FLAT in bias voltage. At mult_frac = 0 it must rise.",
+ "prediction": "metric = accuracy SPAN across a 4x voltage sweep at mult_frac = 1. Gate <= 0.02 (flat). Control = the SAME span at mult_frac = 0, which must be large -- if both are flat the voltage axis is not wired up and this is a bug report.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "f_delta": "ASSUMED (E1: mechanism bandwidth, 1e3-1e9 Hz, never measured)",
+  "kmer_noise_coupling": "ASSUMED (E2: swept 0-1, never measured)"
+ },
+ "seed": 1337,
+ "wall_s": 13.694660663604736,
+ "t": "2026-07-26 10:08:26",
+ "detail": {
+  "rows": [
+   {
+    "v_scale": 0.5,
+    "acc_mult1": 0.586875,
+    "acc_mult0": 0.44708333333333333
+   },
+   {
+    "v_scale": 1.0,
+    "acc_mult1": 0.598125,
+    "acc_mult0": 0.5613541666666667
+   },
+   {
+    "v_scale": 2.0,
+    "acc_mult1": 0.593125,
+    "acc_mult0": 0.7247916666666666
+   },
+   {
+    "v_scale": 4.0,
+    "acc_mult1": 0.5920833333333334,
+    "acc_mult0": 0.8225000000000001
+   }
+  ],
+  "span_mult1": 0.011249999999999982,
+  "span_mult0": 0.3754166666666668
+ },
+ "rows": [
+  {
+   "v_scale": 0.5,
+   "acc_mult1": 0.586875,
+   "acc_mult0": 0.44708333333333333
+  },
+  {
+   "v_scale": 1.0,
+   "acc_mult1": 0.598125,
+   "acc_mult0": 0.5613541666666667
+  },
+  {
+   "v_scale": 2.0,
+   "acc_mult1": 0.593125,
+   "acc_mult0": 0.7247916666666666
+  },
+  {
+   "v_scale": 4.0,
+   "acc_mult1": 0.5920833333333334,
+   "acc_mult0": 0.8225000000000001
+  }
+ ]
+}

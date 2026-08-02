@@ -1,0 +1,111 @@
+{
+ "source": {
+  "citation": "Lee et al., Sci Rep 4:7448 (2014)",
+  "mark": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+  "blockade_rows": {
+   "20 nm SiN": [
+    0.295,
+    0.057
+   ],
+   "10 nm SiN": [
+    0.254,
+    0.045
+   ],
+   "5 nm SiN": [
+    0.253,
+    0.033
+   ]
+  },
+  "discriminated": "poly-A40 vs poly-T40, 1.5 nm pore in 5 nm SiN, 2.4 nm effective, 200 mV",
+  "rms_noise_pA_max": 10.0,
+  "n_nt": 40,
+  "v_bias_V": 0.2,
+  "what_is_missing": "the two blockade LEVELS for poly-A40 and poly-T40 separately -- equivalently, the peak separation of the two event histograms in pA, or the d' / resolution figure quoted for the discrimination. Any ONE of those three published numbers pins s_b outright; without one, Lee bounds it and no more."
+ },
+ "what_would_pin_it": "the two blockade LEVELS for poly-A40 and poly-T40 separately -- equivalently, the peak separation of the two event histograms in pA, or the d' / resolution figure quoted for the discrimination. Any ONE of those three published numbers pins s_b outright; without one, Lee bounds it and no more.",
+ "single_most_valuable_missing_number": "the poly-A40 / poly-T40 event-histogram PEAK SEPARATION in pA at the 1.5 nm pore, together with the open-pore current of that same pore. Those two numbers alone give b_A - b_T and pin s_b through the Q38A mapping with no further assumption than the ones already listed.",
+ "reading_used_for_each_bound": {
+  "1 sd / 2 sd upper": "MIXTURE READING -- the single quoted blockade mean +- sd for 40 nt ssDNA could not have concealed an A/T level split larger than that sd (or 2 sd) without showing as bimodality. If the quoted row is instead a SINGLE species, this reading does not hold and Lee gives NO upper bound at all -- which is precisely why Venta is needed and why Q38C exists.",
+  "order-free spread upper": "the same envelope, converted through k_hp instead of through the A/T pair, so it does not use the model's per-base order.",
+  "lower": "the discrimination SUCCEEDED, so the separation exceeded the noise on the event mean by whatever d' the reader considers necessary. The event-mean noise is the model's own PSD integrated to 1/T; the second family credits no averaging at all and uses the published 10 pA directly, which is the conservative-for-the-project direction."
+ },
+ "upper_bounds": {
+  "1 sd": {
+   "delta_b_bound": 0.033,
+   "s_b": 0.013305034020368776,
+   "boost_equiv": 0.2798955316080584
+  },
+  "2 sd": {
+   "delta_b_bound": 0.066,
+   "s_b": 0.026610068040737553,
+   "boost_equiv": 0.5597910632161168
+  },
+  "order-free spread": {
+   "delta_b_bound": 0.033,
+   "s_b": 0.01832018298743401,
+   "boost_equiv": 0.38539828974316476
+  }
+ },
+ "lower_bounds": {
+  "d'=1 (model event-mean noise)": {
+   "required_delta_I_pA": 5.478609508211875,
+   "delta_b": 0.004952244389833257,
+   "s_b": 0.001996660002542785,
+   "boost_equiv": 0.042003365943800136
+  },
+  "d'=2 (model event-mean noise)": {
+   "required_delta_I_pA": 10.95721901642375,
+   "delta_b": 0.009904488779666515,
+   "s_b": 0.00399332000508557,
+   "boost_equiv": 0.08400673188760027
+  },
+  "d'=3 (model event-mean noise)": {
+   "required_delta_I_pA": 16.435828524635625,
+   "delta_b": 0.014856733169499772,
+   "s_b": 0.005989980007628354,
+   "boost_equiv": 0.12601009783140038
+  },
+  "d'=1 (published 10 pA, no averaging credited)": {
+   "required_delta_I_pA": 10.0,
+   "delta_b": 0.009039235927310298,
+   "s_b": 0.003644464894878885,
+   "boost_equiv": 0.07666793167288413
+  },
+  "d'=2 (published 10 pA, no averaging credited)": {
+   "required_delta_I_pA": 20.0,
+   "delta_b": 0.018078471854620595,
+   "s_b": 0.00728892978975777,
+   "boost_equiv": 0.15333586334576826
+  },
+  "d'=3 (published 10 pA, no averaging credited)": {
+   "required_delta_I_pA": 30.0,
+   "delta_b": 0.02711770778193089,
+   "s_b": 0.010933394684636654,
+   "boost_equiv": 0.23000379501865237
+  }
+ },
+ "noise_diag": {
+  "I_open_pA": 1106.2881951987713,
+  "i_white_pA": 0.06075387051989868,
+  "f_c_Hz": 5040.215719266413,
+  "dwell_s": 0.04,
+  "one_over_T_Hz": 25.0,
+  "f_lo_Hz": 5.0,
+  "f_hi_band_Hz": 8000.0,
+  "sigma_in_band_pA": 12.913663053266419,
+  "sigma_on_event_mean_pA": 5.478609508211875,
+  "N_carriers": 7.23656078771612,
+  "band_mark": "ASSUMED -- the published RMS is quoted without a band, so the model's own 5 Hz - f_s/2 band is used; the event-mean figure uses 5 Hz - 1/T."
+ },
+ "z_AT_used": 3.320300178088894,
+ "k_hp_AT_used": 2.4113682083639922,
+ "one_minus_blockade": 0.747,
+ "interval_boost_equiv": [
+  0.042003365943800136,
+  0.5597910632161168
+ ],
+ "historic_boost": 3.0,
+ "historic_inside_interval": false,
+ "implied_delta_b_at_historic_x3": 0.35370339580351395,
+ "reading": "Lee reports the discrimination but not the levels, so it bounds rather than pins. Bound in boost-equivalent: [0.04, 0.56] against the historic 3.0, which is OUTSIDE it. Run the other way, the historic x3 implies an A-vs-T blockade difference of 0.354 of I_0 -- against a total measured blockade of 0.253 +- 0.033. A level split larger than the whole blockade is not something a paper quoting one mean +- sd could have failed to notice."
+}

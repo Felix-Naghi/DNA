@@ -1,0 +1,109 @@
+{
+ "id": "P2",
+ "block": "Q21",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "measurement designed with pass/fail written down first: s_b confirms >=0.10 kills <=0.03; f_c confirms <=2 kHz kills >=50 kHz; multiplicative share confirms <=0.3 kills >=0.9. RECORD THE RAW TRACE AT >=250 kHz -- the spectrum is the first-order quantity and cannot be recovered later.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "A measurement without a written pass/fail threshold is not a measurement, it is an opportunity to rationalise. The thresholds are fixed here, before the money is spent.",
+ "prediction": "specify the histogram: template, salt, bias, bandwidth, sample count, and the three statistics extracted (blocked-level mean, blocked-level sd, and the noise PSD's 1/f corner). For each, the value that CONFIRMS the spec, the value that KILLS it, and the band that leaves it unresolved -- all derived from the measured session-13 accuracy surfaces rather than chosen. No gate.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 0.002016305923461914,
+ "t": "2026-07-29 18:58:42",
+ "detail": {
+  "measurement": {
+   "template": "a known 200-base synthetic ssDNA oligo of balanced composition, plus poly-A40 and poly-T40 as the positive control that reproduces the published discrimination on THIS rig",
+   "salt": "4 M KCl, and a 1 M repeat -- Q22b's optimum is at 1 M and the two points together test the model's salt term",
+   "bias": "200 mV, matching the published rig",
+   "bandwidth": "record at >= 250 kHz and decimate offline. The 1/f corner is the target and it CANNOT be recovered from a trace filtered at acquisition time.",
+   "duration": ">= 200 translocation events, and >= 60 s of open-pore trace for the spectrum",
+   "saved": "RAW TRACE, not summary statistics. The single most expensive mistake available here is saving only the level histogram and discovering later that the spectrum was the first-order quantity."
+  },
+  "statistics_and_thresholds": [
+   {
+    "statistic": "blocked-level sd / blocked-level mean  (= s_b)",
+    "confirms": ">= 0.10 -- at or above the assumed 0.099 the project's level-spread assumption survives",
+    "kills": "<= 0.03 -- a third of the assumed value. Z2's influence ranking and A3's blockade surface together put no configuration within reach of 0.90 there at any affordable N",
+    "unresolved": "0.03 to 0.10, and the correct response is to re-measure on more pores rather than to argue"
+   },
+   {
+    "statistic": "1/f corner of the open-pore PSD, f_c",
+    "confirms": "<= 2 kHz -- the pink term then sits below the white floor over the decoding band and A7's damaging term is suppressed",
+    "kills": ">= 50 kHz -- the read is then 1/f-dominated at every blockade in the measured envelope",
+    "unresolved": "2-50 kHz"
+   },
+   {
+    "statistic": "multiplicative share: the fraction of blocked-pore noise power that scales with I_dc",
+    "confirms": "<= 0.3",
+    "kills": ">= 0.9",
+    "unresolved": "0.3-0.9"
+   },
+   {
+    "statistic": "blocked-level mean / open  (= blockade)",
+    "confirms": "0.15-0.40, reproducing Lee et al. on this project's own pores",
+    "kills": "nothing -- this is now a CONFIRMATION, not a discovery, and a disagreement would indict the pore rather than the model",
+    "unresolved": "n/a"
+   }
+  ],
+  "written_before_the_money_is_spent": true,
+  "ceiling_reference": 0.952440054122494,
+  "z2_reference": "1. v_bases +0.1394 (19.3x combined sd); 2. f_sample +0.0729 (10.1x combined sd); 3. pore_boost +0.0692 (9.6x combined sd); 4. spread_frac +0.0692 (9.6x combined sd); 5. i_white +0.0448 (6.2x combined sd); 6. mult_frac +0.0252 (3.5x combined sd); 7. dwell_cv +0.0135 (1.9x combined sd); 8. blockade +0.0044 (0.6x combined sd)",
+  "cost_usd": 335,
+  "why_thresholds_are_derived_not_chosen": "each kill threshold is the parameter value at which the measured session-13 surfaces put 0.90 out of reach at every N on the ladder, read off A3, A4 and Z2 rather than picked to look decisive."
+ },
+ "rows": [
+  {
+   "statistic": "blocked-level sd / blocked-level mean  (= s_b)",
+   "confirms": ">= 0.10 -- at or above the assumed 0.099 the project's level-spread assumption survives",
+   "kills": "<= 0.03 -- a third of the assumed value. Z2's influence ranking and A3's blockade surface together put no configuration within reach of 0.90 there at any affordable N",
+   "unresolved": "0.03 to 0.10, and the correct response is to re-measure on more pores rather than to argue"
+  },
+  {
+   "statistic": "1/f corner of the open-pore PSD, f_c",
+   "confirms": "<= 2 kHz -- the pink term then sits below the white floor over the decoding band and A7's damaging term is suppressed",
+   "kills": ">= 50 kHz -- the read is then 1/f-dominated at every blockade in the measured envelope",
+   "unresolved": "2-50 kHz"
+  },
+  {
+   "statistic": "multiplicative share: the fraction of blocked-pore noise power that scales with I_dc",
+   "confirms": "<= 0.3",
+   "kills": ">= 0.9",
+   "unresolved": "0.3-0.9"
+  },
+  {
+   "statistic": "blocked-level mean / open  (= blockade)",
+   "confirms": "0.15-0.40, reproducing Lee et al. on this project's own pores",
+   "kills": "nothing -- this is now a CONFIRMATION, not a discovery, and a disagreement would indict the pore rather than the model",
+   "unresolved": "n/a"
+  }
+ ]
+}

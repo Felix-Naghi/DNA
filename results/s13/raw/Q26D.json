@@ -1,0 +1,138 @@
+{
+ "id": "Q26D",
+ "block": "Q26",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.1008420138888888,
+ "control": 0.04873697916666664,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "the substrate route is worth +0.0487 of accuracy at the measured blockade; the 1/f route is worth +0.1008. The published sub-10 pA figure is a real achievement against a DIFFERENT noise term from the one binding this project, and quoting it as evidence that the noise problem is solved would be exactly the kind of transported number this session exists to catch.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The anchor paper reached sub-10 pA RMS with a highly insulating quartz substrate. That attacks DIELECTRIC / PARASITIC CAPACITANCE noise, whose current PSD rises as f^2 through the amplifier's input capacitance -- a HIGH-frequency term. Hooge 1/f is a LOW-frequency term set by alpha_H / N_c. The substrate does not touch it. So the published rig's headline noise figure solves a different problem from the one binding this project.",
+ "prediction": "decompose the published rig's noise budget into thermal, amplifier-input-capacitance and Hooge 1/f contributions at its stated operating point, and identify which term the substrate choice actually bought. Then PRICE IT EITHER WAY: measure the accuracy gain from removing the capacitive term alone (i.e. from the substrate) and from removing the 1/f term alone, at the measured blockade. DELIVERABLE: the budget, the answer to which problem the substrate solves, and both prices. No gate.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 66.54084134101868,
+ "t": "2026-07-30 02:23:25",
+ "detail": {
+  "budget": {
+   "standard SiN on Si (high parasitic)": {
+    "C_in_pF_ASSUMED": 300.0,
+    "rms_capacitive_pA": 2.3361285173608004,
+    "rms_thermal_pA": 0.649445338067543,
+    "rms_hooge_1f_pA": 5.1076599537335134,
+    "rms_total_pA": 5.653977882848241,
+    "meets_sub_10pA": true,
+    "dominant_term": "hooge 1/f"
+   },
+   "quartz / insulating substrate (the paper)": {
+    "C_in_pF_ASSUMED": 10.0,
+    "rms_capacitive_pA": 0.07787095057869337,
+    "rms_thermal_pA": 0.649445338067543,
+    "rms_hooge_1f_pA": 5.1076599537335134,
+    "rms_total_pA": 5.1493721301780795,
+    "meets_sub_10pA": true,
+    "dominant_term": "hooge 1/f"
+   }
+  },
+  "rows": [
+   {
+    "arm": "base",
+    "acc_draw_and_pool_averaged": 0.8365842013888889,
+    "sd_over_draws": 0.004200559311751139,
+    "sem_over_draws": 0.0017148711580144637,
+    "ctrl": 0.32536024305555555,
+    "delta_vs_base": 0.0
+   },
+   {
+    "arm": "substrate: capacitive term removed",
+    "acc_draw_and_pool_averaged": 0.8853211805555555,
+    "sd_over_draws": 0.003765580576424563,
+    "sem_over_draws": 0.0015372918329292558,
+    "ctrl": 0.33609375,
+    "delta_vs_base": 0.04873697916666664
+   },
+   {
+    "arm": "surface: 1/f term x0.1",
+    "acc_draw_and_pool_averaged": 0.9374262152777777,
+    "sd_over_draws": 0.0037257759501673235,
+    "sem_over_draws": 0.001521041662307185,
+    "ctrl": 0.35332465277777775,
+    "delta_vs_base": 0.1008420138888888
+   },
+   {
+    "arm": "both",
+    "acc_draw_and_pool_averaged": 0.9425173611111113,
+    "sd_over_draws": 0.004709141784697043,
+    "sem_over_draws": 0.0019224990831545126,
+    "ctrl": 0.3536458333333334,
+    "delta_vs_base": 0.10593315972222239
+   }
+  ],
+  "what_the_substrate_bought": "the CAPACITIVE term. Dielectric noise through the amplifier's input capacitance has a current PSD rising as f^2, so it dominates at the TOP of the band and an insulating substrate is the standard way to cut it. Hooge 1/f is a LOW-frequency term set by alpha_H / N_c and the substrate does not touch it at all.",
+  "does_it_help_the_91pc_pink_problem": false,
+  "price_substrate_route_accuracy": 0.04873697916666664,
+  "price_1f_route_accuracy": 0.1008420138888888,
+  "the_finding": "the substrate route is worth +0.0487 of accuracy at the measured blockade; the 1/f route is worth +0.1008. The published sub-10 pA figure is a real achievement against a DIFFERENT noise term from the one binding this project, and quoting it as evidence that the noise problem is solved would be exactly the kind of transported number this session exists to catch.",
+  "e_n_mark": "ASSUMED 3 nV/rtHz input voltage noise; C_in values ASSUMED at 300 pF (SiN on Si) and 10 pF (quartz). The RATIO is the load-bearing quantity and it is the one the paper's own argument rests on."
+ },
+ "rows": [
+  {
+   "arm": "base",
+   "acc_draw_and_pool_averaged": 0.8365842013888889,
+   "sd_over_draws": 0.004200559311751139,
+   "sem_over_draws": 0.0017148711580144637,
+   "ctrl": 0.32536024305555555,
+   "delta_vs_base": 0.0
+  },
+  {
+   "arm": "substrate: capacitive term removed",
+   "acc_draw_and_pool_averaged": 0.8853211805555555,
+   "sd_over_draws": 0.003765580576424563,
+   "sem_over_draws": 0.0015372918329292558,
+   "ctrl": 0.33609375,
+   "delta_vs_base": 0.04873697916666664
+  },
+  {
+   "arm": "surface: 1/f term x0.1",
+   "acc_draw_and_pool_averaged": 0.9374262152777777,
+   "sd_over_draws": 0.0037257759501673235,
+   "sem_over_draws": 0.001521041662307185,
+   "ctrl": 0.35332465277777775,
+   "delta_vs_base": 0.1008420138888888
+  },
+  {
+   "arm": "both",
+   "acc_draw_and_pool_averaged": 0.9425173611111113,
+   "sd_over_draws": 0.004709141784697043,
+   "sem_over_draws": 0.0019224990831545126,
+   "ctrl": 0.3536458333333334,
+   "delta_vs_base": 0.10593315972222239
+  }
+ ]
+}

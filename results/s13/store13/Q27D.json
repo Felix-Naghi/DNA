@@ -1,0 +1,77 @@
+{
+ "n_draws": 2000,
+ "n_evaluated": 2000,
+ "reads_per_draw": 8,
+ "P_accuracy_ge_0.90": 0.4705,
+ "P_wilson_95": [
+  0.4487021680640436,
+  0.4924109418743866
+ ],
+ "accuracy_percentiles": {
+  "5": 0.723125,
+  "25": 0.8300000000000001,
+  "50": 0.89375,
+  "75": 0.93625,
+  "95": 0.969375
+ },
+ "mean_accuracy": 0.8749684375,
+ "ledger": {
+  "spread_frac": {
+   "low": 0.5,
+   "high": 1.5,
+   "mark": "ASSUMED (the x3 boost is report10's load-bearing unmeasured number)"
+  },
+  "i_white": {
+   "low": 0.6,
+   "high": 1.6,
+   "mark": "ASSUMED front-end floor"
+  },
+  "f_c": {
+   "low": 0.3,
+   "high": 3.0,
+   "mark": "EXTERNAL EVIDENCE for alpha_H, ASSUMED here"
+  },
+  "mult_frac": {
+   "low": 0.5,
+   "high": 1.0,
+   "mark": "ASSUMED; the literature argues for 1.0"
+  },
+  "v_bases": {
+   "low": 0.6,
+   "high": 1.7,
+   "mark": "ASSUMED translocation speed"
+  },
+  "dwell_cv": {
+   "low": 0.6,
+   "high": 1.5,
+   "mark": "ASSUMED"
+  }
+ },
+ "blockade_distribution": {
+  "mean": 0.25,
+  "sd": 0.045,
+  "mark": "MEASURED (Lee 2014)"
+ },
+ "map_draw": "drawn uniformly over 16 maps",
+ "corpus": "molecule pool drawn uniformly over 8 pools",
+ "sensitivity_of_P_works": {
+  "spread_frac": 0.34593232286316905,
+  "i_white": -0.34685117155132483,
+  "f_c": -0.3446513926712524,
+  "mult_frac": 0.0546335033171894,
+  "v_bases": 0.5269277062308821,
+  "dwell_cv": -0.0750065386217687,
+  "blockade (MEASURED distribution)": -0.030721539202197275
+ },
+ "ranked_by_influence": [
+  "v_bases",
+  "i_white",
+  "spread_frac",
+  "f_c",
+  "dwell_cv",
+  "mult_frac",
+  "blockade (MEASURED distribution)"
+ ],
+ "read_count_caveat": "8 reads per draw adds read-level variance to every draw and therefore WIDENS this distribution relative to the 96-read headline. That is the conservative direction and it is deliberate; P(works) here is a lower bound in that one respect and an unbiased estimate in every other.",
+ "reading": "P(N=5 config reaches 0.90) = 0.470 [0.449, 0.492] over 2000 Latin-hypercube draws across the full ledger including the measured blockade distribution. The at-the-mean headline is 0.9227782346491228."
+}

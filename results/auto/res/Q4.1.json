@@ -1,0 +1,139 @@
+{
+ "id": "Q4.1",
+ "block": "Q4",
+ "fn": "q41_dwell_info",
+ "hypothesis": "Dwell time as an independent information channel. The simulator's dwell is k-mer INDEPENDENT by construction, so this can only bound what a sequence-dependent dwell would be worth. Logged as a bound and marked MISSING for the spec, not as a measurement.",
+ "params": {},
+ "params_marks": {
+  "k-mer-dependent friction": "NOT IN MODEL -- this is why the result is a bound"
+ },
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.9159968513580704,
+ "control": 0.0,
+ "verdict": "MISSING",
+ "wall_s": 0.0009837150573730469,
+ "seed": 1337,
+ "note": "dwell-time information bound; not a measurement",
+ "detail": {
+  "best": {
+   "dwell_cv": 0.3,
+   "level_spread_frac": 0.4,
+   "bits_per_dwell_bound": 0.9159968513580704
+  },
+  "grid": [
+   {
+    "dwell_cv": 0.3,
+    "level_spread_frac": 0.05,
+    "bits_per_dwell_bound": 0.01908326773662465
+   },
+   {
+    "dwell_cv": 0.3,
+    "level_spread_frac": 0.1,
+    "bits_per_dwell_bound": 0.07286338590348258
+   },
+   {
+    "dwell_cv": 0.3,
+    "level_spread_frac": 0.2,
+    "bits_per_dwell_bound": 0.26716574831277
+   },
+   {
+    "dwell_cv": 0.3,
+    "level_spread_frac": 0.4,
+    "bits_per_dwell_bound": 0.9159968513580704
+   },
+   {
+    "dwell_cv": 0.5,
+    "level_spread_frac": 0.05,
+    "bits_per_dwell_bound": 0.006869976385184875
+   },
+   {
+    "dwell_cv": 0.5,
+    "level_spread_frac": 0.1,
+    "bits_per_dwell_bound": 0.02623081892525373
+   },
+   {
+    "dwell_cv": 0.5,
+    "level_spread_frac": 0.2,
+    "bits_per_dwell_bound": 0.09617966939259723
+   },
+   {
+    "dwell_cv": 0.5,
+    "level_spread_frac": 0.4,
+    "bits_per_dwell_bound": 0.3297588664889054
+   },
+   {
+    "dwell_cv": 0.75,
+    "level_spread_frac": 0.05,
+    "bits_per_dwell_bound": 0.0030533228378599444
+   },
+   {
+    "dwell_cv": 0.75,
+    "level_spread_frac": 0.1,
+    "bits_per_dwell_bound": 0.011658141744557213
+   },
+   {
+    "dwell_cv": 0.75,
+    "level_spread_frac": 0.2,
+    "bits_per_dwell_bound": 0.0427465197300432
+   },
+   {
+    "dwell_cv": 0.75,
+    "level_spread_frac": 0.4,
+    "bits_per_dwell_bound": 0.14655949621729128
+   },
+   {
+    "dwell_cv": 1.0,
+    "level_spread_frac": 0.05,
+    "bits_per_dwell_bound": 0.0017174940962962188
+   },
+   {
+    "dwell_cv": 1.0,
+    "level_spread_frac": 0.1,
+    "bits_per_dwell_bound": 0.006557704731313433
+   },
+   {
+    "dwell_cv": 1.0,
+    "level_spread_frac": 0.2,
+    "bits_per_dwell_bound": 0.024044917348149307
+   },
+   {
+    "dwell_cv": 1.0,
+    "level_spread_frac": 0.4,
+    "bits_per_dwell_bound": 0.08243971662222635
+   },
+   {
+    "dwell_cv": 1.5,
+    "level_spread_frac": 0.05,
+    "bits_per_dwell_bound": 0.0007633307094649861
+   },
+   {
+    "dwell_cv": 1.5,
+    "level_spread_frac": 0.1,
+    "bits_per_dwell_bound": 0.0029145354361393033
+   },
+   {
+    "dwell_cv": 1.5,
+    "level_spread_frac": 0.2,
+    "bits_per_dwell_bound": 0.0106866299325108
+   },
+   {
+    "dwell_cv": 1.5,
+    "level_spread_frac": 0.4,
+    "bits_per_dwell_bound": 0.03663987405432282
+   }
+  ],
+  "IN_MODEL_CAVEAT": "the simulator's dwell is k-mer INDEPENDENT by construction, so this is a BOUND on what a sequence-dependent dwell could be worth, not a measurement that it is worth it. Marked MISSING for the purposes of the spec"
+ },
+ "rows": [],
+ "leakage_audit": {
+  "triggered": false
+ },
+ "uniform_winner_check": {
+  "checked": false
+ },
+ "t": "2026-07-26 00:51:37"
+}

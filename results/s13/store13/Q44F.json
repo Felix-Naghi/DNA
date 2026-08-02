@@ -1,0 +1,122 @@
+{
+ "how_it_was_found": "the Q44A round trip. Holding the derived BOOST fixed across the two salts made the simulated leg miss by 1.65x while the algebra closed to 1.001. Two legs of one round trip disagreeing is what located the missing factor -- neither leg alone would have.",
+ "the_law": "s_b(C) = s0 * (1 - C*/C) / (1 - C*)  [partC.spread_of_blocked]",
+ "C_live_M": 4.0,
+ "C_meas_M_assumed": 1.0,
+ "C_meas_mark": "ASSUMED -- 1 M KCl, the usual solid-state buffer. NOT recorded in the source dict and NOT verified in this run. Q44F shows the derived s_b scales with this number, so it is now the single most valuable missing figure in the derivation.",
+ "C_star_M": 0.37,
+ "transfer_factor_central": 1.4404761904761905,
+ "sensitivity_grid": [
+  {
+   "C_meas_M": 0.5,
+   "C_star_M": 0.2,
+   "factor": 1.5833333333333333,
+   "s_b_corrected": 0.07163514917208329,
+   "boost_corrected": 1.5069753394578
+  },
+  {
+   "C_meas_M": 0.5,
+   "C_star_M": 0.37,
+   "factor": 3.490384615384615,
+   "s_b_corrected": 0.1579163511101188,
+   "boost_corrected": 3.322056973015272
+  },
+  {
+   "C_meas_M": 0.5,
+   "C_star_M": 0.6,
+   "factor": null,
+   "note": "C_meas is at or below C*: the model's blockade term has collapsed and the law gives no finite transfer"
+  },
+  {
+   "C_meas_M": 1.0,
+   "C_star_M": 0.2,
+   "factor": 1.1874999999999998,
+   "s_b_corrected": 0.05372636187906246,
+   "boost_corrected": 1.13023150459335
+  },
+  {
+   "C_meas_M": 1.0,
+   "C_star_M": 0.37,
+   "factor": 1.4404761904761905,
+   "s_b_corrected": 0.06517182744227126,
+   "boost_corrected": 1.3710076396570965
+  },
+  {
+   "C_meas_M": 1.0,
+   "C_star_M": 0.6,
+   "factor": 2.125,
+   "s_b_corrected": 0.09614191073095389,
+   "boost_corrected": 2.0225195345354687
+  },
+  {
+   "C_meas_M": 2.0,
+   "C_star_M": 0.2,
+   "factor": 1.0555555555555556,
+   "s_b_corrected": 0.047756766114722196,
+   "boost_corrected": 1.0046502263052002
+  },
+  {
+   "C_meas_M": 2.0,
+   "C_star_M": 0.37,
+   "factor": 1.1134969325153374,
+   "s_b_corrected": 0.05037822244003791,
+   "boost_corrected": 1.0597973165447494
+  },
+  {
+   "C_meas_M": 2.0,
+   "C_star_M": 0.6,
+   "factor": 1.2142857142857144,
+   "s_b_corrected": 0.05493823470340223,
+   "boost_corrected": 1.1557254483059822
+  },
+  {
+   "C_meas_M": 4.0,
+   "C_star_M": 0.2,
+   "factor": 1.0,
+   "s_b_corrected": 0.045243252108684184,
+   "boost_corrected": 0.9517738986049264
+  },
+  {
+   "C_meas_M": 4.0,
+   "C_star_M": 0.37,
+   "factor": 1.0,
+   "s_b_corrected": 0.045243252108684184,
+   "boost_corrected": 0.9517738986049264
+  },
+  {
+   "C_meas_M": 4.0,
+   "C_star_M": 0.6,
+   "factor": 1.0,
+   "s_b_corrected": 0.045243252108684184,
+   "boost_corrected": 0.9517738986049264
+  }
+ ],
+ "transfer_factor_range": [
+  1.0,
+  3.490384615384615
+ ],
+ "s_b_adopted": 0.045243252108684184,
+ "boost_adopted": 0.9517738986049264,
+ "s_b_corrected_central": 0.06517182744227126,
+ "boost_corrected_central": 1.3710076396570965,
+ "boost_corrected_range": [
+  0.9517738986049264,
+  3.322056973015272
+ ],
+ "accuracy_interpolated": {
+  "at the adopted boost": 0.7655154659493169,
+  "at the transfer-corrected boost": 0.8399853575143896,
+  "at the low end of the sensitivity range": 0.7655154659493169,
+  "at the high end of the sensitivity range": 0.9294921875000001,
+  "caveat": "interpolated on Q38D/Q44C's measured boost points and clamped at their ends; Q44C measures the corrected point directly."
+ },
+ "the_area_leg_is_exactly_one": {
+  "area_ratio_at_the_published_rig": 1.0,
+  "area_ratio_at_the_live_spec": 1.0,
+  "factor": 1.0,
+  "why": "the coherent-area term is min(1, (2.2/d)^2) and BOTH pores are narrower than 2.2 nm, so both clip to 1 and the pore diameter contributes no transfer at all. Stated because it is the other term one would expect to matter and it does not."
+ },
+ "direction_and_discipline": "this correction is FAVOURABLE -- it raises the derived accuracy. It rests on C*, which is ASSUMED, and on the published rig's salt, which is not recorded in the source. Both are swept, the range is reported instead of the point, and the headline stays the uncorrected number until the rig's salt is verified. Nine of this session's ten faults were inflations; this is exactly the shape of the tenth.",
+ "what_would_settle_it": "the KCl concentration of the buffer in the cited homopolymer measurement. One line in the methods section. It moves the derived boost over [0.95, 3.32] and the live-spec accuracy across most of the range this project has ever quoted.",
+ "reading": "The derivation measured s_b at the published rig and used it at the live spec without the model's own salt transfer. At C_meas = 1 M and C* = 0.37 M that factor is 1.4405, so the derived s_b rises from 0.04524 to 0.06517 and the boost-equivalent from 0.952 to 1.371. Interpolated on the measured boost curve that moves the live spec from 0.7655 to 0.84; Q44C measures it. Over C_meas in [0.5, 1.0, 2.0, 4.0] M and C* in [0.2, 0.37, 0.6] M the factor spans [1.00, 3.49], so the corrected boost spans [0.95, 3.32]. The pore-diameter leg of the same transfer is exactly 1 because both pores clip the coherent-area term. This is a FAVOURABLE correction on an ASSUMED parameter: reported as a bracket, not adopted as the headline."
+}

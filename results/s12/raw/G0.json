@@ -1,0 +1,69 @@
+{
+ "id": "G0",
+ "block": "3",
+ "gate": [
+  "le",
+  0.02
+ ],
+ "gate_value_used": 0.02,
+ "metric": 0.06474609374999996,
+ "control": 0.02,
+ "sd_pool": 0.004177812473471257,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "FAIL",
+ "note": "spanning profile + on-demand levels 0.8449 +-0.0015 vs session-10 path 0.9097 +-0.0012; |delta| 0.0647",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Part 4b's spanning constriction profile (sd = w/4 bases instead of a fixed 0.9) and the table-free on-demand level function do not move the session-10 baseline at w = 4, so every number in Parts 3 and 4 stays comparable with C5b's 0.9097.",
+ "prediction": "metric = |acc(spanning profile, on-demand levels) - acc(session-10 path)| for the C5b winner (d=1.5, L_eff=1.4, 4 M, boost 3) at 96 reads over 8 pools. Gate 0.02. Control = 0.02, the same tolerance, so the row is scored against something it can beat. If this FAILS, Parts 3 and 4 are measured on a different pore from session 10 and must be re-anchored rather than compared.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 23.45646381378174,
+ "t": "2026-07-26 17:57:10",
+ "detail": {
+  "spanning": {
+   "acc": 0.844921875,
+   "sd_pool": 0.004177812473471257,
+   "sem_pool": 0.0014770797652586345,
+   "ctrl": 0.3322981770833333,
+   "beats_control": true,
+   "physical": true,
+   "decoder_matched": true,
+   "w_phys": 4,
+   "w_dec": 4,
+   "n_pools": 8
+  },
+  "session10": {
+   "acc": 0.90966796875,
+   "sd_pool": 0.0033612273985667894,
+   "sem_pool": 0.0011883733433182976,
+   "ctrl": 0.38409505208333333,
+   "beats_control": true,
+   "physical": true,
+   "decoder_matched": true,
+   "w_phys": 4,
+   "w_dec": 4,
+   "n_pools": 8
+  },
+  "abs_delta": 0.06474609374999996,
+  "delta_in_sem": 34.15267984436497,
+  "pore_kwargs_identical": false,
+  "profile_sd_bases_at_w4": 1.0,
+  "session10_profile_sd_bases": 0.9,
+  "report11_P1f_headline": 0.9097
+ },
+ "rows": []
+}

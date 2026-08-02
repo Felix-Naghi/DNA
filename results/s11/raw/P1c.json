@@ -1,0 +1,105 @@
+{
+ "id": "P1c",
+ "block": "1",
+ "gate": [
+  "ge",
+  0.9
+ ],
+ "gate_value_used": 0.9,
+ "metric": 0.9151215277777777,
+ "control": 0.37878472222222226,
+ "verdict": "PASS",
+ "note": "3 fresh seeds [60013, 70241, 80809] -> ['0.9196', '0.9125', '0.9132'], mean 0.9151, sd 0.0039, spread 0.0071; non-identical: True",
+ "artefact_check": true,
+ "hypothesis": "0.9124 is not a seed artefact: the winning configuration clears 0.90 on seeds never used before.",
+ "prediction": "metric = MEAN accuracy over 3 fresh seeds [60013, 70241, 80809] at 96 reads. Also report sd and spread, and verify the three metrics are NOT bit-identical -- if they are, the reseed did not reach the jobs (report9 P3.1) and the whole re-verification is void. Control = mean shuffled control over the same three runs.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "mult_frac": "ASSUMED (held at 1.0 -- the literature's own case)",
+  "s_b_x3_enhancement": "ASSUMED (report10's single most load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (this session's new axis)"
+ },
+ "seed": 1337,
+ "wall_s": 32.43537092208862,
+ "t": "2026-07-26 11:06:46",
+ "detail": {
+  "seeds": [
+   60013,
+   70241,
+   80809
+  ],
+  "accs": [
+   0.9196354166666666,
+   0.9125,
+   0.9132291666666666
+  ],
+  "controls": [
+   0.375,
+   0.37786458333333334,
+   0.38348958333333333
+  ],
+  "mean": 0.9151215277777777,
+  "sd": 0.0039261069372687925,
+  "spread": 0.007135416666666616,
+  "reseed_reached_the_jobs": true,
+  "seed1337_for_reference": 0.9123958333333334,
+  "diag": {
+   "snr_base": 4.700315970325883,
+   "noise_sd_pA": 5.715809416022121,
+   "sigma_level_pA": 26.866110281467837,
+   "i_dc_pA": 188.3924587731278,
+   "level_headroom": 7.012271475081391,
+   "physical": true,
+   "snr_effective": 4.700315970325883,
+   "noise_sd_eff_pA": 5.715809416022121
+  },
+  "N_carriers": 20.43264222413963,
+  "f_c_Hz": 19546.70470344358,
+  "s_b": 0.14260714285714288,
+  "rows": [
+   {
+    "seed": 60013,
+    "acc": 0.9196354166666666,
+    "sem": 0.0034955986646400374,
+    "ctrl": 0.375
+   },
+   {
+    "seed": 70241,
+    "acc": 0.9125,
+    "sem": 0.0035569523081174733,
+    "ctrl": 0.37786458333333334
+   },
+   {
+    "seed": 80809,
+    "acc": 0.9132291666666666,
+    "sem": 0.003736215381199355,
+    "ctrl": 0.38348958333333333
+   }
+  ]
+ },
+ "rows": [
+  {
+   "seed": 60013,
+   "acc": 0.9196354166666666,
+   "sem": 0.0034955986646400374,
+   "ctrl": 0.375
+  },
+  {
+   "seed": 70241,
+   "acc": 0.9125,
+   "sem": 0.0035569523081174733,
+   "ctrl": 0.37786458333333334
+  },
+  {
+   "seed": 80809,
+   "acc": 0.9132291666666666,
+   "sem": 0.003736215381199355,
+   "ctrl": 0.38348958333333333
+  }
+ ]
+}

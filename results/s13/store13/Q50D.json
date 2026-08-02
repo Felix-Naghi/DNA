@@ -1,0 +1,35 @@
+{
+ "winner_on_accuracy_at_c20": "OVERLAPPING -- the brackets cross and no class wins outright at coverage 20",
+ "accuracy_intervals": {
+  "solid_state": [
+   0.44169921875,
+   0.6166666666666667
+  ],
+  "protein": [
+   0.33906250000000004,
+   0.4423502604166667
+  ]
+ },
+ "n_blocking_feasibility_requirements": 2,
+ "blocking_requirements": [
+  "stability and lifetime",
+  "the motor enzyme"
+ ],
+ "THE_CORNER": "NEITHER CLASS WINS OUTRIGHT -- the accuracy brackets overlap",
+ "what_the_project_should_do": "the class decision is NOT DECIDABLE on the current evidence, and the reason is the protein bracket's quality rather than the measurement. Keep solid-state on feasibility alone -- which is a legitimate tie-break -- and record that the accuracy argument was never available.",
+ "what_specifically_blocks_protein": [
+  {
+   "requirement": "stability and lifetime",
+   "blocking_step": "membrane lifetime against the run length free coverage needs",
+   "cost_usd": 0
+  },
+  {
+   "requirement": "the motor enzyme",
+   "blocking_step": "enzyme sourcing, loading chemistry, and knowing whether it worked",
+   "cost_usd": 800
+  }
+ ],
+ "why_this_fork_was_never_examined": "because D4 closed it in session 8 on a level-spread comparison at a common s_b, and no later session re-opened a decision that had already been made. Five sessions of work then ran downstream of it. The lesson is the same one Q44F taught about parameter transfer: a decision inherits the axis it was made on, and when the axis changes the decision has to be re-made rather than re-cited.",
+ "not_run": [],
+ "reading": "NEITHER CLASS WINS OUTRIGHT -- the accuracy brackets overlap. the class decision is NOT DECIDABLE on the current evidence, and the reason is the protein bracket's quality rather than the measurement. Keep solid-state on feasibility alone -- which is a legitimate tie-break -- and record that the accuracy argument was never available."
+}

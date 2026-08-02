@@ -1,0 +1,196 @@
+{
+ "id": "C1",
+ "block": "C",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.4594842836434181,
+ "control": 0.5,
+ "verdict": "ARTEFACT",
+ "note": "log-log slope of simulated SNR vs N_c = 0.459 against the pure-Hooge 0.5",
+ "hypothesis": "SNR under pure multiplicative noise is s_b*sqrt(N_c/(alpha ln B)) -- the current cancels and only sqrt(N_c) survives.",
+ "prediction": "verify numerically that the SIMULATED SNR follows sqrt(N_c) while the multiplicative term dominates, and DEPARTS from it once the additive floor takes over. A pure power law with no departure would mean the additive floor is not wired up.",
+ "param_marks": {
+  "alpha_hooge": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4); range in A4 is EXTERNAL EVIDENCE (UNVERIFIED)",
+  "N_c": "DERIVED from geometry and concentration; geometry ASSUMED",
+  "pore_geometry": "ASSUMED (1-2 nm sequencing pore vs 10-20 nm published)",
+  "conductivity": "EXTERNAL EVIDENCE (KCl molar conductivity, standard tables)",
+  "tia_noise": "ASSUMED (cheap-part datasheet-class values, A6)",
+  "mult_frac": "DERIVED in A6 from the modelled additive/multiplicative split",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode)"
+ },
+ "seed": 1337,
+ "wall_s": 14.049731731414795,
+ "t": "2026-07-26 10:19:30",
+ "detail": {
+  "log_log_slope_of_snr_vs_Nc": 0.4594842836434181,
+  "mult_only_prediction_departs_from_simulation": true,
+  "note": "slope 0.5 would be the pure sqrt(N_c) law; a SMALLER slope means the additive floor and the countervailing terms are biting, which is the expected and correct behaviour",
+  "rows": [
+   {
+    "d_nm": 2.0,
+    "c_molar": 0.5,
+    "N_carriers": 11.982105007983115,
+    "sigma_delta": 0.008229851739956658,
+    "spread_of_blocked": 0.013619047619047621,
+    "predicted_snr_mult_only": 1.6548351111753252,
+    "simulated_snr": 0.9798999096583703,
+    "acc": 0.34833333333333333
+   },
+   {
+    "d_nm": 2.0,
+    "c_molar": 1.0,
+    "N_carriers": 23.96421001596623,
+    "sigma_delta": 0.00581938397348326,
+    "spread_of_blocked": 0.033,
+    "predicted_snr_mult_only": 5.670703316771769,
+    "simulated_snr": 4.074284286523069,
+    "acc": 0.6638541666666666
+   },
+   {
+    "d_nm": 2.0,
+    "c_molar": 2.0,
+    "N_carriers": 47.92842003193246,
+    "sigma_delta": 0.004114925869978329,
+    "spread_of_blocked": 0.04269047619047619,
+    "predicted_snr_mult_only": 10.374543196983769,
+    "simulated_snr": 7.964481862785826,
+    "acc": 0.8086458333333333
+   },
+   {
+    "d_nm": 2.0,
+    "c_molar": 4.0,
+    "N_carriers": 95.85684006386492,
+    "sigma_delta": 0.00290969198674163,
+    "spread_of_blocked": 0.047535714285714285,
+    "predicted_snr_mult_only": 16.33702622212819,
+    "simulated_snr": 12.741043676827745,
+    "acc": 0.8582291666666665
+   },
+   {
+    "d_nm": 5.0,
+    "c_molar": 0.5,
+    "N_carriers": 275.90373373645326,
+    "sigma_delta": 0.0017150618371670186,
+    "spread_of_blocked": 0.013619047619047621,
+    "predicted_snr_mult_only": 7.940849317447293,
+    "simulated_snr": 2.0104310667044176,
+    "acc": 0.5539583333333332
+   },
+   {
+    "d_nm": 5.0,
+    "c_molar": 1.0,
+    "N_carriers": 551.8074674729065,
+    "sigma_delta": 0.001212731855215057,
+    "spread_of_blocked": 0.033,
+    "predicted_snr_mult_only": 27.211291480545814,
+    "simulated_snr": 9.360541937187984,
+    "acc": 0.9607291666666665
+   },
+   {
+    "d_nm": 5.0,
+    "c_molar": 2.0,
+    "N_carriers": 1103.614934945813,
+    "sigma_delta": 0.0008575309185835093,
+    "spread_of_blocked": 0.04269047619047619,
+    "predicted_snr_mult_only": 49.783016874765714,
+    "simulated_snr": 19.38105644230598,
+    "acc": 0.9722916666666667
+   },
+   {
+    "d_nm": 5.0,
+    "c_molar": 4.0,
+    "N_carriers": 2207.229869891626,
+    "sigma_delta": 0.0006063659276075285,
+    "spread_of_blocked": 0.047535714285714285,
+    "predicted_snr_mult_only": 78.3944349796677,
+    "simulated_snr": 31.38506272649726,
+    "acc": 0.969375
+   }
+  ]
+ },
+ "rows": [
+  {
+   "d_nm": 2.0,
+   "c_molar": 0.5,
+   "N_carriers": 11.982105007983115,
+   "sigma_delta": 0.008229851739956658,
+   "spread_of_blocked": 0.013619047619047621,
+   "predicted_snr_mult_only": 1.6548351111753252,
+   "simulated_snr": 0.9798999096583703,
+   "acc": 0.34833333333333333
+  },
+  {
+   "d_nm": 2.0,
+   "c_molar": 1.0,
+   "N_carriers": 23.96421001596623,
+   "sigma_delta": 0.00581938397348326,
+   "spread_of_blocked": 0.033,
+   "predicted_snr_mult_only": 5.670703316771769,
+   "simulated_snr": 4.074284286523069,
+   "acc": 0.6638541666666666
+  },
+  {
+   "d_nm": 2.0,
+   "c_molar": 2.0,
+   "N_carriers": 47.92842003193246,
+   "sigma_delta": 0.004114925869978329,
+   "spread_of_blocked": 0.04269047619047619,
+   "predicted_snr_mult_only": 10.374543196983769,
+   "simulated_snr": 7.964481862785826,
+   "acc": 0.8086458333333333
+  },
+  {
+   "d_nm": 2.0,
+   "c_molar": 4.0,
+   "N_carriers": 95.85684006386492,
+   "sigma_delta": 0.00290969198674163,
+   "spread_of_blocked": 0.047535714285714285,
+   "predicted_snr_mult_only": 16.33702622212819,
+   "simulated_snr": 12.741043676827745,
+   "acc": 0.8582291666666665
+  },
+  {
+   "d_nm": 5.0,
+   "c_molar": 0.5,
+   "N_carriers": 275.90373373645326,
+   "sigma_delta": 0.0017150618371670186,
+   "spread_of_blocked": 0.013619047619047621,
+   "predicted_snr_mult_only": 7.940849317447293,
+   "simulated_snr": 2.0104310667044176,
+   "acc": 0.5539583333333332
+  },
+  {
+   "d_nm": 5.0,
+   "c_molar": 1.0,
+   "N_carriers": 551.8074674729065,
+   "sigma_delta": 0.001212731855215057,
+   "spread_of_blocked": 0.033,
+   "predicted_snr_mult_only": 27.211291480545814,
+   "simulated_snr": 9.360541937187984,
+   "acc": 0.9607291666666665
+  },
+  {
+   "d_nm": 5.0,
+   "c_molar": 2.0,
+   "N_carriers": 1103.614934945813,
+   "sigma_delta": 0.0008575309185835093,
+   "spread_of_blocked": 0.04269047619047619,
+   "predicted_snr_mult_only": 49.783016874765714,
+   "simulated_snr": 19.38105644230598,
+   "acc": 0.9722916666666667
+  },
+  {
+   "d_nm": 5.0,
+   "c_molar": 4.0,
+   "N_carriers": 2207.229869891626,
+   "sigma_delta": 0.0006063659276075285,
+   "spread_of_blocked": 0.047535714285714285,
+   "predicted_snr_mult_only": 78.3944349796677,
+   "simulated_snr": 31.38506272649726,
+   "acc": 0.969375
+  }
+ ]
+}

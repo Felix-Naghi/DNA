@@ -1,0 +1,277 @@
+{
+ "id": "Q53A",
+ "block": "Q53",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 5.0,
+ "control": 5.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "5/5 of the blocks the seventh brief asks to complete are already CLOSED on disk: Q36 -- Y2 at w = 3, and whether the cost CLOSED; Q25 -- the SNR-ordering void CLOSED; Q26 -- alpha_H / N_c pricing CLOSED; Q27 -- the N = 5 hardening CLOSED; Q47 -- combined model pessimism CLOSED",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Seven briefs have asked for the same blocks to be 'completed' and the fourth brief asked to promote an item that had already run. Audit what is ACTUALLY open by reading findings13.jsonl, not by re-asserting the list.",
+ "prediction": "per block: which item ids exist on disk, which are missing, what each one concluded in one line, and whether the block is CLOSED, PARTIAL or NOT RUN. An item that is on disk is not re-run, and saying so is the point of the audit.",
+ "param_marks": {
+  "source": "findings13.jsonl and results/s13/raw, read at run time"
+ },
+ "seed": 1337,
+ "wall_s": 0.0030014514923095703,
+ "t": "2026-07-30 15:21:56",
+ "detail": {
+  "blocks": [
+   {
+    "block": "Q36 -- Y2 at w = 3, and whether the cost probe truncated it",
+    "items_on_disk": [
+     "Q36A",
+     "Q36R"
+    ],
+    "items_missing": [],
+    "status": "CLOSED",
+    "one_line_each": {
+     "Q36A": "quiet probe obtained: w=3 0.176 s/read, w=4 0.195 s/read, w=5 0.312 s/read, w=6 0.621 s/read, w=7 2.292 s/read, w=8 10.049 s/read against a 4.0 s/read budget. Largest affordable w = 7; Y2 assumed 3. Y2's truncation was N",
+     "Q36R": "Y2_cost CLOSED (1/1); Q25 NOT RUN (0/5); Q26 NOT RUN (0/5); Q27 PARTIAL (1/6); Q30E NOT RUN (0/1)"
+    },
+    "verdicts": {
+     "Q36A": "MEASURED",
+     "Q36R": "MEASURED"
+    }
+   },
+   {
+    "block": "Q25 -- the SNR-ordering void",
+    "items_on_disk": [
+     "Q25A",
+     "Q25B",
+     "Q25C",
+     "Q25D",
+     "Q25E"
+    ],
+    "items_missing": [],
+    "status": "CLOSED",
+    "one_line_each": {
+     "Q25A": "241 source sites and 153 report lines touch snr(). The ones that ORDER something are void as orderings; the ones that merely report it beside a result are harmless but misleading. Four load-bearing conclusions are named ",
+     "Q25B": "RO10 re-derived at the measured blockade: winner at the operating point is corner/10 (session 6 said snr2x); corner/10 at 52% pink: +0.1008 (+0.0840/$100); snr2x at 91% pink: +0.0458 (+0.0305/$100); pinkhalf at 34% pink:",
+     "Q25C": "the 0.90 contour spans a factor of 1.04 in snr() -- if snr() ordered accuracy that factor would be 1.00",
+     "Q25D": "the best scalar is weighted_quadrature_k=1e+03 with out-of-sample R^2 0.746, against snr()'s 0.710. It does NOT clear 0.90. NO SCALAR ORDERS ACCURACY over this grid: every ranking must be done by direct measurement and e",
+     "Q25E": "re-ranked BUY list (DIRECT MEASUREMENT ONLY -- Q25D found no scalar that orders accuracy out of sample, so no shortcut is used anywhere in this ranking): corner/10 +0.0840/$100; snr2x +0.0305/$100; pinkhalf -0.0282/$100;"
+    },
+    "verdicts": {
+     "Q25A": "MEASURED",
+     "Q25B": "MEASURED",
+     "Q25C": "MEASURED",
+     "Q25D": "FAIL",
+     "Q25E": "MEASURED"
+    }
+   },
+   {
+    "block": "Q26 -- alpha_H / N_c pricing",
+    "items_on_disk": [
+     "Q26A",
+     "Q26B",
+     "Q26C",
+     "Q26D",
+     "Q26E"
+    ],
+    "items_missing": [],
+    "status": "CLOSED",
+    "one_line_each": {
+     "Q26A": "accuracy scales +0.1015 per decade of alpha_H/N_c (R2 0.995 on the ratio); alpha_H x1.0: 0.8366 (+0.0000); alpha_H x0.7: 0.8536 (+0.0170); alpha_H x0.4: 0.8808 (+0.0443); alpha_H x0.25: 0.9037 (+0.0672); alpha_H x0.1: 0.",
+     "Q26B": "f_c x0.5: $200 (garage), acc 0.8708810763888889; f_c x0.1: $5210 (fab), acc 0.9374262152777777; f_c x0.03: $5640 (fab), acc 0.9605859375; f_c x0.01: unreachable with the enumerated routes",
+     "Q26C": "optimum by ACCURACY: KCl at 4.0 M (0.8366); by N_c: KCl 4.0 M; by snr() (VOID): KCl 4.0 M; session 12 said LiCl 1.0 M",
+     "Q26D": "the substrate route is worth +0.0487 of accuracy at the measured blockade; the 1/f route is worth +0.1008. The published sub-10 pA figure is a real achievement against a DIFFERENT noise term from the one binding this pro",
+     "Q26E": "best physical point at N=1: KCl4.0|d1.5|L1.7|s0.25|insulating 0.9515 (CLEARS); cheapest clearing 0.90: KCl2.0|d2.0|L1.7|s1.0|insulating at $430"
+    },
+    "verdicts": {
+     "Q26A": "MEASURED",
+     "Q26B": "MEASURED",
+     "Q26C": "MEASURED",
+     "Q26D": "MEASURED",
+     "Q26E": "PASS"
+    }
+   },
+   {
+    "block": "Q27 -- the N = 5 hardening",
+    "items_on_disk": [
+     "Q27A",
+     "Q27B",
+     "Q27C",
+     "Q27D",
+     "Q27E",
+     "Q27F"
+    ],
+    "items_missing": [],
+    "status": "CLOSED",
+    "one_line_each": {
+     "Q27A": "0.9228 +-0.0008 over 24 draws x 16 pools, 24/24 draws clear 0.90 (Wilson 95% [0.86, 1.00]), verdict CLEARS. Eight draws could not have distinguished a true clearing fraction of 1.00 from one of 0.70.",
+     "Q27B": "N=5 base 0.9245 (headroom +0.0245); 4 of 18 +-50% perturbations take it below 0.90: ['f_sample +50%', 'i_white +50%', 'spread_frac -50%', 'v_bases -50%']; elasticity ranking: v_bases 0.1446; spread_frac 0.0667; f_sample ",
+     "Q27C": "0 sign flip(s) against the isolated OAT ranking; d +50% COHERENT: +0.0246; d -50% COHERENT: -0.0788; L +50% COHERENT: +0.0246; L -50% COHERENT: -0.0480; C +50% COHERENT: +0.0146; C -50% COHERENT: -0.0380; boost +50% COHE",
+     "Q27D": "P(N=5 config reaches 0.90) = 0.470 [0.449, 0.492] over 2000 Latin-hypercube draws across the full ledger including the measured blockade distribution. The at-the-mean headline is 0.9227782346491228.",
+     "Q27E": "N=5 stops being worth its yield cost above a common-mode sd of None; common-mode sd 0.0: N=1 0.8315, N=5 0.9245, gain +0.0930; common-mode sd 0.05: N=1 0.8429, N=5 0.9304, gain +0.0875; common-mode sd 0.1: N=1 0.8429, N=",
+     "Q27F": "quoted at the mean the N = 5 arm reads 0.9236; averaged over the blockade distribution a fabricated pore actually lands in, it reads 0.9238, and only 100% of that distribution clears 0.90. A pore is a draw from this dist"
+    },
+    "verdicts": {
+     "Q27A": "PASS",
+     "Q27B": "MEASURED",
+     "Q27C": "MEASURED",
+     "Q27D": "MEASURED",
+     "Q27E": "MEASURED",
+     "Q27F": "MEASURED"
+    }
+   },
+   {
+    "block": "Q47 -- combined model pessimism",
+    "items_on_disk": [
+     "Q47A",
+     "Q47B",
+     "Q47C"
+    ],
+    "items_missing": [],
+    "status": "CLOSED",
+    "one_line_each": {
+     "Q47A": "THE PREGISTERED PREDICTION FAILED. At the derived s_b the re-anchored corner does reach 0.90, at coverage 2. The noise route recovers what the derived parameter cost -- and that is reported as a failed prediction rather ",
+     "Q47B": "model b=0.9518 c=1 -> 0.7037 +- 0.0037 [FAILS]; all_re_anchored b=0.9518 c=1 -> 0.8477 +- 0.0038 [FAILS]; model b=0.9518 c=2 -> 0.7405 +- 0.0033 [FAILS]; all_re_anchored b=0.9518 c=2 -> 0.9092 +- 0.0015 [CLEARS]; model b",
+     "Q47C": "NOISE: the model runs at 12.12 pA in band at the rig configuration and 19.08 pA at the live spec against a published ceiling of 10 pA -- 1.21x and 1.91x. DISCRIMINATION: the model is MORE discriminating than the publishe"
+    },
+    "verdicts": {
+     "Q47A": "MEASURED",
+     "Q47B": "PASS",
+     "Q47C": "MEASURED"
+    }
+   }
+  ],
+  "n_closed": 5,
+  "n_blocks": 5,
+  "n_findings_on_disk": 166,
+  "the_point_of_this_item": "the fourth brief opened by promoting Q19 to the front of the queue on the grounds that thirteen sessions had produced zero external validation -- and Q19 had already run, hours earlier. The seventh brief asks to 'complete Q36, Q25, Q26, Q27 and Q47'. This item reads the disk and reports which of those are already closed, so that no queue time is spent re-running work that exists. Re-running a completed item is not conservative; it is the same mistake in the other direction.",
+  "what_is_genuinely_still_open": [],
+  "reading": "5/5 of the blocks the seventh brief asks to complete are already CLOSED on disk: Q36 -- Y2 at w = 3, and whether the cost CLOSED; Q25 -- the SNR-ordering void CLOSED; Q26 -- alpha_H / N_c pricing CLOSED; Q27 -- the N = 5 hardening CLOSED; Q47 -- combined model pessimism CLOSED"
+ },
+ "rows": [
+  {
+   "block": "Q36 -- Y2 at w = 3, and whether the cost probe truncated it",
+   "items_on_disk": [
+    "Q36A",
+    "Q36R"
+   ],
+   "items_missing": [],
+   "status": "CLOSED",
+   "one_line_each": {
+    "Q36A": "quiet probe obtained: w=3 0.176 s/read, w=4 0.195 s/read, w=5 0.312 s/read, w=6 0.621 s/read, w=7 2.292 s/read, w=8 10.049 s/read against a 4.0 s/read budget. Largest affordable w = 7; Y2 assumed 3. Y2's truncation was N",
+    "Q36R": "Y2_cost CLOSED (1/1); Q25 NOT RUN (0/5); Q26 NOT RUN (0/5); Q27 PARTIAL (1/6); Q30E NOT RUN (0/1)"
+   },
+   "verdicts": {
+    "Q36A": "MEASURED",
+    "Q36R": "MEASURED"
+   }
+  },
+  {
+   "block": "Q25 -- the SNR-ordering void",
+   "items_on_disk": [
+    "Q25A",
+    "Q25B",
+    "Q25C",
+    "Q25D",
+    "Q25E"
+   ],
+   "items_missing": [],
+   "status": "CLOSED",
+   "one_line_each": {
+    "Q25A": "241 source sites and 153 report lines touch snr(). The ones that ORDER something are void as orderings; the ones that merely report it beside a result are harmless but misleading. Four load-bearing conclusions are named ",
+    "Q25B": "RO10 re-derived at the measured blockade: winner at the operating point is corner/10 (session 6 said snr2x); corner/10 at 52% pink: +0.1008 (+0.0840/$100); snr2x at 91% pink: +0.0458 (+0.0305/$100); pinkhalf at 34% pink:",
+    "Q25C": "the 0.90 contour spans a factor of 1.04 in snr() -- if snr() ordered accuracy that factor would be 1.00",
+    "Q25D": "the best scalar is weighted_quadrature_k=1e+03 with out-of-sample R^2 0.746, against snr()'s 0.710. It does NOT clear 0.90. NO SCALAR ORDERS ACCURACY over this grid: every ranking must be done by direct measurement and e",
+    "Q25E": "re-ranked BUY list (DIRECT MEASUREMENT ONLY -- Q25D found no scalar that orders accuracy out of sample, so no shortcut is used anywhere in this ranking): corner/10 +0.0840/$100; snr2x +0.0305/$100; pinkhalf -0.0282/$100;"
+   },
+   "verdicts": {
+    "Q25A": "MEASURED",
+    "Q25B": "MEASURED",
+    "Q25C": "MEASURED",
+    "Q25D": "FAIL",
+    "Q25E": "MEASURED"
+   }
+  },
+  {
+   "block": "Q26 -- alpha_H / N_c pricing",
+   "items_on_disk": [
+    "Q26A",
+    "Q26B",
+    "Q26C",
+    "Q26D",
+    "Q26E"
+   ],
+   "items_missing": [],
+   "status": "CLOSED",
+   "one_line_each": {
+    "Q26A": "accuracy scales +0.1015 per decade of alpha_H/N_c (R2 0.995 on the ratio); alpha_H x1.0: 0.8366 (+0.0000); alpha_H x0.7: 0.8536 (+0.0170); alpha_H x0.4: 0.8808 (+0.0443); alpha_H x0.25: 0.9037 (+0.0672); alpha_H x0.1: 0.",
+    "Q26B": "f_c x0.5: $200 (garage), acc 0.8708810763888889; f_c x0.1: $5210 (fab), acc 0.9374262152777777; f_c x0.03: $5640 (fab), acc 0.9605859375; f_c x0.01: unreachable with the enumerated routes",
+    "Q26C": "optimum by ACCURACY: KCl at 4.0 M (0.8366); by N_c: KCl 4.0 M; by snr() (VOID): KCl 4.0 M; session 12 said LiCl 1.0 M",
+    "Q26D": "the substrate route is worth +0.0487 of accuracy at the measured blockade; the 1/f route is worth +0.1008. The published sub-10 pA figure is a real achievement against a DIFFERENT noise term from the one binding this pro",
+    "Q26E": "best physical point at N=1: KCl4.0|d1.5|L1.7|s0.25|insulating 0.9515 (CLEARS); cheapest clearing 0.90: KCl2.0|d2.0|L1.7|s1.0|insulating at $430"
+   },
+   "verdicts": {
+    "Q26A": "MEASURED",
+    "Q26B": "MEASURED",
+    "Q26C": "MEASURED",
+    "Q26D": "MEASURED",
+    "Q26E": "PASS"
+   }
+  },
+  {
+   "block": "Q27 -- the N = 5 hardening",
+   "items_on_disk": [
+    "Q27A",
+    "Q27B",
+    "Q27C",
+    "Q27D",
+    "Q27E",
+    "Q27F"
+   ],
+   "items_missing": [],
+   "status": "CLOSED",
+   "one_line_each": {
+    "Q27A": "0.9228 +-0.0008 over 24 draws x 16 pools, 24/24 draws clear 0.90 (Wilson 95% [0.86, 1.00]), verdict CLEARS. Eight draws could not have distinguished a true clearing fraction of 1.00 from one of 0.70.",
+    "Q27B": "N=5 base 0.9245 (headroom +0.0245); 4 of 18 +-50% perturbations take it below 0.90: ['f_sample +50%', 'i_white +50%', 'spread_frac -50%', 'v_bases -50%']; elasticity ranking: v_bases 0.1446; spread_frac 0.0667; f_sample ",
+    "Q27C": "0 sign flip(s) against the isolated OAT ranking; d +50% COHERENT: +0.0246; d -50% COHERENT: -0.0788; L +50% COHERENT: +0.0246; L -50% COHERENT: -0.0480; C +50% COHERENT: +0.0146; C -50% COHERENT: -0.0380; boost +50% COHE",
+    "Q27D": "P(N=5 config reaches 0.90) = 0.470 [0.449, 0.492] over 2000 Latin-hypercube draws across the full ledger including the measured blockade distribution. The at-the-mean headline is 0.9227782346491228.",
+    "Q27E": "N=5 stops being worth its yield cost above a common-mode sd of None; common-mode sd 0.0: N=1 0.8315, N=5 0.9245, gain +0.0930; common-mode sd 0.05: N=1 0.8429, N=5 0.9304, gain +0.0875; common-mode sd 0.1: N=1 0.8429, N=",
+    "Q27F": "quoted at the mean the N = 5 arm reads 0.9236; averaged over the blockade distribution a fabricated pore actually lands in, it reads 0.9238, and only 100% of that distribution clears 0.90. A pore is a draw from this dist"
+   },
+   "verdicts": {
+    "Q27A": "PASS",
+    "Q27B": "MEASURED",
+    "Q27C": "MEASURED",
+    "Q27D": "MEASURED",
+    "Q27E": "MEASURED",
+    "Q27F": "MEASURED"
+   }
+  },
+  {
+   "block": "Q47 -- combined model pessimism",
+   "items_on_disk": [
+    "Q47A",
+    "Q47B",
+    "Q47C"
+   ],
+   "items_missing": [],
+   "status": "CLOSED",
+   "one_line_each": {
+    "Q47A": "THE PREGISTERED PREDICTION FAILED. At the derived s_b the re-anchored corner does reach 0.90, at coverage 2. The noise route recovers what the derived parameter cost -- and that is reported as a failed prediction rather ",
+    "Q47B": "model b=0.9518 c=1 -> 0.7037 +- 0.0037 [FAILS]; all_re_anchored b=0.9518 c=1 -> 0.8477 +- 0.0038 [FAILS]; model b=0.9518 c=2 -> 0.7405 +- 0.0033 [FAILS]; all_re_anchored b=0.9518 c=2 -> 0.9092 +- 0.0015 [CLEARS]; model b",
+    "Q47C": "NOISE: the model runs at 12.12 pA in band at the rig configuration and 19.08 pA at the live spec against a published ceiling of 10 pA -- 1.21x and 1.91x. DISCRIMINATION: the model is MORE discriminating than the publishe"
+   },
+   "verdicts": {
+    "Q47A": "MEASURED",
+    "Q47B": "PASS",
+    "Q47C": "MEASURED"
+   }
+  }
+ ]
+}

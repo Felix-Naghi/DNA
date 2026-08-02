@@ -1,0 +1,47 @@
+{
+ "rows": [
+  {
+   "configuration": "winner",
+   "acc_oracle": 0.844921875,
+   "acc_blind": 0.12677083333333333,
+   "drop": 0.7181510416666668,
+   "sem_pool_oracle": 0.0014770797652586345,
+   "sem_pool_blind": 0.003651860451800505,
+   "ctrl_blind": 0.03829427083333334,
+   "blind_beats_its_control": true
+  },
+  {
+   "configuration": "session-8 spec",
+   "acc_oracle": 0.5937760416666666,
+   "acc_blind": 0.29501302083333336,
+   "drop": 0.2987630208333333,
+   "sem_pool_oracle": 0.0037044344388055626,
+   "sem_pool_blind": 0.0025698020944713825,
+   "ctrl_blind": 0.20486328125,
+   "blind_beats_its_control": true
+  },
+  {
+   "configuration": "best joint point",
+   "acc_oracle": 0.8900585937500001,
+   "acc_blind": 0.17794921875,
+   "drop": 0.712109375,
+   "sem_pool_oracle": 0.0010218747297991867,
+   "sem_pool_blind": 0.004492254221165998,
+   "ctrl_blind": 0.12081380208333334,
+   "blind_beats_its_control": true
+  }
+ ],
+ "worst": {
+  "configuration": "winner",
+  "acc_oracle": 0.844921875,
+  "acc_blind": 0.12677083333333333,
+  "drop": 0.7181510416666668,
+  "sem_pool_oracle": 0.0014770797652586345,
+  "sem_pool_blind": 0.003651860451800505,
+  "ctrl_blind": 0.03829427083333334,
+  "blind_beats_its_control": true
+ },
+ "what_the_oracle_provides": "`mchannel.prepare` -> `oracle_calibration(xn, clean)` gives the decoder (sigma, scale, shift) fitted against the simulator's TRUE clean level sequence, and `prep_stats(oracle=True)` fits its noise model to the TRUE residual. Sessions 6-12 all use it.",
+ "blind_arm_is_generous": "detrend + median/MAD, sigma clipped to [0.05, 0.95], scale floored at 0.2 -- every choice made in the blind arm's favour, so this UNDERSTATES the oracle's contribution.",
+ "consequence": "if the drop is large, every accuracy number in sessions 6-12 is conditional on a calibration a real instrument does not get for free, and the headline should be quoted with that condition attached."
+}

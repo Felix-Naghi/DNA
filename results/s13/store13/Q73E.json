@@ -1,0 +1,143 @@
+{
+ "n_draws": 5000,
+ "n_evaluated": 5000,
+ "coverage_used": 5,
+ "coverage_rule": "pre-registered in code: probe the per-event cost, then take the largest coverage from {20, 5, 1} that lets all 5000 draws finish inside 75% of the budget. The coverage actually used is reported.",
+ "per_event_cost_s": 2.1852272748947144,
+ "w_used": 3,
+ "configuration": {
+  "name": "Q70A optimum solid_state_c1",
+  "source": "Q70A",
+  "w": 3,
+  "s_b": 0.0266,
+  "bracket": "solid_state",
+  "acc": 0.6145833333333334
+ },
+ "P_denovo_useful_ge_0.90": 0.0008,
+ "P_denovo_wilson_95": [
+  0.0003111419445903861,
+  0.002055359824770179
+ ],
+ "P_barcode_useful_id_1.0": 0.575,
+ "P_barcode_wilson_95": [
+  0.5117587678255439,
+  0.6358780587044657
+ ],
+ "n_barcode_draws": 240,
+ "accuracy_percentiles": {
+  "5": 0.3833333333333333,
+  "25": 0.44166666666666665,
+  "50": 0.4833333333333333,
+  "75": 0.5333333333333333,
+  "95": 0.7
+ },
+ "ledger": {
+  "i_white": {
+   "low": 0.6,
+   "high": 1.6,
+   "mark": "ASSUMED front-end floor"
+  },
+  "f_c": {
+   "low": 0.3,
+   "high": 3.0,
+   "mark": "EXTERNAL EVIDENCE for alpha_H, ASSUMED here"
+  },
+  "mult_frac": {
+   "low": 0.5,
+   "high": 1.0,
+   "mark": "ASSUMED; the literature argues for 1.0"
+  },
+  "v_bases": {
+   "low": 0.6,
+   "high": 1.7,
+   "mark": "ASSUMED translocation speed"
+  },
+  "dwell_cv": {
+   "low": 0.6,
+   "high": 1.5,
+   "mark": "ASSUMED"
+  },
+  "p_stay": {
+   "low": 0.4,
+   "high": 2.0,
+   "mark": "ASSUMED"
+  },
+  "p_skip": {
+   "low": 0.4,
+   "high": 2.0,
+   "mark": "ASSUMED"
+  },
+  "p_back": {
+   "low": 0.4,
+   "high": 2.0,
+   "mark": "ASSUMED"
+  },
+  "drift_sigma": {
+   "low": 0.4,
+   "high": 2.0,
+   "mark": "ASSUMED"
+  },
+  "gain_sigma": {
+   "low": 0.4,
+   "high": 2.0,
+   "mark": "ASSUMED"
+  },
+  "offset_sigma": {
+   "low": 0.4,
+   "high": 2.0,
+   "mark": "ASSUMED"
+  }
+ },
+ "axes_sampled_from_their_own_distribution": {
+  "s_b": {
+   "range": [
+    0.0141,
+    0.0266
+   ],
+   "mark": "BENCH-MEASURED bracket (Q49B)"
+  },
+  "blockade": {
+   "mean": 0.25,
+   "sd": 0.045,
+   "mark": "MEASURED (Lee 2014)"
+  },
+  "level_map_draw": "uniform over 8",
+  "molecule_pool": "uniform over 8"
+ },
+ "sensitivity_of_P_useful": {
+  "i_white": -0.04074533345143948,
+  "f_c": -0.04607442000182508,
+  "mult_frac": 0.01924911339628416,
+  "v_bases": 0.030834233269135463,
+  "dwell_cv": -0.012484837640019624,
+  "p_stay": -0.00936749245439245,
+  "p_skip": 0.007176668017554263,
+  "p_back": 0.018776033121146268,
+  "drift_sigma": 0.016158873337247102,
+  "gain_sigma": 0.02594585913654177,
+  "offset_sigma": -0.003764077114659065,
+  "s_b (BENCH-MEASURED bracket)": 0.035977216854064416,
+  "blockade (MEASURED distribution)": 0.008169910408889718
+ },
+ "ranked_by_influence": [
+  "f_c",
+  "i_white",
+  "s_b (BENCH-MEASURED bracket)",
+  "v_bases",
+  "gain_sigma",
+  "mult_frac",
+  "p_back",
+  "drift_sigma",
+  "dwell_cv",
+  "p_stay",
+  "blockade (MEASURED distribution)",
+  "p_skip",
+  "offset_sigma"
+ ],
+ "P_USEFUL_DEVICE_PER_PATH": {
+  "de_novo_sequencing": 0.0008,
+  "designed_barcode_reading": 0.575,
+  "the_asymmetry": "the two paths are evaluated on THE SAME ledger draws with the same physics. The difference in P(useful) is entirely the difference in what the task demands of the channel."
+ },
+ "reading": "Over 5000 of 5000 Latin-hypercube draws at coverage 5: P(de-novo useful, acc >= 0.90) = 0.0008 [0.0003, 0.0021]; P(barcode useful, identification correct) = 0.5750 over 240 draws. Most influential ledger axis: f_c."
+}

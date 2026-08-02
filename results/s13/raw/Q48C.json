@@ -1,0 +1,117 @@
+{
+ "id": "Q48C",
+ "block": "Q48",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.5714285714285714,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "The highest rung that clears is 1 -- contamination triage -- is there DNA here that is not what I expect? -- needing 0.65 at depth 1. Over the s_b interval P(useful device) = 0.5714285714285714; per endpoint {'0.042': 0.0, '0.2962': 0.0, '0.5598': 0.0, '0.9518': 1.0, '0.958': 1.0, '1.371': 1.0, '3': 1.0}. At the best-supported endpoint (boost 0.2962) it is 0.0. The dominant uncertainty is the s_b uncertainty. The prior over s_b is ASSUMED uniform and the per-endpoint column is given so a reader can impose their own.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "P(useful device), not P(spec works). The buyer's question is whether the thing clears the highest task rung that matters, not whether an internal accuracy target is met.",
+ "prediction": "take the highest Q46 rung that clears, and compute the fraction of (s_b endpoint x map draw) combinations that clear its requirement at its required depth. State the prior over s_b explicitly -- uniform over the Q44D interval is ASSUMED and is the weakest defensible choice -- and report the number both with and without the s_b uncertainty so it is obvious which term dominates.",
+ "param_marks": {
+  "prior_over_s_b": "ASSUMED uniform over the Q44D interval",
+  "per_draw_distribution": "MEASURED (8 draws)",
+  "rung_requirement": "ASSUMED (Q46A)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0020003318786621094,
+ "t": "2026-07-30 10:46:04",
+ "detail": {
+  "the_question_reframed": "not P(the spec works) but P(the device clears the highest task rung that matters). A device that reliably does species ID is a product; a device that misses 0.90 de-novo base accuracy by 0.01 is not a failure of anything a buyer asked for.",
+  "highest_rung_that_clears": 1,
+  "the_rung": "contamination triage -- is there DNA here that is not what I expect?",
+  "requirement": {
+   "accuracy": 0.65,
+   "depth": 1,
+   "mark": "ASSUMED (threshold not verified against a primary source in this run)"
+  },
+  "coverage_scored_at": 1,
+  "coverage_note": "meets the required depth",
+  "P_useful_device_over_the_s_b_interval": 0.5714285714285714,
+  "P_by_s_b_endpoint": {
+   "0.042": 0.0,
+   "0.2962": 0.0,
+   "0.5598": 0.0,
+   "0.9518": 1.0,
+   "0.958": 1.0,
+   "1.371": 1.0,
+   "3": 1.0
+  },
+  "P_at_the_best_supported_endpoint": 0.0,
+  "best_supported_endpoint_boost": 0.2962,
+  "prior_over_s_b": "ASSUMED UNIFORM over the endpoints Q48B ran, which is not a real prior -- the endpoints are not equally supported and they are not equally spaced. It is reported because it is the weakest defensible choice and because the per-endpoint column above lets a reader impose their own.",
+  "what_dominates": "the s_b uncertainty",
+  "n_draw_x_endpoint_cells": 56,
+  "caveat": "8 draws per endpoint. A probability quoted to two decimals off 8 draws is a fraction, not a probability, and it is reported as k/8 per endpoint for that reason.",
+  "ladder_used": [
+   {
+    "rung": 1,
+    "task": "contamination triage -- is there DNA here that is not what I expect?",
+    "acc": 0.65,
+    "depth": 1
+   },
+   {
+    "rung": 2,
+    "task": "species ID against a reference database",
+    "acc": 0.85,
+    "depth": 3
+   },
+   {
+    "rung": 3,
+    "task": "foreign-insert / GMO detection -- is a known vector or insert sequence present?",
+    "acc": 0.8,
+    "depth": 3
+   },
+   {
+    "rung": 4,
+    "task": "amplicon / primer verification -- is my PCR product the intended one?",
+    "acc": 0.9,
+    "depth": 5
+   },
+   {
+    "rung": 5,
+    "task": "AMR gene presence / absence",
+    "acc": 0.9,
+    "depth": 8
+   },
+   {
+    "rung": 6,
+    "task": "strain ID / sub-species typing",
+    "acc": 0.98,
+    "depth": 15
+   },
+   {
+    "rung": 7,
+    "task": "de-novo draft assembly",
+    "acc": 0.99,
+    "depth": 30
+   },
+   {
+    "rung": 8,
+    "task": "single point-variant calling, de novo",
+    "acc": 0.999,
+    "depth": 30
+   },
+   {
+    "rung": 9,
+    "task": "methylation calling",
+    "acc": null,
+    "depth": null
+   }
+  ],
+  "reading": "The highest rung that clears is 1 -- contamination triage -- is there DNA here that is not what I expect? -- needing 0.65 at depth 1. Over the s_b interval P(useful device) = 0.5714285714285714; per endpoint {'0.042': 0.0, '0.2962': 0.0, '0.5598': 0.0, '0.9518': 1.0, '0.958': 1.0, '1.371': 1.0, '3': 1.0}. At the best-supported endpoint (boost 0.2962) it is 0.0. The dominant uncertainty is the s_b uncertainty. The prior over s_b is ASSUMED uniform and the per-endpoint column is given so a reader can impose their own."
+ },
+ "rows": []
+}

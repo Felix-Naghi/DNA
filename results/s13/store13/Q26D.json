@@ -1,0 +1,62 @@
+{
+ "budget": {
+  "standard SiN on Si (high parasitic)": {
+   "C_in_pF_ASSUMED": 300.0,
+   "rms_capacitive_pA": 2.3361285173608004,
+   "rms_thermal_pA": 0.649445338067543,
+   "rms_hooge_1f_pA": 5.1076599537335134,
+   "rms_total_pA": 5.653977882848241,
+   "meets_sub_10pA": true,
+   "dominant_term": "hooge 1/f"
+  },
+  "quartz / insulating substrate (the paper)": {
+   "C_in_pF_ASSUMED": 10.0,
+   "rms_capacitive_pA": 0.07787095057869337,
+   "rms_thermal_pA": 0.649445338067543,
+   "rms_hooge_1f_pA": 5.1076599537335134,
+   "rms_total_pA": 5.1493721301780795,
+   "meets_sub_10pA": true,
+   "dominant_term": "hooge 1/f"
+  }
+ },
+ "rows": [
+  {
+   "arm": "base",
+   "acc_draw_and_pool_averaged": 0.8365842013888889,
+   "sd_over_draws": 0.004200559311751139,
+   "sem_over_draws": 0.0017148711580144637,
+   "ctrl": 0.32536024305555555,
+   "delta_vs_base": 0.0
+  },
+  {
+   "arm": "substrate: capacitive term removed",
+   "acc_draw_and_pool_averaged": 0.8853211805555555,
+   "sd_over_draws": 0.003765580576424563,
+   "sem_over_draws": 0.0015372918329292558,
+   "ctrl": 0.33609375,
+   "delta_vs_base": 0.04873697916666664
+  },
+  {
+   "arm": "surface: 1/f term x0.1",
+   "acc_draw_and_pool_averaged": 0.9374262152777777,
+   "sd_over_draws": 0.0037257759501673235,
+   "sem_over_draws": 0.001521041662307185,
+   "ctrl": 0.35332465277777775,
+   "delta_vs_base": 0.1008420138888888
+  },
+  {
+   "arm": "both",
+   "acc_draw_and_pool_averaged": 0.9425173611111113,
+   "sd_over_draws": 0.004709141784697043,
+   "sem_over_draws": 0.0019224990831545126,
+   "ctrl": 0.3536458333333334,
+   "delta_vs_base": 0.10593315972222239
+  }
+ ],
+ "what_the_substrate_bought": "the CAPACITIVE term. Dielectric noise through the amplifier's input capacitance has a current PSD rising as f^2, so it dominates at the TOP of the band and an insulating substrate is the standard way to cut it. Hooge 1/f is a LOW-frequency term set by alpha_H / N_c and the substrate does not touch it at all.",
+ "does_it_help_the_91pc_pink_problem": false,
+ "price_substrate_route_accuracy": 0.04873697916666664,
+ "price_1f_route_accuracy": 0.1008420138888888,
+ "the_finding": "the substrate route is worth +0.0487 of accuracy at the measured blockade; the 1/f route is worth +0.1008. The published sub-10 pA figure is a real achievement against a DIFFERENT noise term from the one binding this project, and quoting it as evidence that the noise problem is solved would be exactly the kind of transported number this session exists to catch.",
+ "e_n_mark": "ASSUMED 3 nV/rtHz input voltage noise; C_in values ASSUMED at 300 pF (SiN on Si) and 10 pF (quartz). The RATIO is the load-bearing quantity and it is the one the paper's own argument rests on."
+}

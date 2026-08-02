@@ -1,0 +1,31 @@
+{
+ "rows": [
+  {
+   "measurement": "M1 -- noise PSD vs bias",
+   "CONFIRMS_the_model": "n = 2.0 +- 0.2. mult_frac = 1.0 as assumed everywhere in the tree; the noise follows the current and only s_b and the band help.",
+   "FALSIFIES_the_model": "n = 0.0 +- 0.2, or a white floor B that scales with V. Either says the tree's noise model is the wrong shape, and every accuracy curve in session 13 must be re-measured at the fitted mult_frac.",
+   "REOPENS_SiN_de_novo": "n near 0 AND the additive floor low enough that raising the open current lifts the SNR one-for-one. Then salt, bias and blockade become live levers that the multiplicative model had frozen -- a WEAK reopening, because it improves the SNR without improving s_b, and Q54D showed depth cannot substitute for contrast.",
+   "reopening_strength": "WEAK"
+  },
+  {
+   "measurement": "M2 -- open-pore conductance",
+   "CONFIRMS_the_model": "G within 10% of the prediction at L_eff = 2.4 nm for the CBD target d, and linear in V over 25-200 mV.",
+   "FALSIFIES_the_model": "G non-linear in V (surface charge dominates and the ohmic model does not apply at this geometry), or G drifting upward between records (pore growth, which also invalidates M1 and M3 taken the same day).",
+   "REOPENS_SiN_de_novo": "nothing it can return reopens it. A shorter L_eff than assumed raises w-degeneracy relief, and Q67B's grid showed a NARROWER head is worse, not better, at fixed s_b. This measurement can only close doors.",
+   "reopening_strength": "NONE"
+  },
+  {
+   "measurement": "M3 -- blocked-level histogram",
+   "CONFIRMS_the_model": "blockade in [0.15, 0.40] AND s_b in [0.0141, 0.0266]. The anchor and the bracket both stand and the SiN de-novo kill is confirmed by direct observation rather than by inheritance.",
+   "FALSIFIES_the_model": "blockade outside [0.15, 0.40]. The whole session is anchored at 0.25 and every number moves with it.",
+   "REOPENS_SiN_de_novo": "s_b >= 0.10 on a pore this project made. 3.8x the highest bench-measured solid-state endpoint, inside the protein bracket, and it overturns Q49C, Q54C, Q54D and the kill in one afternoon. THE ONLY RESULT ON THIS LIST THAT CAN.",
+   "reopening_strength": "DECISIVE"
+  }
+ ],
+ "the_asymmetry_worth_noticing": "M2 can only close doors and M1 can only reopen a weak one. M3 is the only measurement of the three whose favourable outcome overturns the project's central negative result. That is not a coincidence: s_b is the axis the kill was computed on, and a measurement can only reopen a decision on the axis that decided it.",
+ "what_is_NOT_on_this_list_and_should_be": "the DWELL-TIME HISTOGRAM. Q58B ranked it FIRST of five and it is absent from the three measurements this brief specifies. It is a FREE by-product of M3's recording -- the same events, a different column -- and it settles the translocation speed, which spans five decades of published values and is W2, the wall whose uncertainty is largest. It is carried into Q68E's ranking and into Q68F.",
+ "marks": {
+  "bands": "PRE-DECLARED, before any data exist"
+ },
+ "reading": "M1 confirms at n = 2 and falsifies at n = 0; its reopening of SiN is WEAK (more SNR, no more contrast, and Q54D showed depth does not substitute for contrast). M2 confirms at G within 10% of the L = 2.4 nm prediction and can only CLOSE doors -- a narrower head is worse at fixed s_b, per Q67B. M3 confirms at blockade in [0.15, 0.40] and s_b in the bracket, and REOPENS SiN DE NOVO DECISIVELY at s_b >= 0.10. It is the only one of the three that can. The dwell histogram, ranked first by Q58B, is absent from the brief's three and is free from M3's own recording."
+}

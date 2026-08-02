@@ -1,0 +1,128 @@
+{
+ "headline_history": [
+  {
+   "session": 6,
+   "headline": 0.997,
+   "what": "single-read accuracy at the session-6 spec",
+   "moved_by": "internal",
+   "note": "the first end-to-end number"
+  },
+  {
+   "session": 8,
+   "headline": 0.9245,
+   "what": "draw-averaged accuracy at the chosen operating point",
+   "moved_by": "internal",
+   "note": "honest draw averaging replaced a single lucky draw"
+  },
+  {
+   "session": 9,
+   "headline": 0.91,
+   "what": "after the oracle-calibration leak was found and removed",
+   "moved_by": "internal",
+   "note": "a leak audit, i.e. internal"
+  },
+  {
+   "session": 11,
+   "headline": 0.89,
+   "what": "after pool and corpus variance were measured",
+   "moved_by": "internal",
+   "note": "variance decomposition"
+  },
+  {
+   "session": 12,
+   "headline": 0.8496,
+   "what": "after the blockade conventions were found to disagree",
+   "moved_by": "internal",
+   "note": "an internal inconsistency, resolved externally in session 13"
+  },
+  {
+   "session": 13,
+   "headline": 0.7655,
+   "what": "at the MEASURED blockade (Lee 2014)",
+   "moved_by": "EXTERNAL",
+   "note": "a published measurement replaced two incompatible assumptions"
+  },
+  {
+   "session": 13,
+   "headline": 0.506,
+   "what": "at the SOLID-STATE s_b bracket (Q49C), single read",
+   "moved_by": "EXTERNAL",
+   "note": "published s_b endpoints, stratified by pore class"
+  },
+  {
+   "session": 13,
+   "headline": 0.43414713541666666,
+   "what": "at the MEASURED sensing length (Q54A) -- filled from disk",
+   "moved_by": "EXTERNAL",
+   "note": "Lee's 2.4 nm effective length replaced an assumed 1.36 nm"
+  }
+ ],
+ "moves": [
+  {
+   "from_session": 6,
+   "to_session": 8,
+   "delta": -0.07250000000000001,
+   "moved_by": "internal",
+   "what": "draw-averaged accuracy at the chosen operating point"
+  },
+  {
+   "from_session": 8,
+   "to_session": 9,
+   "delta": -0.014499999999999957,
+   "moved_by": "internal",
+   "what": "after the oracle-calibration leak was found and removed"
+  },
+  {
+   "from_session": 9,
+   "to_session": 11,
+   "delta": -0.020000000000000018,
+   "moved_by": "internal",
+   "what": "after pool and corpus variance were measured"
+  },
+  {
+   "from_session": 11,
+   "to_session": 12,
+   "delta": -0.04039999999999999,
+   "moved_by": "internal",
+   "what": "after the blockade conventions were found to disagree"
+  },
+  {
+   "from_session": 12,
+   "to_session": 13,
+   "delta": -0.08410000000000006,
+   "moved_by": "EXTERNAL",
+   "what": "at the MEASURED blockade (Lee 2014)"
+  },
+  {
+   "from_session": 13,
+   "to_session": 13,
+   "delta": -0.25949999999999995,
+   "moved_by": "EXTERNAL",
+   "what": "at the SOLID-STATE s_b bracket (Q49C), single read"
+  },
+  {
+   "from_session": 13,
+   "to_session": 13,
+   "delta": -0.07185286458333334,
+   "moved_by": "EXTERNAL",
+   "what": "at the MEASURED sensing length (Q54A) -- filled from disk"
+  }
+ ],
+ "monotone_downward": true,
+ "n_external_moves": 3,
+ "n_internal_moves": 4,
+ "mean_external_move": 0.13848428819444444,
+ "mean_internal_move": 0.036849999999999994,
+ "external_moves_are_larger": true,
+ "n_findings_this_session": 197,
+ "CAN_SIMULATION_CHANGE_THE_RECOMMENDATION": false,
+ "why_not": [
+  "the recommendation (Q57C) turns on three quantities and none of them is computable: the true s_b of a pore this project fabricates, the true unbraked translocation speed, and whether a membrane can be made repeatably. All three are properties of the physical world that the simulator TAKES AS INPUT.",
+  "the simulator has already been run at both ends of every published bracket for both pore classes, at coverages 1 to 100, with the noise type, the blockade, the sensing length, the amplifier and the kinetics all swept. The remaining freedom is in the PARAMETERS, not in the computation.",
+  "every large correction in the history above came from a measurement someone else made, and the two largest (the blockade and s_b) each moved the headline further than every internal audit combined. The pattern is not an accident: an internal audit can only find inconsistencies, and a parameter that is consistently wrong everywhere is invisible to it -- which is exactly what Q59A's device-class check exists to catch and what it caught again in the kinetics block.",
+  "the one structural risk that remains -- that the model's level table is wrong in a way nothing measured has caught (Q51D failed structurally; Q44E attributed 61% of it to the contrast vector's SHAPE) -- is also not fixable by more simulation. Fixing it needs a k-mer level table from a real pore."
+ ],
+ "what_simulation_could_still_move": "numbers, not the decision. A finer sweep would sharpen the interval around a verdict that is already FAILS by a wide margin at every point in the bracket, and a better estimator would recover at most the few hundredths Q35 bounded. Neither reaches the gate and neither changes which path Q57C names.",
+ "the_recommendation_it_was_tested_against": "PATH B",
+ "reading": "The headline moved monotonically downward across 7 recorded steps. 3 came from EXTERNAL measurements (mean |move| 0.1385) and 4 from internal audits (mean |move| 0.0368). Further SIMULATION CANNOT change the recommendation: it turns on s_b, the unbraked translocation speed and membrane reproducibility, all three of which are simulator INPUTS."
+}

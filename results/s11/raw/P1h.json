@@ -1,0 +1,92 @@
+{
+ "id": "P1h",
+ "block": "1",
+ "gate": [
+  "ge",
+  0.9
+ ],
+ "gate_value_used": 0.9,
+ "metric": 0.9153993055555555,
+ "control": 0.3767361111111111,
+ "verdict": "PASS",
+ "note": "fixed pool 0, fresh seeds [60013, 70241, 80809] -> ['0.9173', '0.9156', '0.9133'], mean 0.9154, sd 0.0020; non-identical: True",
+ "artefact_check": true,
+ "hypothesis": "0.9124 is not a channel-seed artefact either: on a FIXED pool, with seed the only thing varying, the configuration clears 0.90 on three seeds never used in sessions 9 or 10.",
+ "prediction": "metric = MEAN accuracy over seeds [60013, 70241, 80809] on pool 0 at 96 reads. Verify the three metrics are NOT bit-identical (report9 P3.1). Control = mean shuffled control. This repeats P1c with the pool held fixed, so seed variance is no longer confounded with pool variance.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "mult_frac": "ASSUMED (held at 1.0 -- the literature's own case)",
+  "s_b_x3_enhancement": "ASSUMED (report10's single most load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (this session's new axis)"
+ },
+ "seed": 1337,
+ "wall_s": 27.990855932235718,
+ "t": "2026-07-26 13:41:49",
+ "detail": {
+  "pool": 0,
+  "seeds": [
+   60013,
+   70241,
+   80809
+  ],
+  "accs": [
+   0.9172916666666667,
+   0.915625,
+   0.9132812499999999
+  ],
+  "controls": [
+   0.3721354166666666,
+   0.3773437500000001,
+   0.3807291666666666
+  ],
+  "mean": 0.9153993055555555,
+  "sd": 0.002014711876859696,
+  "spread": 0.004010416666666794,
+  "reseed_reached_the_jobs": true,
+  "rows": [
+   {
+    "seed": 60013,
+    "acc": 0.9172916666666667,
+    "sem": 0.003213939793904451,
+    "ctrl": 0.3721354166666666
+   },
+   {
+    "seed": 70241,
+    "acc": 0.915625,
+    "sem": 0.0031528705092211855,
+    "ctrl": 0.3773437500000001
+   },
+   {
+    "seed": 80809,
+    "acc": 0.9132812499999999,
+    "sem": 0.0036642600744824566,
+    "ctrl": 0.3807291666666666
+   }
+  ]
+ },
+ "rows": [
+  {
+   "seed": 60013,
+   "acc": 0.9172916666666667,
+   "sem": 0.003213939793904451,
+   "ctrl": 0.3721354166666666
+  },
+  {
+   "seed": 70241,
+   "acc": 0.915625,
+   "sem": 0.0031528705092211855,
+   "ctrl": 0.3773437500000001
+  },
+  {
+   "seed": 80809,
+   "acc": 0.9132812499999999,
+   "sem": 0.0036642600744824566,
+   "ctrl": 0.3807291666666666
+  }
+ ]
+}

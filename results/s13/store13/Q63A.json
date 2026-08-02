@@ -1,0 +1,117 @@
+{
+ "pore_builder_guard": {
+  "w_phys": 4,
+  "n_fields_checked": 14,
+  "s_b_at_boost_3": 0.14260714285714288,
+  "s_b_per_unit_boost": 0.047535714285714285,
+  "verdict": "pore_kw is bit-identical to anchored_pore at the defaults",
+  "two_d_class_builder": "bit-identical to cell38.pore_kw at the SiN inputs (L 1.36 nm, w 4, blockade 0.25, d 1.5 nm, C 4.0 M, s_b = s_b_of(3.0))",
+  "level_table_sd_by_w": {
+   "1": 0.9999999999999999,
+   "2": 1.0,
+   "4": 1.0,
+   "7": 1.0
+  },
+  "why_the_sd_check_is_here": "the level table is standardised to unit spread at every w, so the simulator carries NO 1/sqrt(w) contrast term. Every item that sweeps w must apply the contrast multiplier explicitly or state that it is holding it at 1. This guard makes a silent change to that behaviour impossible."
+ },
+ "FENG_RIG": {
+  "membrane": "single-layer MoS2",
+  "membrane_nm": 0.65,
+  "w_eff": 1,
+  "analyte": "FREE single nucleotides (not a threaded polymer)",
+  "brake": "room-temperature-ionic-liquid viscosity gradient",
+  "v_bases_range": [
+   3000000.0,
+   50000000.0
+  ],
+  "detection": "STATISTICAL identification of all four nucleotides from current signatures during transient residence",
+  "mark": "EXTERNAL EVIDENCE, EXPERIMENTAL"
+ },
+ "external_evidence": {
+  "citation": "Feng et al., 'Identification of single nucleotides in MoS2 nanopores', Nature Nanotechnology 10, 1070 (2015)",
+  "mark": "EXTERNAL EVIDENCE, EXPERIMENTAL",
+  "translocation_nt_per_ms": [
+   3000.0,
+   50000.0
+  ],
+  "translocation_note": "translocation through atomically thin membranes runs at 3,000-50,000 nt/ms, i.e. 3e6-5e7 bases/s -- one to three decades FASTER than the unbraked 1e4-1e6 b/s this project swept in Q59B.",
+  "brake": "a VISCOSITY GRADIENT SYSTEM based on ROOM-TEMPERATURE IONIC LIQUIDS controls translocation dynamics. No enzyme motor.",
+  "result": "the approach STATISTICALLY DETECTS ALL FOUR NUCLEOTIDES from current signatures during transient residence in the pore.",
+  "THE_CAVEAT_CARRIED_EVERYWHERE": "Feng et al. detected nucleotides STATISTICALLY -- single FREE nucleotides in transient residence -- NOT de-novo sequencing of a threaded polymer. It is never to be cited as evidence of sequencing. It is evidence that FOUR-BASE IONIC DISCRIMINATION IS ACHIEVABLE IN A 2D SOLID-STATE PORE, which is a different and weaker claim, and Q63D quantifies the distance between the two."
+ },
+ "s_b_used": 0.1157,
+ "s_b_points": [
+  0.0552,
+  0.1157,
+  0.2426
+ ],
+ "s_b_source": "Q60D (SIMULATED-SOURCE MoS2 SNR inversion, NEEDS VERIFICATION)",
+ "s_b_mark": "SIMULATED-SOURCE (Q60D MoS2 SNR inversion), NEEDS VERIFICATION",
+ "electrolyte": {
+  "name": "EMIM-BF4",
+  "viscosity_cP": 37.0,
+  "conductivity_mS_cm": 14.0,
+  "note": "low-viscosity RTIL, comparatively high conductivity"
+ },
+ "rows": [
+  {
+   "v_bases_unbraked": 3000000.0,
+   "fraction_in_viscous_phase": 0.5,
+   "slowdown": 1.9530219055159672,
+   "i_open_scale": 0.07692307692307693,
+   "v_bases_after_the_brake": 1536081.0810810812,
+   "samples_per_base_at_16kHz": 0.005333333333333333,
+   "i_dc_pA": 369.15701333627135,
+   "sigma_level_pA": null,
+   "noise_to_level": null,
+   "snr_model": 0.0
+  },
+  {
+   "v_bases_unbraked": 3000000.0,
+   "fraction_in_viscous_phase": 1.0,
+   "slowdown": 41.573033707865164,
+   "i_open_scale": 0.04,
+   "v_bases_after_the_brake": 72162.16216216217,
+   "samples_per_base_at_16kHz": 0.005333333333333333,
+   "i_dc_pA": 191.96164693486108,
+   "sigma_level_pA": null,
+   "noise_to_level": null,
+   "snr_model": 0.0
+  },
+  {
+   "v_bases_unbraked": 50000000.0,
+   "fraction_in_viscous_phase": 0.5,
+   "slowdown": 1.9530219055159672,
+   "i_open_scale": 0.07692307692307693,
+   "v_bases_after_the_brake": 25601351.35135135,
+   "samples_per_base_at_16kHz": 0.00032,
+   "i_dc_pA": 369.15701333627135,
+   "sigma_level_pA": null,
+   "noise_to_level": null,
+   "snr_model": 0.0
+  },
+  {
+   "v_bases_unbraked": 50000000.0,
+   "fraction_in_viscous_phase": 1.0,
+   "slowdown": 41.573033707865164,
+   "i_open_scale": 0.04,
+   "v_bases_after_the_brake": 1202702.7027027027,
+   "samples_per_base_at_16kHz": 0.00032,
+   "i_dc_pA": 191.96164693486108,
+   "sigma_level_pA": null,
+   "noise_to_level": null,
+   "snr_model": 0.0
+  }
+ ],
+ "event_samples_sweep": [
+  1,
+  4,
+  16,
+  64,
+  256
+ ],
+ "THE_ACQUISITION_PROBLEM": "at Feng's reported 3e6-5e7 bases/s a 16 kHz acquisition gives 3e-4 to 5e-3 samples per base -- i.e. the BOM rig would not see individual bases at all. Their measurement is of FREE nucleotides whose residence in the pore is a discrete event much longer than one base's transit, which is why it works and why it is not sequencing. The samples-per-EVENT sweep (1-256) is the honest parameterisation of that difference, and it is ASSUMED.",
+ "what_is_being_validated": "FOUR-LEVEL SEPARABILITY of single nucleotides in a 2D pore. NOT sequencing, NOT de-novo accuracy, NOT a threaded polymer. Q63D prices the distance to the thing this project actually wants.",
+ "why_this_target_is_harder_than_the_previous_two": "the previous external validations were against numbers this project could reach by choosing a parameter. This one is a structural claim -- four distinguishable levels -- in a material the model has never simulated, at a speed three decades outside the range the model was tuned in. It can fail in ways a scalar comparison cannot.",
+ "reading": "Feng rig configured: single-layer MoS2 (0.65 nm, 1-base head), EMIM-BF4 gradient, translocation 3e+06-5e+07 bases/s unbraked, s_b 0.1157 (Q60D (SIMULATED-SOURCE MoS2 SNR inversion, NEEDS VERIFICATION)). At 16 kHz that is 5.3e-03 samples per base -- the validation target is four-level SEPARABILITY of free nucleotides in transient residence, not sequencing."
+}

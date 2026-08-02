@@ -1,0 +1,342 @@
+{
+ "id": "R-B4c",
+ "block": "2e",
+ "gate": [
+  "ge",
+  0.9
+ ],
+ "gate_value_used": 0.9,
+ "metric": 0.8892708333333333,
+ "control": 0.7859114583333333,
+ "sd_pool": 0.004338766448029648,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "FAIL",
+ "note": "best pool-averaged plateau over rho = 0.8893 +- 0.0020 at rho=0.99; rho=0.9 control 0.7859; rho required for 0.90: None; STILL FAILS",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "B4c's claim, re-tested: SOME reachable reference-channel correlation rho lifts the combined arm's mult_frac plateau over 0.90 at N = 1. Report10 measured a best of 0.8898 at rho = 0.999 and its row was labelled ARTEFACT -- but that label came from passing the 0.90 TARGET as the `control` argument, so the row was scored against something it could not beat. The label reports the control choice, not a defect, exactly as B1b2 found for B1b.",
+ "prediction": "metric = max over rho in {0.9, 0.95, 0.98, 0.99, 0.995, 0.999} of the WORST pool-averaged accuracy over mult_frac in {0, 0.5, 1.0}, combined arm, N = 1, 96 reads, 8 pools. Gate: >= 0.90. Control = the same worst-case at the sweep's LOW-rho end (rho = 0.9), a baseline the metric can actually beat. Also report the interpolated rho at which the plateau reaches 0.90, and whether the plateau is additive-floor-limited (residual sd flat in mult_frac to within 5%), both as B4c defined them.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 356.73976969718933,
+ "t": "2026-07-26 17:11:38",
+ "detail": {
+  "rows": [
+   {
+    "rho": 0.9,
+    "acc_m0.0": 0.8892708333333333,
+    "acc_m0.5": 0.8362760416666667,
+    "acc_m1.0": 0.7859114583333333,
+    "sd_m0.0": 0.00551753326796446,
+    "sd_m0.5": 0.005887556237725618,
+    "sd_m1.0": 0.004554920726794371,
+    "worst": 0.7859114583333333,
+    "span": 0.10335937500000003,
+    "resid_span_frac": 0.01636681959604381
+   },
+   {
+    "rho": 0.95,
+    "acc_m0.0": 0.8892708333333333,
+    "acc_m0.5": 0.8655208333333333,
+    "acc_m1.0": 0.8440364583333333,
+    "sd_m0.0": 0.00551753326796446,
+    "sd_m0.5": 0.0044550499703252975,
+    "sd_m1.0": 0.006838773150526705,
+    "worst": 0.8440364583333333,
+    "span": 0.04523437500000005,
+    "resid_span_frac": 0.026733052415057548
+   },
+   {
+    "rho": 0.98,
+    "acc_m0.0": 0.8892708333333333,
+    "acc_m0.5": 0.8834570312500001,
+    "acc_m1.0": 0.8809049479166666,
+    "sd_m0.0": 0.00551753326796446,
+    "sd_m0.5": 0.004237944786540405,
+    "sd_m1.0": 0.004325017194418945,
+    "worst": 0.8809049479166666,
+    "span": 0.008365885416666718,
+    "resid_span_frac": 0.055420010002234295
+   },
+   {
+    "rho": 0.99,
+    "acc_m0.0": 0.8892708333333333,
+    "acc_m0.5": 0.8894726562499999,
+    "acc_m1.0": 0.8928776041666666,
+    "sd_m0.0": 0.0055175332679644595,
+    "sd_m0.5": 0.0038542106557174502,
+    "sd_m1.0": 0.003351622769049656,
+    "worst": 0.8892708333333333,
+    "span": 0.0036067708333332726,
+    "resid_span_frac": 0.06559157733521866
+   },
+   {
+    "rho": 0.995,
+    "acc_m0.0": 0.8892708333333333,
+    "acc_m0.5": 0.8924283854166667,
+    "acc_m1.0": 0.8987565104166666,
+    "sd_m0.0": 0.00551753326796446,
+    "sd_m0.5": 0.0036486954645640023,
+    "sd_m1.0": 0.0034943483702421906,
+    "worst": 0.8892708333333333,
+    "span": 0.009485677083333255,
+    "resid_span_frac": 0.07082179589343228
+   },
+   {
+    "rho": 0.999,
+    "acc_m0.0": 0.8892708333333333,
+    "acc_m0.5": 0.8943554687499999,
+    "acc_m1.0": 0.9028125,
+    "sd_m0.0": 0.00551753326796446,
+    "sd_m0.5": 0.0039910864440455595,
+    "sd_m1.0": 0.003467916477146019,
+    "worst": 0.8892708333333333,
+    "span": 0.013541666666666674,
+    "resid_span_frac": 0.07511678669046311
+   }
+  ],
+  "best_rho": 0.99,
+  "rho_required_for_plateau_0.90": null,
+  "plateau_is_additive_floor_limited": false,
+  "sem_pool_at_worst": 0.0019507425946000206,
+  "report10_metric": 0.8898,
+  "report10_label": "ARTEFACT",
+  "report10_label_cause": "0.90 was passed as the `control` argument, so artefact() compared the measurement against a target instead of a baseline",
+  "delta_vs_report10": -0.0005291666666666917,
+  "unresolved_within_2sem": false,
+  "verdict_plain": "STILL FAILS",
+  "cells": {
+   "r0.9|m0.0": {
+    "acc": 0.8892708333333333,
+    "sd_pool": 0.00551753326796446,
+    "sem_pool": 0.001950742594600021,
+    "ctrl": 0.38793619791666667,
+    "resid": 11.705777203827635,
+    "n_pools": 8
+   },
+   "r0.9|m0.5": {
+    "acc": 0.8362760416666667,
+    "sd_pool": 0.005887556237725618,
+    "sem_pool": 0.0020815654701564707,
+    "ctrl": 0.3887239583333334,
+    "resid": 11.749054456757742,
+    "n_pools": 8
+   },
+   "r0.9|m1.0": {
+    "acc": 0.7859114583333333,
+    "sd_pool": 0.004554920726794371,
+    "sem_pool": 0.0016104076668417284,
+    "ctrl": 0.3867057291666667,
+    "resid": 11.897363547554164,
+    "n_pools": 8
+   },
+   "r0.95|m0.0": {
+    "acc": 0.8892708333333333,
+    "sd_pool": 0.00551753326796446,
+    "sem_pool": 0.001950742594600021,
+    "ctrl": 0.38793619791666667,
+    "resid": 11.705777203827635,
+    "n_pools": 8
+   },
+   "r0.95|m0.5": {
+    "acc": 0.8655208333333333,
+    "sd_pool": 0.0044550499703252975,
+    "sem_pool": 0.0015750980222709724,
+    "ctrl": 0.3881119791666667,
+    "resid": 11.49945353035643,
+    "n_pools": 8
+   },
+   "r0.95|m1.0": {
+    "acc": 0.8440364583333333,
+    "sd_pool": 0.006838773150526705,
+    "sem_pool": 0.0024178714348669613,
+    "ctrl": 0.38766927083333336,
+    "resid": 11.400993837973346,
+    "n_pools": 8
+   },
+   "r0.98|m0.0": {
+    "acc": 0.8892708333333333,
+    "sd_pool": 0.00551753326796446,
+    "sem_pool": 0.001950742594600021,
+    "ctrl": 0.38793619791666667,
+    "resid": 11.705777203827635,
+    "n_pools": 8
+   },
+   "r0.98|m0.5": {
+    "acc": 0.8834570312500001,
+    "sd_pool": 0.004237944786540405,
+    "sem_pool": 0.001498339748428448,
+    "ctrl": 0.3879166666666667,
+    "resid": 11.346239900011614,
+    "n_pools": 8
+   },
+   "r0.98|m1.0": {
+    "acc": 0.8809049479166666,
+    "sd_pool": 0.004325017194418945,
+    "sem_pool": 0.0015291244934610261,
+    "ctrl": 0.38651041666666663,
+    "resid": 11.09110789343747,
+    "n_pools": 8
+   },
+   "r0.99|m0.0": {
+    "acc": 0.8892708333333333,
+    "sd_pool": 0.0055175332679644595,
+    "sem_pool": 0.0019507425946000206,
+    "ctrl": 0.38793619791666667,
+    "resid": 11.705777203827635,
+    "n_pools": 8
+   },
+   "r0.99|m0.5": {
+    "acc": 0.8894726562499999,
+    "sd_pool": 0.0038542106557174502,
+    "sem_pool": 0.0013626692453896294,
+    "ctrl": 0.3886328125,
+    "resid": 11.29431726545958,
+    "n_pools": 8
+   },
+   "r0.99|m1.0": {
+    "acc": 0.8928776041666666,
+    "sd_pool": 0.003351622769049656,
+    "sem_pool": 0.0011849775939871228,
+    "ctrl": 0.3871940104166667,
+    "resid": 10.985238108864273,
+    "n_pools": 8
+   },
+   "r0.995|m0.0": {
+    "acc": 0.8892708333333333,
+    "sd_pool": 0.00551753326796446,
+    "sem_pool": 0.001950742594600021,
+    "ctrl": 0.38793619791666667,
+    "resid": 11.705777203827635,
+    "n_pools": 8
+   },
+   "r0.995|m0.5": {
+    "acc": 0.8924283854166667,
+    "sd_pool": 0.0036486954645640023,
+    "sem_pool": 0.0012900086527389031,
+    "ctrl": 0.3882877604166667,
+    "resid": 11.268048824560687,
+    "n_pools": 8
+   },
+   "r0.995|m1.0": {
+    "acc": 0.8987565104166666,
+    "sd_pool": 0.0034943483702421906,
+    "sem_pool": 0.0012354387142132067,
+    "ctrl": 0.3869921875,
+    "resid": 10.93158287281686,
+    "n_pools": 8
+   },
+   "r0.999|m0.0": {
+    "acc": 0.8892708333333333,
+    "sd_pool": 0.00551753326796446,
+    "sem_pool": 0.001950742594600021,
+    "ctrl": 0.38793619791666667,
+    "resid": 11.705777203827635,
+    "n_pools": 8
+   },
+   "r0.999|m0.5": {
+    "acc": 0.8943554687499999,
+    "sd_pool": 0.0039910864440455595,
+    "sem_pool": 0.0014110621444431597,
+    "ctrl": 0.38724609374999996,
+    "resid": 11.246617927218255,
+    "n_pools": 8
+   },
+   "r0.999|m1.0": {
+    "acc": 0.9028125,
+    "sd_pool": 0.003467916477146019,
+    "sem_pool": 0.0012260936287892563,
+    "ctrl": 0.3867513020833333,
+    "resid": 10.887912223807408,
+    "n_pools": 8
+   }
+  }
+ },
+ "rows": [
+  {
+   "rho": 0.9,
+   "acc_m0.0": 0.8892708333333333,
+   "acc_m0.5": 0.8362760416666667,
+   "acc_m1.0": 0.7859114583333333,
+   "sd_m0.0": 0.00551753326796446,
+   "sd_m0.5": 0.005887556237725618,
+   "sd_m1.0": 0.004554920726794371,
+   "worst": 0.7859114583333333,
+   "span": 0.10335937500000003,
+   "resid_span_frac": 0.01636681959604381
+  },
+  {
+   "rho": 0.95,
+   "acc_m0.0": 0.8892708333333333,
+   "acc_m0.5": 0.8655208333333333,
+   "acc_m1.0": 0.8440364583333333,
+   "sd_m0.0": 0.00551753326796446,
+   "sd_m0.5": 0.0044550499703252975,
+   "sd_m1.0": 0.006838773150526705,
+   "worst": 0.8440364583333333,
+   "span": 0.04523437500000005,
+   "resid_span_frac": 0.026733052415057548
+  },
+  {
+   "rho": 0.98,
+   "acc_m0.0": 0.8892708333333333,
+   "acc_m0.5": 0.8834570312500001,
+   "acc_m1.0": 0.8809049479166666,
+   "sd_m0.0": 0.00551753326796446,
+   "sd_m0.5": 0.004237944786540405,
+   "sd_m1.0": 0.004325017194418945,
+   "worst": 0.8809049479166666,
+   "span": 0.008365885416666718,
+   "resid_span_frac": 0.055420010002234295
+  },
+  {
+   "rho": 0.99,
+   "acc_m0.0": 0.8892708333333333,
+   "acc_m0.5": 0.8894726562499999,
+   "acc_m1.0": 0.8928776041666666,
+   "sd_m0.0": 0.0055175332679644595,
+   "sd_m0.5": 0.0038542106557174502,
+   "sd_m1.0": 0.003351622769049656,
+   "worst": 0.8892708333333333,
+   "span": 0.0036067708333332726,
+   "resid_span_frac": 0.06559157733521866
+  },
+  {
+   "rho": 0.995,
+   "acc_m0.0": 0.8892708333333333,
+   "acc_m0.5": 0.8924283854166667,
+   "acc_m1.0": 0.8987565104166666,
+   "sd_m0.0": 0.00551753326796446,
+   "sd_m0.5": 0.0036486954645640023,
+   "sd_m1.0": 0.0034943483702421906,
+   "worst": 0.8892708333333333,
+   "span": 0.009485677083333255,
+   "resid_span_frac": 0.07082179589343228
+  },
+  {
+   "rho": 0.999,
+   "acc_m0.0": 0.8892708333333333,
+   "acc_m0.5": 0.8943554687499999,
+   "acc_m1.0": 0.9028125,
+   "sd_m0.0": 0.00551753326796446,
+   "sd_m0.5": 0.0039910864440455595,
+   "sd_m1.0": 0.003467916477146019,
+   "worst": 0.8892708333333333,
+   "span": 0.013541666666666674,
+   "resid_span_frac": 0.07511678669046311
+  }
+ ]
+}

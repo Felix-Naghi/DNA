@@ -1,0 +1,313 @@
+[17:55:47]   determinism harness: source changed, re-running ...
+[17:56:47]   PASS  D1_separate_processes_identical
+[17:56:47]     PASS  D2_declared_seed_changes_output
+[17:56:47]     PASS  D3_pool_digest_stable
+[17:56:47]     PASS  D4_pythonhashseed_has_no_effect
+[17:56:47]     PASS  D5_no_hash_seed_sites_remain
+[17:56:47]   determinism harness: PASS  -> C:\Users\adria\Downloads\DNA\results\s12\determinism.json
+[17:56:47] === G0 ===
+[17:56:47]     [G0] 16 jobs / 22 workers / 8 pools
+[17:57:10]       [G0] 4/16 23s eta 69s
+[17:57:10]       [G0] 8/16 23s eta 23s
+[17:57:10]       [G0] 12/16 23s eta 8s
+[17:57:10]       [G0] 16/16 23s eta 0s
+[17:57:10]         G0  gate le 0.02  metric 0.0647  control 0.02  sd_pool 0.0042  -> FAIL
+[17:57:10]   [G0] done in 23s
+[17:57:10] === G1 ===
+[17:57:10]     [G1] 192 jobs / 22 workers / 8 pools
+[17:59:57]       [G1] 48/192 167s eta 500s
+[18:03:34]       [G1] 96/192 384s eta 384s
+[18:05:55]       [G1] 144/192 525s eta 175s
+[18:09:26]       [G1] 192/192 736s eta 0s
+[18:09:26]         G1  gate none None  metric None  control None  -> MEASURED
+[18:09:26]   [G1] done in 736s
+[18:09:26] === G2 ===
+[18:09:26]         G2  gate none None  metric None  control None  -> MEASURED
+[18:09:26]   [G2] done in 0s
+[18:09:26] === G3 ===
+[18:09:26]     [G3] 72 jobs / 22 workers / 8 pools
+[18:09:56]       [G3] 18/72 30s eta 90s
+[18:10:25]       [G3] 36/72 59s eta 59s
+[18:10:54]       [G3] 54/72 88s eta 29s
+[18:11:15]       [G3] 72/72 109s eta 0s
+[18:11:15]         G3  gate none None  metric None  control 0.0  -> MEASURED
+[18:11:15]   [G3] done in 109s
+[18:11:15] === G4 ===
+[18:11:15]         G4  gate none None  metric None  control None  -> MEASURED
+[18:11:15]   [G4] done in 0s
+[18:11:15] === H1 ===
+[18:11:15]         H1  gate none None  metric None  control None  -> MEASURED
+[18:11:15]   [H1] done in 0s
+[18:11:15] === H2 ===
+[18:11:15]         H2  gate le 0.001  metric 0.0  control 0.001  -> PASS
+[18:11:15]   [H2] done in 0s
+[18:11:15] === H3 ===
+[18:11:15]     [H3] 96 jobs / 22 workers / 8 pools
+[18:12:27]       [H3] 24/96 72s eta 215s
+[18:15:22]       [H3] 48/96 247s eta 247s
+[18:17:15]       [H3] 72/96 360s eta 120s
+[18:18:25]       [H3] 96/96 430s eta 0s
+[18:18:25]         H3  gate none None  metric None  control 0.0  sd_pool 0.0060  -> MEASURED
+[18:18:25]   [H3] done in 430s
+[18:18:25] === H4 ===
+[18:18:25]     [H4] 400 jobs / 22 workers / 8 pools
+[18:20:07]       [H4] 100/400 102s eta 305s
+[18:21:45]       [H4] 200/400 200s eta 200s
+[18:23:35]       [H4] 300/400 310s eta 103s
+[18:25:41]       [H4] 400/400 436s eta 0s
+[18:25:41]         H4  gate none None  metric 1.9411  control 2.0  -> MEASURED
+[18:25:41]   [H4] done in 436s
+[18:25:41] === H5 ===
+[18:25:41]     [H5] 200 jobs / 22 workers / 8 pools
+[18:26:59]       [H5] 50/200 79s eta 236s
+[18:29:19]       [H5] 100/200 219s eta 219s
+[18:34:22]       [H5] 150/200 522s eta 174s
+[18:37:58]       [H5] 200/200 738s eta 0s
+[18:37:58]         H5  gate none None  metric 23.2526  control 0.5  -> MEASURED
+[18:37:58]   [H5] done in 738s
+[18:37:58] === H6 ===
+[18:37:59]         H6  gate none None  metric 0.5573  control 0.0  -> MEASURED
+[18:37:59]   [H6] done in 1s
+[18:37:59] === N1 ===
+[18:37:59]     [N1] 240 jobs / 22 workers / 8 pools
+[18:46:41]       [N1] 60/240 522s eta 1566s
+[18:58:32]       [N1] 120/240 1233s eta 1233s
+[19:07:27]       [N1] 180/240 1768s eta 589s
+[19:20:41]       [N1] 240/240 2562s eta 0s
+[19:20:41]         N1  gate none None  metric None  control None  -> MEASURED
+[19:20:41]   [N1] done in 2562s
+[19:20:41] === N2 ===
+[19:20:41]         N2  gate none None  metric 0.1152  control 0.0625  -> MEASURED
+[19:20:41]   [N2] done in 0s
+[19:20:41] === N3 ===
+[19:20:41]         N3  gate none None  metric None  control None  -> MEASURED
+[19:20:41]   [N3] done in 0s
+[19:20:41] === N4 ===
+[19:20:41]         N4  gate none None  metric None  control None  -> MEASURED
+[19:20:41]   [N4] done in 0s
+[19:20:41] === K1 ===
+[19:20:41]     [K1] 112 jobs / 22 workers / 8 pools
+[19:22:15]       [K1] 28/112 94s eta 282s
+[19:23:46]       [K1] 56/112 185s eta 185s
+[19:24:46]       [K1] 84/112 244s eta 81s
+[19:25:13]       [K1] 112/112 272s eta 0s
+[19:25:13]         K1  gate none None  metric 0.5804  control 0.8505  sd_pool 0.0064  -> MEASURED
+[19:25:13]   [K1] done in 272s
+[19:25:13] === K2 ===
+[19:25:13]         K2  gate none None  metric None  control None  -> MEASURED
+[19:25:13]   [K2] done in 0s
+[19:25:13] === K3 ===
+[19:25:13]     [K3-screen] 648 jobs / 22 workers / 8 pools
+[19:28:43]       [K3-screen] 162/648 210s eta 629s
+[19:32:46]       [K3-screen] 324/648 453s eta 453s
+[19:40:02]       [K3-screen] 486/648 889s eta 296s
+[19:52:18]       [K3-screen] 648/648 1625s eta 0s
+[19:52:19]     [K3-confirm] 40 jobs / 22 workers / 8 pools
+[19:55:11]       [K3-confirm] 10/40 172s eta 517s
+[19:55:14]       [K3-confirm] 20/40 175s eta 175s
+[19:55:50]       [K3-confirm] 30/40 212s eta 71s
+[19:56:49]       [K3-confirm] 40/40 271s eta 0s
+[19:56:49]         K3  gate gt_control 0.0  metric 0.8901  control 0.8449  sd_pool 0.0029  -> PASS
+[19:56:49]   [K3] done in 1896s
+[19:56:49] === K4 ===
+[19:56:49]     [K4] 96 jobs / 22 workers / 8 pools
+[19:58:15]       [K4] 24/96 86s eta 259s
+[19:59:02]       [K4] 48/96 132s eta 132s
+[20:03:36]       [K4] 72/96 407s eta 136s
+[20:05:06]       [K4] 96/96 497s eta 0s
+[20:05:06]         K4  gate none None  metric None  control None  -> MEASURED
+[20:05:06]   [K4] done in 497s
+[20:05:06]   BREAKTHROUGH PROTOCOL fired for KCl_4.6M
+[20:05:06]     [BT-seeds-KCl_4.6M] 24 jobs / 22 workers / 8 pools
+[20:07:40]       [BT-seeds-KCl_4.6M] 6/24 155s eta 464s
+[20:07:42]       [BT-seeds-KCl_4.6M] 12/24 156s eta 156s
+[20:07:44]       [BT-seeds-KCl_4.6M] 18/24 158s eta 53s
+[20:09:00]       [BT-seeds-KCl_4.6M] 24/24 235s eta 0s
+[20:09:00]     [BT-3x-KCl_4.6M] 8 jobs / 22 workers / 8 pools
+[20:09:01] === S1 ===
+[20:09:01]     [S1] 216 jobs / 22 workers / 8 pools
+[20:11:39]       [S1] 54/216 158s eta 473s
+[20:13:15]       [S1] 108/216 254s eta 254s
+[20:15:13]       [S1] 162/216 372s eta 124s
+[20:16:44]       [S1] 216/216 463s eta 0s
+[20:16:44]         S1  gate none None  metric 0.7065  control 0.8449  sd_pool 0.0053  -> MEASURED
+[20:16:44]   [S1] done in 463s
+[20:16:44] === S2 ===
+[20:16:44]     [S2-boost3.0] 1000 jobs / 22 workers / 8 pools
+[20:19:51]       [S2-boost3.0] 250/1000 187s eta 561s
+[20:22:40]       [S2-boost3.0] 500/1000 356s eta 356s
+[20:25:35]       [S2-boost3.0] 750/1000 531s eta 177s
+[20:28:47]       [S2-boost3.0] 1000/1000 723s eta 0s
+[20:28:47]     [S2-boost1.5] 1000 jobs / 22 workers / 8 pools
+[20:32:02]       [S2-boost1.5] 250/1000 195s eta 586s
+[20:34:51]       [S2-boost1.5] 500/1000 364s eta 364s
+[20:37:49]       [S2-boost1.5] 750/1000 542s eta 181s
+[20:40:46]       [S2-boost1.5] 1000/1000 719s eta 0s
+[20:40:46]         S2  gate none None  metric 0.017  control 0.004  -> MEASURED
+[20:40:46]   [S2] done in 1441s
+[20:40:46] === S3 ===
+[20:40:46]     [S3] 1792 jobs / 22 workers / 8 pools
+[20:46:34]       [S3] 448/1792 348s eta 1043s
+[20:52:31]       [S3] 896/1792 705s eta 705s
+[20:58:18]       [S3] 1344/1792 1052s eta 351s
+[21:04:20]       [S3] 1792/1792 1414s eta 0s
+[21:04:20]         S3  gate none None  metric None  control None  -> MEASURED
+[21:04:20]   [S3] done in 1415s
+[21:04:20] === S4 ===
+[21:04:20]         S4  gate none None  metric None  control None  -> MEASURED
+[21:04:20]   [S4] done in 0s
+[21:04:20] === X1 ===
+[21:04:20]     [X1] 48 jobs / 22 workers / 8 pools
+[21:05:04]       [X1] 12/48 44s eta 132s
+[21:05:44]       [X1] 24/48 83s eta 83s
+[21:07:20]       [X1] 36/48 180s eta 60s
+[21:07:43]       [X1] 48/48 203s eta 0s
+[21:07:43]         X1  gate none None  metric 0.7182  control 0.0  -> MEASURED
+[21:07:43]   [X1] done in 203s
+[21:07:43] === X2 ===
+[21:07:43]     [X2] 8 jobs / 22 workers / 8 pools
+[21:08:10]       [X2] 2/8 27s eta 80s
+[21:08:10]       [X2] 4/8 27s eta 27s
+[21:08:10]       [X2] 6/8 27s eta 9s
+[21:08:11]       [X2] 8/8 27s eta 0s
+[21:08:11]         X2  gate le 0.05  metric -0.0017  control 0.05  -> PASS
+[21:08:11]   [X2] done in 27s
+[21:08:11] === X3 ===
+[21:08:11]         X3  gate none None  metric 0.0  control 0.0  -> MEASURED
+[21:08:11]   [X3] done in 0s
+[21:08:11] === O1 ===
+[21:08:11]     [O1] 48 jobs / 22 workers / 8 pools
+[21:08:53]       [O1] 12/48 43s eta 128s
+[21:09:33]       [O1] 24/48 82s eta 82s
+[21:09:36]       [O1] 36/48 85s eta 28s
+[21:09:57]       [O1] 48/48 107s eta 0s
+[21:09:57]         O1  gate none None  metric -0.0434  control 0.0  -> MEASURED
+[21:09:57]   [O1] done in 107s
+[21:09:57] === O2 ===
+[21:09:57]     [O2] 16 jobs / 22 workers / 8 pools
+[21:10:33]       [O2] 4/16 36s eta 107s
+[21:10:33]       [O2] 8/16 36s eta 36s
+[21:10:33]       [O2] 12/16 36s eta 12s
+[21:10:34]       [O2] 16/16 36s eta 0s
+[21:10:34]         O2  gate none None  metric None  control None  -> MEASURED
+[21:10:34]   [O2] done in 36s
+[21:10:34] === O3 ===
+[21:10:34]         O3  gate none None  metric 355.0  control 0.0  -> MEASURED
+[21:10:34]   [O3] done in 0s
+[21:10:34] === X4 ===
+[21:10:34]         X4  gate none None  metric 1.0  control 0.0  -> MEASURED
+[21:10:34]   [X4] done in 0s
+[21:10:34] === P1 ===
+[21:10:34]         P1  gate none None  metric 40.0  control 0.0  -> MEASURED
+[21:10:34]   [P1] done in 0s
+[21:10:34] === P2 ===
+[21:10:34]         P2  gate none None  metric None  control None  -> MEASURED
+[21:10:34]   [P2] done in 0s
+[21:10:34] === P3 ===
+[21:10:34]         P3  gate none None  metric None  control None  -> MEASURED
+[21:10:34]   [P3] done in 0s
+[21:10:34] QUEUE DRAINED
+--- RELAUNCH FOR X5/H3b ---
+[21:11:02]   determinism harness: source changed, re-running ...
+[21:12:31]   PASS  D1_separate_processes_identical
+[21:12:31]     PASS  D2_declared_seed_changes_output
+[21:12:31]     PASS  D3_pool_digest_stable
+[21:12:31]     PASS  D4_pythonhashseed_has_no_effect
+[21:12:31]     PASS  D5_no_hash_seed_sites_remain
+[21:12:31]   determinism harness: PASS  -> C:\Users\adria\Downloads\DNA\results\s12\determinism.json
+[21:12:31]   [G0] already done, skipping
+[21:12:31]   [G1] already done, skipping
+[21:12:31]   [G2] already done, skipping
+[21:12:31]   [G3] already done, skipping
+[21:12:31]   [G4] already done, skipping
+[21:12:31]   [H1] already done, skipping
+[21:12:31]   [H2] already done, skipping
+[21:12:31]   [H3] already done, skipping
+[21:12:31]   [H4] already done, skipping
+[21:12:31]   [H5] already done, skipping
+[21:12:31]   [H6] already done, skipping
+[21:12:31]   [N1] already done, skipping
+[21:12:31]   [N2] already done, skipping
+[21:12:31]   [N3] already done, skipping
+[21:12:31]   [N4] already done, skipping
+[21:12:31]   [K1] already done, skipping
+[21:12:31]   [K2] already done, skipping
+[21:12:31]   [K3] already done, skipping
+[21:12:31]   [K4] already done, skipping
+[21:12:31]   BREAKTHROUGH PROTOCOL fired for KCl_4.6M
+[21:12:31]     [BT-seeds-KCl_4.6M] 24 jobs / 22 workers / 8 pools
+[21:17:43]       [BT-seeds-KCl_4.6M] 6/24 312s eta 936s
+[21:17:49]       [BT-seeds-KCl_4.6M] 12/24 318s eta 318s
+[21:17:54]       [BT-seeds-KCl_4.6M] 18/24 323s eta 108s
+[21:20:23]       [BT-seeds-KCl_4.6M] 24/24 472s eta 0s
+[21:20:23]     [BT-3x-KCl_4.6M] 8 jobs / 22 workers / 8 pools
+[21:20:25]   [S1] already done, skipping
+[21:20:25]   [S2] already done, skipping
+[21:20:25]   [S3] already done, skipping
+[21:20:25]   [S4] already done, skipping
+[21:20:25]   [X1] already done, skipping
+[21:20:25]   [X2] already done, skipping
+[21:20:25]   [X3] already done, skipping
+[21:20:25]   [O1] already done, skipping
+[21:20:25]   [O2] already done, skipping
+[21:20:25]   [O3] already done, skipping
+[21:20:25]   [X4] already done, skipping
+[21:20:25] === X5 ===
+[21:21:25]       s10 draw 0: 0.8499
+[21:22:27]       s10 draw 1: 0.8435
+[21:23:28]       s10 draw 2: 0.8458
+[21:24:20]       s10 draw 3: 0.8435
+[21:25:22]       s10 draw 4: 0.8418
+[21:26:22]       s10 draw 5: 0.8409
+[21:27:24]       s10 draw 6: 0.8386
+[21:28:24]       s10 draw 7: 0.8428
+[21:29:25]       s10 draw 8: 0.8416
+[21:30:27]       s10 draw 9: 0.8402
+[21:31:26]       s10 draw 10: 0.8399
+[21:32:27]       s10 draw 11: 0.8455
+[21:33:29]       span draw 0: 0.8452
+[21:34:29]       span draw 1: 0.8387
+[21:35:28]       span draw 2: 0.8438
+[21:36:14]       span draw 3: 0.8352
+[21:37:04]       span draw 4: 0.8412
+[21:38:05]       span draw 5: 0.8431
+[21:39:04]       span draw 6: 0.8403
+[21:40:05]       span draw 7: 0.8426
+[21:41:08]       span draw 8: 0.8350
+[21:42:10]       span draw 9: 0.8430
+[21:43:10]       span draw 10: 0.8393
+[21:44:10]       span draw 11: 0.8418
+[21:44:10]        X5a  gate none None  metric 0.0031  control 0.331  sd_pool 0.0038  -> MEASURED
+[21:44:10]        X5b  gate le 0.02  metric 0.0021  control 0.02  -> PASS
+[21:44:10]        X5c  gate none None  metric 0.8428  control 0.9097  -> MEASURED
+[21:44:10]   [X5] done in 1425s
+[21:44:10] === H3b ===
+[21:44:13]       probe w=3: 1.31 s/read
+[21:44:16]       probe w=4: 1.49 s/read
+[21:44:19]       probe w=5: 1.57 s/read
+[21:44:24]       probe w=6: 2.58 s/read
+[21:44:37]       probe w=7: 6.33 s/read
+[21:44:37]     H3b using w = [3, 4] (budget 1.5 s/read)
+[21:44:37]     [H3b] 32 jobs / 22 workers / 8 pools
+[21:45:51]       [H3b] 8/32 74s eta 223s
+[21:45:57]       [H3b] 16/32 80s eta 80s
+[21:46:46]       [H3b] 24/32 129s eta 43s
+[21:46:53]       [H3b] 32/32 136s eta 0s
+[21:46:53]        H3b  gate none None  metric None  control 0.0  sd_pool 0.0035  -> MEASURED
+[21:46:53]        H4b  gate none None  metric 6.4571  control 1.0  -> MEASURED
+[21:46:53]   [H3b] done in 163s
+[21:46:53]   [P1] already done, skipping
+[21:46:53]   [P2] already done, skipping
+[21:46:53]   [P3] already done, skipping
+[21:46:53] QUEUE DRAINED
+[21:46:55]   wrote C:\Users\adria\Downloads\DNA\plots12\s12_g1_factorial.png
+[21:46:56]   wrote C:\Users\adria\Downloads\DNA\plots12\s12_g3_boost_threshold.png
+[21:46:56]   wrote C:\Users\adria\Downloads\DNA\plots12\s12_h3_fabrication_tolerance.png
+[21:46:56]   wrote C:\Users\adria\Downloads\DNA\plots12\s12_h4_c4b_corrected.png
+[21:46:57]   wrote C:\Users\adria\Downloads\DNA\plots12\s12_h5_length_vs_boost.png
+[21:46:57]   wrote C:\Users\adria\Downloads\DNA\plots12\s12_n1_reread_ladder.png
+[21:46:58]   wrote C:\Users\adria\Downloads\DNA\plots12\s12_k1_licl.png
+[21:46:58]   wrote C:\Users\adria\Downloads\DNA\plots12\s12_s2_pspec.png
+[21:46:58]   wrote C:\Users\adria\Downloads\DNA\plots12\s12_s3_sobol_coherent.png
+[21:46:58]   wrote C:\Users\adria\Downloads\DNA\plots12\s12_x1_oracle_audit.png
+[21:46:58] plots12b complete

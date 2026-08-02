@@ -1,0 +1,299 @@
+{
+ "rows": [
+  {
+   "parameter": "s_b boost",
+   "field": "pore_boost",
+   "levels": [
+    1.5,
+    3.0,
+    4.5
+   ],
+   "settled_by_rig": true,
+   "acc_by_level_and_action": [
+    [
+     0.7686881510416665,
+     0.8218098958333333,
+     0.8577929687500001
+    ],
+    [
+     0.837763671875,
+     0.8996451822916667,
+     0.9250748697916666
+    ],
+    [
+     0.8647265625,
+     0.9258528645833334,
+     0.9471158854166666
+    ]
+   ],
+   "ctrl_by_level_and_action": [
+    [
+     0.33099609375,
+     0.327744140625,
+     0.33446940104166667
+    ],
+    [
+     0.3294954427083333,
+     0.3441959635416666,
+     0.35132486979166666
+    ],
+    [
+     0.3349153645833334,
+     0.3511490885416667,
+     0.358134765625
+    ]
+   ],
+   "best_action_per_level": [
+    5,
+    5,
+    5
+   ],
+   "action_changes_with_theta": false,
+   "E_max_a": 0.9099945746527777,
+   "max_a_E": 0.9099945746527777,
+   "EVI": 0.0,
+   "EVI_in_combined_sd": 0.0,
+   "spread_across_levels": 0.09646809895833319,
+   "rank": 1
+  },
+  {
+   "parameter": "mult_frac",
+   "field": "mult_frac",
+   "levels": [
+    0.5,
+    0.75,
+    1.0
+   ],
+   "settled_by_rig": true,
+   "acc_by_level_and_action": [
+    [
+     0.8113248697916667,
+     0.8759700520833333,
+     0.9072233072916667
+    ],
+    [
+     0.8252408854166666,
+     0.8857845052083334,
+     0.9152278645833334
+    ],
+    [
+     0.837763671875,
+     0.8996451822916667,
+     0.9250748697916666
+    ]
+   ],
+   "ctrl_by_level_and_action": [
+    [
+     0.326142578125,
+     0.33597981770833335,
+     0.34301106770833334
+    ],
+    [
+     0.32818033854166667,
+     0.3395670572916667,
+     0.34665364583333336
+    ],
+    [
+     0.3294954427083333,
+     0.3441959635416667,
+     0.35132486979166666
+    ]
+   ],
+   "best_action_per_level": [
+    5,
+    5,
+    5
+   ],
+   "action_changes_with_theta": false,
+   "E_max_a": 0.9158420138888889,
+   "max_a_E": 0.9158420138888889,
+   "EVI": 0.0,
+   "EVI_in_combined_sd": 0.0,
+   "spread_across_levels": 0.022655164930555416,
+   "rank": 2
+  },
+  {
+   "parameter": "i_white",
+   "field": "i_white",
+   "levels": [
+    0.5,
+    1.0,
+    2.0
+   ],
+   "settled_by_rig": true,
+   "acc_by_level_and_action": [
+    [
+     0.8833268229166666,
+     0.9434505208333334,
+     0.961396484375
+    ],
+    [
+     0.837763671875,
+     0.8996451822916667,
+     0.9250748697916666
+    ],
+    [
+     0.7697916666666667,
+     0.8226627604166665,
+     0.858642578125
+    ]
+   ],
+   "ctrl_by_level_and_action": [
+    [
+     0.34177083333333336,
+     0.3569791666666666,
+     0.362099609375
+    ],
+    [
+     0.3294954427083333,
+     0.34419596354166665,
+     0.35132486979166666
+    ],
+    [
+     0.33097656249999996,
+     0.33047851562499997,
+     0.33613932291666665
+    ]
+   ],
+   "best_action_per_level": [
+    5,
+    5,
+    5
+   ],
+   "action_changes_with_theta": false,
+   "E_max_a": 0.9150379774305556,
+   "max_a_E": 0.9150379774305556,
+   "EVI": 0.0,
+   "EVI_in_combined_sd": 0.0,
+   "spread_across_levels": 0.11235894097222232,
+   "rank": 3
+  },
+  {
+   "parameter": "v_bases",
+   "field": "v_bases",
+   "levels": [
+    0.5,
+    1.0,
+    2.0
+   ],
+   "settled_by_rig": true,
+   "acc_by_level_and_action": [
+    [
+     0.700068359375,
+     0.7497265625,
+     0.7765234375000001
+    ],
+    [
+     0.837763671875,
+     0.8996451822916667,
+     0.9250748697916666
+    ],
+    [
+     0.921162109375,
+     0.9584765625,
+     0.972255859375
+    ]
+   ],
+   "ctrl_by_level_and_action": [
+    [
+     0.2680794270833333,
+     0.27343098958333334,
+     0.2823567708333333
+    ],
+    [
+     0.3294954427083333,
+     0.34419596354166665,
+     0.35132486979166666
+    ],
+    [
+     0.3599088541666666,
+     0.36389322916666667,
+     0.37047851562499995
+    ]
+   ],
+   "best_action_per_level": [
+    5,
+    5,
+    5
+   ],
+   "action_changes_with_theta": false,
+   "E_max_a": 0.8912847222222222,
+   "max_a_E": 0.8912847222222222,
+   "EVI": 0.0,
+   "EVI_in_combined_sd": 0.0,
+   "spread_across_levels": 0.20852539062500008,
+   "rank": 4
+  },
+  {
+   "parameter": "level-map draw",
+   "field": "__map__",
+   "levels": [
+    0,
+    1,
+    2
+   ],
+   "settled_by_rig": false,
+   "acc_by_level_and_action": [
+    [
+     0.8412890625,
+     0.9058723958333335,
+     0.9304817708333333
+    ],
+    [
+     0.8369270833333333,
+     0.8934505208333334,
+     0.92234375
+    ],
+    [
+     0.8384375000000001,
+     0.9001302083333333,
+     0.9245052083333334
+    ]
+   ],
+   "ctrl_by_level_and_action": [
+    [
+     0.32826822916666665,
+     0.34320312499999994,
+     0.3498046875
+    ],
+    [
+     0.33326822916666665,
+     0.34272135416666666,
+     0.3524088541666667
+    ],
+    [
+     0.32684895833333333,
+     0.3450130208333334,
+     0.3525390625
+    ]
+   ],
+   "best_action_per_level": [
+    5,
+    5,
+    5
+   ],
+   "action_changes_with_theta": false,
+   "E_max_a": 0.9257769097222223,
+   "max_a_E": 0.9257769097222223,
+   "EVI": 0.0,
+   "EVI_in_combined_sd": 0.0,
+   "spread_across_levels": 0.00830729166666666,
+   "rank": 5
+  }
+ ],
+ "actions": [
+  1,
+  3,
+  5
+ ],
+ "n_draws": 4,
+ "n_pools": 8,
+ "n_reads": 48,
+ "blockade": 0.25,
+ "evi_definition": "EVI(theta) = E_theta[max_a acc(a,theta)] - max_a E_theta[acc(a,theta)], uniform prior over the three levels, actions = the re-read count",
+ "session12_map_evi": 0.0,
+ "map_evi_now": 0.0,
+ "map_evi_still_zero": true,
+ "why_map_evi_is_zero": "the level-map draw cannot be chosen, graded or re-rolled before committing, so learning it changes no action. A parameter with a large EFFECT and no available response has zero EVI, and the map is the project's clearest example: it is the single largest source of variance and knowing it is worth nothing.",
+ "reading": "1. s_b boost EVI +0.0000 (+0.0x combined sd); 2. mult_frac EVI +0.0000 (+0.0x combined sd); 3. i_white EVI +0.0000 (+0.0x combined sd); 4. v_bases EVI +0.0000 (+0.0x combined sd); 5. level-map draw EVI +0.0000 (+0.0x combined sd)"
+}

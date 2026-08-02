@@ -1,0 +1,201 @@
+{
+ "id": "Q55C",
+ "block": "Q55",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.0,
+ "control": 8.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "alpha-hemolysin or MspA protein: ACHIEVABLE ($400) -- none for alpha-HL. For MspA: protein expression, which needs a wet lab.; membrane: lipid bilayer vs triblock copolymer: HARD ($300) -- reproducible membrane formation. Not one bilayer -- a bilayer you can make again; pore insertion into the membrane: ACHIEVABLE ($0) -- none, given a stable membrane and a working amplifier. It is fiddly rather than ; membrane lifetime and stability at room temperature: HARD ($0) -- a bilayer that dies mid-run costs the run. At free coverage the runs are long, w; temperature control: ACHIEVABLE ($80) -- none: a Peltier stage plus a thermistor loop is a $80 build and holds +-0.1 K.; reagent cold chain: ACHIEVABLE ($150) -- none for the pore and the lipids: a domestic freezer at -20 C covers everything ; shelf life of the assembled device: ACHIEVABLE ($0) -- none, but it means the device cannot be 'built once and used later'. Every sessi; a wet lab, in the strict sense: ACHIEVABLE ($0) -- none, IF the pore is bought rather than made and the motor question comes out 'n",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "GARAGE FEASIBILITY, honestly and in detail: pore sourcing and cost, membrane formation without a wet lab, membrane lifetime and stability at room temperature, temperature control, reagent cold chain, and shelf life.",
+ "prediction": "one row per requirement, each marked ACHIEVABLE / HARD / BLOCKING with the specific step that makes it so, a cost, and what would have to change to move it up a grade. Q50B priced the hardware at $1700 and marked 2 of 6 requirements; this item does the requirement-level detail the brief asks for and states which of its rows are JUDGED rather than measured -- all of them are.",
+ "param_marks": {
+  "costs": "ASSUMED (order-of-magnitude, 2026 catalogue prices)",
+  "feasibility": "JUDGED per row, with the blocking step named",
+  "provenance": "no row here is a measurement. This is an engineering judgement and is marked as one."
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-30 18:11:29",
+ "detail": {
+  "rows": [
+   {
+    "requirement": "alpha-hemolysin or MspA protein",
+    "detail": "alpha-HL is sold as a lyophilised powder by several catalogue suppliers (it is a standard toxin reagent, ~$200-500 for 0.5-1 mg, which is millions of pores). MspA is NOT a catalogue item in its sequencing form: the useful variant is a mutant (M2-NNN and relatives) that must be expressed and purified, or obtained under an agreement. alpha-HL is the garage-accessible pore and it is the one with the worse reading head -- a ~5 nm beta-barrel that reads over more bases than MspA's single 0.6 nm constriction.",
+    "grade": "ACHIEVABLE",
+    "cost_usd": 400.0,
+    "blocking_step": "none for alpha-HL. For MspA: protein expression, which needs a wet lab.",
+    "to_improve": "an MspA mutant would raise the level contrast; it is a wet-lab or a collaboration, not a purchase.",
+    "mark": "ASSUMED (catalogue prices, not re-checked in this run)"
+   },
+   {
+    "requirement": "membrane: lipid bilayer vs triblock copolymer",
+    "detail": "a painted or folded DPhPC lipid bilayer over a 20-100 um aperture is a classic bench technique that needs no clean room -- but it needs practice, and its yield in untrained hands is low. Triblock copolymer membranes (PMOXA-PDMS-PMOXA and relatives) are far more robust mechanically and chemically and are what makes a portable device possible; they are also a specialist purchase and the polymer is the part of the ONT stack that is genuinely proprietary.",
+    "grade": "HARD",
+    "cost_usd": 300.0,
+    "blocking_step": "reproducible membrane formation. Not one bilayer -- a bilayer you can make again tomorrow.",
+    "to_improve": "buy a commercial bilayer chip/cartridge with the aperture and the fluidics already made; this converts a skill into a purchase and is the single highest-value $ in the protein BOM.",
+    "mark": "JUDGED"
+   },
+   {
+    "requirement": "pore insertion into the membrane",
+    "detail": "add pore protein to the cis chamber and wait for a single-channel insertion step in the current trace. This is a stochastic process: too much protein gives multiple insertions and the trace is unusable; too little gives none. Getting exactly one is a titration, and the electronics must be good enough to SEE the insertion step (~20-100 pA) in real time.",
+    "grade": "ACHIEVABLE",
+    "cost_usd": 0.0,
+    "blocking_step": "none, given a stable membrane and a working amplifier. It is fiddly rather than blocked.",
+    "to_improve": "automated insertion detection with a voltage-reversal reject; ~a day of software.",
+    "mark": "JUDGED"
+   },
+   {
+    "requirement": "membrane lifetime and stability at room temperature",
+    "detail": "a lipid bilayer on an open aperture typically survives minutes to hours and is destroyed by mechanical shock, bubbles and voltage transients. A triblock membrane survives far longer. Either way the device is not 'set up once': it is set up per run.",
+    "grade": "HARD",
+    "cost_usd": 0.0,
+    "blocking_step": "a bilayer that dies mid-run costs the run. At free coverage the runs are long, which makes lifetime a FIRST-ORDER requirement rather than a convenience.",
+    "to_improve": "triblock membranes, mechanical isolation, and a re-form-and-resume protocol in software.",
+    "mark": "JUDGED"
+   },
+   {
+    "requirement": "temperature control",
+    "detail": "pore conductance and enzyme rate are both strongly temperature-dependent (~2%/K for conductance; far more for an enzyme). Without a motor, temperature control is a CALIBRATION problem: the level table drifts with temperature, and this model's per-read gain/offset calibration absorbs some of that. With a motor it is a control problem, because the ratchet rate sets the read speed.",
+    "grade": "ACHIEVABLE",
+    "cost_usd": 80.0,
+    "blocking_step": "none: a Peltier stage plus a thermistor loop is a $80 build and holds +-0.1 K.",
+    "to_improve": "nothing needed. This is the easiest row on the list and is included because the brief asks whether it is needed: it is, and it is cheap.",
+    "mark": "JUDGED"
+   },
+   {
+    "requirement": "reagent cold chain",
+    "detail": "lyophilised alpha-HL ships and stores at 4 C and is stable for months to years; reconstituted protein wants -20 C or -80 C in aliquots. Lipids in chloroform want -20 C and an inert atmosphere. An enzyme motor, if bought, wants -20 C and does not tolerate freeze-thaw cycles.",
+    "grade": "ACHIEVABLE",
+    "cost_usd": 150.0,
+    "blocking_step": "none for the pore and the lipids: a domestic freezer at -20 C covers everything except long-term enzyme storage.",
+    "to_improve": "aliquot on arrival; a $150 lab freezer thermometer and alarm removes the single largest way to lose the reagents silently.",
+    "mark": "JUDGED"
+   },
+   {
+    "requirement": "shelf life of the assembled device",
+    "detail": "there is no assembled device to store. The membrane is made per run and the pore inserted per run. What has a shelf life is the reagent set (months) and the chip/aperture (indefinite if clean).",
+    "grade": "ACHIEVABLE",
+    "cost_usd": 0.0,
+    "blocking_step": "none, but it means the device cannot be 'built once and used later'. Every session begins with the hardest step.",
+    "to_improve": "commercial cartridges move this from per-run to per-cartridge.",
+    "mark": "JUDGED"
+   },
+   {
+    "requirement": "a wet lab, in the strict sense",
+    "detail": "what actually needs one: expressing MspA, purifying any protein, and anything involving live organisms. What does NOT: buying lyophilised alpha-HL, painting a bilayer, inserting a pore, running buffer. The protein path as specified here -- catalogue alpha-HL, bought membranes, no expression -- is a chemistry order and a bench, not a wet lab.",
+    "grade": "ACHIEVABLE",
+    "cost_usd": 0.0,
+    "blocking_step": "none, IF the pore is bought rather than made and the motor question comes out 'no motor'. If a motor is required, see Q55D -- that is where the wet lab enters.",
+    "to_improve": "n/a",
+    "mark": "JUDGED"
+   }
+  ],
+  "n_requirements": 8,
+  "grade_counts": {
+   "ACHIEVABLE": 6,
+   "HARD": 2
+  },
+  "consumables_cost_usd": 930.0,
+  "hardware_cost_usd_from_Q50B": null,
+  "blocking_rows": [],
+  "hard_rows": [
+   "membrane: lipid bilayer vs triblock copolymer",
+   "membrane lifetime and stability at room temperature"
+  ],
+  "THE_HARD_PART": "reproducible membrane formation and membrane LIFETIME. Neither is blocked in principle and both are skills rather than purchases -- which is precisely why they are the risk: a skill cannot be bought with the project's remaining budget and cannot be scheduled.",
+  "what_is_NOT_hard": "the pore itself. Lyophilised alpha-hemolysin is a catalogue reagent. The project has spent fourteen sessions treating the protein route as exotic; the pore is the cheapest line in it.",
+  "every_row_is_JUDGED": "not one row here is a measurement. These are engineering judgements about a domain this project has not touched, and they are the least reliable content in this session's report. They are included because a decision needs them and marked so they cannot be mistaken for the simulated numbers.",
+  "comparison_with_Q50B": {
+   "Q50B_rows": [],
+   "note": "Q50B priced the HARDWARE delta at ~$1700 and marked 2 of 6 requirements. This item is the requirement-level detail, and it does not contradict it."
+  },
+  "reading": "alpha-hemolysin or MspA protein: ACHIEVABLE ($400) -- none for alpha-HL. For MspA: protein expression, which needs a wet lab.; membrane: lipid bilayer vs triblock copolymer: HARD ($300) -- reproducible membrane formation. Not one bilayer -- a bilayer you can make again; pore insertion into the membrane: ACHIEVABLE ($0) -- none, given a stable membrane and a working amplifier. It is fiddly rather than ; membrane lifetime and stability at room temperature: HARD ($0) -- a bilayer that dies mid-run costs the run. At free coverage the runs are long, w; temperature control: ACHIEVABLE ($80) -- none: a Peltier stage plus a thermistor loop is a $80 build and holds +-0.1 K.; reagent cold chain: ACHIEVABLE ($150) -- none for the pore and the lipids: a domestic freezer at -20 C covers everything ; shelf life of the assembled device: ACHIEVABLE ($0) -- none, but it means the device cannot be 'built once and used later'. Every sessi; a wet lab, in the strict sense: ACHIEVABLE ($0) -- none, IF the pore is bought rather than made and the motor question comes out 'n"
+ },
+ "rows": [
+  {
+   "requirement": "alpha-hemolysin or MspA protein",
+   "detail": "alpha-HL is sold as a lyophilised powder by several catalogue suppliers (it is a standard toxin reagent, ~$200-500 for 0.5-1 mg, which is millions of pores). MspA is NOT a catalogue item in its sequencing form: the useful variant is a mutant (M2-NNN and relatives) that must be expressed and purified, or obtained under an agreement. alpha-HL is the garage-accessible pore and it is the one with the worse reading head -- a ~5 nm beta-barrel that reads over more bases than MspA's single 0.6 nm constriction.",
+   "grade": "ACHIEVABLE",
+   "cost_usd": 400.0,
+   "blocking_step": "none for alpha-HL. For MspA: protein expression, which needs a wet lab.",
+   "to_improve": "an MspA mutant would raise the level contrast; it is a wet-lab or a collaboration, not a purchase.",
+   "mark": "ASSUMED (catalogue prices, not re-checked in this run)"
+  },
+  {
+   "requirement": "membrane: lipid bilayer vs triblock copolymer",
+   "detail": "a painted or folded DPhPC lipid bilayer over a 20-100 um aperture is a classic bench technique that needs no clean room -- but it needs practice, and its yield in untrained hands is low. Triblock copolymer membranes (PMOXA-PDMS-PMOXA and relatives) are far more robust mechanically and chemically and are what makes a portable device possible; they are also a specialist purchase and the polymer is the part of the ONT stack that is genuinely proprietary.",
+   "grade": "HARD",
+   "cost_usd": 300.0,
+   "blocking_step": "reproducible membrane formation. Not one bilayer -- a bilayer you can make again tomorrow.",
+   "to_improve": "buy a commercial bilayer chip/cartridge with the aperture and the fluidics already made; this converts a skill into a purchase and is the single highest-value $ in the protein BOM.",
+   "mark": "JUDGED"
+  },
+  {
+   "requirement": "pore insertion into the membrane",
+   "detail": "add pore protein to the cis chamber and wait for a single-channel insertion step in the current trace. This is a stochastic process: too much protein gives multiple insertions and the trace is unusable; too little gives none. Getting exactly one is a titration, and the electronics must be good enough to SEE the insertion step (~20-100 pA) in real time.",
+   "grade": "ACHIEVABLE",
+   "cost_usd": 0.0,
+   "blocking_step": "none, given a stable membrane and a working amplifier. It is fiddly rather than blocked.",
+   "to_improve": "automated insertion detection with a voltage-reversal reject; ~a day of software.",
+   "mark": "JUDGED"
+  },
+  {
+   "requirement": "membrane lifetime and stability at room temperature",
+   "detail": "a lipid bilayer on an open aperture typically survives minutes to hours and is destroyed by mechanical shock, bubbles and voltage transients. A triblock membrane survives far longer. Either way the device is not 'set up once': it is set up per run.",
+   "grade": "HARD",
+   "cost_usd": 0.0,
+   "blocking_step": "a bilayer that dies mid-run costs the run. At free coverage the runs are long, which makes lifetime a FIRST-ORDER requirement rather than a convenience.",
+   "to_improve": "triblock membranes, mechanical isolation, and a re-form-and-resume protocol in software.",
+   "mark": "JUDGED"
+  },
+  {
+   "requirement": "temperature control",
+   "detail": "pore conductance and enzyme rate are both strongly temperature-dependent (~2%/K for conductance; far more for an enzyme). Without a motor, temperature control is a CALIBRATION problem: the level table drifts with temperature, and this model's per-read gain/offset calibration absorbs some of that. With a motor it is a control problem, because the ratchet rate sets the read speed.",
+   "grade": "ACHIEVABLE",
+   "cost_usd": 80.0,
+   "blocking_step": "none: a Peltier stage plus a thermistor loop is a $80 build and holds +-0.1 K.",
+   "to_improve": "nothing needed. This is the easiest row on the list and is included because the brief asks whether it is needed: it is, and it is cheap.",
+   "mark": "JUDGED"
+  },
+  {
+   "requirement": "reagent cold chain",
+   "detail": "lyophilised alpha-HL ships and stores at 4 C and is stable for months to years; reconstituted protein wants -20 C or -80 C in aliquots. Lipids in chloroform want -20 C and an inert atmosphere. An enzyme motor, if bought, wants -20 C and does not tolerate freeze-thaw cycles.",
+   "grade": "ACHIEVABLE",
+   "cost_usd": 150.0,
+   "blocking_step": "none for the pore and the lipids: a domestic freezer at -20 C covers everything except long-term enzyme storage.",
+   "to_improve": "aliquot on arrival; a $150 lab freezer thermometer and alarm removes the single largest way to lose the reagents silently.",
+   "mark": "JUDGED"
+  },
+  {
+   "requirement": "shelf life of the assembled device",
+   "detail": "there is no assembled device to store. The membrane is made per run and the pore inserted per run. What has a shelf life is the reagent set (months) and the chip/aperture (indefinite if clean).",
+   "grade": "ACHIEVABLE",
+   "cost_usd": 0.0,
+   "blocking_step": "none, but it means the device cannot be 'built once and used later'. Every session begins with the hardest step.",
+   "to_improve": "commercial cartridges move this from per-run to per-cartridge.",
+   "mark": "JUDGED"
+  },
+  {
+   "requirement": "a wet lab, in the strict sense",
+   "detail": "what actually needs one: expressing MspA, purifying any protein, and anything involving live organisms. What does NOT: buying lyophilised alpha-HL, painting a bilayer, inserting a pore, running buffer. The protein path as specified here -- catalogue alpha-HL, bought membranes, no expression -- is a chemistry order and a bench, not a wet lab.",
+   "grade": "ACHIEVABLE",
+   "cost_usd": 0.0,
+   "blocking_step": "none, IF the pore is bought rather than made and the motor question comes out 'no motor'. If a motor is required, see Q55D -- that is where the wet lab enters.",
+   "to_improve": "n/a",
+   "mark": "JUDGED"
+  }
+ ]
+}

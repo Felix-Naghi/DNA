@@ -1,0 +1,2305 @@
+{
+ "n_code_sites": 241,
+ "n_report_lines": 153,
+ "n_findings_rows": 8,
+ "by_class_counts": {
+  "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)": 59,
+  "VOID-AS-ORDERING (ranks/thresholds on snr)": 72,
+  "DESCRIPTIVE-ONLY (reported beside a result)": 105,
+  "VOID-AS-ORDERING (sweeps/contours an SNR TARGET)": 5
+ },
+ "code_sites": [
+  {
+   "file": "src/auto/experiments.py",
+   "line": 27,
+   "text": "from src.reg.channel7 import Channel7, with_snr",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 130,
+   "text": "\"snr_dc\": dg[\"snr_dc\"], \"snr_li\": dg[\"snr_lockin\"],",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 131,
+   "text": "\"gain\": dg[\"snr_gain\"], \"f_c_eff\": ce.f_c,",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 194,
+   "text": "\"snr\": b[\"snr_raw\"]}",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 199,
+   "text": "(\"tag\", \"f_mod\", \"mult_frac\", \"snr_raw\", \"f_c\")",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 503,
+   "text": "\"snr_eff\": diag[\"snr_effective\"], \"f_c_eff\": diag[\"f_c_effective\"]}",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 539,
+   "text": "tbl[name][\"snr_eff\"] = float(np.mean([r[\"snr_eff\"] for r in m]))",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/experiments.py",
+   "line": 858,
+   "text": "c = with_snr(c, s, 200)",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 313,
+   "text": "\"snr_dc\": float(cfg.snr(n_bases)),",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 314,
+   "text": "\"snr_lockin\": float(cfg_eff.snr(n_bases)),",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 315,
+   "text": "\"snr_gain\": float(cfg_eff.snr(n_bases) / max(cfg.snr(n_bases), 1e-12)),",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 334,
+   "text": "rows.append({\"f_mod\": float(f), \"snr\": dg[\"snr_lockin\"],",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 380,
+   "text": "\"snr_single\": float(cfg.snr(n_bases)),",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 381,
+   "text": "\"snr_diff\": float(cfg_eff.snr(n_bases)),",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 382,
+   "text": "\"snr_gain\": float(cfg_eff.snr(n_bases) / max(cfg.snr(n_bases), 1e-12)),",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 406,
+   "text": "diag[\"snr_final\"] = float(c.snr(n_bases))",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 407,
+   "text": "diag[\"snr_base\"] = float(cfg.snr(n_bases))",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 437,
+   "text": "out[\"mult1_snr_ratio\"] = dg[\"snr_gain\"]",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 438,
+   "text": "out[\"mult1_never_gains\"] = bool(dg[\"snr_gain\"] <= 1.0 + 1e-9)",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 445,
+   "text": "out[\"mult0_snr_gain\"] = dg0[\"snr_gain\"]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 461,
+   "text": "out[\"real_worse_than_ideal\"] = bool(dgr[\"snr_lockin\"] <= dg0[\"snr_lockin\"])",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 462,
+   "text": "out[\"real_snr_gain\"] = dgr[\"snr_gain\"]",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 481,
+   "text": "out[\"nulling_snr_with\"] = dnull[\"snr_lockin\"]",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 482,
+   "text": "out[\"nulling_snr_without\"] = dnone[\"snr_lockin\"]",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 483,
+   "text": "out[\"nulling_matters\"] = bool(dnull[\"snr_lockin\"] > dnone[\"snr_lockin\"])",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 487,
+   "text": "out[\"diff_rho0_snr_gain\"] = dd0[\"snr_gain\"]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 488,
+   "text": "out[\"diff_rho0_loses\"] = bool(dd0[\"snr_gain\"] < 1.0)",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/auto/lockin.py",
+   "line": 490,
+   "text": "out[\"diff_rho90_snr_gain\"] = dd9[\"snr_gain\"]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/auto/pool.py",
+   "line": 73,
+   "text": "diag = {\"snr_base\": float(cfg.snr(n_bases)), \"f_c_base\": cfg.f_c}",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/auto/pool.py",
+   "line": 82,
+   "text": "diag[\"snr_effective\"] = float(cfg.snr(n_bases))",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/auto/pool.py",
+   "line": 159,
+   "text": "\"snr_raw\": float(cfg.snr(nb)),",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/auto/report9.py",
+   "line": 721,
+   "text": "\"SNR_eff\": _f(v.get(\"snr_eff\"), 2)}",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/channel7.py",
+   "line": 120,
+   "text": "snr_raw=self.snr(n_bases),",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/channel7.py",
+   "line": 135,
+   "text": "snr=self.snr(n_bases), pink_frac=self.pink_frac(n_bases),",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/channel7.py",
+   "line": 216,
+   "text": "\"snr_raw\": cfg.snr(n_bases),",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/channel7.py",
+   "line": 229,
+   "text": "def with_snr(cfg: Channel7, snr_target: float, n_bases: int = 200) -> Channel7:",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/channel7.py",
+   "line": 232,
+   "text": "from .noise7 import spread_frac_for_snr",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/channel7.py",
+   "line": 234,
+   "text": "sf = spread_frac_for_snr(snr_target, cfg.i_open, cfg.psd(), f_lo, f_hi)",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/ctc.py",
+   "line": 55,
+   "text": "cfg = ChannelConfig(w=w, v_bases=float(v), f_sample=f, snr=float(snr),",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/evaluate7.py",
+   "line": 118,
+   "text": "\"snr_raw\": cfg.snr(nb),",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/noise7.py",
+   "line": 158,
+   "text": "def spread_frac_for_snr(snr: float, i_open: float, psd: NoisePSD,",
+   "class": "VOID-AS-ORDERING (sweeps/contours an SNR TARGET)"
+  },
+  {
+   "file": "src/reg/p1_sanity.py",
+   "line": 131,
+   "text": "f_sample=1e3, snr=snr, motion=\"fixed\",",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p1_sanity.py",
+   "line": 160,
+   "text": "log(f\"  snr={snr:4.1f}  sub={sub:.3f}  eps_SW={eps_sw:.3f} eps_RY={eps_ry:.3f}  \"",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p1_sanity.py",
+   "line": 188,
+   "text": "cfg = ChannelConfig(w=4, v_bases=1e3, f_sample=30e3, snr=5, motion=motion)",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 151,
+   "text": "SNRS = [2.0, 3.0, 5.0, 10.0, 20.0]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 154,
+   "text": "for s in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 157,
+   "text": "snr=s, w=4, motion=\"braked\", dwell_cv=cv,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 164,
+   "text": "log(f\"  {'spb':>5s} \" + \" \".join(f\"snr{int(s)}\".rjust(8) for s in SNRS))",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 167,
+   "text": "for s in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 180,
+   "text": "for s in SNRS:",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 189,
+   "text": "\" \".join(f\"snr{int(s)}={c.strip()}\" for s, c in zip(SNRS, cells)))",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 207,
+   "text": "_plot(rows, SPBS, SNRS)",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 211,
+   "text": "def _plot(rows, SPBS, SNRS):",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p2_decomp.py",
+   "line": 217,
+   "text": "for s in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 24,
+   "text": "SNRS = [1.0, 2.0, 3.0, 5.0, 10.0, 20.0]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 37,
+   "text": "for s in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 38,
+   "text": "jobs.append(dict(tag=\"main\", v_bases=v, f_sample=f, snr=s,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 50,
+   "text": "jobs.append(dict(tag=\"wslice\", v_bases=v, f_sample=30e3, snr=s,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 57,
+   "text": "jobs.append(dict(tag=\"motion\", v_bases=v, f_sample=30e3, snr=s,",
+   "class": "VOID-AS-ORDERING (sweeps/contours an SNR TARGET)"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 61,
+   "text": "for s in SNRS:",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 62,
+   "text": "jobs.append(dict(tag=\"thresh\", v_bases=v, f_sample=30e3, snr=s,",
+   "class": "VOID-AS-ORDERING (sweeps/contours an SNR TARGET)"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 81,
+   "text": "keys = {\"v_bases\": V_BASES, \"f_sample\": F_SAMPLE, \"snr\": SNRS}[axis]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 147,
+   "text": "\" \".join(f\"snr{int(s)}\".rjust(7) for s in SNRS))",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 151,
+   "text": "for s in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 161,
+   "text": "for s in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 186,
+   "text": "\"v_bases\": V_BASES, \"f_sample\": F_SAMPLE, \"snrs\": SNRS,",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 201,
+   "text": "for s in SNRS:",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/p3_grid.py",
+   "line": 227,
+   "text": "for s in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p3b_sensitivity.py",
+   "line": 45,
+   "text": "snr=snr, w=4, motion=\"braked\", decoder=\"hmm\",",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p3b_sensitivity.py",
+   "line": 85,
+   "text": "jobs.append(dict(tag=name, v_bases=v, f_sample=30e3, snr=snr,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p3c_cliffs.py",
+   "line": 32,
+   "text": "snr=snr, w=4, motion=\"braked\", decoder=\"hmm\",",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p4_ctc_addon.py",
+   "line": 10,
+   "text": "from .p4_decoders import V_LIST, SNRS, _ctc_sweep, min_slowdown",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p4_ctc_addon.py",
+   "line": 25,
+   "text": "for snr in SNRS:",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/p4_ctc_addon.py",
+   "line": 30,
+   "text": "for snr in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p4_ctc_addon.py",
+   "line": 40,
+   "text": "for snr in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 27,
+   "text": "SNRS = [3.0, 10.0]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 36,
+   "text": "for snr in SNRS:",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 40,
+   "text": "jobs.append(dict(tag=tag, v_bases=v, snr=snr, f_sample=30e3,",
+   "class": "VOID-AS-ORDERING (sweeps/contours an SNR TARGET)"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 46,
+   "text": "for snr in SNRS:",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 61,
+   "text": "for snr in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 62,
+   "text": "cfg = ChannelConfig(w=4, v_bases=v, f_sample=30e3, snr=snr,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 101,
+   "text": "cfg = ChannelConfig(w=4, v_bases=v, f_sample=30e3, snr=snr,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 116,
+   "text": "def part4c(window=6000, v=1e3, snr=10.0, n_workers=10):",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 190,
+   "text": "for snr in SNRS:",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 202,
+   "text": "for snr in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 213,
+   "text": "out = {\"sweep\": res, \"trade\": trade, \"v_list\": V_LIST, \"snrs\": SNRS}",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/p4_decoders.py",
+   "line": 229,
+   "text": "for ax, snr in zip(axes, SNRS):",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 75,
+   "text": "cfg = ChannelConfig(w=4, v_bases=30e3 / 16, f_sample=30e3, snr=10.0,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 117,
+   "text": "snr=10.0, motion=\"braked\"),",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 119,
+   "text": "snr=3.0, motion=\"braked\"),",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 121,
+   "text": "snr=10.0, motion=\"braked\"),",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 123,
+   "text": "f_sample=30e3, snr=10.0,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 126,
+   "text": "f_sample=30e3, snr=10.0,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p5_homopolymer.py",
+   "line": 129,
+   "text": "f_sample=30e3, snr=10.0,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p6_rereads.py",
+   "line": 38,
+   "text": "cfg = ChannelConfig(w=4, v_bases=v, f_sample=30e3, snr=snr, motion=\"braked\")",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 33,
+   "text": "SNRS = [1.0, 2.0, 3.0, 5.0, 10.0, 20.0, 40.0]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 96,
+   "text": "out = {\"snrs\": SNRS, \"ws\": WS, \"navgs\": NAVGS, \"separability\": {},",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 101,
+   "text": "log(f\"  {'w':>2s} {'kmers':>6s} \" + \" \".join(f\"snr={s:g}\".rjust(9) for s in SNRS))",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 105,
+   "text": "for snr in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 122,
+   "text": "log(f\"  {'n_avg':>6s} \" + \" \".join(f\"snr={s:g}\".rjust(8) for s in SNRS))",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 125,
+   "text": "for snr in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 164,
+   "text": "ys = [out[\"separability\"][f\"w{w}_snr{s:g}\"][\"n_clusters\"] for s in SNRS]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 165,
+   "text": "ax[0].plot(SNRS, ys, \"o-\", label=f\"w={w} ({4**w} k-mers)\")",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 174,
+   "text": "ys = [out[\"bayes\"][f\"navg{n}_snr{s:g}\"][\"acc4\"] for s in SNRS]",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 175,
+   "text": "ax[1].plot(SNRS, ys, \"o-\", label=f\"n_avg={n}\")",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 183,
+   "text": "ys4 = [out[\"bayes\"][f\"navg{n}_snr{s:g}\"][\"acc4\"] for s in SNRS]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 184,
+   "text": "ys3 = [out[\"bayes\"][f\"navg{n}_snr{s:g}\"][\"acc3_AGY\"] for s in SNRS]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 185,
+   "text": "ax[2].plot(SNRS, ys4, \"o-\", label=\"4-letter ACGT\")",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p7a.py",
+   "line": 186,
+   "text": "ax[2].plot(SNRS, ys3, \"s-\", label=\"3-letter {A,G,Y}\")",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p7b_joint.py",
+   "line": 19,
+   "text": "SNRS = [2.0, 3.0, 5.0, 10.0, 20.0]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p7b_joint.py",
+   "line": 30,
+   "text": "for snr in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p7b_joint.py",
+   "line": 31,
+   "text": "jobs.append(dict(tag=\"joint\", v_bases=v, snr=snr, f_sample=30e3,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p7b_joint.py",
+   "line": 35,
+   "text": "jobs.append(dict(tag=\"registry_free\", v_bases=v / 10, snr=snr,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p7b_joint.py",
+   "line": 39,
+   "text": "jobs.append(dict(tag=\"discrim_free\", v_bases=v, snr=snr * 4,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p7b_joint.py",
+   "line": 55,
+   "text": "for snr in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p7b_joint.py",
+   "line": 92,
+   "text": "for snr in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 133,
+   "text": "cfg = ChannelConfig(v_bases=1e4, snr=3.0, **REF)",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 166,
+   "text": "jobs.append(dict(tag=\"ratchet\", v_bases=v, snr=snr, motion=\"ratchet\",",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 169,
+   "text": "jobs.append(dict(tag=\"braked_cv1.5\", v_bases=v, snr=snr,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 172,
+   "text": "jobs.append(dict(tag=\"braked_cvmatched\", v_bases=v, snr=snr,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 207,
+   "text": "snr=snr, use_prior=up, n_reads=n_reads, **REF))",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 248,
+   "text": "cfg = ChannelConfig(v_bases=v, snr=snr, dwell_cv=cv, **REF)",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 336,
+   "text": "cfg = ChannelConfig(v_bases=v, snr=snr, **REF)",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 400,
+   "text": "cfg = ChannelConfig(v_bases=v, snr=snr, dwell_cv=cv, **REF)",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 451,
+   "text": "cfg = ChannelConfig(v_bases=v, snr=snr, **REF)",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 495,
+   "text": "cfg = ChannelConfig(v_bases=v, snr=snr, **REF)",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/p8_outlets.py",
+   "line": 538,
+   "text": "base = dict(v_bases=1e3, snr=3.0, f_sample=30e3, w=4, motion=\"braked\")",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 115,
+   "text": "jobs6.append(dict(w=4, v_bases=v, f_sample=F_SAMPLE, snr=snr,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 145,
+   "text": "\"snr7_derived\": a7[\"snr_raw\"],",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 181,
+   "text": "snr=g[\"snr\"], pink_frac=g[\"pink_frac\"],",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 364,
+   "text": "snr_ref = ref[\"snr_raw\"] if ref else float(\"nan\")",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 636,
+   "text": "\"meta\": {\"fc\": FC_GRID, \"snr\": SNR_GRID, \"v\": V_GRID}}",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 637,
+   "text": "plot_phase_snr(cellsS, {\"fc\": FC_GRID, \"snr\": SNR_GRID},",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 795,
+   "text": "SNR_GRID = [2.0, 3.0, 5.0, 10.0, 20.0]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 824,
+   "text": "for snr in SNR_GRID:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 839,
+   "text": "for snr in SNR_GRID:",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s7a_robust.py",
+   "line": 871,
+   "text": "f\"{max(SNR_GRID):g}  (best {best['peak_acc']:.3f} at SNR \"",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_ctc.py",
+   "line": 22,
+   "text": "from .channel7 import Channel7, with_snr",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/s8_ctc.py",
+   "line": 60,
+   "text": "return with_snr(c, float(snr), READ_LEN)",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/s8_ctc.py",
+   "line": 77,
+   "text": "return x, spb, bases.astype(np.int8), float(cfg.snr(READ_LEN)), \\",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_ctc.py",
+   "line": 341,
+   "text": "rows.append({\"point\": tag, \"snr_raw\": cfg.snr(DRL),",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_ctc.py",
+   "line": 343,
+   "text": "log(tab(rows, [\"point\", \"snr_raw\", \"hmm\", \"hmm_tuned\", \"erlang\", \"ctc\",",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_ctc.py",
+   "line": 346,
+   "text": "{\"snr_raw\": \"%.2f\"} | {k: \"%.4f\" for k in",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 17,
+   "text": "from .channel7 import Channel7, with_snr",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 28,
+   "text": "# tag:            (v b/s, f_sample, f_c, snr_raw)",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 45,
+   "text": "c = with_snr(c, snr, READ_LEN)",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 77,
+   "text": "\"gain_%\": 100 * gain / grand, \"SNR_raw\": c.snr(READ_LEN)})",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 149,
+   "text": "cols = [\"tag\", \"snr_raw\", \"spb_decoded\"] + [f\"acc_{d}\" for d in DECODERS]",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 151,
+   "text": "{\"snr_raw\": \"%.2f\", \"spb_decoded\": \"%.1f\"} |",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 167,
+   "text": "pts = sorted([(r[\"snr_raw\"], r[\"acc_hmm\"]) for r in lrows",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 183,
+   "text": "\"eff_SNR_gain_x\": need / max(base[\"snr_raw\"], 1e-9)})",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 196,
+   "text": "SNR_GRID = [2.0, 3.0, 4.5, 7.0, 10.0, 14.0, 20.0, 30.0, 45.0]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 205,
+   "text": "for fc in FC_GRID for snr in SNR_GRID]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 216,
+   "text": "head = \"  f_c \\\\ SNR   \" + \" \".join(f\"{s:>6g}\" for s in SNR_GRID)",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 220,
+   "text": "accs = [grid[(fc, s)].get(key, np.nan) for s in SNR_GRID]",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 227,
+   "text": "cont[fc] = SNR_GRID[0]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 230,
+   "text": "x0, x1 = np.log(SNR_GRID[i - 1]), np.log(SNR_GRID[i])",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 289,
+   "text": "log(tab(rows, [\"tag\", \"f_c\", \"snr_raw\", \"spb_decoded\", \"acc_hmm\",",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_dprime.py",
+   "line": 292,
+   "text": "{\"f_c\": \"%g\", \"snr_raw\": \"%.2f\", \"spb_decoded\": \"%.1f\"} |",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_grid.py",
+   "line": 111,
+   "text": "\"snr_raw\": cfg.snr(nb),",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_part0.py",
+   "line": 31,
+   "text": "from .channel7 import Channel7, with_snr",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/s8_part0.py",
+   "line": 86,
+   "text": "c = with_snr(c, snr, READ_LEN)",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/s8_part0.py",
+   "line": 88,
+   "text": "d[\"snr_target\"] = snr",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/s8_part0.py",
+   "line": 177,
+   "text": "SNRS = (3.0, 7.0, 14.0)",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_part0.py",
+   "line": 180,
+   "text": "for snr in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_part0.py",
+   "line": 181,
+   "text": "base = dict(v=1e3, snr=snr, f_c=fc, f_sample=30e3)",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/s8_part0.py",
+   "line": 200,
+   "text": "# doubling f_sample at FIXED snr_raw means the level spread was doubled too.",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_part0.py",
+   "line": 203,
+   "text": "# f_sample, letting snr_raw fall as the noise band widens -- which is what",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_part0.py",
+   "line": 207,
+   "text": "for snr in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_part0.py",
+   "line": 220,
+   "text": "for snr in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_part0.py",
+   "line": 233,
+   "text": "log(\"  adc2x holds snr_raw fixed (session 6's convention: implicitly buys \"",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_partB.py",
+   "line": 21,
+   "text": "from .channel7 import Channel7, with_snr",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/s8_partB.py",
+   "line": 390,
+   "text": "c = with_snr(Channel7(w=4, v_bases=v, f_sample=fs, f_c=fc, motion=\"braked\",",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/s8_partB.py",
+   "line": 398,
+   "text": "SNRS = [2.0, 3.0, 4.5, 7.0, 10.0, 14.0, 20.0]",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_partB.py",
+   "line": 404,
+   "text": "for s in SNRS:",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_partB.py",
+   "line": 415,
+   "text": "log(\"  f_c \\\\ SNR   \" + \" \".join(f\"{s:>6g}\" for s in SNRS))",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_partB.py",
+   "line": 419,
+   "text": "for s in SNRS:",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_partB.py",
+   "line": 428,
+   "text": "c[fc] = SNRS[0]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_partB.py",
+   "line": 431,
+   "text": "x0, x1 = np.log(SNRS[i - 1]), np.log(SNRS[i])",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_partB.py",
+   "line": 441,
+   "text": "return {\"contours\": cont, \"rows\": rows, \"Ns\": Ns, \"FCS\": FCS, \"SNRS\": SNRS}",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_partC.py",
+   "line": 21,
+   "text": "from .channel7 import Channel7, with_snr",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/s8_partC.py",
+   "line": 30,
+   "text": "c = with_snr(Channel7(w=4, v_bases=v, f_sample=fs, f_c=fc, **kw), snr,",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/reg/s8_partF.py",
+   "line": 86,
+   "text": "rec = {\"spec\": tag, \"f_c\": c.f_c, \"SNR_raw\": c.snr(READ_LEN),",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_partV.py",
+   "line": 84,
+   "text": "f\"-> DERIVED SNR = {c.snr(READ_LEN):.2f}   pink_frac = \"",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_partV.py",
+   "line": 129,
+   "text": "log(tab(rows, [\"tag\", \"snr_raw\", \"spb_decoded\", \"pink_frac\", \"acc_hmm\",",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_partV.py",
+   "line": 132,
+   "text": "{\"snr_raw\": \"%.2f\", \"spb_decoded\": \"%.1f\", \"pink_frac\": \"%.3f\",",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_partV.py",
+   "line": 206,
+   "text": "log(tab(rows_b, [\"tag\", \"spb_decoded\", \"snr_raw\", \"snr_decimated\",",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_partV.py",
+   "line": 210,
+   "text": "{\"spb_decoded\": \"%.1f\", \"snr_raw\": \"%.2f\", \"snr_decimated\": \"%.2f\",",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_partV.py",
+   "line": 234,
+   "text": "log(tab(rows_c, [\"tag\", \"snr_raw\", \"acc_hmm\", \"acc_oracle_clock\",",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_partV.py",
+   "line": 237,
+   "text": "{\"snr_raw\": \"%.2f\", \"acc_hmm\": \"%.4f\", \"acc_oracle_clock\": \"%.4f\",",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_plots.py",
+   "line": 113,
+   "text": "SNRS = sorted({r[\"SNR\"] for r in tb})",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/reg/s8_plots.py",
+   "line": 118,
+   "text": "M = np.full((len(SNRS), len(FCS)), np.nan)",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_plots.py",
+   "line": 122,
+   "text": "M[SNRS.index(r[\"SNR\"]), FCS.index(r[\"f_c\"])] = r[arm]",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_plots.py",
+   "line": 127,
+   "text": "ax.set_yticks(range(len(SNRS)))",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_plots.py",
+   "line": 128,
+   "text": "ax.set_yticklabels([f\"{s:g}\" for s in SNRS], fontsize=7)",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/reg/s8_plots.py",
+   "line": 130,
+   "text": "for a in range(len(SNRS)):",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s10/partC.py",
+   "line": 189,
+   "text": "\"simulated_snr\": x[\"diag\"][\"snr_effective\"],",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s10/partC.py",
+   "line": 194,
+   "text": "s = np.array([r[\"simulated_snr\"] for r in rows])",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s10/partE.py",
+   "line": 357,
+   "text": "\"snr\": x[\"diag\"][\"snr_effective\"]} for x in rr],",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s10/partE2.py",
+   "line": 177,
+   "text": "\"snr\": x[\"diag\"][\"snr_effective\"]} for x in rr],",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s10/runner.py",
+   "line": 58,
+   "text": "diag = {\"snr_base\": pore.snr(200), \"noise_sd_pA\": pore.noise_sigma_in_band(200),",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s10/runner.py",
+   "line": 68,
+   "text": "diag[\"snr_effective\"] = pore.snr(200)",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s12/coh2.py",
+   "line": 301,
+   "text": "return float(1.0 / max(diag.get(\"snr_effective\", diag.get(\"snr_base\", 1.0)),",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s12/part_q10.py",
+   "line": 280,
+   "text": "\"snr\": dg.get(\"snr_effective\", dg.get(\"snr_base\")),",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s13/part_q18.py",
+   "line": 59,
+   "text": "1. `MPore.snr()` -- which adds the two variances -- is the WRONG figure of",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q18.py",
+   "line": 172,
+   "text": "\"the model's own snr_effective) and report R^2 for each. \"",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s13/part_q18.py",
+   "line": 220,
+   "text": "return float(_mpore(kw).snr(200))",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s13/part_q18.py",
+   "line": 247,
+   "text": "\"snr_model\": float(p.snr(n_bases))}",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q18.py",
+   "line": 696,
+   "text": "\"snr_effective\": _snr_of(kw),",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s13/part_q18.py",
+   "line": 707,
+   "text": "\"snr_effective\": np.array([r[\"snr_effective\"] for r in rows]),",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s13/part_q18.py",
+   "line": 804,
+   "text": "snr = np.array([r[\"snr_model\"] for r in rows])",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s13/part_q18.py",
+   "line": 874,
+   "text": "\"MPore.snr() adds the two noise variances and therefore does not \"",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 3,
+   "text": "`MPore.snr()` adds the white and the pink noise variances in quadrature and",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 77,
+   "text": "\"Every conclusion ordered by `MPore.snr()` is void as an ordering. \"",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 82,
+   "text": "\"call snr()/snr_effective/snr_raw, (ii) SET an snr target via \"",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 83,
+   "text": "\"`with_snr` or `spread_frac_for_snr`, (iii) sort, rank, threshold or \"",
+   "class": "VOID-AS-ORDERING (sweeps/contours an SNR TARGET)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 198,
+   "text": "SET_PAT = re.compile(r\"with_snr|spread_frac_for_snr|snr_target|snr=\")",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 199,
+   "text": "USE_PAT = re.compile(r\"\\.snr\\(|snr_effective|snr_raw|snr_base|snr_model|\"",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 200,
+   "text": "r\"snr_eff|SNR_GRID|SNRS\\b|snr_dc|snr_lockin|snr_gain|\"",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 201,
+   "text": "r\"snr_single|snr_diff|snr_final|simulated_snr\")",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 264,
+   "text": "\"why_void\": \"the arms are defined by an snr TARGET (`with_snr`), so \"",
+   "class": "VOID-AS-PARAMETERISATION (sets the pore BY snr, so the arm labels are not comparable across colours)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 279,
+   "text": "{\"conclusion\": \"lock-in gain reported as snr_gain\",",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 354,
+   "text": "\"snr_model_VOID\": meta[(fm, arm)][\"snr_model\"],",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 437,
+   "text": "\"snr_model_VOID\": ns[\"snr_model\"],",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 451,
+   "text": "snr = np.array([r[\"snr_model_VOID\"] for r in rows])",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 454,
+   "text": "snr_on_contour = [r[\"snr_model_VOID\"] for r in near]",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 462,
+   "text": "if abs(a[\"snr_model_VOID\"] - b[\"snr_model_VOID\"]) / \\",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 463,
+   "text": "max(a[\"snr_model_VOID\"], 1e-9) < 0.10:",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 467,
+   "text": "\"snr_a\": a[\"snr_model_VOID\"],",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 468,
+   "text": "\"snr_b\": b[\"snr_model_VOID\"],",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 525,
+   "text": "sn = np.array([r[\"snr_model_VOID\"] for r in rows])",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 552,
+   "text": "\"snr_model_VOID\": sn,",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 600,
+   "text": "\"snr_r2_out_of_sample\": fits[\"snr_model_VOID\"][\"r2_out_of_sample\"],",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 606,
+   "text": "f\"{fits['snr_model_VOID']['r2_out_of_sample']:.3f}. \"",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q25.py",
+   "line": 619,
+   "text": "record(\"Q25D\", \"Q25\", best_r2, fits[\"snr_model_VOID\"][\"r2_out_of_sample\"],",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q26.py",
+   "line": 450,
+   "text": "\"snr_model_VOID\": ns[\"snr_model\"]})",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q26.py",
+   "line": 453,
+   "text": "best_snr = max(rows, key=lambda r: r[\"snr_model_VOID\"])",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q26.py",
+   "line": 463,
+   "text": "(\"salt\", \"C_molar\", \"snr_model_VOID\")},",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/part_q29.py",
+   "line": 183,
+   "text": "\"MPore.snr()\": dict(",
+   "class": "VOID-AS-ORDERING (ranks/thresholds on snr)"
+  },
+  {
+   "file": "src/s13/plots13.py",
+   "line": 157,
+   "text": "ax1.scatter([r[\"snr_model\"] for r in rows],",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  },
+  {
+   "file": "src/s13/report13_new.py",
+   "line": 187,
+   "text": "L += [f\"`MPore.snr()` is touched at **{a['n_code_sites']} source \"",
+   "class": "DESCRIPTIVE-ONLY (reported beside a result)"
+  }
+ ],
+ "report_lines": [
+  {
+   "file": "report10.md",
+   "line": 342,
+   "text": "**Measured:** log-log slope of simulated SNR against N_c = **0.459** against the pure-Hooge 0.5."
+  },
+  {
+   "file": "report13.md",
+   "line": 266,
+   "text": "| the noise PSD's 1/f corner and the multiplicative share | STILL ASSUMED, and A7 makes it FIRST-ORDER: accuracy is ordered by the pink term, not by total SNR | the same trace, transformed -- an open-pore and a blocked-pore power spectrum |"
+  },
+  {
+   "file": "report13.md",
+   "line": 270,
+   "text": "**Still the right first purchase: YES.** the rig was bought to settle the blockade and s_b from one histogram. The blockade is now settled externally, so that half is gone -- but A7 replaced it with something larger: the SAME trace yields t"
+  },
+  {
+   "file": "report13.md",
+   "line": 299,
+   "text": "1. **The eighth fault is found, and it is mine as much as session 12's.** A7 shows the model's own `snr()` -- which every prior session used to rank configurations -- does not order accuracy (Spearman +0.650 across a 9-cell blockade x 1/f g"
+  },
+  {
+   "file": "report13.md",
+   "line": 489,
+   "text": "## 3-4. The snr()-ordering void, and RO10 re-derived"
+  },
+  {
+   "file": "report13.md",
+   "line": 586,
+   "text": "4. **The replacement scalar in Q25D was validated only over the swept grid.** An out-of-sample R^2 on a random half of one grid is a much weaker claim than 'this scalar orders accuracy'. It says the scalar interpolates within the range swep"
+  },
+  {
+   "file": "report13.md",
+   "line": 738,
+   "text": "| 32b the SNR-ordering void audit (RO10 gradients, session-8 contours) | NOT RUN | 0 | 5 | Q25A, Q25B, Q25C, Q25D, Q25E |"
+  },
+  {
+   "file": "report13.md",
+   "line": 959,
+   "text": "| Q25 | NOT RUN | - | Q25A, Q25B, Q25C, Q25D, Q25E | whether any scalar (snr(), price gradient, SNR contour) ORDERS accuracy, and every historical ranking that used snr() re-derived or voided |"
+  },
+  {
+   "file": "report6.md",
+   "line": 9,
+   "text": "> **Read this first.** The headline finding is not the one the session was designed to produce. Registry decomposes exactly as the reframe predicted: R-ORDER is free, R-COUNT is inference, and only a dwell-regularity requirement survives as"
+  },
+  {
+   "file": "report6.md",
+   "line": 31,
+   "text": "| dwell regime | SNR 2 | SNR 3 | SNR 5 | SNR 10 | SNR 20 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 36,
+   "text": "At SNR 10 a *deterministic* dwell needs **1 sample per base**; the same channel with a braked dwell (CV 1.5) needs **32**. That factor of 32 is the entire hardware ask, and it is a demand for dwell regularity, not for speed."
+  },
+  {
+   "file": "report6.md",
+   "line": 72,
+   "text": "A physical result falls out of the gate: with the level ordering A > G > C > T, the pore's confusions are almost entirely A<->G and C<->T, which are **purine-purine and pyrimidine-pyrimidine**. The induced RY flip rate is ~0.000 at every SN"
+  },
+  {
+   "file": "report6.md",
+   "line": 80,
+   "text": "| v (bases/s) | slowdown | samples/base | SNR 1 | SNR 2 | SNR 3 | SNR 5 | SNR 10 | SNR 20 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 96,
+   "text": "> **At 30 kSPS, SNR 3, w=4 with a realistic analog front end (30% 1/f noise, bounded baseline drift) and stochastic braked dwells, 90% base accuracy is NOT REACHED AT ANY SLOWDOWN between 1x and 100,000x.** Accuracy peaks at roughly 0.5-0.6"
+  },
+  {
+   "file": "report6.md",
+   "line": 104,
+   "text": "**SNR 3** \u2014 base accuracy vs translocation rate:"
+  },
+  {
+   "file": "report6.md",
+   "line": 117,
+   "text": "**SNR 10** \u2014 base accuracy vs translocation rate:"
+  },
+  {
+   "file": "report6.md",
+   "line": 130,
+   "text": "**Reading this table is the most important thing in the report.** With the 1/f noise and the baseline drift removed and the dwell made regular, the *same* channel at the *same* speeds reaches **0.97-0.99** base accuracy \u2014 at 1,000x-10,000x "
+  },
+  {
+   "file": "report6.md",
+   "line": 138,
+   "text": "**SNR 3** \u2014 base accuracy by decoder (30 kSPS, w=4, braked):"
+  },
+  {
+   "file": "report6.md",
+   "line": 147,
+   "text": "**SNR 10** \u2014 base accuracy by decoder (30 kSPS, w=4, braked):"
+  },
+  {
+   "file": "report6.md",
+   "line": 165,
+   "text": "**A marginalising decoder is worth more than any amount of braking to a registering one.** At SNR 10 the fixed-rate threshold decoder \u2014 the one that must register \u2014 never reaches 80% base accuracy at *any* slowdown in the swept range, while"
+  },
+  {
+   "file": "report6.md",
+   "line": 167,
+   "text": "**The CTC net does NOT beat the HMM here, and the honest reading is that this is a budget result, not a verdict on CTC.** Best accuracy at SNR 10 across the swept speeds: HMM 0.801, CTC 0.598. The net (1D conv + BiGRU, CTC loss, trained on "
+  },
+  {
+   "file": "report6.md",
+   "line": 195,
+   "text": "| braked cv1.5, spb16, SNR10 | 0.91 | 0.81 | 0.82 | 0.45 | 0.02 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 196,
+   "text": "| braked cv1.5, spb16, SNR3 | 0.71 | 0.54 | 0.33 | 0.21 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 197,
+   "text": "| braked cv1.5, spb4, SNR10 | 0.84 | 0.69 | 0.59 | 0.31 | 0.03 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 198,
+   "text": "| free (Poisson cv1), spb16, SNR10 | 0.96 | 0.93 | 0.85 | 0.63 | 0.04 | 0.02 | 0.00 | 0.00 | 0.00 | 0.00 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 199,
+   "text": "| RATCHET (enzyme), spb16, SNR10 | 0.96 | 0.90 | 0.93 | 0.58 | 0.02 | 0.05 | 0.00 | 0.00 | 0.00 | 0.00 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 200,
+   "text": "| deterministic dwell cv0, spb16, SNR10 | 0.98 | 0.92 | 0.91 | 0.88 | 0.02 | 0.02 | 0.00 | 0.00 | 0.00 | 0.00 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 210,
+   "text": "| braked cv1.5, spb16, SNR10 | 0.9063 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 211,
+   "text": "| braked cv1.5, spb16, SNR3 | 0.7431 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 212,
+   "text": "| braked cv1.5, spb4, SNR10 | 0.8441 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 213,
+   "text": "| free (Poisson cv1), spb16, SNR10 | 0.9529 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 214,
+   "text": "| RATCHET (enzyme), spb16, SNR10 | 0.9524 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 215,
+   "text": "| deterministic dwell cv0, spb16, SNR10 | 0.9678 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 248,
+   "text": "| configuration | SNR | N=1 | N=2 | N=5 | N=10 | N=20 | N=50 | N=100 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 257,
+   "text": "**Direct answer to the question the session posed.** A 100x-braked cheap pore does not match a 10,000x enzyme at N=20, at N=100, or anywhere in between: at SNR 3 the 100x configuration does not improve with N at all, and at SNR 10 it satura"
+  },
+  {
+   "file": "report6.md",
+   "line": 265,
+   "text": "| samples averaged | SNR 1 | SNR 2 | SNR 3 | SNR 5 | SNR 10 | SNR 20 | SNR 40 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 274,
+   "text": "Taken alone this looks fatal: at SNR 3 with 16 samples averaged a *Bayes-optimal* per-sample base call gets 0.45. And the level table is genuinely dense \u2014 at SNR 10, only 2 of the 256 4-mer levels separate into distinct clusters at d' > 2."
+  },
+  {
+   "file": "report6.md",
+   "line": 278,
+   "text": "**Which wall actually binds (Part 7b).** At each operating point, registry was relaxed (10x slower *and* deterministic dwell) and discrimination was relaxed (4x SNR), separately:"
+  },
+  {
+   "file": "report6.md",
+   "line": 310,
+   "text": "_Caveat on this table: the two relaxations are not equal-cost. 'Registry free' bundles a 10x slowdown WITH a deterministic dwell; 'discrimination free' is 4x SNR. So the column labels answer 'which relaxation buys more accuracy', not 'which"
+  },
+  {
+   "file": "report6.md",
+   "line": 312,
+   "text": "> **At the cheap operating point \u2014 100x passive braking (v=1e4), 30 kSPS, SNR 3 \u2014 the two walls are within a whisker of each other**: relaxing registry buys +0.286 accuracy, relaxing discrimination buys +0.234. Neither is the single villain"
+  },
+  {
+   "file": "report6.md",
+   "line": 320,
+   "text": "| **RO1** PASSIVE BRAKING SUFFICIENCY | 90% consensus base accuracy at v=1e4, 30 kSPS, SNR 3, N=20 | 0.333 | MISS |"
+  },
+  {
+   "file": "report6.md",
+   "line": 329,
+   "text": "| **RO10** BANDWIDTH ALLOCATION | rank the three axes by accuracy gain per unit cost and name the winner | snr2x | **PASS** |"
+  },
+  {
+   "file": "report6.md",
+   "line": 334,
+   "text": "- *Prediction if true:* consensus base accuracy >= 0.90 at v=1e4 b/s, 30 kSPS, SNR 3, w=4, N=20"
+  },
+  {
+   "file": "report6.md",
+   "line": 335,
+   "text": "- *Gate:* 90% consensus base accuracy at v=1e4, 30 kSPS, SNR 3, N=20"
+  },
+  {
+   "file": "report6.md",
+   "line": 353,
+   "text": "- *Result:* Mean accuracy gain from an order-3 genome prior: 0.001. The gate registered a 3.0x slowdown reduction at SNR 3, but that is a single coarse-grid crossing and the effect does not survive inspection \u2014 see the entropy-rate table in"
+  },
+  {
+   "file": "report6.md",
+   "line": 393,
+   "text": "- *Result:* Two co-registered looks cut error to 0.486 of single-pore at v1000_snr10 \u2014 better than the 0.707 that plain averaging would give, because the fixed known delay makes the two looks exactly co-registered rather than merely average"
+  },
+  {
+   "file": "report6.md",
+   "line": 409,
+   "text": "- *Result:* Winner: **snr2x**. Accuracy per $100 \u2014 SNR 0.137, braking 0.094, 1/f reduction 0.032, ADC rate -0.033. **The next $100 goes into the front end, and a faster ADC is a negative-return purchase.**"
+  },
+  {
+   "file": "report6.md",
+   "line": 453,
+   "text": "| frontend_snr3 | $60 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 454,
+   "text": "| frontend_snr5 | $120 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 455,
+   "text": "| frontend_snr10 | $300 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 456,
+   "text": "| frontend_snr20 | $900 |"
+  },
+  {
+   "file": "report6.md",
+   "line": 465,
+   "text": "**9d \u2014 the clean negative.** No configuration measured in this session reaches 90% base accuracy. The best point anywhere on the manifold is **0.897** base accuracy at v=3000 b/s (333x), SNR 20, 250 kSPS, N=1, costing about **$1,280**."
+  },
+  {
+   "file": "report6.md",
+   "line": 467,
+   "text": "**What dominates that cost is the front end, not the brake.** Braking to 100x is $20 of LiCl and glycerol. Getting from SNR 3 to SNR 10 is a $300 low-noise amplifier, and reducing 1/f noise costs more still. RO10 measured this directly: dou"
+  },
+  {
+   "file": "report6.md",
+   "line": 475,
+   "text": "What remains is not registry but analog. Only one genuine hardware requirement survives \u2014 dwell-time *regularity*, worth a factor of 32 in required samples per base \u2014 and it is dominated by two things the project has not been costing: 1/f n"
+  },
+  {
+   "file": "report6.md",
+   "line": 484,
+   "text": "2. **The decoder is given exact per-read calibration** (gain, offset and noise level regressed against the true signal). This is deliberately generous: it prevents a 1-2% gain-calibration error from masquerading as a registry limit. Blind c"
+  },
+  {
+   "file": "report6.md",
+   "line": 486,
+   "text": "4. **The CTC net is under-trained relative to a production basecaller, and it loses to the HMM here.** It was trained within this session on 30,000 simulated traces at 30 kSPS over v = 300..3e4 and SNR 2..20 for 140 epochs, ending at a vali"
+  },
+  {
+   "file": "report8.md",
+   "line": 42,
+   "text": "in-band noise \u03c3 = **2.55 pA** \u2192 **derived SNR = 3.93**, pink fraction 0.134."
+  },
+  {
+   "file": "report8.md",
+   "line": 48,
+   "text": "| config | SNR_raw | acc, session-7 iid HMM | acc, perfect clock recovery | 1-look genie |"
+  },
+  {
+   "file": "report8.md",
+   "line": 167,
+   "text": "1. **The SNR \u2265 14 contour is an artefact of the decoder and must not be used to"
+  },
+  {
+   "file": "report8.md",
+   "line": 168,
+   "text": "price hardware.** A real instrument reads at 95 %+ sitting at SNR \u2248 3\u20135 on"
+  },
+  {
+   "file": "report8.md",
+   "line": 170,
+   "text": "requirement is worse than it looks: at v = 1 000 b/s, f_c = 300 Hz, SNR_raw = 14"
+  },
+  {
+   "file": "report8.md",
+   "line": 174,
+   "text": "2. **Every cost conclusion downstream of the (f_c, SNR) box inherits this bias,"
+  },
+  {
+   "file": "report8.md",
+   "line": 201,
+   "text": "CV)| < 0.05, over 4 translocation rates \u00d7 2 SNRs; here also \u00d7 2 corner"
+  },
+  {
+   "file": "report8.md",
+   "line": 223,
+   "text": "### 0b. RO10 \u2014 price gradients, now as a function of position in (f_c, SNR)"
+  },
+  {
+   "file": "report8.md",
+   "line": 225,
+   "text": "Session 6 reported a single point (v = 1 000, SNR 3, 30 kSPS, pink_frac 0.30):"
+  },
+  {
+   "file": "report8.md",
+   "line": 226,
+   "text": "SNR \u00d72 \u2192 **+0.206**, braking \u00d72 \u2192 **+0.019**, ADC \u00d72 \u2192 **\u22120.020**,"
+  },
+  {
+   "file": "report8.md",
+   "line": 234,
+   "text": "| f_c (Hz) | SNR | base acc | SNR \u00d72 | braking \u00d72 | ADC \u00d72 (SNR held) | ADC \u00d72 (pore held) | f_c /10 |"
+  },
+  {
+   "file": "report8.md",
+   "line": 251,
+   "text": "| f_c (Hz) | SNR | base acc | SNR \u00d72 | braking \u00d72 | ADC \u00d72 (pore held) | f_c /10 |"
+  },
+  {
+   "file": "report8.md",
+   "line": 267,
+   "text": "in sign at session 6's own operating point (SNR \u00d72 +0.24 vs +0.21; braking \u00d72"
+  },
+  {
+   "file": "report8.md",
+   "line": 268,
+   "text": "+0.02 vs +0.02 at f_c = 300, SNR 3; ADC \u00d72 \u22120.01 vs \u22120.02 on the honest"
+  },
+  {
+   "file": "report8.md",
+   "line": 271,
+   "text": "1. **The SNR gradient collapses with SNR.** +0.25 at SNR 3, +0.00 at SNR 14."
+  },
+  {
+   "file": "report8.md",
+   "line": 274,
+   "text": "2. **Braking flips sign.** At SNR \u2265 7 a further \u00d72 brake is worth **\u22120.11 to"
+  },
+  {
+   "file": "report8.md",
+   "line": 275,
+   "text": "\u22120.25**. Session 6's \"+0.019 per doubling\" is a low-SNR artefact. This is"
+  },
+  {
+   "file": "report8.md",
+   "line": 280,
+   "text": "Session 6's `adc2x` convention (hold SNR_raw fixed while doubling f_s)"
+  },
+  {
+   "file": "report8.md",
+   "line": 298,
+   "text": "| braked CV 1.5, 16 spb, SNR 10 | **0.9036** | 0.9524 | 1 | 1 | 0.9656 |"
+  },
+  {
+   "file": "report8.md",
+   "line": 299,
+   "text": "| free (Poisson CV 1), 16 spb, SNR 10 | 0.9415 | 0.9529 | 1 | 2 | 0.9939 |"
+  },
+  {
+   "file": "report8.md",
+   "line": 300,
+   "text": "| RATCHET (enzyme), 16 spb, SNR 10 | **0.9489** | 0.9524 | 3 | 3 | 0.9979 |"
+  },
+  {
+   "file": "report8.md",
+   "line": 301,
+   "text": "| deterministic dwell CV 0, 16 spb, SNR 10 | 0.9613 | \u2014 | 3 | 3 | 0.9979 |"
+  },
+  {
+   "file": "report8.md",
+   "line": 323,
+   "text": "**at SNR 10 there is no level-side ambiguity blocking homopolymer counting up to"
+  },
+  {
+   "file": "report8.md",
+   "line": 337,
+   "text": "| RO10 SNR gradient / doubling | +0.206 | +0.241 at (f_c 300, SNR 3) \u2192 **+0.000 at SNR 14** | **AMENDED** \u2014 not a constant; collapses with SNR |"
+  },
+  {
+   "file": "report8.md",
+   "line": 338,
+   "text": "| RO10 braking gradient / doubling | +0.019 | +0.015 at SNR 3 \u2192 **\u22120.245 at SNR 14** | **AMENDED** \u2014 changes sign |"
+  },
+  {
+   "file": "report8.md",
+   "line": 347,
+   "text": "## 3. Part D\u2032 \u2014 decoder-side SNR (the key deliverable)"
+  },
+  {
+   "file": "report8.md",
+   "line": 372,
+   "text": "Note the A-optimum row: to reach SNR_raw = 14 the level spread has to be"
+  },
+  {
+   "file": "report8.md",
+   "line": 411,
+   "text": "at the base SNR (measured by a 12-point SNR ladder per operating point):"
+  },
+  {
+   "file": "report8.md",
+   "line": 415,
+   "text": "| A-optimum | **\u2265 4.3\u00d7** (baseline cannot reach it at any SNR \u2264 60) | 0.69\u00d7 | 0.65\u00d7 | 0.27\u00d7 | \u221e |"
+  },
+  {
+   "file": "report8.md",
+   "line": 434,
+   "text": "**(c) wavelet denoising** is a small win at low SNR (+0.07 at ONT-class) and a"
+  },
+  {
+   "file": "report8.md",
+   "line": 435,
+   "text": "loss at high SNR. **Hard change-point event detection loses badly** (0.30\u20130.54):"
+  },
+  {
+   "file": "report8.md",
+   "line": 436,
+   "text": "at these SNRs boundary recall tops out near 0.85 with poor precision, and a"
+  },
+  {
+   "file": "report8.md",
+   "line": 441,
+   "text": "**(d) larger w** helps only where SNR is already high (+0.05 at A-optimum,"
+  },
+  {
+   "file": "report8.md",
+   "line": 452,
+   "text": "and is worth **\u2265 4.3\u00d7 in SNR at A-optimum**. Session 7's baseline was paying"
+  },
+  {
+   "file": "report8.md",
+   "line": 459,
+   "text": "SNR_raw \u2208 [2, 45]. **SNR_raw required for 90 % base accuracy:**"
+  },
+  {
+   "file": "report8.md",
+   "line": 473,
+   "text": "\"unreachable\" = 90 % is not attained anywhere on the grid up to SNR = 45; the"
+  },
+  {
+   "file": "report8.md",
+   "line": 475,
+   "text": "real and it is the reason Part A saw \"buying SNR at f_c = 100 kHz caps out at"
+  },
+  {
+   "file": "report8.md",
+   "line": 478,
+   "text": "**How far does the SNR requirement fall from 14?**"
+  },
+  {
+   "file": "report8.md",
+   "line": 486,
+   "text": "constraint was f_c \u2264 300 Hz. With perfect clock recovery, the SNR needed at"
+  },
+  {
+   "file": "report8.md",
+   "line": 488,
+   "text": "Across four decades of corner frequency the whole cost is 2.0 \u2192 7.9 in SNR,"
+  },
+  {
+   "file": "report8.md",
+   "line": 500,
+   "text": "| pore (ASSUMED params) | f_c | \u03c3_level | SNR_raw @425 b/s | tuned HMM | perfect clock |"
+  },
+  {
+   "file": "report8.md",
+   "line": 516,
+   "text": "- On Part A's terms (SNR_raw \u2265 14 at their own band) an ONT-class pore sits at"
+  },
+  {
+   "file": "report8.md",
+   "line": 526,
+   "text": "open pore at 3 % modulation) is 4\u20135\u00d7 a protein pore's, and SNR is set by the"
+  },
+  {
+   "file": "report8.md",
+   "line": 561,
+   "text": "## 4. Part A5 \u2014 corner frequency vs SNR: the exchange rate"
+  },
+  {
+   "file": "report8.md",
+   "line": 582,
+   "text": "| lower-noise front end (TIA, guarding, shielding) | 1.0 | 2.00 | 150 | yes | \u2014 (SNR axis) |"
+  },
+  {
+   "file": "report8.md",
+   "line": 611,
+   "text": "0.020 on a 1 500 pA open pore, i_w 0.10 pA/\u221aHz) \u2192 SNR_raw 1.28 at"
+  },
+  {
+   "file": "report8.md",
+   "line": 629,
+   "text": "**The whole garage stack is $180 and lands at f_c \u2248 139 Hz, SNR_raw \u2248 3.14.**"
+  },
+  {
+   "file": "report8.md",
+   "line": 634,
+   "text": "| **Part A's box** (f_c \u2264 300, SNR \u2265 14) | yes (139 Hz) | 2.15 | 323 | **503** |"
+  },
+  {
+   "file": "report8.md",
+   "line": 635,
+   "text": "| **D3 box, tuned HMM** (f_c \u2264 300, SNR \u2265 9.9) | yes | 1.65 | 248 | **428** |"
+  },
+  {
+   "file": "report8.md",
+   "line": 636,
+   "text": "| **D3 box, clock recovery solved** (f_c \u2264 300, SNR \u2265 3.4) | yes | 0.11 | 17 | **197** |"
+  },
+  {
+   "file": "report8.md",
+   "line": 637,
+   "text": "| **D3 box, clock recovery, NO corner work at all** (f_c \u2264 100 kHz, SNR \u2265 7.9) | trivially | 2.63 from raw | 394 | **394** |"
+  },
+  {
+   "file": "report8.md",
+   "line": 642,
+   "text": "target.** Part V showed SNR_raw = 14 at v = 1 000 b/s corresponds to a k-mer"
+  },
+  {
+   "file": "report8.md",
+   "line": 648,
+   "text": "the session: at SNR 7.9 an *untreated* pore is inside the redrawn box at"
+  },
+  {
+   "file": "report8.md",
+   "line": 655,
+   "text": "area + conditioning) and **$150 per doubling of SNR** (front end \u2014 session 6's"
+  },
+  {
+   "file": "report8.md",
+   "line": 668,
+   "text": "- **SNR_raw \u2264 4.5, any corner** \u2192 **SNR**, everywhere. When you cannot see the"
+  },
+  {
+   "file": "report8.md",
+   "line": 670,
+   "text": "- **SNR_raw \u2265 7 and f_c \u2265 300 Hz** \u2192 **CORNER**. This is the cheap-solid-state"
+  },
+  {
+   "file": "report8.md",
+   "line": 671,
+   "text": "regime and it is where corner money is worth 2\u20134\u00d7 SNR money."
+  },
+  {
+   "file": "report8.md",
+   "line": 672,
+   "text": "- **SNR_raw \u2265 20 and f_c \u2264 100 Hz** \u2192 **neither**. Accuracy is at the decoder's"
+  },
+  {
+   "file": "report8.md",
+   "line": 675,
+   "text": "(f_c = 300 Hz, SNR 2) on the corner axis for the perfect-clock decoder, and"
+  },
+  {
+   "file": "report8.md",
+   "line": 676,
+   "text": "**+19.0 points** at (f_c = 30 Hz, SNR 3) on the SNR axis for the iid HMM."
+  },
+  {
+   "file": "report8.md",
+   "line": 680,
+   "text": "+0.043 to +0.107 accuracy and **\u2265 4.3\u00d7 effective SNR** at the A-optimum point."
+  },
+  {
+   "file": "report8.md",
+   "line": 684,
+   "text": "if f_c \u2265 300 Hz, then buy SNR if SNR \u2264 4.5, and buy nothing else."
+  },
+  {
+   "file": "report8.md",
+   "line": 796,
+   "text": "+0.04) and the two are equivalent at high SNR."
+  },
+  {
+   "file": "report8.md",
+   "line": 815,
+   "text": "take the SNR requirement from **13.4 to 5.15, a 2.6\u00d7 relaxation**. On the A5"
+  },
+  {
+   "file": "report8.md",
+   "line": 816,
+   "text": "exchange rate that is 1.4 doublings of SNR, worth **$208 of front end**, bought"
+  },
+  {
+   "file": "report8.md",
+   "line": 862,
+   "text": "At v = 1 000 b/s, f_c = 300 Hz, SNR 7:"
+  },
+  {
+   "file": "report8.md",
+   "line": 881,
+   "text": "| f_c 300, SNR 14 | 0.967 | 0.975 | 0.974 | 0.973 | 0.966 | 0.910 | 0.819 | **\u2264 1.55** |"
+  },
+  {
+   "file": "report8.md",
+   "line": 882,
+   "text": "| f_c 300, SNR 7 | 0.936 | 0.961 | 0.933 | 0.943 | 0.903 | 0.838 | 0.708 | **\u2264 1.02** |"
+  },
+  {
+   "file": "report8.md",
+   "line": 883,
+   "text": "| f_c 100, SNR 7 | 0.983 | 0.989 | 0.978 | 0.978 | 0.965 | 0.878 | 0.744 | **\u2264 1.35** |"
+  },
+  {
+   "file": "report8.md",
+   "line": 884,
+   "text": "| f_c 3 000, SNR 7 | 0.693 | 0.688 | 0.688 | 0.708 | 0.660 | 0.611 | 0.557 | **90 % unreachable at any CV** |"
+  },
+  {
+   "file": "report8.md",
+   "line": 896,
+   "text": "CV of a biased random walk falls as 1/\u221aPe). SNR is held at the pore's *physical*"
+  },
+  {
+   "file": "report8.md",
+   "line": 963,
+   "text": "| training regime | median v | median spb | median SNR | median f_c | frac spb < 2 | frac spb < 4 |"
+  },
+  {
+   "file": "report8.md",
+   "line": 988,
+   "text": "f_s \u2208 {4.5, 15, 30} kSPS, f_c 10 Hz\u201330 kHz, SNR_raw 2.5\u201325, brake or ratchet,"
+  },
+  {
+   "file": "report8.md",
+   "line": 1020,
+   "text": "| point | SNR_raw | session-7 HMM | **tuned HMM** | Erlang | **CTC** | perfect clock |"
+  },
+  {
+   "file": "report8.md",
+   "line": 1030,
+   "text": "- At high SNR it loses badly: **0.638 vs 0.913**. The HMM has the exact"
+  },
+  {
+   "file": "report8.md",
+   "line": 1032,
+   "text": "- At low SNR it is a **statistical tie** (+0.007 at the cheap pore, \u22120.007 at"
+  },
+  {
+   "file": "report8.md",
+   "line": 1043,
+   "text": "### E3 / 4d. \"A good decoder is worth N decades of corner frequency and M doublings of SNR\""
+  },
+  {
+   "file": "report8.md",
+   "line": 1050,
+   "text": "| **the free fix** (transition priors matched: 2 constants) | **+0.5 decade** \u2014 90 % becomes reachable at f_c = 300 Hz instead of 100 Hz | **+0.8 doublings** \u2014 SNR 12.2 \u2192 6.9 at f_c = 10 Hz; **unbounded** at f_c = 300 Hz, where the baseline"
+  },
+  {
+   "file": "report8.md",
+   "line": 1051,
+   "text": "| **clock recovery solved** (the remaining prize) | **\u2265 3 decades** \u2014 at SNR 14 the baseline reaches 90 % only at f_c \u2264 100 Hz; perfect clock reaches it at f_c = 100 kHz | **+2.6 doublings** \u2014 SNR 12.2 \u2192 2.0 at f_c = 10 Hz |"
+  },
+  {
+   "file": "report8.md",
+   "line": 1054,
+   "text": "of SNR), **solving clock recovery is worth \u2265 3 \u00d7 120 + 2.6 \u00d7 150 \u2248 $750 of"
+  },
+  {
+   "file": "report8.md",
+   "line": 1072,
+   "text": "| spec | f_c | SNR_raw | spb | kSPS | \u03c3_level | **N=1** | N=5 | **N=20** |"
+  },
+  {
+   "file": "report8.md",
+   "line": 1088,
+   "text": "| **required SNR_raw** | **\u2248 8** at the 16 kSPS band (**not 14**) |"
+  },
+  {
+   "file": "report8.md",
+   "line": 1105,
+   "text": "solid-state pore's 45 pA, and SNR is set by the ratio. 0.767 single-read."
+  },
+  {
+   "file": "report8.md",
+   "line": 1122,
+   "text": "Compare session 6's implied spend, which was dominated by buying SNR to reach"
+  },
+  {
+   "file": "report8.md",
+   "line": 1135,
+   "text": "+0.107 accuracy and \u2265 4.3\u00d7 effective SNR. Without it, S1 is not reachable at"
+  },
+  {
+   "file": "report8.md",
+   "line": 1158,
+   "text": "| **2** | **k-mer level spread of that pore**, \u03c3 of the level table across k-mers, in pA | **\u03c3_level < 20 pA** on a 1.5 nA pore. S1 needs ~45 pA; halving it costs ~1 doubling of SNR and drops S1 below 0.90 | sets SNR_raw, and money cannot b"
+  },
+  {
+   "file": "report8.md",
+   "line": 1176,
+   "text": "That reverses the session's spending advice. The \"SNR \u2265 14\" requirement was"
+  },
+  {
+   "file": "report8.md",
+   "line": 1181,
+   "text": "9 and is worth more than four doublings of SNR. Solving clock recovery properly"
+  },
+  {
+   "file": "report8.md",
+   "line": 1184,
+   "text": "needs less SNR than Part A demanded at 300 Hz."
+  },
+  {
+   "file": "report8.md",
+   "line": 1193,
+   "text": "Re-reading turns out to be real leverage: 20 passes cut the SNR requirement from"
+  },
+  {
+   "file": "report8.md",
+   "line": 1213,
+   "text": "| **pore parameter table** (D4) | f_c, spread_frac, i_white, I_open for 6 pore types | which pore wins in D4; the recommended pore in F1; **most load-bearing single number: f_c = 100 Hz for a treated low-cap SiN pore** | the D3 contours, wh"
+  },
+  {
+   "file": "report8.md",
+   "line": 1214,
+   "text": "| **A5 route table** | f_c reduction factors, SNR factors, USD for 9 interventions | every dollar figure in A5c/A5d; the $565 BOM | the measured accuracy **gradients**, and the ordering \"decoder first\" |"
+  },
+  {
+   "file": "report8.md",
+   "line": 1216,
+   "text": "| **$120 per decade f_c, $150 per doubling SNR** | garage stack / front end | the A5d exchange-rate ratios (0.57\u20131.01) and \"where a marginal $100 goes\" | that the decoder fix beats both, since it costs $0 |"
+  },
+  {
+   "file": "report9.md",
+   "line": 62,
+   "text": "**Mechanism.** Analytic ceiling on the lock-in SNR gain over the front-end design space. Costs no simulation and bounds what Q2.1b can possibly find."
+  },
+  {
+   "file": "report9.md",
+   "line": 66,
+   "text": "Best analytic gain anywhere in the front-end design space: **1.50\u00d7** SNR at c_mem = 0.5 pF, 60 dB bridge nulling, f_mod = 3.24e+04 Hz, mult_frac = 0.00. Ceiling at mult_frac = 1 (all conductance noise): **0.92\u00d7** \u2014 which is the control, and"
+  },
+  {
+   "file": "report9.md",
+   "line": 170,
+   "text": "| arm | N=1 | N=3 | N=5 | N=10 | N=20 | SNR_eff |"
+  },
+  {
+   "file": "report9.md",
+   "line": 205,
+   "text": "**Exchange rate.** On tonight's measured gradients and session 8's assumed prices ($120/decade of corner, $150/doubling of SNR), the best marginal $100 anywhere on the grid is at f_c = 30 Hz, SNR 2.0, and it goes to **SNR** (20.94 accuracy "
+  }
+ ],
+ "report_lines_truncated": false,
+ "findings_rows": [
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "E4b",
+   "verdict": "MEASURED",
+   "note": "accuracy span across blockade depth: 0.4201 at mult_frac=1 vs 0.4803 at mult_frac=0"
+  },
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "C1",
+   "verdict": "ARTEFACT",
+   "note": "log-log slope of simulated SNR vs N_c = 0.459 against the pure-Hooge 0.5"
+  },
+  {
+   "file": "s10/findings10.jsonl",
+   "id": "D1",
+   "verdict": "ARTEFACT",
+   "note": "CASE L: protein pore 0.7264 vs session-8 SiN spec 0.9683"
+  },
+  {
+   "file": "s12/findings12.jsonl",
+   "id": "K4",
+   "verdict": "MEASURED",
+   "note": "KCl winner: CV 0.4->1.4 costs +0.0475; best joint point: CV 0.4->1.4 costs +0.0522 -- brake-to-CV coupling UNMEASURED"
+  },
+  {
+   "file": "s12/findings12_smoke_quarantine.jsonl",
+   "id": "K4",
+   "verdict": "MEASURED",
+   "note": "KCl winner: CV 0.4->1.4 costs +0.0188; best joint point: CV 0.4->1.4 costs +0.0384 -- brake-to-CV coupling UNMEASURED"
+  },
+  {
+   "file": "s13/findings13.jsonl",
+   "id": "A6",
+   "verdict": "MEASURED",
+   "note": "best collapsing scalar at blockade 0.25: snr_effective (R2 0.95, log form); snr_effective 0.950; boost 0.940; boost_x_sqrt_w 0.928; log_boost_x_sqrt_w 0.928; s0_x_sqrt_w 0.928"
+  },
+  {
+   "file": "s13/findings13.jsonl",
+   "id": "A7",
+   "verdict": "MEASURED",
+   "note": "Spearman(model SNR, accuracy) = +0.650 over the 9-cell grid -- snr() DOES NOT ORDER accuracy; Spearman(-pink_rel, accuracy) = +0.867; exchange rate pink:white = 70.8 (fit R2 0.779); the model's 1/f te"
+  },
+  {
+   "file": "s13/findings13.jsonl",
+   "id": "Q24F",
+   "verdict": "MEASURED",
+   "note": "clock recovery -0.1910, correlated emissions +0.0092, both -0.3196, interaction -0.1378 -- the two corrections are NOT additive"
+  }
+ ],
+ "load_bearing": [
+  {
+   "conclusion": "RO10 price gradients: doubling SNR +0.206, braking +0.019, ADC rate -0.020",
+   "where": "src/reg/p8_outlets.py:ro10, src/reg/s8_part0.py:r0b, report6.md, report8.md",
+   "why_void": "the arms are defined by an snr TARGET (`with_snr`), so 'doubling SNR' means 'doubling the level spread at fixed noise' at one colour and something else at another. The gradient is not a gradient of a well-defined quantity.",
+   "status": "RE-DERIVED IN ACCURACY TERMS BY Q25B"
+  },
+  {
+   "conclusion": "the SNR requirement 14 -> 9.9 -> 3.4",
+   "where": "session 8 part V / part D', report8.md",
+   "why_void": "a requirement stated on a scalar that does not order the quantity being required",
+   "status": "RESTATED BY Q25C"
+  },
+  {
+   "conclusion": "'SNR is the only thing worth buying' and the BOM that follows",
+   "where": "report6.md, report10.md",
+   "why_void": "ordered by the two above",
+   "status": "RE-RANKED BY Q25E"
+  },
+  {
+   "conclusion": "lock-in gain reported as snr_gain",
+   "where": "src/auto/lockin.py:313-315, 380-382",
+   "why_void": "an snr RATIO between two channels of different colour is not an accuracy ratio; the lock-in changes the additive term only and leaves delta untouched, which is exactly the case where snr() is most misleading",
+   "status": "flagged; not load-bearing for the current BOM"
+  }
+ ],
+ "the_finding": "241 source sites and 153 report lines touch snr(). The ones that ORDER something are void as orderings; the ones that merely report it beside a result are harmless but misleading. Four load-bearing conclusions are named and each is re-derived or restated in this session.",
+ "what_snr_is_still_good_for": "nothing that ranks. It remains a correct summary of total in-band rms relative to the level spread, and it is still the right number to quote when comparing this model's noise budget against a published rig's -- because a published rms figure is also colour-blind. It must never again appear as a sweep axis, a sort key or a gate."
+}

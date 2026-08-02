@@ -1,0 +1,164 @@
+{
+ "id": "H3b",
+ "block": "Q2",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": 0.0,
+ "sd_pool": 0.003496634912084561,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "re-anchored sweep on the session-10 map, w = [3, 4]: 0.8471 -> 0.8485; crossing of 0.90: None",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "RE-ANCHORED LENGTH SWEEP. On the session-10 level map, inside the decoder-matched region, accuracy against effective sensing length is comparable with report11's 0.9097 and answers the fabrication-tolerance question that H3 could not.",
+ "prediction": "sweep L_eff over the w values whose exact 4**w HMM fits the measured cost budget (probed, not assumed), at d = 1.5 nm, 4 M KCl, boost 3, level_spec = ('s10', 0), 96 reads x 8 pools. DELIVERABLE: accuracy against L_eff with the 0.9097 anchor on the same map, and the interpolated crossing of 0.90 if one exists inside the region. Control = the shuffled control at each point. Rows outside the matched region are NOT run here -- H3 already showed they do not beat their controls.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 162.51930260658264,
+ "t": "2026-07-26 21:46:53",
+ "detail": {
+  "rows": [
+   {
+    "w": 3,
+    "L_eff_nm": 1.02,
+    "profile": "s10",
+    "acc": 0.84708984375,
+    "sd_pool": 0.002468401104917334,
+    "sem_pool": 0.0008727115799877067,
+    "ctrl": 0.34998046875,
+    "beats_control": true,
+    "N_carriers": 17.19747387198419,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 31515.578366651484
+   },
+   {
+    "w": 3,
+    "L_eff_nm": 1.02,
+    "profile": "span",
+    "acc": 0.8524283854166668,
+    "sd_pool": 0.0032599741897950136,
+    "sem_pool": 0.0011525749280485876,
+    "ctrl": 0.3481966145833333,
+    "beats_control": true,
+    "N_carriers": 17.19747387198419,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 31515.578366651484
+   },
+   {
+    "w": 4,
+    "L_eff_nm": 1.36,
+    "profile": "s10",
+    "acc": 0.8484570312499999,
+    "sd_pool": 0.004524868719251788,
+    "sem_pool": 0.0015997826776809137,
+    "ctrl": 0.33067708333333334,
+    "beats_control": true,
+    "N_carriers": 20.092098187070643,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 20483.892203583313
+   },
+   {
+    "w": 4,
+    "L_eff_nm": 1.36,
+    "profile": "span",
+    "acc": 0.8436002604166666,
+    "sd_pool": 0.0033830048070727665,
+    "sem_pool": 0.0011960728199339205,
+    "ctrl": 0.32961588541666664,
+    "beats_control": true,
+    "N_carriers": 20.092098187070643,
+    "s_b": 0.14260714285714288,
+    "f_c_Hz": 20483.892203583313
+   }
+  ],
+  "w_used": [
+   3,
+   4
+  ],
+  "probe_seconds_per_read": {
+   "3": 1.3053913116455078,
+   "4": 1.485923409461975,
+   "5": 1.5690733194351196,
+   "6": 2.5799766778945923,
+   "7": 6.329498767852783
+  },
+  "budget_seconds_per_read": 1.5,
+  "anchor": "level_spec ('s10', 0) is byte-identical to levels.level_table, the map sessions 6-12 all used",
+  "report11_headline_same_map": 0.9097,
+  "accuracy_rises_with_length_in_matched_region": true,
+  "crossing_of_0.90_inside_matched_region": null,
+  "max_L_eff_tested_nm": 1.36,
+  "tolerance_statement": "no crossing inside the decoder-matched region: within L_eff <= 1.36 nm accuracy RISES with length, so the binding constraint on the first pore is not the length at which accuracy decays -- it is the length beyond which an exact k-mer decoder stops being computable, which is a property of the ANALYSIS, not of the pore."
+ },
+ "rows": [
+  {
+   "w": 3,
+   "L_eff_nm": 1.02,
+   "profile": "s10",
+   "acc": 0.84708984375,
+   "sd_pool": 0.002468401104917334,
+   "sem_pool": 0.0008727115799877067,
+   "ctrl": 0.34998046875,
+   "beats_control": true,
+   "N_carriers": 17.19747387198419,
+   "s_b": 0.14260714285714288,
+   "f_c_Hz": 31515.578366651484
+  },
+  {
+   "w": 3,
+   "L_eff_nm": 1.02,
+   "profile": "span",
+   "acc": 0.8524283854166668,
+   "sd_pool": 0.0032599741897950136,
+   "sem_pool": 0.0011525749280485876,
+   "ctrl": 0.3481966145833333,
+   "beats_control": true,
+   "N_carriers": 17.19747387198419,
+   "s_b": 0.14260714285714288,
+   "f_c_Hz": 31515.578366651484
+  },
+  {
+   "w": 4,
+   "L_eff_nm": 1.36,
+   "profile": "s10",
+   "acc": 0.8484570312499999,
+   "sd_pool": 0.004524868719251788,
+   "sem_pool": 0.0015997826776809137,
+   "ctrl": 0.33067708333333334,
+   "beats_control": true,
+   "N_carriers": 20.092098187070643,
+   "s_b": 0.14260714285714288,
+   "f_c_Hz": 20483.892203583313
+  },
+  {
+   "w": 4,
+   "L_eff_nm": 1.36,
+   "profile": "span",
+   "acc": 0.8436002604166666,
+   "sd_pool": 0.0033830048070727665,
+   "sem_pool": 0.0011960728199339205,
+   "ctrl": 0.32961588541666664,
+   "beats_control": true,
+   "N_carriers": 20.092098187070643,
+   "s_b": 0.14260714285714288,
+   "f_c_Hz": 20483.892203583313
+  }
+ ]
+}

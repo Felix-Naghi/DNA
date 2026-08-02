@@ -1,0 +1,262 @@
+{
+ "grid": {
+  "boost1.0|N1": {
+   "boost": 1.0,
+   "N": 1,
+   "acc": 0.7033821614583333,
+   "sd_over_draws": 0.00833162926098959,
+   "sem_over_draws": 0.002945675774389001,
+   "ctrl": 0.3421272786458333,
+   "n_draws": 8,
+   "n_draws_clearing": 0,
+   "p_frac_of_draws": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.3244156195108769,
+   "p_normal_tail": 0.0,
+   "verdict": "FAILS",
+   "per_draw": [
+    0.7155859375,
+    0.6929296875,
+    0.7088281249999999,
+    0.7007031250000001,
+    0.6973046875,
+    0.69921875,
+    0.6984895833333334,
+    0.7139973958333333
+   ]
+  },
+  "boost1.0|N5": {
+   "boost": 1.0,
+   "N": 5,
+   "acc": 0.7798632812499999,
+   "sd_over_draws": 0.009192191911840054,
+   "sem_over_draws": 0.003249930617415118,
+   "ctrl": 0.3305631510416666,
+   "n_draws": 8,
+   "n_draws_clearing": 0,
+   "p_frac_of_draws": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.3244156195108769,
+   "p_normal_tail": 0.0,
+   "verdict": "FAILS",
+   "per_draw": [
+    0.7931119791666666,
+    0.7671484375,
+    0.7881640624999999,
+    0.7754427083333333,
+    0.7738151041666667,
+    0.7792578125,
+    0.7730338541666666,
+    0.7889322916666668
+   ]
+  },
+  "boost3.0|N1": {
+   "boost": 3.0,
+   "N": 1,
+   "acc": 0.8349967447916666,
+   "sd_over_draws": 0.0038895772035039463,
+   "sem_over_draws": 0.0013751732082731242,
+   "ctrl": 0.3285628255208333,
+   "n_draws": 8,
+   "n_draws_clearing": 0,
+   "p_frac_of_draws": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.3244156195108769,
+   "p_normal_tail": 0.0,
+   "verdict": "FAILS",
+   "per_draw": [
+    0.8412890625,
+    0.8369270833333333,
+    0.8384375,
+    0.8344010416666666,
+    0.835,
+    0.8324479166666667,
+    0.8287890625,
+    0.8326822916666667
+   ]
+  },
+  "boost3.0|N5": {
+   "boost": 3.0,
+   "N": 5,
+   "acc": 0.9233317057291668,
+   "sd_over_draws": 0.003219254100193393,
+   "sem_over_draws": 0.0011381782023046727,
+   "ctrl": 0.3508430989583333,
+   "n_draws": 8,
+   "n_draws_clearing": 8,
+   "p_frac_of_draws": 1.0,
+   "wilson_lo": 0.6755843804891231,
+   "wilson_hi": 1.0,
+   "p_normal_tail": 0.9999999999997878,
+   "verdict": "CLEARS",
+   "per_draw": [
+    0.9304817708333334,
+    0.92234375,
+    0.9245052083333334,
+    0.92296875,
+    0.9225911458333333,
+    0.9231119791666667,
+    0.9199609375,
+    0.9206901041666666
+   ]
+  }
+ },
+ "rows": [
+  {
+   "boost": 1.0,
+   "N": 1,
+   "acc": 0.7033821614583333,
+   "sd_over_draws": 0.00833162926098959,
+   "sem_over_draws": 0.002945675774389001,
+   "ctrl": 0.3421272786458333,
+   "n_draws": 8,
+   "n_draws_clearing": 0,
+   "p_frac_of_draws": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.3244156195108769,
+   "p_normal_tail": 0.0,
+   "verdict": "FAILS",
+   "per_draw": [
+    0.7155859375,
+    0.6929296875,
+    0.7088281249999999,
+    0.7007031250000001,
+    0.6973046875,
+    0.69921875,
+    0.6984895833333334,
+    0.7139973958333333
+   ]
+  },
+  {
+   "boost": 1.0,
+   "N": 5,
+   "acc": 0.7798632812499999,
+   "sd_over_draws": 0.009192191911840054,
+   "sem_over_draws": 0.003249930617415118,
+   "ctrl": 0.3305631510416666,
+   "n_draws": 8,
+   "n_draws_clearing": 0,
+   "p_frac_of_draws": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.3244156195108769,
+   "p_normal_tail": 0.0,
+   "verdict": "FAILS",
+   "per_draw": [
+    0.7931119791666666,
+    0.7671484375,
+    0.7881640624999999,
+    0.7754427083333333,
+    0.7738151041666667,
+    0.7792578125,
+    0.7730338541666666,
+    0.7889322916666668
+   ]
+  },
+  {
+   "boost": 3.0,
+   "N": 1,
+   "acc": 0.8349967447916666,
+   "sd_over_draws": 0.0038895772035039463,
+   "sem_over_draws": 0.0013751732082731242,
+   "ctrl": 0.3285628255208333,
+   "n_draws": 8,
+   "n_draws_clearing": 0,
+   "p_frac_of_draws": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.3244156195108769,
+   "p_normal_tail": 0.0,
+   "verdict": "FAILS",
+   "per_draw": [
+    0.8412890625,
+    0.8369270833333333,
+    0.8384375,
+    0.8344010416666666,
+    0.835,
+    0.8324479166666667,
+    0.8287890625,
+    0.8326822916666667
+   ]
+  },
+  {
+   "boost": 3.0,
+   "N": 5,
+   "acc": 0.9233317057291668,
+   "sd_over_draws": 0.003219254100193393,
+   "sem_over_draws": 0.0011381782023046727,
+   "ctrl": 0.3508430989583333,
+   "n_draws": 8,
+   "n_draws_clearing": 8,
+   "p_frac_of_draws": 1.0,
+   "wilson_lo": 0.6755843804891231,
+   "wilson_hi": 1.0,
+   "p_normal_tail": 0.9999999999997878,
+   "verdict": "CLEARS",
+   "per_draw": [
+    0.9304817708333334,
+    0.92234375,
+    0.9245052083333334,
+    0.92296875,
+    0.9225911458333333,
+    0.9231119791666667,
+    0.9199609375,
+    0.9206901041666666
+   ]
+  }
+ ],
+ "coverage_route_at_boost3": {
+  "per_mol_denovo": {
+   "p_frac_of_draws": 1.0,
+   "acc": 0.9330729166666667,
+   "sd_over_draws": 0.0043481451513767075,
+   "n_draws": 8,
+   "boost": 3.0,
+   "note": "read off Q34A, which ran at the ASSUMED boost x3 only. The coverage route was NOT measured at boost x1."
+  },
+  "per_mol_refguided": {
+   "p_frac_of_draws": 1.0,
+   "acc": 0.995654296875,
+   "sd_over_draws": 0.0010036242974219897,
+   "n_draws": 8,
+   "boost": 3.0,
+   "note": "read off Q34A, which ran at the ASSUMED boost x3 only. The coverage route was NOT measured at boost x1."
+  },
+  "cross_span_denovo": {
+   "p_frac_of_draws": 1.0,
+   "acc": 0.931396484375,
+   "sd_over_draws": 0.0025050303395274566,
+   "n_draws": 8,
+   "boost": 3.0,
+   "note": "read off Q34A, which ran at the ASSUMED boost x3 only. The coverage route was NOT measured at boost x1."
+  },
+  "cross_span_refguided": {
+   "p_frac_of_draws": 1.0,
+   "acc": 0.9961751302083333,
+   "sd_over_draws": 0.0008291886209217889,
+   "n_draws": 8,
+   "boost": 3.0,
+   "note": "read off Q34A, which ran at the ASSUMED boost x3 only. The coverage route was NOT measured at boost x1."
+  },
+  "cross_shotgun_refguided": {
+   "p_frac_of_draws": 1.0,
+   "acc": 0.9935058593750001,
+   "sd_over_draws": 0.00119223691524472,
+   "n_draws": 8,
+   "boost": 3.0,
+   "note": "read off Q34A, which ran at the ASSUMED boost x3 only. The coverage route was NOT measured at boost x1."
+  }
+ },
+ "boosts": [
+  1.0,
+  3.0
+ ],
+ "N_arms": [
+  1,
+  5
+ ],
+ "gate": 0.9,
+ "blockade": 0.25,
+ "n_reads": 48,
+ "two_estimators_because": "8 draws is few. The fraction of draws clearing is model-free but coarse (it can only take 9 values); the normal-approximation tail uses the whole distribution but assumes a shape. Where they disagree, the disagreement is the honest uncertainty.",
+ "boost_mark": "s_b_x3_enhancement is ASSUMED -- report10's load-bearing number, 68 code sites, 0 derivations (session-12 Q12a). The boost x1 row is what the spec looks like if it is simply absent.",
+ "reading": "boost x1 N=1: acc 0.7034 (sd 0.0083), P(clear) 0.00 by draw count / 0.00 by normal tail -> FAILS; boost x1 N=5: acc 0.7799 (sd 0.0092), P(clear) 0.00 by draw count / 0.00 by normal tail -> FAILS; boost x3 N=1: acc 0.8350 (sd 0.0039), P(clear) 0.00 by draw count / 0.00 by normal tail -> FAILS; boost x3 N=5: acc 0.9233 (sd 0.0032), P(clear) 1.00 by draw count / 1.00 by normal tail -> CLEARS"
+}

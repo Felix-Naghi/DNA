@@ -1,0 +1,14 @@
+{
+ "ran": false,
+ "why": "Q30E did not clear its +0.03 gate (paired gain -0.0018 +-0.0002, verdict FAILS, status OPEN PROBLEM)",
+ "consequence": "the N ladder is UNCHANGED from A2/A4: the live claim stays at N = 5. Running the ladder with an estimator that has no measured advantage would spend hours reproducing A4.",
+ "mark": "NOT RUN, deliberately and on a pre-registered condition",
+ "oracle_reference": {
+  "oracle_headroom_at_91pc_pink": 0.12096354166666679,
+  "oracle_headroom_at_5pc_pink": 0.0009635416666666785,
+  "q24d_paired_gain": 0.0042773437500000094,
+  "q24d_paired_sem": 0.0013912698833272196,
+  "q24d_verdict": "FAILS",
+  "q24d_declared_decoder": "dft|W8.0|it3"
+ }
+}

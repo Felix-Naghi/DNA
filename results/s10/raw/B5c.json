@@ -1,0 +1,205 @@
+{
+ "id": "B5c",
+ "block": "B",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.7156250000000001,
+ "control": 0.9377083333333333,
+ "verdict": "ARTEFACT",
+ "note": "worst accuracy anywhere in the +-50% OAT sweep",
+ "hypothesis": "One-at-a-time robustness at +-50% on every front-end parameter.",
+ "prediction": "metric = WORST accuracy anywhere in the sweep.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 28.826250553131104,
+ "t": "2026-07-26 09:41:57",
+ "detail": {
+  "nominal": 0.9377083333333333,
+  "rows": [
+   {
+    "param": "spread_frac",
+    "factor": 0.5,
+    "acc": 0.7156250000000001,
+    "delta": -0.2220833333333332
+   },
+   {
+    "param": "i_open",
+    "factor": 0.5,
+    "acc": 0.7167708333333334,
+    "delta": -0.2209374999999999
+   },
+   {
+    "param": "i_white",
+    "factor": 1.5,
+    "acc": 0.8419791666666666,
+    "delta": -0.09572916666666664
+   },
+   {
+    "param": "dwell_cv",
+    "factor": 1.5,
+    "acc": 0.8761458333333333,
+    "delta": -0.061562499999999964
+   },
+   {
+    "param": "f_c",
+    "factor": 1.5,
+    "acc": 0.9203125000000001,
+    "delta": -0.017395833333333166
+   },
+   {
+    "param": "v_bases",
+    "factor": 1.5,
+    "acc": 0.9247916666666667,
+    "delta": -0.012916666666666576
+   },
+   {
+    "param": "v_bases",
+    "factor": 0.5,
+    "acc": 0.9288541666666665,
+    "delta": -0.008854166666666718
+   },
+   {
+    "param": "blockade",
+    "factor": 0.5,
+    "acc": 0.9315625,
+    "delta": -0.006145833333333295
+   },
+   {
+    "param": "blockade",
+    "factor": 1.5,
+    "acc": 0.94125,
+    "delta": 0.003541666666666776
+   },
+   {
+    "param": "f_c",
+    "factor": 0.5,
+    "acc": 0.9508333333333333,
+    "delta": 0.013125000000000053
+   },
+   {
+    "param": "dwell_cv",
+    "factor": 0.5,
+    "acc": 0.9560416666666667,
+    "delta": 0.018333333333333424
+   },
+   {
+    "param": "i_open",
+    "factor": 1.5,
+    "acc": 0.9736458333333333,
+    "delta": 0.03593750000000007
+   },
+   {
+    "param": "spread_frac",
+    "factor": 1.5,
+    "acc": 0.97375,
+    "delta": 0.03604166666666675
+   },
+   {
+    "param": "i_white",
+    "factor": 0.5,
+    "acc": 0.9818749999999999,
+    "delta": 0.04416666666666669
+   }
+  ]
+ },
+ "rows": [
+  {
+   "param": "spread_frac",
+   "factor": 0.5,
+   "acc": 0.7156250000000001,
+   "delta": -0.2220833333333332
+  },
+  {
+   "param": "i_open",
+   "factor": 0.5,
+   "acc": 0.7167708333333334,
+   "delta": -0.2209374999999999
+  },
+  {
+   "param": "i_white",
+   "factor": 1.5,
+   "acc": 0.8419791666666666,
+   "delta": -0.09572916666666664
+  },
+  {
+   "param": "dwell_cv",
+   "factor": 1.5,
+   "acc": 0.8761458333333333,
+   "delta": -0.061562499999999964
+  },
+  {
+   "param": "f_c",
+   "factor": 1.5,
+   "acc": 0.9203125000000001,
+   "delta": -0.017395833333333166
+  },
+  {
+   "param": "v_bases",
+   "factor": 1.5,
+   "acc": 0.9247916666666667,
+   "delta": -0.012916666666666576
+  },
+  {
+   "param": "v_bases",
+   "factor": 0.5,
+   "acc": 0.9288541666666665,
+   "delta": -0.008854166666666718
+  },
+  {
+   "param": "blockade",
+   "factor": 0.5,
+   "acc": 0.9315625,
+   "delta": -0.006145833333333295
+  },
+  {
+   "param": "blockade",
+   "factor": 1.5,
+   "acc": 0.94125,
+   "delta": 0.003541666666666776
+  },
+  {
+   "param": "f_c",
+   "factor": 0.5,
+   "acc": 0.9508333333333333,
+   "delta": 0.013125000000000053
+  },
+  {
+   "param": "dwell_cv",
+   "factor": 0.5,
+   "acc": 0.9560416666666667,
+   "delta": 0.018333333333333424
+  },
+  {
+   "param": "i_open",
+   "factor": 1.5,
+   "acc": 0.9736458333333333,
+   "delta": 0.03593750000000007
+  },
+  {
+   "param": "spread_frac",
+   "factor": 1.5,
+   "acc": 0.97375,
+   "delta": 0.03604166666666675
+  },
+  {
+   "param": "i_white",
+   "factor": 0.5,
+   "acc": 0.9818749999999999,
+   "delta": 0.04416666666666669
+  }
+ ]
+}

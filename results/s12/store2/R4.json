@@ -1,0 +1,75 @@
+{
+ "dominant_factor": "s_b boost 1 -> 3 (ASSUMED)",
+ "dominant_class": "assumption",
+ "framing": "the plan is built around FABRICATION RISK",
+ "stages": [
+  {
+   "stage": 0,
+   "usd": 335,
+   "hours": 4,
+   "what": "core rig plus the HV path for CBD; fabricate pores and measure the PAIR (open-pore G, blocked-level depth) on each",
+   "measures": "the yield question, not the performance question: what fraction of fabricated pores have an effective sensing length inside tolerance",
+   "decision": "PASS if at least 1 pore in n/a lands with inferred L_eff <= n/a nm. The predicted joint yield is 0.0%-0.0%; if the observed hit rate is materially below that, the d -> L_eff mapping is wrong and every downstream number is priced on the wrong geometry.",
+   "kill": "no pore inside tolerance after 20 fabrications -> the route is dead on THIS membrane thickness, whatever the electronics",
+   "proxy": "open-pore conductance is sharp enough: G falls 56% between L_eff = 2 and 6 nm against a 1/f floor of 0.56%"
+  },
+  {
+   "stage": 1,
+   "usd": 0,
+   "hours": 6,
+   "what": "same rig, same pore, one known template",
+   "measures": "s_b from the blocked-level histogram",
+   "decision": "PASS if the implied boost is at or above n/a (Z2's draw-averaged threshold). the measurement needs 19 blocked-level samples (0.1 reads of 200 bases) at 5.0 kHz, where the front end's own noise is 0.12% of the open-pore current against an s_b of 7.1%. The staged $335 rig delive",
+   "kill": "implied boost below the threshold -> the spec does not reach 0.90 at any N on an average map"
+  },
+  {
+   "stage": 2,
+   "usd": 20,
+   "hours": 3,
+   "what": "two buffers on the same pore",
+   "measures": "open-pore noise PSD at 1 M and 4 M",
+   "decision": "sigma_delta must fall as 1/sqrt(C). Flat -> the noise is not carrier-number fluctuation and the salt lever is worth nothing",
+   "kill": "the salt lever only"
+  },
+  {
+   "stage": 3,
+   "usd": 0,
+   "hours": 8,
+   "what": "re-reads on one molecule",
+   "measures": "accuracy against N on R1's ladder",
+   "decision": "the cheap arm gains +0.1144 from N=1 to N=10 draw-averaged; EVI of knowing the map in advance is +0.0000 accuracy, so the architecture choice does not wait on this stage",
+   "kill": "none -- this stage prices N, it does not gate the project"
+  }
+ ],
+ "kill_criteria": {
+  "rank1": {
+   "criterion": "the fraction of CBD pores with inferred effective sensing length <= n/a nm is below the predicted 0.0%-0.0%",
+   "why": "Q9d: the yield, not the tolerance, is the buy gate. A tolerance one pore in N meets is a cost multiplier on every number downstream of it.",
+   "measurement": "open-pore G + blocked-level depth per pore (Y3: the PAIR, because G alone is degenerate in (d, L_eff))",
+   "usd": 335,
+   "hours": 4
+  },
+  "rank2": {
+   "criterion": "implied boost < n/a",
+   "why": "Z1: the x3 is CHOSEN, and Z2 puts the 0.90 crossing at n/a on an average map",
+   "measurement": "blocked-level histogram, same pore, same afternoon",
+   "usd": 0,
+   "hours": 6
+  },
+  "rank3": {
+   "criterion": "the level map of the pore you got is worse than the map every prior session assumed",
+   "why": "W2: sd over level maps is 0.0031, and it does not average away with reads, pools or seeds",
+   "measurement": "NONE AVAILABLE before fabrication. This is the one risk on the list with no pre-purchase test, which is why it is priced as yield rather than measured.",
+   "usd": 0,
+   "hours": 0
+  }
+ },
+ "total_to_first_decision_usd": 335,
+ "tolerance_nm": null,
+ "joint_yield_range": [
+  0.0,
+  0.0
+ ],
+ "boost_threshold": null,
+ "what_changed_from_P2": "P2's stage 0 was a PERFORMANCE test on one pore. This stage 0 is a YIELD test over many pores, because Q9d shows the binding number is the fraction of fabrications that land inside tolerance, and because W2 shows the map -- the one thing no bench test resolves before fabrication -- carries the largest variance component in the project."
+}

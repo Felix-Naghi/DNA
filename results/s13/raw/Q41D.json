@@ -1,0 +1,551 @@
+{
+ "id": "Q41D",
+ "block": "Q41",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 8.302695335869234e-09,
+ "control": 1.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "sample is set by concentration x volume, not by reads. The lightest row is 3.2 ng (5 kb insert at 0.1 nM in 10 uL); utilisation is 8.30e-09, about one molecule in a billion. Miniprep and PCR inputs are ample; unamplified clinical and single-cell inputs are not, at any row.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The sample requirement is set by the CONCENTRATION needed to sustain the capture rate times the chamber volume -- not by the number of molecules actually read. The prediction is that the device consumes a vanishing fraction of the sample it must be given, and that THIS, not time, is the real cost.",
+ "prediction": "the DNA mass required at each assumed concentration and chamber volume, the number of molecules actually translocated, and the ratio between them. Compare against realistic input amounts (a miniprep, a PCR product, an unamplified clinical sample). DELIVERABLE: the mass table and the utilisation fraction. metric = the fraction of the loaded sample that is actually read; control = 1.0, a perfectly efficient device. No gate.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-30 04:57:13",
+ "detail": {
+  "coverage_used": 2,
+  "rows": [
+   {
+    "genome": "5 kb insert",
+    "genome_bp": 5000,
+    "conc_nM": 0.1,
+    "chamber_uL": 10.0,
+    "mass_ng": 3.25,
+    "molecules_loaded": 602214076.0,
+    "molecules_read": 50,
+    "utilisation_fraction": 8.302695335869234e-08
+   },
+   {
+    "genome": "5 kb insert",
+    "genome_bp": 5000,
+    "conc_nM": 0.1,
+    "chamber_uL": 100.0,
+    "mass_ng": 32.50000000000001,
+    "molecules_loaded": 6022140760.000001,
+    "molecules_read": 50,
+    "utilisation_fraction": 8.302695335869232e-09
+   },
+   {
+    "genome": "5 kb insert",
+    "genome_bp": 5000,
+    "conc_nM": 1.0,
+    "chamber_uL": 10.0,
+    "mass_ng": 32.5,
+    "molecules_loaded": 6022140760.0,
+    "molecules_read": 50,
+    "utilisation_fraction": 8.302695335869234e-09
+   },
+   {
+    "genome": "5 kb insert",
+    "genome_bp": 5000,
+    "conc_nM": 1.0,
+    "chamber_uL": 100.0,
+    "mass_ng": 325.0,
+    "molecules_loaded": 60221407600.0,
+    "molecules_read": 50,
+    "utilisation_fraction": 8.302695335869233e-10
+   },
+   {
+    "genome": "5 kb insert",
+    "genome_bp": 5000,
+    "conc_nM": 10.0,
+    "chamber_uL": 10.0,
+    "mass_ng": 324.99999999999994,
+    "molecules_loaded": 60221407599.99999,
+    "molecules_read": 50,
+    "utilisation_fraction": 8.302695335869234e-10
+   },
+   {
+    "genome": "5 kb insert",
+    "genome_bp": 5000,
+    "conc_nM": 10.0,
+    "chamber_uL": 100.0,
+    "mass_ng": 3250.0,
+    "molecules_loaded": 602214076000.0,
+    "molecules_read": 50,
+    "utilisation_fraction": 8.302695335869233e-11
+   },
+   {
+    "genome": "50 kb (lambda-scale)",
+    "genome_bp": 50000,
+    "conc_nM": 0.1,
+    "chamber_uL": 10.0,
+    "mass_ng": 32.5,
+    "molecules_loaded": 602214076.0,
+    "molecules_read": 500,
+    "utilisation_fraction": 8.302695335869234e-07
+   },
+   {
+    "genome": "50 kb (lambda-scale)",
+    "genome_bp": 50000,
+    "conc_nM": 0.1,
+    "chamber_uL": 100.0,
+    "mass_ng": 325.00000000000006,
+    "molecules_loaded": 6022140760.000001,
+    "molecules_read": 500,
+    "utilisation_fraction": 8.302695335869232e-08
+   },
+   {
+    "genome": "50 kb (lambda-scale)",
+    "genome_bp": 50000,
+    "conc_nM": 1.0,
+    "chamber_uL": 10.0,
+    "mass_ng": 325.0,
+    "molecules_loaded": 6022140760.0,
+    "molecules_read": 500,
+    "utilisation_fraction": 8.302695335869234e-08
+   },
+   {
+    "genome": "50 kb (lambda-scale)",
+    "genome_bp": 50000,
+    "conc_nM": 1.0,
+    "chamber_uL": 100.0,
+    "mass_ng": 3250.0,
+    "molecules_loaded": 60221407600.0,
+    "molecules_read": 500,
+    "utilisation_fraction": 8.302695335869234e-09
+   },
+   {
+    "genome": "50 kb (lambda-scale)",
+    "genome_bp": 50000,
+    "conc_nM": 10.0,
+    "chamber_uL": 10.0,
+    "mass_ng": 3250.0,
+    "molecules_loaded": 60221407599.99999,
+    "molecules_read": 500,
+    "utilisation_fraction": 8.302695335869235e-09
+   },
+   {
+    "genome": "50 kb (lambda-scale)",
+    "genome_bp": 50000,
+    "conc_nM": 10.0,
+    "chamber_uL": 100.0,
+    "mass_ng": 32499.999999999996,
+    "molecules_loaded": 602214076000.0,
+    "molecules_read": 500,
+    "utilisation_fraction": 8.302695335869233e-10
+   },
+   {
+    "genome": "phiX174 (5,386 bp)",
+    "genome_bp": 5386,
+    "conc_nM": 0.1,
+    "chamber_uL": 10.0,
+    "mass_ng": 3.5009,
+    "molecules_loaded": 602214076.0,
+    "molecules_read": 54,
+    "utilisation_fraction": 8.966910962738771e-08
+   },
+   {
+    "genome": "phiX174 (5,386 bp)",
+    "genome_bp": 5386,
+    "conc_nM": 0.1,
+    "chamber_uL": 100.0,
+    "mass_ng": 35.00900000000001,
+    "molecules_loaded": 6022140760.000001,
+    "molecules_read": 54,
+    "utilisation_fraction": 8.96691096273877e-09
+   },
+   {
+    "genome": "phiX174 (5,386 bp)",
+    "genome_bp": 5386,
+    "conc_nM": 1.0,
+    "chamber_uL": 10.0,
+    "mass_ng": 35.009,
+    "molecules_loaded": 6022140760.0,
+    "molecules_read": 54,
+    "utilisation_fraction": 8.966910962738772e-09
+   },
+   {
+    "genome": "phiX174 (5,386 bp)",
+    "genome_bp": 5386,
+    "conc_nM": 1.0,
+    "chamber_uL": 100.0,
+    "mass_ng": 350.09000000000003,
+    "molecules_loaded": 60221407600.0,
+    "molecules_read": 54,
+    "utilisation_fraction": 8.966910962738772e-10
+   },
+   {
+    "genome": "phiX174 (5,386 bp)",
+    "genome_bp": 5386,
+    "conc_nM": 10.0,
+    "chamber_uL": 10.0,
+    "mass_ng": 350.09,
+    "molecules_loaded": 60221407599.99999,
+    "molecules_read": 54,
+    "utilisation_fraction": 8.966910962738773e-10
+   },
+   {
+    "genome": "phiX174 (5,386 bp)",
+    "genome_bp": 5386,
+    "conc_nM": 10.0,
+    "chamber_uL": 100.0,
+    "mass_ng": 3500.8999999999996,
+    "molecules_loaded": 602214076000.0,
+    "molecules_read": 54,
+    "utilisation_fraction": 8.966910962738772e-11
+   },
+   {
+    "genome": "SARS-CoV-2-scale (~30 kb)",
+    "genome_bp": 30000,
+    "conc_nM": 0.1,
+    "chamber_uL": 10.0,
+    "mass_ng": 19.500000000000004,
+    "molecules_loaded": 602214076.0,
+    "molecules_read": 300,
+    "utilisation_fraction": 4.98161720152154e-07
+   },
+   {
+    "genome": "SARS-CoV-2-scale (~30 kb)",
+    "genome_bp": 30000,
+    "conc_nM": 0.1,
+    "chamber_uL": 100.0,
+    "mass_ng": 195.00000000000003,
+    "molecules_loaded": 6022140760.000001,
+    "molecules_read": 300,
+    "utilisation_fraction": 4.9816172015215395e-08
+   },
+   {
+    "genome": "SARS-CoV-2-scale (~30 kb)",
+    "genome_bp": 30000,
+    "conc_nM": 1.0,
+    "chamber_uL": 10.0,
+    "mass_ng": 195.0,
+    "molecules_loaded": 6022140760.0,
+    "molecules_read": 300,
+    "utilisation_fraction": 4.98161720152154e-08
+   },
+   {
+    "genome": "SARS-CoV-2-scale (~30 kb)",
+    "genome_bp": 30000,
+    "conc_nM": 1.0,
+    "chamber_uL": 100.0,
+    "mass_ng": 1950.0,
+    "molecules_loaded": 60221407600.0,
+    "molecules_read": 300,
+    "utilisation_fraction": 4.98161720152154e-09
+   },
+   {
+    "genome": "SARS-CoV-2-scale (~30 kb)",
+    "genome_bp": 30000,
+    "conc_nM": 10.0,
+    "chamber_uL": 10.0,
+    "mass_ng": 1950.0,
+    "molecules_loaded": 60221407599.99999,
+    "molecules_read": 300,
+    "utilisation_fraction": 4.981617201521541e-09
+   },
+   {
+    "genome": "SARS-CoV-2-scale (~30 kb)",
+    "genome_bp": 30000,
+    "conc_nM": 10.0,
+    "chamber_uL": 100.0,
+    "mass_ng": 19500.0,
+    "molecules_loaded": 602214076000.0,
+    "molecules_read": 300,
+    "utilisation_fraction": 4.98161720152154e-10
+   }
+  ],
+  "median_utilisation_fraction": 8.302695335869234e-09,
+  "cheapest_row": {
+   "genome": "5 kb insert",
+   "genome_bp": 5000,
+   "conc_nM": 0.1,
+   "chamber_uL": 10.0,
+   "mass_ng": 3.25,
+   "molecules_loaded": 602214076.0,
+   "molecules_read": 50,
+   "utilisation_fraction": 8.302695335869234e-08
+  },
+  "realistic_inputs": {
+   "plasmid miniprep": "5,000-20,000 ng -- comfortably enough at every row",
+   "PCR product, one reaction": "500-2,000 ng -- enough",
+   "genomic DNA, one blood draw": "1,000-50,000 ng -- enough",
+   "unamplified clinical viral sample": "0.001-1 ng of target -- NOT ENOUGH at any row. This is the case the device cannot serve without amplification.",
+   "single cell": "~6 ng total, of which any one locus is femtograms -- NOT ENOUGH.",
+   "mark": "ASSUMED -- typical yields, not measurements."
+  },
+  "the_real_cost": "the requirement is CONCENTRATION x VOLUME, because the capture rate depends on concentration and the chamber has to be filled. The number of molecules actually read is irrelevant to it. At the median row the device reads 8.30e-09 of what it is given -- roughly one molecule in a billion. Halving the chamber volume halves the sample requirement and changes nothing else, which makes chamber miniaturisation the single highest-leverage cheap change on the whole BOM.",
+  "what_this_kills": "any application where the sample is the scarce thing: unamplified clinical virology, single-cell, ancient or forensic DNA. The device is for samples you can make more of.",
+  "reading": "sample is set by concentration x volume, not by reads. The lightest row is 3.2 ng (5 kb insert at 0.1 nM in 10 uL); utilisation is 8.30e-09, about one molecule in a billion. Miniprep and PCR inputs are ample; unamplified clinical and single-cell inputs are not, at any row."
+ },
+ "rows": [
+  {
+   "genome": "5 kb insert",
+   "genome_bp": 5000,
+   "conc_nM": 0.1,
+   "chamber_uL": 10.0,
+   "mass_ng": 3.25,
+   "molecules_loaded": 602214076.0,
+   "molecules_read": 50,
+   "utilisation_fraction": 8.302695335869234e-08
+  },
+  {
+   "genome": "5 kb insert",
+   "genome_bp": 5000,
+   "conc_nM": 0.1,
+   "chamber_uL": 100.0,
+   "mass_ng": 32.50000000000001,
+   "molecules_loaded": 6022140760.000001,
+   "molecules_read": 50,
+   "utilisation_fraction": 8.302695335869232e-09
+  },
+  {
+   "genome": "5 kb insert",
+   "genome_bp": 5000,
+   "conc_nM": 1.0,
+   "chamber_uL": 10.0,
+   "mass_ng": 32.5,
+   "molecules_loaded": 6022140760.0,
+   "molecules_read": 50,
+   "utilisation_fraction": 8.302695335869234e-09
+  },
+  {
+   "genome": "5 kb insert",
+   "genome_bp": 5000,
+   "conc_nM": 1.0,
+   "chamber_uL": 100.0,
+   "mass_ng": 325.0,
+   "molecules_loaded": 60221407600.0,
+   "molecules_read": 50,
+   "utilisation_fraction": 8.302695335869233e-10
+  },
+  {
+   "genome": "5 kb insert",
+   "genome_bp": 5000,
+   "conc_nM": 10.0,
+   "chamber_uL": 10.0,
+   "mass_ng": 324.99999999999994,
+   "molecules_loaded": 60221407599.99999,
+   "molecules_read": 50,
+   "utilisation_fraction": 8.302695335869234e-10
+  },
+  {
+   "genome": "5 kb insert",
+   "genome_bp": 5000,
+   "conc_nM": 10.0,
+   "chamber_uL": 100.0,
+   "mass_ng": 3250.0,
+   "molecules_loaded": 602214076000.0,
+   "molecules_read": 50,
+   "utilisation_fraction": 8.302695335869233e-11
+  },
+  {
+   "genome": "50 kb (lambda-scale)",
+   "genome_bp": 50000,
+   "conc_nM": 0.1,
+   "chamber_uL": 10.0,
+   "mass_ng": 32.5,
+   "molecules_loaded": 602214076.0,
+   "molecules_read": 500,
+   "utilisation_fraction": 8.302695335869234e-07
+  },
+  {
+   "genome": "50 kb (lambda-scale)",
+   "genome_bp": 50000,
+   "conc_nM": 0.1,
+   "chamber_uL": 100.0,
+   "mass_ng": 325.00000000000006,
+   "molecules_loaded": 6022140760.000001,
+   "molecules_read": 500,
+   "utilisation_fraction": 8.302695335869232e-08
+  },
+  {
+   "genome": "50 kb (lambda-scale)",
+   "genome_bp": 50000,
+   "conc_nM": 1.0,
+   "chamber_uL": 10.0,
+   "mass_ng": 325.0,
+   "molecules_loaded": 6022140760.0,
+   "molecules_read": 500,
+   "utilisation_fraction": 8.302695335869234e-08
+  },
+  {
+   "genome": "50 kb (lambda-scale)",
+   "genome_bp": 50000,
+   "conc_nM": 1.0,
+   "chamber_uL": 100.0,
+   "mass_ng": 3250.0,
+   "molecules_loaded": 60221407600.0,
+   "molecules_read": 500,
+   "utilisation_fraction": 8.302695335869234e-09
+  },
+  {
+   "genome": "50 kb (lambda-scale)",
+   "genome_bp": 50000,
+   "conc_nM": 10.0,
+   "chamber_uL": 10.0,
+   "mass_ng": 3250.0,
+   "molecules_loaded": 60221407599.99999,
+   "molecules_read": 500,
+   "utilisation_fraction": 8.302695335869235e-09
+  },
+  {
+   "genome": "50 kb (lambda-scale)",
+   "genome_bp": 50000,
+   "conc_nM": 10.0,
+   "chamber_uL": 100.0,
+   "mass_ng": 32499.999999999996,
+   "molecules_loaded": 602214076000.0,
+   "molecules_read": 500,
+   "utilisation_fraction": 8.302695335869233e-10
+  },
+  {
+   "genome": "phiX174 (5,386 bp)",
+   "genome_bp": 5386,
+   "conc_nM": 0.1,
+   "chamber_uL": 10.0,
+   "mass_ng": 3.5009,
+   "molecules_loaded": 602214076.0,
+   "molecules_read": 54,
+   "utilisation_fraction": 8.966910962738771e-08
+  },
+  {
+   "genome": "phiX174 (5,386 bp)",
+   "genome_bp": 5386,
+   "conc_nM": 0.1,
+   "chamber_uL": 100.0,
+   "mass_ng": 35.00900000000001,
+   "molecules_loaded": 6022140760.000001,
+   "molecules_read": 54,
+   "utilisation_fraction": 8.96691096273877e-09
+  },
+  {
+   "genome": "phiX174 (5,386 bp)",
+   "genome_bp": 5386,
+   "conc_nM": 1.0,
+   "chamber_uL": 10.0,
+   "mass_ng": 35.009,
+   "molecules_loaded": 6022140760.0,
+   "molecules_read": 54,
+   "utilisation_fraction": 8.966910962738772e-09
+  },
+  {
+   "genome": "phiX174 (5,386 bp)",
+   "genome_bp": 5386,
+   "conc_nM": 1.0,
+   "chamber_uL": 100.0,
+   "mass_ng": 350.09000000000003,
+   "molecules_loaded": 60221407600.0,
+   "molecules_read": 54,
+   "utilisation_fraction": 8.966910962738772e-10
+  },
+  {
+   "genome": "phiX174 (5,386 bp)",
+   "genome_bp": 5386,
+   "conc_nM": 10.0,
+   "chamber_uL": 10.0,
+   "mass_ng": 350.09,
+   "molecules_loaded": 60221407599.99999,
+   "molecules_read": 54,
+   "utilisation_fraction": 8.966910962738773e-10
+  },
+  {
+   "genome": "phiX174 (5,386 bp)",
+   "genome_bp": 5386,
+   "conc_nM": 10.0,
+   "chamber_uL": 100.0,
+   "mass_ng": 3500.8999999999996,
+   "molecules_loaded": 602214076000.0,
+   "molecules_read": 54,
+   "utilisation_fraction": 8.966910962738772e-11
+  },
+  {
+   "genome": "SARS-CoV-2-scale (~30 kb)",
+   "genome_bp": 30000,
+   "conc_nM": 0.1,
+   "chamber_uL": 10.0,
+   "mass_ng": 19.500000000000004,
+   "molecules_loaded": 602214076.0,
+   "molecules_read": 300,
+   "utilisation_fraction": 4.98161720152154e-07
+  },
+  {
+   "genome": "SARS-CoV-2-scale (~30 kb)",
+   "genome_bp": 30000,
+   "conc_nM": 0.1,
+   "chamber_uL": 100.0,
+   "mass_ng": 195.00000000000003,
+   "molecules_loaded": 6022140760.000001,
+   "molecules_read": 300,
+   "utilisation_fraction": 4.9816172015215395e-08
+  },
+  {
+   "genome": "SARS-CoV-2-scale (~30 kb)",
+   "genome_bp": 30000,
+   "conc_nM": 1.0,
+   "chamber_uL": 10.0,
+   "mass_ng": 195.0,
+   "molecules_loaded": 6022140760.0,
+   "molecules_read": 300,
+   "utilisation_fraction": 4.98161720152154e-08
+  },
+  {
+   "genome": "SARS-CoV-2-scale (~30 kb)",
+   "genome_bp": 30000,
+   "conc_nM": 1.0,
+   "chamber_uL": 100.0,
+   "mass_ng": 1950.0,
+   "molecules_loaded": 60221407600.0,
+   "molecules_read": 300,
+   "utilisation_fraction": 4.98161720152154e-09
+  },
+  {
+   "genome": "SARS-CoV-2-scale (~30 kb)",
+   "genome_bp": 30000,
+   "conc_nM": 10.0,
+   "chamber_uL": 10.0,
+   "mass_ng": 1950.0,
+   "molecules_loaded": 60221407599.99999,
+   "molecules_read": 300,
+   "utilisation_fraction": 4.981617201521541e-09
+  },
+  {
+   "genome": "SARS-CoV-2-scale (~30 kb)",
+   "genome_bp": 30000,
+   "conc_nM": 10.0,
+   "chamber_uL": 100.0,
+   "mass_ng": 19500.0,
+   "molecules_loaded": 602214076000.0,
+   "molecules_read": 300,
+   "utilisation_fraction": 4.98161720152154e-10
+  }
+ ]
+}

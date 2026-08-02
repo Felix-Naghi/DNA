@@ -1,0 +1,255 @@
+{
+ "bracket_boost": [
+  0.2962,
+  0.5598
+ ],
+ "bracket_source": "Q49B",
+ "per_endpoint": {
+  "0.2962": {
+   "boost": 0.2962,
+   "s_b": 0.014080078571428572,
+   "endpoint": "LOW (worst)",
+   "rows": [
+    {
+     "rung": 1,
+     "task": "contamination triage -- is there DNA here that is not what I expect?",
+     "required_acc": 0.65,
+     "required_depth": 1,
+     "achieved": 0.4669596354166667,
+     "sem": 0.0038818176579851872,
+     "measured_at": "measured at coverage 1",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED (threshold not verified against a primary source in this run)"
+    },
+    {
+     "rung": 2,
+     "task": "species ID against a reference database",
+     "required_acc": 0.85,
+     "required_depth": 3,
+     "achieved": 0.46956380208333337,
+     "sem": 0.003589743624676713,
+     "measured_at": "measured at coverage 3",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED"
+    },
+    {
+     "rung": 3,
+     "task": "foreign-insert / GMO detection -- is a known vector or insert sequence present?",
+     "required_acc": 0.8,
+     "required_depth": 3,
+     "achieved": 0.46956380208333337,
+     "sem": 0.003589743624676713,
+     "measured_at": "measured at coverage 3",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED"
+    },
+    {
+     "rung": 4,
+     "task": "amplicon / primer verification -- is my PCR product the intended one?",
+     "required_acc": 0.9,
+     "required_depth": 5,
+     "achieved": 0.4671875,
+     "sem": 0.004251826900762502,
+     "measured_at": "measured at coverage 5",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED"
+    },
+    {
+     "rung": 5,
+     "task": "AMR gene presence / absence",
+     "required_acc": 0.9,
+     "required_depth": 8,
+     "achieved": 0.4638671875,
+     "sem": 0.003981708545014066,
+     "measured_at": "measured at coverage 10",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED"
+    },
+    {
+     "rung": 6,
+     "task": "strain ID / sub-species typing",
+     "required_acc": 0.98,
+     "required_depth": 15,
+     "achieved": 0.4412109375,
+     "sem": 0.003379598795609211,
+     "measured_at": "measured at coverage 20",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED"
+    },
+    {
+     "rung": 7,
+     "task": "de-novo draft assembly",
+     "required_acc": 0.99,
+     "required_depth": 30,
+     "achieved": 0.37473958333333335,
+     "sem": 0.00411813721595872,
+     "measured_at": "measured at coverage 30",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED"
+    },
+    {
+     "rung": 8,
+     "task": "single point-variant calling, de novo",
+     "required_acc": 0.999,
+     "required_depth": 30,
+     "achieved": 0.37473958333333335,
+     "sem": 0.00411813721595872,
+     "measured_at": "measured at coverage 30",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED"
+    },
+    {
+     "rung": 9,
+     "task": "methylation calling",
+     "required_acc": null,
+     "required_depth": null,
+     "achieved": null,
+     "verdict": "OUT OF SCOPE",
+     "why": "NOT ADDRESSABLE BY THIS MODEL AT ALL, and that is the honest answer rather than a hard threshold. Methylation calling needs the level table to distinguish 5mC from C, i.e. a FIFTH ",
+     "mark": "OUT OF SCOPE (structural, not numerical)"
+    }
+   ],
+   "highest_rung_clearing": null,
+   "highest_task_clearing": null,
+   "n_clears": 0,
+   "n_marginal": 0,
+   "n_fails": 8
+  },
+  "0.5598": {
+   "boost": 0.5598,
+   "s_b": 0.026610492857142856,
+   "endpoint": "HIGH (best)",
+   "rows": [
+    {
+     "rung": 1,
+     "task": "contamination triage -- is there DNA here that is not what I expect?",
+     "required_acc": 0.65,
+     "required_depth": 1,
+     "achieved": 0.58642578125,
+     "sem": 0.005260489758708073,
+     "measured_at": "measured at coverage 1",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED (threshold not verified against a primary source in this run)"
+    },
+    {
+     "rung": 2,
+     "task": "species ID against a reference database",
+     "required_acc": 0.85,
+     "required_depth": 3,
+     "achieved": 0.5771809895833333,
+     "sem": 0.003597326085598903,
+     "measured_at": "measured at coverage 3",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED"
+    },
+    {
+     "rung": 3,
+     "task": "foreign-insert / GMO detection -- is a known vector or insert sequence present?",
+     "required_acc": 0.8,
+     "required_depth": 3,
+     "achieved": 0.5771809895833333,
+     "sem": 0.003597326085598903,
+     "measured_at": "measured at coverage 3",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED"
+    },
+    {
+     "rung": 4,
+     "task": "amplicon / primer verification -- is my PCR product the intended one?",
+     "required_acc": 0.9,
+     "required_depth": 5,
+     "achieved": 0.5897786458333334,
+     "sem": 0.007552684640983524,
+     "measured_at": "measured at coverage 5",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED"
+    },
+    {
+     "rung": 5,
+     "task": "AMR gene presence / absence",
+     "required_acc": 0.9,
+     "required_depth": 8,
+     "achieved": 0.6173177083333332,
+     "sem": 0.006428050401890613,
+     "measured_at": "measured at coverage 10",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED"
+    },
+    {
+     "rung": 6,
+     "task": "strain ID / sub-species typing",
+     "required_acc": 0.98,
+     "required_depth": 15,
+     "achieved": 0.6161132812500001,
+     "sem": 0.008174055266010864,
+     "measured_at": "measured at coverage 20",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED"
+    },
+    {
+     "rung": 7,
+     "task": "de-novo draft assembly",
+     "required_acc": 0.99,
+     "required_depth": 30,
+     "achieved": 0.5828776041666668,
+     "sem": 0.009221281043368718,
+     "measured_at": "measured at coverage 30",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED"
+    },
+    {
+     "rung": 8,
+     "task": "single point-variant calling, de novo",
+     "required_acc": 0.999,
+     "required_depth": 30,
+     "achieved": 0.5828776041666668,
+     "sem": 0.009221281043368718,
+     "measured_at": "measured at coverage 30",
+     "verdict": "FAILS",
+     "verdict_flips_if_threshold_moves_by_0.02": null,
+     "mark": "ASSUMED"
+    },
+    {
+     "rung": 9,
+     "task": "methylation calling",
+     "required_acc": null,
+     "required_depth": null,
+     "achieved": null,
+     "verdict": "OUT OF SCOPE",
+     "why": "NOT ADDRESSABLE BY THIS MODEL AT ALL, and that is the honest answer rather than a hard threshold. Methylation calling needs the level table to distinguish 5mC from C, i.e. a FIFTH ",
+     "mark": "OUT OF SCOPE (structural, not numerical)"
+    }
+   ],
+   "highest_rung_clearing": null,
+   "highest_task_clearing": null,
+   "n_clears": 0,
+   "n_marginal": 0,
+   "n_fails": 8
+  }
+ },
+ "THE_HEADLINE_RUNG": {
+  "at_the_WORST_endpoint": null,
+  "task": null,
+  "why_the_worst": "the bracket is what the published evidence supports, and no measurement distinguishes a point inside it. Quoting the best endpoint would be choosing the convenient end of an interval that exists precisely because the parameter is not known.",
+  "at_the_BEST_endpoint_for_comparison": null
+ },
+ "what_the_device_can_honestly_be_sold_as": "the highest rung that clears at the worst bracket endpoint: NOTHING ON THE LADDER. At the best endpoint it would be nothing, and the difference between those two is the price of not having measured s_b.",
+ "threshold_caveat": "every required accuracy on the ladder is ASSUMED (Q46A). Each verdict is re-scored with the threshold moved +-0.02, and the rows whose verdict flips are named on the row. A ladder whose headline rung flips under that shift is not a usable ladder.",
+ "methylation_is_out_of_scope": "rung 9 is structurally unreachable: this model has four bases and no fifth symbol, so no accuracy number on any curve can clear it. That is an answer, not a gap.",
+ "reading": "At the WORST solid-state bracket endpoint (boost 0.2962, s_b 0.0141) the highest clearing rung is None -- NOTHING ON THE LADDER CLEARS. At the best endpoint it is None -- nothing. 0 of 9 rungs clear at the worst endpoint, 0 are marginal and 8 fail."
+}

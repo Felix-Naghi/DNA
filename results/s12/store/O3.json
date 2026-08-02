@@ -1,0 +1,143 @@
+{
+ "candidates": [
+  {
+   "architecture": "cheap (salt+geometry)",
+   "N": 3,
+   "acc": 0.9102278645833333,
+   "sem_pool": 0.001336158937341526,
+   "extra_usd": 20,
+   "total_usd": 355
+  },
+  {
+   "architecture": "cheap (salt+geometry)",
+   "N": 5,
+   "acc": 0.9342252604166668,
+   "sem_pool": 0.0014974180737219894,
+   "extra_usd": 20,
+   "total_usd": 355
+  },
+  {
+   "architecture": "cheap (salt+geometry)",
+   "N": 10,
+   "acc": 0.9601171875,
+   "sem_pool": 0.0004383926108948331,
+   "extra_usd": 20,
+   "total_usd": 355
+  },
+  {
+   "architecture": "cheap (salt+geometry)",
+   "N": 20,
+   "acc": 0.9549804687499999,
+   "sem_pool": 0.0005496085222795061,
+   "extra_usd": 20,
+   "total_usd": 355
+  },
+  {
+   "architecture": "cheap (salt+geometry)",
+   "N": 50,
+   "acc": 0.9461132812499999,
+   "sem_pool": 0.0015356048849179042,
+   "extra_usd": 20,
+   "total_usd": 355
+  },
+  {
+   "architecture": "ratio only",
+   "N": 1,
+   "acc": 0.9409374999999999,
+   "sem_pool": 0.0012714019146678381,
+   "extra_usd": 185,
+   "total_usd": 520
+  },
+  {
+   "architecture": "ratio only",
+   "N": 3,
+   "acc": 0.9642708333333333,
+   "sem_pool": 0.0008649933587401902,
+   "extra_usd": 185,
+   "total_usd": 520
+  },
+  {
+   "architecture": "ratio only",
+   "N": 5,
+   "acc": 0.9720898437500001,
+   "sem_pool": 0.000678472526054294,
+   "extra_usd": 185,
+   "total_usd": 520
+  },
+  {
+   "architecture": "ratio only",
+   "N": 10,
+   "acc": 0.974375,
+   "sem_pool": 0.0006162583107395307,
+   "extra_usd": 185,
+   "total_usd": 520
+  },
+  {
+   "architecture": "ratio only",
+   "N": 20,
+   "acc": 0.97802734375,
+   "sem_pool": 0.0006475679275895687,
+   "extra_usd": 185,
+   "total_usd": 520
+  },
+  {
+   "architecture": "ratio only",
+   "N": 50,
+   "acc": 0.9765625,
+   "sem_pool": 0.0005265681300038017,
+   "extra_usd": 185,
+   "total_usd": 520
+  },
+  {
+   "architecture": "lock-in + ratio",
+   "N": 3,
+   "acc": 0.9192447916666667,
+   "sem_pool": 0.0010849454294209807,
+   "extra_usd": 280,
+   "total_usd": 615
+  },
+  {
+   "architecture": "lock-in + ratio",
+   "N": 5,
+   "acc": 0.9343945312499999,
+   "sem_pool": 0.0010655710269971547,
+   "extra_usd": 280,
+   "total_usd": 615
+  },
+  {
+   "architecture": "lock-in + ratio",
+   "N": 10,
+   "acc": 0.9434244791666666,
+   "sem_pool": 0.0012407328697207419,
+   "extra_usd": 280,
+   "total_usd": 615
+  },
+  {
+   "architecture": "lock-in + ratio",
+   "N": 20,
+   "acc": 0.95029296875,
+   "sem_pool": 0.001294020329277596,
+   "extra_usd": 280,
+   "total_usd": 615
+  },
+  {
+   "architecture": "lock-in + ratio",
+   "N": 50,
+   "acc": 0.94740234375,
+   "sem_pool": 0.0009855335709671946,
+   "extra_usd": 280,
+   "total_usd": 615
+  }
+ ],
+ "cheapest": {
+  "architecture": "cheap (salt+geometry)",
+  "N": 3,
+  "acc": 0.9102278645833333,
+  "sem_pool": 0.001336158937341526,
+  "extra_usd": 20,
+  "total_usd": 355
+ },
+ "criterion": "pool-averaged accuracy minus 2 sem_pool >= 0.90, i.e. the lower bound clears the bar, not the point estimate",
+ "base_rig_usd": 295,
+ "hv_path_usd": 40
+}

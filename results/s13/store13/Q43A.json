@@ -1,0 +1,146 @@
+{
+ "blocks": {
+  "Q36 (Y2 w=3 cost probe + the open-audit ledger)": {
+   "ids": [
+    "Q36A",
+    "Q36R"
+   ],
+   "done": [
+    "Q36A",
+    "Q36R"
+   ],
+   "missing": [],
+   "verdicts": {
+    "Q36A": "MEASURED",
+    "Q36R": "MEASURED"
+   },
+   "state": "CLOSED"
+  },
+  "Q27 (the N=5 hardening: 24x16, OAT, 2000-draw LHC, blockade 0.16)": {
+   "ids": [
+    "Q27A",
+    "Q27B",
+    "Q27C",
+    "Q27D",
+    "Q27E",
+    "Q27F"
+   ],
+   "done": [
+    "Q27A",
+    "Q27B",
+    "Q27C",
+    "Q27D",
+    "Q27E",
+    "Q27F"
+   ],
+   "missing": [],
+   "verdicts": {
+    "Q27A": "PASS",
+    "Q27B": "MEASURED",
+    "Q27C": "MEASURED",
+    "Q27D": "MEASURED",
+    "Q27E": "MEASURED",
+    "Q27F": "MEASURED"
+   },
+   "state": "CLOSED"
+  },
+  "Q25 (the snr() ordering void)": {
+   "ids": [
+    "Q25A",
+    "Q25B",
+    "Q25C",
+    "Q25D",
+    "Q25E"
+   ],
+   "done": [
+    "Q25A",
+    "Q25B",
+    "Q25C",
+    "Q25D",
+    "Q25E"
+   ],
+   "missing": [],
+   "verdicts": {
+    "Q25A": "MEASURED",
+    "Q25B": "MEASURED",
+    "Q25C": "MEASURED",
+    "Q25D": "FAIL",
+    "Q25E": "MEASURED"
+   },
+   "state": "CLOSED"
+  },
+  "Q26 (alpha_H / N_c pricing and the substrate term)": {
+   "ids": [
+    "Q26A",
+    "Q26B",
+    "Q26C",
+    "Q26D",
+    "Q26E"
+   ],
+   "done": [
+    "Q26A",
+    "Q26B",
+    "Q26C",
+    "Q26D",
+    "Q26E"
+   ],
+   "missing": [],
+   "verdicts": {
+    "Q26A": "MEASURED",
+    "Q26B": "MEASURED",
+    "Q26C": "MEASURED",
+    "Q26D": "MEASURED",
+    "Q26E": "PASS"
+   },
+   "state": "CLOSED"
+  }
+ },
+ "rows": [
+  {
+   "block": "Q36 (Y2 w=3 cost probe + the open-audit ledger)",
+   "state": "CLOSED",
+   "done": "Q36A, Q36R",
+   "missing": "-",
+   "verdicts": "Q36A:MEASURED, Q36R:MEASURED"
+  },
+  {
+   "block": "Q27 (the N=5 hardening: 24x16, OAT, 2000-draw LHC, blockade 0.16)",
+   "state": "CLOSED",
+   "done": "Q27A, Q27B, Q27C, Q27D, Q27E, Q27F",
+   "missing": "-",
+   "verdicts": "Q27A:PASS, Q27B:MEASURED, Q27C:MEASURED, Q27D:MEASURED, Q27E:MEASURED, Q27F:MEASURED"
+  },
+  {
+   "block": "Q25 (the snr() ordering void)",
+   "state": "CLOSED",
+   "done": "Q25A, Q25B, Q25C, Q25D, Q25E",
+   "missing": "-",
+   "verdicts": "Q25A:MEASURED, Q25B:MEASURED, Q25C:MEASURED, Q25D:FAIL, Q25E:MEASURED"
+  },
+  {
+   "block": "Q26 (alpha_H / N_c pricing and the substrate term)",
+   "state": "CLOSED",
+   "done": "Q26A, Q26B, Q26C, Q26D, Q26E",
+   "missing": "-",
+   "verdicts": "Q26A:MEASURED, Q26B:MEASURED, Q26C:MEASURED, Q26D:MEASURED, Q26E:PASS"
+  }
+ ],
+ "n_ids_present": 18,
+ "n_ids_tracked": 18,
+ "frac_present": 1.0,
+ "y2_cost_probe": {
+  "any_quiet_probe": true,
+  "largest_affordable_w": 7,
+  "y2_truncation_justified": false,
+  "window_rows_y2_never_measured": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "note": "if the truncation was NOT justified, Y2's window conclusion was decided by a failed measurement and the missing window rows are the residue."
+ },
+ "residue": [],
+ "what_this_does_not_do": "it does not re-run any of them. Re-implementing queued work under new ids gives two answers to one question, which is the argument part_q36 already made and it has not changed.",
+ "reading": "Q36 CLOSED; Q27 CLOSED; Q25 CLOSED; Q26 CLOSED -- 18/18 tracked ids present."
+}

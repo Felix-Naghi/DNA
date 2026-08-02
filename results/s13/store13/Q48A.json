@@ -1,0 +1,105 @@
+{
+ "blocks": {
+  "Q36 (Y2 w=3, the Q25 SNR-ordering void, Q26 alpha_H/N_c pricing)": {
+   "n_ids": 12,
+   "done": [
+    "Q36A",
+    "Q36R",
+    "Q25A",
+    "Q25B",
+    "Q25C",
+    "Q25D",
+    "Q25E",
+    "Q26A",
+    "Q26B",
+    "Q26C",
+    "Q26D",
+    "Q26E"
+   ],
+   "not_run": [],
+   "complete": true,
+   "verdicts": {
+    "Q36A": "MEASURED",
+    "Q36R": "MEASURED",
+    "Q25A": "MEASURED",
+    "Q25B": "MEASURED",
+    "Q25C": "MEASURED",
+    "Q25D": "FAIL",
+    "Q25E": "MEASURED",
+    "Q26A": "MEASURED",
+    "Q26B": "MEASURED",
+    "Q26C": "MEASURED",
+    "Q26D": "MEASURED",
+    "Q26E": "PASS"
+   }
+  },
+  "Q27 hardening (24 draws x 16 pools, OAT, 2000-draw LHC, blockade 0.16)": {
+   "n_ids": 6,
+   "done": [
+    "Q27A",
+    "Q27B",
+    "Q27C",
+    "Q27D",
+    "Q27E",
+    "Q27F"
+   ],
+   "not_run": [],
+   "complete": true,
+   "verdicts": {
+    "Q27A": "PASS",
+    "Q27B": "MEASURED",
+    "Q27C": "MEASURED",
+    "Q27D": "MEASURED",
+    "Q27E": "MEASURED",
+    "Q27F": "MEASURED"
+   }
+  },
+  "the Q31/Q32 roll-ups": {
+   "n_ids": 4,
+   "done": [
+    "Q31R",
+    "Q32Z",
+    "Q32A",
+    "Q32D"
+   ],
+   "not_run": [],
+   "complete": true,
+   "verdicts": {
+    "Q31R": "MEASURED",
+    "Q32Z": "MEASURED",
+    "Q32A": "MEASURED",
+    "Q32D": "MEASURED"
+   }
+  },
+  "the legacy tail this brief did not displace": {
+   "n_ids": 8,
+   "done": [
+    "N2",
+    "O1",
+    "G1",
+    "R1",
+    "R2",
+    "R3",
+    "X1",
+    "X2"
+   ],
+   "not_run": [],
+   "complete": true,
+   "verdicts": {
+    "N2": "MEASURED",
+    "O1": "MEASURED",
+    "G1": "MEASURED",
+    "R1": "MEASURED",
+    "R2": "MEASURED",
+    "R3": "MEASURED",
+    "X1": "MEASURED",
+    "X2": "MEASURED"
+   }
+  }
+ },
+ "the_briefs_request": "Q48a asks to complete Q36 (Y2 w=3, the Q25 SNR-ordering void, Q26 alpha_H/N_c pricing) and the Q27 hardening.",
+ "the_answer": "Q36 (Y2 w=3, the Q25 SNR-ordering void, Q26 alpha_H/N_c pricing): COMPLETE; Q27 hardening (24 draws x 16 pools, OAT, 2000-draw LHC, blockade 0.16): COMPLETE; the Q31/Q32 roll-ups: COMPLETE; the legacy tail this brief did not displace: COMPLETE",
+ "why_no_re_measurement": "every id in the Q36, Q25, Q26 and Q27 blocks that has a finding was measured under the same integrity contract as this brief's items -- pre-registered gate, control on the row, determinism harness PASS. Re-running them would produce identical numbers and cost hours that Q45 and Q47 used instead.",
+ "what_is_genuinely_still_open": [],
+ "reading": "Q36 (Y2 w=3, the Q25 SNR-ordering void, Q26 alpha_H/N_c pricing): COMPLETE; Q27 hardening (24 draws x 16 pools, OAT, 2000-draw LHC, blockade 0.16): COMPLETE; the Q31/Q32 roll-ups: COMPLETE; the legacy tail this brief did not displace: COMPLETE. 0 id(s) genuinely still open: []. The Q36/Q25/Q26/Q27 blocks the brief asks to complete are already on disk, so this item reports them rather than re-running them."
+}

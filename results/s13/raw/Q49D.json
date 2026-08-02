@@ -1,0 +1,175 @@
+{
+ "id": "Q49D",
+ "block": "Q49",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 5.776506532783753,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "geometry -- a shorter reading head and a narrower constriction together -- accounts for a factor of [1.29, 4.07] against an observed class ratio of 5.78. A residual of [1.42, 4.47] is LEFT OVER, and the only candidate that can absorb it is (iii), specific chemical interaction -- which has no geometric parameterisation and cannot be bought by making a SiN pore smaller or thinner. THAT IS THE DECIDING FINDING FOR Q49E: there is no purely geometric solid-state route to protein-like base discrimination.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "WHAT PHYSICALLY MAKES A PROTEIN PORE BETTER. If the gap is geometric it can in principle be engineered into a solid-state pore; if it is chemical it cannot. Model each candidate as an explicit MULTIPLIER on s_b and report which reproduces the observed class ratio.",
+ "prediction": "four candidates: (i) a shorter effective reading head, i.e. fewer bases in the constriction, worth 1/sqrt(w_eff) through the position-weighting sum; (ii) constriction diameter, worth the model's own area ratio min(1,(2.2/d)^2); (iii) specific chemical interaction between the base and the pore's residues, which has no geometric parameterisation at all; (iv) the acquisition band. Report each multiplier, their product, and the RESIDUAL against the measured class ratio. A residual well above 1 that only candidate (iii) can absorb is the finding that decides Q49E.",
+ "param_marks": {
+  "class_ratio": "MEASURED from the Q49B brackets",
+  "w_eff": "EXTERNAL EVIDENCE (protein reading head ~1-2 nm; the live spec's 2.4 nm effective length is Lee 2014's)",
+  "area_ratio": "the model's OWN parameterisation (coherent.coherent_pore), applied here rather than a new one",
+  "chemical_specificity": "NOT PARAMETERISED ANYWHERE IN THIS MODEL -- that is the point"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-30 14:03:21",
+ "detail": {
+  "the_observed_gap": {
+   "solid_state_bracket_boost": [
+    0.296151179168909,
+    0.5597910632161168
+   ],
+   "protein_bracket_boost": [
+    1.753067868770348,
+    3.1555221637866264
+   ],
+   "ratio_on_geometric_means": 5.776506532783753,
+   "ratio_span_endpoint_to_endpoint": [
+    3.131646758879297,
+    10.655105857224642
+   ],
+   "mark": "MEASURED from Q49B's brackets, which are EXTERNAL EVIDENCE with two RANGE-ONLY endpoints on the protein side"
+  },
+  "candidates": [
+   {
+    "candidate": "(i) a SHORTER effective reading head -- fewer bases in the constriction",
+    "mechanism": "the map's position weighting g is normalised to sum 1, so for iid bases the per-k-mer additive variance is sum_j g_j^2 ~ 1/w_eff. Fewer bases read at once means each base is a larger share of the level.",
+    "w_eff_solid_state": [
+     5.88235294117647,
+     7.058823529411764
+    ],
+    "w_eff_protein": [
+     1.4705882352941175,
+     3.529411764705882
+    ],
+    "multiplier_on_s_b": [
+     1.2909944487358054,
+     2.1908902300206647
+    ],
+    "engineerable_in_solid_state": "YES IN PRINCIPLE -- a thinner membrane shortens the sensing length. Lee measured 2.4 nm effective from 5 nm physical, so a 2 nm membrane would be ~1 nm effective. Sub-2 nm SiN is not a garage process.",
+    "mark": "MODELLED from the map's own arithmetic; the L_eff ranges are EXTERNAL EVIDENCE / RANGE ONLY"
+   },
+   {
+    "candidate": "(ii) a NARROWER constriction",
+    "mechanism": "the model's own area ratio min(1, (2.2/d)^2), which is how `coherent.coherent_pore` already converts diameter into level spread. It SATURATES at d <= 2.2 nm.",
+    "area_ratio_solid_state": [
+     0.5377777777777779,
+     1.0
+    ],
+    "area_ratio_protein": [
+     1.0,
+     1.0
+    ],
+    "multiplier_on_s_b": [
+     1.0,
+     1.8595041322314045
+    ],
+    "engineerable_in_solid_state": "ALREADY SATURATED. The live spec is 1.5 nm, below the 2.2 nm saturation point, so this term is exactly 1.0 and cannot be improved by making the pore narrower. A REALISTIC 3 nm CBD pore is WORSE than the live spec by 1.86x -- the live spec is already the optimistic end.",
+    "mark": "the model's OWN parameterisation, applied not invented"
+   },
+   {
+    "candidate": "(iii) SPECIFIC CHEMICAL INTERACTION between the base and the pore's residues",
+    "mechanism": "a protein pore's constriction is a ring of amino-acid side chains that hydrogen-bond and sterically discriminate between bases. Bare SiN is chemically inert and discriminates only by excluded volume. This is a term the model DOES NOT HAVE: BASE_C is a chosen contrast vector with no chemistry behind it, so this candidate has no parameterisation to sweep.",
+    "multiplier_on_s_b": null,
+    "engineerable_in_solid_state": "NOT BY GEOMETRY. It would need the constriction chemically functionalised, which is Q49E's last row and is not a garage process.",
+    "mark": "NOT PARAMETERISED ANYWHERE IN THIS MODEL -- named as the residual, not fitted to it"
+   },
+   {
+    "candidate": "(iv) the acquisition BAND (motor-controlled 400 b/s into ~4 kHz vs 1000 b/s into 16 kHz)",
+    "mechanism": "a slower, regularised translocation narrows the noise band and gives more samples per base. This improves the SNR the decoder sees but does NOT change s_b, which is a property of the level table.",
+    "multiplier_on_s_b": [
+     1.0,
+     1.0
+    ],
+    "engineerable_in_solid_state": "PARTLY -- the live spec already assumes a brake at 1000 bases/s, which is itself an unbought assumption. It is priced in Q50 as a noise effect, where it belongs, and not here.",
+    "mark": "MODELLED; explicitly NOT an s_b term"
+   }
+  ],
+  "geometric_candidates_combined": {
+   "product_of_(i)_and_(ii)": [
+    1.2909944487358054,
+    4.073969435988839
+   ],
+   "residual_after_geometry": [
+    1.4179062026717615,
+    4.474462720145965
+   ],
+   "geometry_alone_closes_the_gap": false
+  },
+  "THE_ANSWER": "geometry -- a shorter reading head and a narrower constriction together -- accounts for a factor of [1.29, 4.07] against an observed class ratio of 5.78. A residual of [1.42, 4.47] is LEFT OVER, and the only candidate that can absorb it is (iii), specific chemical interaction -- which has no geometric parameterisation and cannot be bought by making a SiN pore smaller or thinner. THAT IS THE DECIDING FINDING FOR Q49E: there is no purely geometric solid-state route to protein-like base discrimination.",
+  "the_honest_weakness": "the residual is computed against brackets whose protein side is entirely RANGE-ONLY, NEEDS-VERIFICATION evidence. If the true protein s_b is at the bottom of its range and the true solid-state s_b at the top of its, the residual shrinks. The SIGN of the conclusion survives that (geometry is saturated on diameter and bounded on length), but the MAGNITUDE does not, and it is quoted as a range for that reason.",
+  "what_would_settle_it_on_a_bench": "measure the level histogram of one homopolymer through one fabricated pore and divide its sd by the blocked current. That single number IS s_b for that pore class, it costs a histogram, and it is the $335 measurement Q21 has been asking for since session 11. It would replace the entire protein side of this argument with a measurement of the side that actually matters.",
+  "reading": "geometry -- a shorter reading head and a narrower constriction together -- accounts for a factor of [1.29, 4.07] against an observed class ratio of 5.78. A residual of [1.42, 4.47] is LEFT OVER, and the only candidate that can absorb it is (iii), specific chemical interaction -- which has no geometric parameterisation and cannot be bought by making a SiN pore smaller or thinner. THAT IS THE DECIDING FINDING FOR Q49E: there is no purely geometric solid-state route to protein-like base discrimination."
+ },
+ "rows": [
+  {
+   "candidate": "(i) a SHORTER effective reading head -- fewer bases in the constriction",
+   "mechanism": "the map's position weighting g is normalised to sum 1, so for iid bases the per-k-mer additive variance is sum_j g_j^2 ~ 1/w_eff. Fewer bases read at once means each base is a larger share of the level.",
+   "w_eff_solid_state": [
+    5.88235294117647,
+    7.058823529411764
+   ],
+   "w_eff_protein": [
+    1.4705882352941175,
+    3.529411764705882
+   ],
+   "multiplier_on_s_b": [
+    1.2909944487358054,
+    2.1908902300206647
+   ],
+   "engineerable_in_solid_state": "YES IN PRINCIPLE -- a thinner membrane shortens the sensing length. Lee measured 2.4 nm effective from 5 nm physical, so a 2 nm membrane would be ~1 nm effective. Sub-2 nm SiN is not a garage process.",
+   "mark": "MODELLED from the map's own arithmetic; the L_eff ranges are EXTERNAL EVIDENCE / RANGE ONLY"
+  },
+  {
+   "candidate": "(ii) a NARROWER constriction",
+   "mechanism": "the model's own area ratio min(1, (2.2/d)^2), which is how `coherent.coherent_pore` already converts diameter into level spread. It SATURATES at d <= 2.2 nm.",
+   "area_ratio_solid_state": [
+    0.5377777777777779,
+    1.0
+   ],
+   "area_ratio_protein": [
+    1.0,
+    1.0
+   ],
+   "multiplier_on_s_b": [
+    1.0,
+    1.8595041322314045
+   ],
+   "engineerable_in_solid_state": "ALREADY SATURATED. The live spec is 1.5 nm, below the 2.2 nm saturation point, so this term is exactly 1.0 and cannot be improved by making the pore narrower. A REALISTIC 3 nm CBD pore is WORSE than the live spec by 1.86x -- the live spec is already the optimistic end.",
+   "mark": "the model's OWN parameterisation, applied not invented"
+  },
+  {
+   "candidate": "(iii) SPECIFIC CHEMICAL INTERACTION between the base and the pore's residues",
+   "mechanism": "a protein pore's constriction is a ring of amino-acid side chains that hydrogen-bond and sterically discriminate between bases. Bare SiN is chemically inert and discriminates only by excluded volume. This is a term the model DOES NOT HAVE: BASE_C is a chosen contrast vector with no chemistry behind it, so this candidate has no parameterisation to sweep.",
+   "multiplier_on_s_b": null,
+   "engineerable_in_solid_state": "NOT BY GEOMETRY. It would need the constriction chemically functionalised, which is Q49E's last row and is not a garage process.",
+   "mark": "NOT PARAMETERISED ANYWHERE IN THIS MODEL -- named as the residual, not fitted to it"
+  },
+  {
+   "candidate": "(iv) the acquisition BAND (motor-controlled 400 b/s into ~4 kHz vs 1000 b/s into 16 kHz)",
+   "mechanism": "a slower, regularised translocation narrows the noise band and gives more samples per base. This improves the SNR the decoder sees but does NOT change s_b, which is a property of the level table.",
+   "multiplier_on_s_b": [
+    1.0,
+    1.0
+   ],
+   "engineerable_in_solid_state": "PARTLY -- the live spec already assumes a brake at 1000 bases/s, which is itself an unbought assumption. It is priced in Q50 as a noise effect, where it belongs, and not here.",
+   "mark": "MODELLED; explicitly NOT an s_b term"
+  }
+ ]
+}

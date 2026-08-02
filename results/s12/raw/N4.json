@@ -1,0 +1,154 @@
+{
+ "id": "N4",
+ "block": "Q3",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "ratio only ceiling 0.9789 (sys 0.0211); cheap (salt+geometry) ceiling 0.9590 (sys 0.0410); lock-in + ratio ceiling 0.9551 (sys 0.0449); session-8 spec ceiling 0.6548 (sys 0.3452); lock-in only ceiling 0.6386 (sys 0.3614)",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "Each architecture has an accuracy ceiling that no amount of averaging passes, because part of its error is systematic.",
+ "prediction": "fit acc(N) = ceiling - a * N^(-b) per architecture on the six-point ladder; report the ceiling, the stochastic share (ceiling - acc(1)) and the systematic share (1 - ceiling). Report the fit residual so a bad fit is visible.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0035102367401123047,
+ "t": "2026-07-26 19:20:41",
+ "detail": {
+  "rows": [
+   {
+    "architecture": "ratio only",
+    "ceiling": 0.9788980792414238,
+    "fit_a": 0.038063391310992074,
+    "fit_b": 0.95,
+    "fit_rms_resid": 0.0011130707229284325,
+    "acc_N1": 0.9409374999999999,
+    "acc_N50": 0.9765625,
+    "stochastic_share": 0.03796057924142393,
+    "systematic_share": 0.021101920758576198
+   },
+   {
+    "architecture": "cheap (salt+geometry)",
+    "ceiling": 0.9590290719172138,
+    "fit_a": 0.11544455911821343,
+    "fit_b": 0.95,
+    "fit_rms_resid": 0.007901384467393713,
+    "acc_N1": 0.844921875,
+    "acc_N50": 0.9461132812499999,
+    "stochastic_share": 0.11410719691721372,
+    "systematic_share": 0.04097092808278624
+   },
+   {
+    "architecture": "lock-in + ratio",
+    "ceiling": 0.9550794683125454,
+    "fit_a": 0.07462620716722253,
+    "fit_b": 0.7499999999999999,
+    "fit_rms_resid": 0.0025318187390118946,
+    "acc_N1": 0.8809049479166666,
+    "acc_N50": 0.94740234375,
+    "stochastic_share": 0.0741745203958788,
+    "systematic_share": 0.04492053168745458
+   },
+   {
+    "architecture": "session-8 spec",
+    "ceiling": 0.6548018165509909,
+    "fit_a": 0.06587047282361708,
+    "fit_b": 0.8999999999999999,
+    "fit_rms_resid": 0.03218350117564767,
+    "acc_N1": 0.5937760416666666,
+    "acc_N50": 0.6021484375000001,
+    "stochastic_share": 0.06102577488432426,
+    "systematic_share": 0.3451981834490091
+   },
+   {
+    "architecture": "lock-in only",
+    "ceiling": 0.6385862839494445,
+    "fit_a": 0.05145125623957098,
+    "fit_b": 1.2,
+    "fit_rms_resid": 0.031356144820282955,
+    "acc_N1": 0.5897330729166668,
+    "acc_N50": 0.5840820312499999,
+    "stochastic_share": 0.04885321103277773,
+    "systematic_share": 0.3614137160505555
+   }
+  ],
+  "model": "acc(N) = ceiling - a * N^(-b); b scanned on a grid, ceiling and a by least squares at each b",
+  "reading": "stochastic share = what averaging can still buy; systematic share = what no N ever removes"
+ },
+ "rows": [
+  {
+   "architecture": "ratio only",
+   "ceiling": 0.9788980792414238,
+   "fit_a": 0.038063391310992074,
+   "fit_b": 0.95,
+   "fit_rms_resid": 0.0011130707229284325,
+   "acc_N1": 0.9409374999999999,
+   "acc_N50": 0.9765625,
+   "stochastic_share": 0.03796057924142393,
+   "systematic_share": 0.021101920758576198
+  },
+  {
+   "architecture": "cheap (salt+geometry)",
+   "ceiling": 0.9590290719172138,
+   "fit_a": 0.11544455911821343,
+   "fit_b": 0.95,
+   "fit_rms_resid": 0.007901384467393713,
+   "acc_N1": 0.844921875,
+   "acc_N50": 0.9461132812499999,
+   "stochastic_share": 0.11410719691721372,
+   "systematic_share": 0.04097092808278624
+  },
+  {
+   "architecture": "lock-in + ratio",
+   "ceiling": 0.9550794683125454,
+   "fit_a": 0.07462620716722253,
+   "fit_b": 0.7499999999999999,
+   "fit_rms_resid": 0.0025318187390118946,
+   "acc_N1": 0.8809049479166666,
+   "acc_N50": 0.94740234375,
+   "stochastic_share": 0.0741745203958788,
+   "systematic_share": 0.04492053168745458
+  },
+  {
+   "architecture": "session-8 spec",
+   "ceiling": 0.6548018165509909,
+   "fit_a": 0.06587047282361708,
+   "fit_b": 0.8999999999999999,
+   "fit_rms_resid": 0.03218350117564767,
+   "acc_N1": 0.5937760416666666,
+   "acc_N50": 0.6021484375000001,
+   "stochastic_share": 0.06102577488432426,
+   "systematic_share": 0.3451981834490091
+  },
+  {
+   "architecture": "lock-in only",
+   "ceiling": 0.6385862839494445,
+   "fit_a": 0.05145125623957098,
+   "fit_b": 1.2,
+   "fit_rms_resid": 0.031356144820282955,
+   "acc_N1": 0.5897330729166668,
+   "acc_N50": 0.5840820312499999,
+   "stochastic_share": 0.04885321103277773,
+   "systematic_share": 0.3614137160505555
+  }
+ ]
+}

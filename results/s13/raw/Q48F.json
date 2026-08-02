@@ -1,0 +1,132 @@
+{
+ "id": "Q48F",
+ "block": "Q48",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.0,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "3 adopted, 0 inconsistent, 1 not tested. s_b round-trips to its source at fold 1.0043767899300147 (algebra) and 1.020785708577456 (simulator) against a gate of 1.25, so it is ADOPTED -- but its TRANSFER to the live spec's salt was missing entirely, which is why the standing rule now has two clauses. The noise budget round-trips at 0.5 M and misses by 1.9x at the live spec's 4.0 M, logged as a configuration mismatch. B3's sensitivity range (surviving boost/300) is on its row so nobody reads that validation as strong.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "THE STANDING ROUND-TRIP CHECK, added by this brief as a permanent rule: every externally-derived parameter must round-trip to its source measurement before being used, and any that cannot is logged INCONSISTENT rather than adopted.",
+ "prediction": "a ledger row per externally-derived parameter: the source, the statistic that was fitted, whether the round trip closes, the fold error, and ADOPTED / INCONSISTENT / NOT TESTED. Also record the sensitivity range of each external anchor, because a validation that passes under any parameter value constrains nothing -- B3 survived boost/300.",
+ "param_marks": {
+  "ledger": "MEASURED from Q44A and the anchor items"
+ },
+ "seed": 1337,
+ "wall_s": 0.0010080337524414062,
+ "t": "2026-07-30 10:46:02",
+ "detail": {
+  "THE_STANDING_RULE": "Every externally-derived parameter must round-trip to its source measurement before being used, and any that cannot is logged INCONSISTENT rather than adopted. Q44 adds a second clause that Q44F earned: the TRANSFER of the parameter from the source's configuration to the use's configuration must be checked as well, because a parameter can round-trip perfectly to its source and still be wrong where it is used.",
+  "why_this_rule_exists": "Q38C derived s_b and Q40C then failed to reproduce the same paper's discrimination. That is a new fault class -- a parameter fitted to data that cannot reproduce that data -- and it had to be resolved before 0.7655 could be quoted anywhere. It resolved into two separate faults: the fit round-trips (Q44A) and the transfer was missing (Q44F).",
+  "ledger": [
+   {
+    "parameter": "s_b (k-mer level spread)",
+    "source": "Venta et al. 2013 homopolymer blockade amplitudes",
+    "statistic_fitted": "sd({b_A, b_C, b_T}) as a fraction of the blocked current, divided by k_hp",
+    "round_trip_tested": true,
+    "fold_error_algebra": 1.0043767899300147,
+    "fold_error_simulator": 1.020785708577456,
+    "gate": 1.25,
+    "status": "ADOPTED (round trip closes)",
+    "what_did_NOT_round_trip": "the pairwise PATTERN and the spacing ratio -- neither was fitted, and Q44E attributes 63% of that failure to the level-map SHAPE, which is scale-free and therefore cannot be repaired by any value of s_b",
+    "sensitivity_range": [
+     0.9517738986049264,
+     3.322056973015272
+    ],
+    "caveat": "the round trip closes on the fitted scalar and the TRANSFER of that scalar to the live spec's salt was missing entirely (Q44F). A round trip to the SOURCE is necessary and not sufficient: the transfer to the USE must be checked too, and that is the second half of this standing rule."
+   },
+   {
+    "parameter": "blockade fraction (0.25)",
+    "source": "Lee et al. 2014, three membrane thicknesses",
+    "statistic_fitted": "the mean of the published rows",
+    "round_trip_tested": true,
+    "fold_error_algebra": 1.0,
+    "fold_error_simulator": null,
+    "gate": null,
+    "status": "ADOPTED (it is used AS the published value, so the round trip is an identity -- recorded as such rather than claimed as a test)",
+    "sensitivity_range": "0.253 to 0.295 across the published rows; Q27 swept the 0.16 tail",
+    "caveat": "an identity is not evidence. This row exists so the ledger cannot be read as three passing tests."
+   },
+   {
+    "parameter": "effective sensing length (2.4 nm)",
+    "source": "Lee et al. 2014, estimated from the ionic current",
+    "statistic_fitted": "quoted directly",
+    "round_trip_tested": false,
+    "status": "NOT TESTED -- no independent statistic to round-trip against. It enters s_b only through sum_j g_j^2 and is swept in Q38C.",
+    "sensitivity_range": "w in {3,4,5,6} swept in Q38C"
+   },
+   {
+    "parameter": "noise budget (thermal, amplifier white, Hooge 1/f)",
+    "source": "Lee et al. 2014 sub-10 pA RMS; Smeets 2008 alpha_H",
+    "statistic_fitted": "none -- the model was built at the published values",
+    "round_trip_tested": true,
+    "status": "ADOPTED, but the ROUND TRIP FAILS AT THE LIVE SPEC: the model meets the published RMS at 0.5 M and misses it by 1.9x at 4.0 M (Q39A/Q39B). The published device was never measured at the live spec's salt, so this is a configuration mismatch and it is logged as one.",
+    "sensitivity_range": "B3: the reproduction survives f_c x100000 and boost/300, so this validation constrains almost nothing",
+    "caveat": ""
+   }
+  ],
+  "n_adopted": 3,
+  "n_inconsistent": 0,
+  "n_not_tested": 1,
+  "the_sensitivity_clause": "keep reporting sensitivity ranges for external anchors. A validation that passes under any parameter value constrains nothing, and B3 already showed one that survived boost/300 -- so 'the model reproduces the published result' is a claim about the test's power before it is a claim about the model.",
+  "reading": "3 adopted, 0 inconsistent, 1 not tested. s_b round-trips to its source at fold 1.0043767899300147 (algebra) and 1.020785708577456 (simulator) against a gate of 1.25, so it is ADOPTED -- but its TRANSFER to the live spec's salt was missing entirely, which is why the standing rule now has two clauses. The noise budget round-trips at 0.5 M and misses by 1.9x at the live spec's 4.0 M, logged as a configuration mismatch. B3's sensitivity range (surviving boost/300) is on its row so nobody reads that validation as strong."
+ },
+ "rows": [
+  {
+   "parameter": "s_b (k-mer level spread)",
+   "source": "Venta et al. 2013 homopolymer blockade amplitudes",
+   "statistic_fitted": "sd({b_A, b_C, b_T}) as a fraction of the blocked current, divided by k_hp",
+   "round_trip_tested": true,
+   "fold_error_algebra": 1.0043767899300147,
+   "fold_error_simulator": 1.020785708577456,
+   "gate": 1.25,
+   "status": "ADOPTED (round trip closes)",
+   "what_did_NOT_round_trip": "the pairwise PATTERN and the spacing ratio -- neither was fitted, and Q44E attributes 63% of that failure to the level-map SHAPE, which is scale-free and therefore cannot be repaired by any value of s_b",
+   "sensitivity_range": [
+    0.9517738986049264,
+    3.322056973015272
+   ],
+   "caveat": "the round trip closes on the fitted scalar and the TRANSFER of that scalar to the live spec's salt was missing entirely (Q44F). A round trip to the SOURCE is necessary and not sufficient: the transfer to the USE must be checked too, and that is the second half of this standing rule."
+  },
+  {
+   "parameter": "blockade fraction (0.25)",
+   "source": "Lee et al. 2014, three membrane thicknesses",
+   "statistic_fitted": "the mean of the published rows",
+   "round_trip_tested": true,
+   "fold_error_algebra": 1.0,
+   "fold_error_simulator": null,
+   "gate": null,
+   "status": "ADOPTED (it is used AS the published value, so the round trip is an identity -- recorded as such rather than claimed as a test)",
+   "sensitivity_range": "0.253 to 0.295 across the published rows; Q27 swept the 0.16 tail",
+   "caveat": "an identity is not evidence. This row exists so the ledger cannot be read as three passing tests."
+  },
+  {
+   "parameter": "effective sensing length (2.4 nm)",
+   "source": "Lee et al. 2014, estimated from the ionic current",
+   "statistic_fitted": "quoted directly",
+   "round_trip_tested": false,
+   "status": "NOT TESTED -- no independent statistic to round-trip against. It enters s_b only through sum_j g_j^2 and is swept in Q38C.",
+   "sensitivity_range": "w in {3,4,5,6} swept in Q38C"
+  },
+  {
+   "parameter": "noise budget (thermal, amplifier white, Hooge 1/f)",
+   "source": "Lee et al. 2014 sub-10 pA RMS; Smeets 2008 alpha_H",
+   "statistic_fitted": "none -- the model was built at the published values",
+   "round_trip_tested": true,
+   "status": "ADOPTED, but the ROUND TRIP FAILS AT THE LIVE SPEC: the model meets the published RMS at 0.5 M and misses it by 1.9x at 4.0 M (Q39A/Q39B). The published device was never measured at the live spec's salt, so this is a configuration mismatch and it is logged as one.",
+   "sensitivity_range": "B3: the reproduction survives f_c x100000 and boost/300, so this validation constrains almost nothing",
+   "caveat": ""
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "id": "Q4.4",
+ "block": "Q4",
+ "fn": "q44_prior",
+ "hypothesis": "Does a sequence prior help now that the operating point has moved twice since session 6 measured RO3? The prior is estimated from the same genomes the reads are drawn from, so the answer is an UPPER bound on its value.",
+ "params": {
+  "n_reads": 32,
+  "f_cs": [
+   100.0,
+   1000.0,
+   5000.0
+  ]
+ },
+ "params_marks": {
+  "order-3 Markov prior": "MEASURED from the genomes in data/",
+  "same-genome estimation": "OPTIMISTIC by construction, stated"
+ },
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.0024999999999998357,
+ "control": 0.0,
+ "verdict": "MEASURED",
+ "wall_s": 7.133898735046387,
+ "seed": 1337,
+ "note": "order-3 Markov sequence prior vs uniform, at three corners",
+ "detail": {
+  "delta_by_fc": {
+   "100": -0.0008333333333334636,
+   "1000": 0.0024999999999998357,
+   "5000": 0.0006249999999998757
+  },
+  "OPTIMISTIC": "the prior is estimated from the same genomes the reads are drawn from, so this is an upper bound on what a prior buys"
+ },
+ "rows": [
+  {
+   "tag": "5000|prior",
+   "n_reads": 24,
+   "seed": 6337,
+   "snr_raw": 3.5401077478187046,
+   "snr_decimated": 3.5401077478187046,
+   "f_c": 5000.0,
+   "spread_frac": 0.03,
+   "i_white": 0.06,
+   "samples_per_base": 16.0,
+   "spb_decoded": 16.0,
+   "frac_bases_presented": 1.0,
+   "diag": {
+    "snr_base": 3.5401077478187046,
+    "f_c_base": 5000.0,
+    "snr_effective": 3.5401077478187046,
+    "f_c_effective": 5000.0,
+    "spread_frac_effective": 0.03
+   },
+   "secs": 4.881029844284058,
+   "shuffle_truth": false,
+   "cfg": {
+    "f_c": 5000.0,
+    "spread_frac": 0.03,
+    "i_open": 1500.0,
+    "i_white": 0.06,
+    "v_bases": 1000.0,
+    "f_sample": 16000.0,
+    "motion": "braked",
+    "dwell_cv": 0.75
+   },
+   "acc_hmm_tuned": 0.5670833333333333,
+   "acc_hmm_tuned_sd": 0.06552538736160886,
+   "acc_hmm_tuned_sem": 0.013375313686179616,
+   "ins_hmm_tuned": 0.11604166666666667,
+   "del_hmm_tuned": 0.19520833333333334,
+   "sub_hmm_tuned": 0.12166666666666666,
+   "acc_shuffled_control": 0.3664583333333333,
+   "use_prior": true
+  },
+  {
+   "tag": "5000|uniform",
+   "n_reads": 24,
+   "seed": 6337,
+   "snr_raw": 3.5401077478187046,
+   "snr_decimated": 3.5401077478187046,
+   "f_c": 5000.0,
+   "spread_frac": 0.03,
+   "i_white": 0.06,
+   "samples_per_base": 16.0,
+   "spb_decoded": 16.0,
+   "frac_bases_presented": 1.0,
+   "diag": {
+    "snr_base": 3.5401077478187046,
+    "f_c_base": 5000.0,
+    "snr_effective": 3.5401077478187046,
+    "f_c_effective": 5000.0,
+    "spread_frac_effective": 0.03
+   },
+   "secs": 4.999788045883179,
+   "shuffle_truth": false,
+   "cfg": {
+    "f_c": 5000.0,
+    "spread_frac": 0.03,
+    "i_open": 1500.0,
+    "i_white": 0.06,
+    "v_bases": 1000.0,
+    "f_sample": 16000.0,
+    "motion": "braked",
+    "dwell_cv": 0.75
+   },
+   "acc_hmm_tuned": 0.5664583333333334,
+   "acc_hmm_tuned_sd": 0.060406249101856636,
+   "acc_hmm_tuned_sem": 0.012330373964583618,
+   "ins_hmm_tuned": 0.115,
+   "del_hmm_tuned": 0.19291666666666665,
+   "sub_hmm_tuned": 0.12562500000000001,
+   "acc_shuffled_control": 0.373125,
+   "use_prior": false
+  },
+  {
+   "tag": "1000|uniform",
+   "n_reads": 24,
+   "seed": 2337,
+   "snr_raw": 6.049024664325276,
+   "snr_decimated": 6.049024664325276,
+   "f_c": 1000.0,
+   "spread_frac": 0.03,
+   "i_white": 0.06,
+   "samples_per_base": 16.0,
+   "spb_decoded": 16.0,
+   "frac_bases_presented": 1.0,
+   "diag": {
+    "snr_base": 6.049024664325276,
+    "f_c_base": 1000.0,
+    "snr_effective": 6.049024664325276,
+    "f_c_effective": 1000.0,
+    "spread_frac_effective": 0.03
+   },
+   "secs": 5.114283323287964,
+   "shuffle_truth": false,
+   "cfg": {
+    "f_c": 1000.0,
+    "spread_frac": 0.03,
+    "i_open": 1500.0,
+    "i_white": 0.06,
+    "v_bases": 1000.0,
+    "f_sample": 16000.0,
+    "motion": "braked",
+    "dwell_cv": 0.75
+   },
+   "acc_hmm_tuned": 0.7850000000000001,
+   "acc_hmm_tuned_sd": 0.07952986860293432,
+   "acc_hmm_tuned_sem": 0.016233966448981795,
+   "ins_hmm_tuned": 0.07770833333333334,
+   "del_hmm_tuned": 0.066875,
+   "sub_hmm_tuned": 0.07041666666666667,
+   "acc_shuffled_control": 0.3391666666666666,
+   "use_prior": false
+  },
+  {
+   "tag": "1000|prior",
+   "n_reads": 24,
+   "seed": 2337,
+   "snr_raw": 6.049024664325276,
+   "snr_decimated": 6.049024664325276,
+   "f_c": 1000.0,
+   "spread_frac": 0.03,
+   "i_white": 0.06,
+   "samples_per_base": 16.0,
+   "spb_decoded": 16.0,
+   "frac_bases_presented": 1.0,
+   "diag": {
+    "snr_base": 6.049024664325276,
+    "f_c_base": 1000.0,
+    "snr_effective": 6.049024664325276,
+    "f_c_effective": 1000.0,
+    "spread_frac_effective": 0.03
+   },
+   "secs": 5.121026515960693,
+   "shuffle_truth": false,
+   "cfg": {
+    "f_c": 1000.0,
+    "spread_frac": 0.03,
+    "i_open": 1500.0,
+    "i_white": 0.06,
+    "v_bases": 1000.0,
+    "f_sample": 16000.0,
+    "motion": "braked",
+    "dwell_cv": 0.75
+   },
+   "acc_hmm_tuned": 0.7875,
+   "acc_hmm_tuned_sd": 0.06590713163232033,
+   "acc_hmm_tuned_sem": 0.013453236909135783,
+   "ins_hmm_tuned": 0.07895833333333334,
+   "del_hmm_tuned": 0.06604166666666667,
+   "sub_hmm_tuned": 0.0675,
+   "acc_shuffled_control": 0.33770833333333333,
+   "use_prior": true
+  },
+  {
+   "tag": "100|uniform",
+   "n_reads": 24,
+   "seed": 1437,
+   "snr_raw": 8.025740361584633,
+   "snr_decimated": 8.025740361584633,
+   "f_c": 100.0,
+   "spread_frac": 0.03,
+   "i_white": 0.06,
+   "samples_per_base": 16.0,
+   "spb_decoded": 16.0,
+   "frac_bases_presented": 1.0,
+   "diag": {
+    "snr_base": 8.025740361584633,
+    "f_c_base": 100.0,
+    "snr_effective": 8.025740361584633,
+    "f_c_effective": 100.0,
+    "spread_frac_effective": 0.03
+   },
+   "secs": 5.149068832397461,
+   "shuffle_truth": false,
+   "cfg": {
+    "f_c": 100.0,
+    "spread_frac": 0.03,
+    "i_open": 1500.0,
+    "i_white": 0.06,
+    "v_bases": 1000.0,
+    "f_sample": 16000.0,
+    "motion": "braked",
+    "dwell_cv": 0.75
+   },
+   "acc_hmm_tuned": 0.9664583333333333,
+   "acc_hmm_tuned_sd": 0.02736631013775068,
+   "acc_hmm_tuned_sem": 0.0055861246650203,
+   "ins_hmm_tuned": 0.0062499999999999995,
+   "del_hmm_tuned": 0.018958333333333334,
+   "sub_hmm_tuned": 0.008333333333333333,
+   "acc_shuffled_control": 0.37479166666666663,
+   "use_prior": false
+  },
+  {
+   "tag": "100|prior",
+   "n_reads": 24,
+   "seed": 1437,
+   "snr_raw": 8.025740361584633,
+   "snr_decimated": 8.025740361584633,
+   "f_c": 100.0,
+   "spread_frac": 0.03,
+   "i_white": 0.06,
+   "samples_per_base": 16.0,
+   "spb_decoded": 16.0,
+   "frac_bases_presented": 1.0,
+   "diag": {
+    "snr_base": 8.025740361584633,
+    "f_c_base": 100.0,
+    "snr_effective": 8.025740361584633,
+    "f_c_effective": 100.0,
+    "spread_frac_effective": 0.03
+   },
+   "secs": 5.175549030303955,
+   "shuffle_truth": false,
+   "cfg": {
+    "f_c": 100.0,
+    "spread_frac": 0.03,
+    "i_open": 1500.0,
+    "i_white": 0.06,
+    "v_bases": 1000.0,
+    "f_sample": 16000.0,
+    "motion": "braked",
+    "dwell_cv": 0.75
+   },
+   "acc_hmm_tuned": 0.9656249999999998,
+   "acc_hmm_tuned_sd": 0.02822205476218909,
+   "acc_hmm_tuned_sem": 0.005760802805020611,
+   "ins_hmm_tuned": 0.006041666666666667,
+   "del_hmm_tuned": 0.019583333333333335,
+   "sub_hmm_tuned": 0.00875,
+   "acc_shuffled_control": 0.37625,
+   "use_prior": true
+  }
+ ],
+ "leakage_audit": {
+  "triggered": false
+ },
+ "uniform_winner_check": {
+  "checked": true,
+  "n_points": 6,
+  "span": 0.3999999999999999,
+  "suspicious_uniform": false,
+  "note": "a mechanism whose accuracy barely moves across its own swept parameters is either saturated or not doing what it appears to"
+ },
+ "t": "2026-07-26 00:51:49"
+}

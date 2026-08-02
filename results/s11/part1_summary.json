@@ -1,0 +1,209 @@
+{
+ "P1a": {
+  "C5b_winner": {
+   "d_nm": 1.5,
+   "L_nm": 1.4,
+   "c_molar": 4.0,
+   "w_of_length": 4,
+   "MPore_w": 4,
+   "level_table_rows": 256,
+   "expected_rows": 256,
+   "job_dict_sets_w": true,
+   "N_carriers": 20.43264222413963,
+   "f_c_Hz": 19546.70470344358,
+   "I_open_pA": 3767.8491754625525,
+   "spread_of_blocked": 0.14260714285714288
+  },
+  "C5_withdrawn_winner": {
+   "d_nm": 3.0,
+   "L_nm": 20.0,
+   "c_molar": 4.0,
+   "bases_in_sensing_volume": 58.8235294117647,
+   "w_of_length_clamped": 6,
+   "job_dict_sets_w": false,
+   "MPore_w": 4
+  },
+  "checks": {
+   "i_window_coupled": true,
+   "ii_repair_reaches_decoder": true,
+   "iii_bug_present_in_withdrawn_arm": true
+  },
+  "code_path": [
+   "src/s10/partC2.py:47  w_of_length(L) = clip(round(L/0.34),2,6)",
+   "src/s10/partC2.py:80  c4b: w = w_of_length(L)",
+   "src/s10/partC2.py:84  c4b: kw['w'] = w",
+   "src/s10/partC2.py:127 c5b: kw['w'] = r['w']  (carried from c4b)",
+   "src/s10/runner.py:76  lv = _lv(pore.w, ...) -> level_table(w)",
+   "src/s10/mchannel.py:253 kidx = kmer_index(bases, pore.w)",
+   "src/s10/partC.py:326  c4c5: build_point(...) and NO kw['w'] assignment -> SPEC default w=4 for every L up to 20 nm"
+  ]
+ },
+ "P1b": {
+  "acc": 0.9144791666666666,
+  "delta": 0.002083333333333215,
+  "ctrl": 0.3772395833333333
+ },
+ "P1c": {
+  "seeds": [
+   60013,
+   70241,
+   80809
+  ],
+  "accs": [
+   0.9196354166666666,
+   0.9125,
+   0.9132291666666666
+  ],
+  "controls": [
+   0.375,
+   0.37786458333333334,
+   0.38348958333333333
+  ],
+  "mean": 0.9151215277777777,
+  "sd": 0.0039261069372687925,
+  "spread": 0.007135416666666616,
+  "reseed_reached_the_jobs": true,
+  "seed1337_for_reference": 0.9123958333333334,
+  "diag": {
+   "snr_base": 4.700315970325883,
+   "noise_sd_pA": 5.715809416022121,
+   "sigma_level_pA": 26.866110281467837,
+   "i_dc_pA": 188.3924587731278,
+   "level_headroom": 7.012271475081391,
+   "physical": true,
+   "snr_effective": 4.700315970325883,
+   "noise_sd_eff_pA": 5.715809416022121
+  },
+  "N_carriers": 20.43264222413963,
+  "f_c_Hz": 19546.70470344358,
+  "s_b": 0.14260714285714288,
+  "rows": [
+   {
+    "seed": 60013,
+    "acc": 0.9196354166666666,
+    "sem": 0.0034955986646400374,
+    "ctrl": 0.375
+   },
+   {
+    "seed": 70241,
+    "acc": 0.9125,
+    "sem": 0.0035569523081174733,
+    "ctrl": 0.37786458333333334
+   },
+   {
+    "seed": 80809,
+    "acc": 0.9132291666666666,
+    "sem": 0.003736215381199355,
+    "ctrl": 0.38348958333333333
+   }
+  ]
+ },
+ "P1d": {
+  "live": 0.9144791666666666,
+  "full_ablation": 0.594375,
+  "drop": 0.32010416666666663,
+  "s8_spec_reported_in_report10": 0.5938541666666667,
+  "full_ablation_matches_report10": false,
+  "arms_retaining_part_of_the_change": [
+   "minus_high_salt",
+   "minus_sb_x3_boost",
+   "minus_small_pore",
+   "minus_thin_sensing_length",
+   "minus_salt_and_boost"
+  ],
+  "control_arm_retains_nothing": true,
+  "rows": [
+   {
+    "arm": "live",
+    "acc": 0.9144791666666666,
+    "sem": 0.004069491291029655,
+    "ctrl": 0.3772395833333333,
+    "w": 4,
+    "i_open_pA": 3767.8491754625525,
+    "s_b": 0.14260714285714288,
+    "blockade": 0.95,
+    "f_c_Hz": 19546.70470344358,
+    "physical": true,
+    "headroom": 7.012271475081391
+   },
+   {
+    "arm": "minus_high_salt",
+    "acc": 0.4417708333333333,
+    "sem": 0.004551844462808404,
+    "ctrl": 0.37578124999999996,
+    "w": 4,
+    "i_open_pA": 1535.3985390009898,
+    "s_b": 0.099,
+    "blockade": 0.95,
+    "f_c_Hz": 13623.465037090042,
+    "physical": true,
+    "headroom": 10.1010101010101
+   },
+   {
+    "arm": "minus_sb_x3_boost",
+    "acc": 0.47770833333333335,
+    "sem": 0.005734333213340535,
+    "ctrl": 0.39307291666666666,
+    "w": 4,
+    "i_open_pA": 3767.8491754625525,
+    "s_b": 0.047535714285714285,
+    "blockade": 0.95,
+    "f_c_Hz": 19546.70470344358,
+    "physical": true,
+    "headroom": 21.036814425244177
+   },
+   {
+    "arm": "minus_small_pore",
+    "acc": 0.8289583333333335,
+    "sem": 0.005108372346121647,
+    "ctrl": 0.32036458333333334,
+    "w": 4,
+    "i_open_pA": 20261.34852766384,
+    "s_b": 0.027608742857142866,
+    "blockade": 0.09680000000000002,
+    "f_c_Hz": 19147.341204699078,
+    "physical": true,
+    "headroom": 36.22041051178404
+   },
+   {
+    "arm": "minus_thin_sensing_length",
+    "acc": 0.3606770833333333,
+    "sem": 0.0038447377567696933,
+    "ctrl": 0.3463541666666667,
+    "w": 6,
+    "i_open_pA": 869.0102945256956,
+    "s_b": 0.14260714285714288,
+    "blockade": 0.95,
+    "f_c_Hz": 241.59730088677102,
+    "physical": true,
+    "headroom": 7.012271475081391
+   },
+   {
+    "arm": "minus_salt_and_boost",
+    "acc": 0.16822916666666668,
+    "sem": 0.002352390515751909,
+    "ctrl": 0.16994791666666667,
+    "w": 4,
+    "i_open_pA": 1535.3985390009898,
+    "s_b": 0.033,
+    "blockade": 0.95,
+    "f_c_Hz": 13623.465037090042,
+    "physical": true,
+    "headroom": 30.3030303030303
+   },
+   {
+    "arm": "FULL_ABLATION_s8_spec",
+    "acc": 0.594375,
+    "sem": 0.006463896293655932,
+    "ctrl": 0.36703125,
+    "w": 4,
+    "i_open_pA": 1500.0,
+    "s_b": 0.03,
+    "blockade": 0.1,
+    "f_c_Hz": 5000.0,
+    "physical": true,
+    "headroom": 30.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,509 @@
+{
+ "worth": [
+  {
+   "fc_mult": 1.0,
+   "acc_draw_and_pool_averaged": 0.8365842013888889,
+   "sd_over_draws": 0.004200559311751134,
+   "sem_over_draws": 0.0017148711580144617,
+   "ctrl": 0.32536024305555555,
+   "delta_vs_base": 0.0,
+   "draws_clearing_0.90": 0,
+   "verdict_2sem": "FAILS"
+  },
+  {
+   "fc_mult": 0.5,
+   "acc_draw_and_pool_averaged": 0.8708810763888889,
+   "sd_over_draws": 0.003151253292939391,
+   "sem_over_draws": 0.0012864937696611255,
+   "ctrl": 0.3345529513888889,
+   "delta_vs_base": 0.034296875000000004,
+   "draws_clearing_0.90": 0,
+   "verdict_2sem": "FAILS"
+  },
+  {
+   "fc_mult": 0.1,
+   "acc_draw_and_pool_averaged": 0.9374262152777777,
+   "sd_over_draws": 0.003725775950167295,
+   "sem_over_draws": 0.0015210416623071732,
+   "ctrl": 0.35332465277777775,
+   "delta_vs_base": 0.1008420138888888,
+   "draws_clearing_0.90": 6,
+   "verdict_2sem": "CLEARS"
+  },
+  {
+   "fc_mult": 0.03,
+   "acc_draw_and_pool_averaged": 0.9605859375,
+   "sd_over_draws": 0.0029767686845328604,
+   "sem_over_draws": 0.0012152607265669027,
+   "ctrl": 0.3605251736111111,
+   "delta_vs_base": 0.1240017361111111,
+   "draws_clearing_0.90": 6,
+   "verdict_2sem": "CLEARS"
+  },
+  {
+   "fc_mult": 0.01,
+   "acc_draw_and_pool_averaged": 0.9679079861111112,
+   "sd_over_draws": 0.0026431286755664732,
+   "sem_over_draws": 0.0010790527632760273,
+   "ctrl": 0.3623090277777778,
+   "delta_vs_base": 0.13132378472222228,
+   "draws_clearing_0.90": 6,
+   "verdict_2sem": "CLEARS"
+  }
+ ],
+ "routes": {
+  "as fabricated (FIB / TEM drilled SiN)": {
+   "mult": 1.0,
+   "cost_usd": 0,
+   "basis": "the model's default: Smeets PNAS 2008 alpha_H = 1.1e-4",
+   "mark": "EXTERNAL EVIDENCE for the value, ASSUMED that it applies here"
+  },
+  "piranha / RCA clean before wetting": {
+   "mult": 0.7,
+   "cost_usd": 30,
+   "basis": "removes organic residue that traps charge at the wall; the single cheapest surface intervention and standard practice",
+   "mark": "ASSUMED magnitude; direction EXTERNAL EVIDENCE",
+   "garage": true,
+   "kind": "chemistry"
+  },
+  "thermal anneal / oxidation of the SiN wall": {
+   "mult": 0.4,
+   "cost_usd": 400,
+   "basis": "passivates dangling bonds; needs a tube furnace at 400-900 C",
+   "mark": "ASSUMED magnitude",
+   "garage": false,
+   "kind": "equipment"
+  },
+  "ALD Al2O3 or HfO2 passivation": {
+   "mult": 0.25,
+   "cost_usd": 5000,
+   "basis": "a conformal oxide over the pore wall removes the SiN trap density; the standard low-1/f-noise route in the literature",
+   "mark": "ASSUMED magnitude",
+   "garage": false,
+   "kind": "equipment"
+  },
+  "wetting protocol (ethanol / degassing / long soak)": {
+   "mult": 0.8,
+   "cost_usd": 10,
+   "basis": "an incompletely wetted pore has a fluctuating effective cross-section, which reads exactly as excess 1/f",
+   "mark": "ASSUMED magnitude",
+   "garage": true,
+   "kind": "chemistry"
+  },
+  "self-assembled monolayer / lipid coating": {
+   "mult": 0.5,
+   "cost_usd": 200,
+   "basis": "covers the wall and reduces both trapping and non-specific sticking; also slows translocation, which is a second effect",
+   "mark": "ASSUMED magnitude",
+   "garage": true,
+   "kind": "chemistry"
+  }
+ },
+ "combinations": [
+  {
+   "routes": [
+    "piranha / RCA clean before wetting"
+   ],
+   "alpha_H_multiplier": 0.7,
+   "cost_usd_ASSUMED": 30.0,
+   "garage_feasible": true,
+   "kind": "chemistry"
+  },
+  {
+   "routes": [
+    "thermal anneal / oxidation of the SiN wall"
+   ],
+   "alpha_H_multiplier": 0.4,
+   "cost_usd_ASSUMED": 400.0,
+   "garage_feasible": false,
+   "kind": "equipment"
+  },
+  {
+   "routes": [
+    "ALD Al2O3 or HfO2 passivation"
+   ],
+   "alpha_H_multiplier": 0.25,
+   "cost_usd_ASSUMED": 5000.0,
+   "garage_feasible": false,
+   "kind": "equipment"
+  },
+  {
+   "routes": [
+    "wetting protocol (ethanol / degassing / long soak)"
+   ],
+   "alpha_H_multiplier": 0.8,
+   "cost_usd_ASSUMED": 10.0,
+   "garage_feasible": true,
+   "kind": "chemistry"
+  },
+  {
+   "routes": [
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.5,
+   "cost_usd_ASSUMED": 200.0,
+   "garage_feasible": true,
+   "kind": "chemistry"
+  },
+  {
+   "routes": [
+    "piranha / RCA clean before wetting",
+    "thermal anneal / oxidation of the SiN wall"
+   ],
+   "alpha_H_multiplier": 0.27999999999999997,
+   "cost_usd_ASSUMED": 430.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "piranha / RCA clean before wetting",
+    "ALD Al2O3 or HfO2 passivation"
+   ],
+   "alpha_H_multiplier": 0.175,
+   "cost_usd_ASSUMED": 5030.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "piranha / RCA clean before wetting",
+    "wetting protocol (ethanol / degassing / long soak)"
+   ],
+   "alpha_H_multiplier": 0.5599999999999999,
+   "cost_usd_ASSUMED": 40.0,
+   "garage_feasible": true,
+   "kind": "chemistry"
+  },
+  {
+   "routes": [
+    "piranha / RCA clean before wetting",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.35,
+   "cost_usd_ASSUMED": 230.0,
+   "garage_feasible": true,
+   "kind": "chemistry"
+  },
+  {
+   "routes": [
+    "thermal anneal / oxidation of the SiN wall",
+    "ALD Al2O3 or HfO2 passivation"
+   ],
+   "alpha_H_multiplier": 0.1,
+   "cost_usd_ASSUMED": 5400.0,
+   "garage_feasible": false,
+   "kind": "equipment"
+  },
+  {
+   "routes": [
+    "thermal anneal / oxidation of the SiN wall",
+    "wetting protocol (ethanol / degassing / long soak)"
+   ],
+   "alpha_H_multiplier": 0.32000000000000006,
+   "cost_usd_ASSUMED": 410.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "thermal anneal / oxidation of the SiN wall",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.2,
+   "cost_usd_ASSUMED": 600.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "ALD Al2O3 or HfO2 passivation",
+    "wetting protocol (ethanol / degassing / long soak)"
+   ],
+   "alpha_H_multiplier": 0.2,
+   "cost_usd_ASSUMED": 5010.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "ALD Al2O3 or HfO2 passivation",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.125,
+   "cost_usd_ASSUMED": 5200.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "wetting protocol (ethanol / degassing / long soak)",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.4,
+   "cost_usd_ASSUMED": 210.0,
+   "garage_feasible": true,
+   "kind": "chemistry"
+  },
+  {
+   "routes": [
+    "piranha / RCA clean before wetting",
+    "thermal anneal / oxidation of the SiN wall",
+    "ALD Al2O3 or HfO2 passivation"
+   ],
+   "alpha_H_multiplier": 0.06999999999999999,
+   "cost_usd_ASSUMED": 5430.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "piranha / RCA clean before wetting",
+    "thermal anneal / oxidation of the SiN wall",
+    "wetting protocol (ethanol / degassing / long soak)"
+   ],
+   "alpha_H_multiplier": 0.22399999999999998,
+   "cost_usd_ASSUMED": 440.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "piranha / RCA clean before wetting",
+    "thermal anneal / oxidation of the SiN wall",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.13999999999999999,
+   "cost_usd_ASSUMED": 630.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "piranha / RCA clean before wetting",
+    "ALD Al2O3 or HfO2 passivation",
+    "wetting protocol (ethanol / degassing / long soak)"
+   ],
+   "alpha_H_multiplier": 0.13999999999999999,
+   "cost_usd_ASSUMED": 5040.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "piranha / RCA clean before wetting",
+    "ALD Al2O3 or HfO2 passivation",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.0875,
+   "cost_usd_ASSUMED": 5230.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "piranha / RCA clean before wetting",
+    "wetting protocol (ethanol / degassing / long soak)",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.27999999999999997,
+   "cost_usd_ASSUMED": 240.0,
+   "garage_feasible": true,
+   "kind": "chemistry"
+  },
+  {
+   "routes": [
+    "thermal anneal / oxidation of the SiN wall",
+    "ALD Al2O3 or HfO2 passivation",
+    "wetting protocol (ethanol / degassing / long soak)"
+   ],
+   "alpha_H_multiplier": 0.08000000000000002,
+   "cost_usd_ASSUMED": 5410.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "thermal anneal / oxidation of the SiN wall",
+    "ALD Al2O3 or HfO2 passivation",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.05,
+   "cost_usd_ASSUMED": 5600.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "thermal anneal / oxidation of the SiN wall",
+    "wetting protocol (ethanol / degassing / long soak)",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.16000000000000003,
+   "cost_usd_ASSUMED": 610.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "ALD Al2O3 or HfO2 passivation",
+    "wetting protocol (ethanol / degassing / long soak)",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.1,
+   "cost_usd_ASSUMED": 5210.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "piranha / RCA clean before wetting",
+    "thermal anneal / oxidation of the SiN wall",
+    "ALD Al2O3 or HfO2 passivation",
+    "wetting protocol (ethanol / degassing / long soak)"
+   ],
+   "alpha_H_multiplier": 0.055999999999999994,
+   "cost_usd_ASSUMED": 5440.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "piranha / RCA clean before wetting",
+    "thermal anneal / oxidation of the SiN wall",
+    "ALD Al2O3 or HfO2 passivation",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.034999999999999996,
+   "cost_usd_ASSUMED": 5630.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "piranha / RCA clean before wetting",
+    "thermal anneal / oxidation of the SiN wall",
+    "wetting protocol (ethanol / degassing / long soak)",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.11199999999999999,
+   "cost_usd_ASSUMED": 640.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "piranha / RCA clean before wetting",
+    "ALD Al2O3 or HfO2 passivation",
+    "wetting protocol (ethanol / degassing / long soak)",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.06999999999999999,
+   "cost_usd_ASSUMED": 5240.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "thermal anneal / oxidation of the SiN wall",
+    "ALD Al2O3 or HfO2 passivation",
+    "wetting protocol (ethanol / degassing / long soak)",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.04000000000000001,
+   "cost_usd_ASSUMED": 5610.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  },
+  {
+   "routes": [
+    "piranha / RCA clean before wetting",
+    "thermal anneal / oxidation of the SiN wall",
+    "ALD Al2O3 or HfO2 passivation",
+    "wetting protocol (ethanol / degassing / long soak)",
+    "self-assembled monolayer / lipid coating"
+   ],
+   "alpha_H_multiplier": 0.027999999999999997,
+   "cost_usd_ASSUMED": 5640.0,
+   "garage_feasible": false,
+   "kind": "chemistry+equipment"
+  }
+ ],
+ "shopping_lists": {
+  "f_c x0.5": {
+   "cheapest_any": {
+    "routes": [
+     "self-assembled monolayer / lipid coating"
+    ],
+    "alpha_H_multiplier": 0.5,
+    "cost_usd_ASSUMED": 200.0,
+    "garage_feasible": true,
+    "kind": "chemistry"
+   },
+   "cheapest_garage_only": {
+    "routes": [
+     "self-assembled monolayer / lipid coating"
+    ],
+    "alpha_H_multiplier": 0.5,
+    "cost_usd_ASSUMED": 200.0,
+    "garage_feasible": true,
+    "kind": "chemistry"
+   },
+   "accuracy_at_this_target": 0.8708810763888889,
+   "delta_vs_base": 0.034296875000000004
+  },
+  "f_c x0.1": {
+   "cheapest_any": {
+    "routes": [
+     "ALD Al2O3 or HfO2 passivation",
+     "wetting protocol (ethanol / degassing / long soak)",
+     "self-assembled monolayer / lipid coating"
+    ],
+    "alpha_H_multiplier": 0.1,
+    "cost_usd_ASSUMED": 5210.0,
+    "garage_feasible": false,
+    "kind": "chemistry+equipment"
+   },
+   "cheapest_garage_only": null,
+   "accuracy_at_this_target": 0.9374262152777777,
+   "delta_vs_base": 0.1008420138888888
+  },
+  "f_c x0.03": {
+   "cheapest_any": {
+    "routes": [
+     "piranha / RCA clean before wetting",
+     "thermal anneal / oxidation of the SiN wall",
+     "ALD Al2O3 or HfO2 passivation",
+     "wetting protocol (ethanol / degassing / long soak)",
+     "self-assembled monolayer / lipid coating"
+    ],
+    "alpha_H_multiplier": 0.027999999999999997,
+    "cost_usd_ASSUMED": 5640.0,
+    "garage_feasible": false,
+    "kind": "chemistry+equipment"
+   },
+   "cheapest_garage_only": null,
+   "accuracy_at_this_target": 0.9605859375,
+   "delta_vs_base": 0.1240017361111111
+  },
+  "f_c x0.01": {
+   "cheapest_any": null,
+   "cheapest_garage_only": null,
+   "accuracy_at_this_target": 0.9679079861111112,
+   "delta_vs_base": 0.13132378472222228
+  }
+ },
+ "mark": "ASSUMED THROUGHOUT. The DIRECTION of every route is external evidence -- cleaner walls, passivated walls and properly wetted pores all lower 1/f, and that is not in dispute. The MAGNITUDES are invented multipliers chosen to be conservative and are the single largest source of error in this costing. Composing them multiplicatively is itself an assumption and is very likely optimistic: these routes are not independent, they all act on the same wall.",
+ "chemistry_vs_equipment": {
+  "chemistry (garage-feasible)": [
+   "piranha / RCA clean before wetting",
+   "wetting protocol (ethanol / degassing / long soak)",
+   "self-assembled monolayer / lipid coating"
+  ],
+  "equipment (not garage-feasible)": [
+   "thermal anneal / oxidation of the SiN wall",
+   "ALD Al2O3 or HfO2 passivation"
+  ]
+ },
+ "the_honest_summary": "the garage can reach roughly f_c x0.3 with cleaning, wetting and a coating, for tens of dollars. f_c x0.01 needs ALD, which is a fab-access purchase and not a consumable. The 0.9715 reference point is therefore behind a capital expense, not behind a chemistry order."
+}

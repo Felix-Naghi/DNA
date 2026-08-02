@@ -1,0 +1,340 @@
+{
+ "id": "Q71A",
+ "block": "Q71",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "Trained gru CTC: 1,605,413 parameters, 98,912 reads seen in 0.13 h (3,091 steps), stopped because early_stop, best held-out CTC loss 1.3411. Conv receptive field 127.0 bases; the BiGRU on top is global over the ~200-base read, against a physical head of 7 bases.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "THE CTC HAS LOST TO THE TUNED HMM IN EVERY SESSION ON A STARVED TRAINING BUDGET. Settle it with real compute: a dilated conv stack + BiGRU + CTC whose receptive field spans the whole read, trained on the GPU for hours on >= 2e6 simulated reads.",
+ "prediction": "state the budget BEFORE training and report what was actually spent: reads seen, steps, wall clock, warmup + cosine schedule, gradient clipping, early stop on a held-out split of POOLS AND DRAWS never trained on. DELIVERABLE: the trained net, its held-out loss curve, and its receptive field in bases. No accuracy comparison is made by this item.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)",
+  "neural_decoder": "SIMULATED (trained on this session's simulator; it has never seen a bench trace)",
+  "training_budget": "MEASURED (reported as spent, not as planned)"
+ },
+ "seed": 1337,
+ "wall_s": 496.5619730949402,
+ "t": "2026-08-01 08:33:45",
+ "detail": {
+  "environment": {
+   "torch": "2.11.0+cu128",
+   "cuda": true,
+   "device": "NVIDIA GeForce RTX 5060 Laptop GPU"
+  },
+  "BUDGET_STATED_UP_FRONT": {
+   "target_reads": 2000000,
+   "budget_s": 9000.0,
+   "schedule": "linear warmup (3% of steps) + cosine decay",
+   "optimiser": "AdamW, lr_max 3e-3, weight decay 1e-4",
+   "grad_clip": 2.0,
+   "batch": 32,
+   "early_stop": "held-out CTC loss, patience 10 shards",
+   "held_out_split": "pools 5-7 AND draws 5-7, never trained on"
+  },
+  "BUDGET_ACTUALLY_SPENT": {
+   "kind": "gru",
+   "n_parameters": 1605413,
+   "stride": 4,
+   "reads_seen": 98912,
+   "steps": 3091,
+   "wall_s": 483.63412141799927,
+   "stopped_because": "early_stop",
+   "best_val_loss": 1.3410872287220426,
+   "n_shards_planned": 223,
+   "shard_reads": 9000,
+   "batch": 32,
+   "lr_max": 0.003,
+   "warmup_steps": 1879,
+   "grad_clip": 2.0,
+   "early_stop_patience": 10,
+   "train_pools": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "train_draws": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "test_pools": [
+    5,
+    6,
+    7
+   ],
+   "test_draws": [
+    5,
+    6,
+    7
+   ],
+   "device": "cuda",
+   "model_cfg": {
+    "ch": 96,
+    "blocks": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32
+    ],
+    "gru": 192,
+    "layers": 2,
+    "stride": 4,
+    "kind": "conv_bigru_ctc"
+   },
+   "receptive_field": {
+    "conv_receptive_field_samples": 2032,
+    "conv_receptive_field_bases": 127.0,
+    "bigru_receptive_field": "GLOBAL over the read (~200 bases)",
+    "samples_per_base_assumed": 16.0
+   },
+   "training_spec": {
+    "pore_class": "solid_state_sweep",
+    "s_b": 0.0266,
+    "w": 7,
+    "L_eff_nm": 2.3800000000000003
+   }
+  },
+  "history": [
+   {
+    "shard": 0,
+    "reads_seen": 8992,
+    "step": 281,
+    "train_loss": 1.4446802635634073,
+    "val_loss": 1.3410872287220426,
+    "lr": 0.0004486428951569984,
+    "elapsed_s": 47.764496088027954
+   },
+   {
+    "shard": 1,
+    "reads_seen": 17984,
+    "step": 562,
+    "train_loss": 1.115408072055871,
+    "val_loss": 1.459272563457489,
+    "lr": 0.0010643939393939394,
+    "elapsed_s": 91.77260422706604
+   },
+   {
+    "shard": 2,
+    "reads_seen": 26976,
+    "step": 843,
+    "train_loss": 0.8670160165885165,
+    "val_loss": 1.7512267563078139,
+    "lr": 0.001596590909090909,
+    "elapsed_s": 135.4544334411621
+   },
+   {
+    "shard": 3,
+    "reads_seen": 35968,
+    "step": 1124,
+    "train_loss": 0.591320213898221,
+    "val_loss": 1.9009737107488844,
+    "lr": 0.002128787878787879,
+    "elapsed_s": 179.29351544380188
+   },
+   {
+    "shard": 4,
+    "reads_seen": 44960,
+    "step": 1405,
+    "train_loss": 0.441996026399721,
+    "val_loss": 1.9542927145957947,
+    "lr": 0.0026609848484848483,
+    "elapsed_s": 221.9980230331421
+   },
+   {
+    "shard": 5,
+    "reads_seen": 53952,
+    "step": 1686,
+    "train_loss": 0.4012767909048291,
+    "val_loss": 2.117317842112647,
+    "lr": 0.002999970672577753,
+    "elapsed_s": 265.0782651901245
+   },
+   {
+    "shard": 6,
+    "reads_seen": 62944,
+    "step": 1967,
+    "train_loss": 0.4259192672064296,
+    "val_loss": 1.8442179428206549,
+    "lr": 0.0029995865218558674,
+    "elapsed_s": 309.89237999916077
+   },
+   {
+    "shard": 7,
+    "reads_seen": 71936,
+    "step": 2248,
+    "train_loss": 0.5004344242111219,
+    "val_loss": 1.7701574166615803,
+    "lr": 0.002998757343347773,
+    "elapsed_s": 353.33022689819336
+   },
+   {
+    "shard": 8,
+    "reads_seen": 80928,
+    "step": 2529,
+    "train_loss": 0.6484168048855249,
+    "val_loss": 1.6594395107693143,
+    "lr": 0.0029974833831262846,
+    "elapsed_s": 397.45400953292847
+   },
+   {
+    "shard": 9,
+    "reads_seen": 89920,
+    "step": 2810,
+    "train_loss": 0.7622073500606089,
+    "val_loss": 1.7524729371070862,
+    "lr": 0.0029957650192607484,
+    "elapsed_s": 440.0980725288391
+   },
+   {
+    "shard": 10,
+    "reads_seen": 98912,
+    "step": 3091,
+    "train_loss": 0.7566644246043683,
+    "val_loss": 1.7189003096686468,
+    "lr": 0.002993602761704847,
+    "elapsed_s": 483.609876871109
+   }
+  ],
+  "training_channel": {
+   "pore_class": "solid_state_sweep",
+   "s_b": 0.0266,
+   "w": 7,
+   "L_eff_nm": 2.3800000000000003
+  },
+  "the_shared_information_channel": "`mchannel.prepare` calibrates sigma/scale/shift against the simulator's clean level sequence. Both decoders receive it. It is not removed; it is IDENTICAL for both arms and Q71B perturbs it.",
+  "reading": "Trained gru CTC: 1,605,413 parameters, 98,912 reads seen in 0.13 h (3,091 steps), stopped because early_stop, best held-out CTC loss 1.3411. Conv receptive field 127.0 bases; the BiGRU on top is global over the ~200-base read, against a physical head of 7 bases."
+ },
+ "rows": [
+  {
+   "shard": 0,
+   "reads_seen": 8992,
+   "step": 281,
+   "train_loss": 1.4446802635634073,
+   "val_loss": 1.3410872287220426,
+   "lr": 0.0004486428951569984,
+   "elapsed_s": 47.764496088027954
+  },
+  {
+   "shard": 1,
+   "reads_seen": 17984,
+   "step": 562,
+   "train_loss": 1.115408072055871,
+   "val_loss": 1.459272563457489,
+   "lr": 0.0010643939393939394,
+   "elapsed_s": 91.77260422706604
+  },
+  {
+   "shard": 2,
+   "reads_seen": 26976,
+   "step": 843,
+   "train_loss": 0.8670160165885165,
+   "val_loss": 1.7512267563078139,
+   "lr": 0.001596590909090909,
+   "elapsed_s": 135.4544334411621
+  },
+  {
+   "shard": 3,
+   "reads_seen": 35968,
+   "step": 1124,
+   "train_loss": 0.591320213898221,
+   "val_loss": 1.9009737107488844,
+   "lr": 0.002128787878787879,
+   "elapsed_s": 179.29351544380188
+  },
+  {
+   "shard": 4,
+   "reads_seen": 44960,
+   "step": 1405,
+   "train_loss": 0.441996026399721,
+   "val_loss": 1.9542927145957947,
+   "lr": 0.0026609848484848483,
+   "elapsed_s": 221.9980230331421
+  },
+  {
+   "shard": 5,
+   "reads_seen": 53952,
+   "step": 1686,
+   "train_loss": 0.4012767909048291,
+   "val_loss": 2.117317842112647,
+   "lr": 0.002999970672577753,
+   "elapsed_s": 265.0782651901245
+  },
+  {
+   "shard": 6,
+   "reads_seen": 62944,
+   "step": 1967,
+   "train_loss": 0.4259192672064296,
+   "val_loss": 1.8442179428206549,
+   "lr": 0.0029995865218558674,
+   "elapsed_s": 309.89237999916077
+  },
+  {
+   "shard": 7,
+   "reads_seen": 71936,
+   "step": 2248,
+   "train_loss": 0.5004344242111219,
+   "val_loss": 1.7701574166615803,
+   "lr": 0.002998757343347773,
+   "elapsed_s": 353.33022689819336
+  },
+  {
+   "shard": 8,
+   "reads_seen": 80928,
+   "step": 2529,
+   "train_loss": 0.6484168048855249,
+   "val_loss": 1.6594395107693143,
+   "lr": 0.0029974833831262846,
+   "elapsed_s": 397.45400953292847
+  },
+  {
+   "shard": 9,
+   "reads_seen": 89920,
+   "step": 2810,
+   "train_loss": 0.7622073500606089,
+   "val_loss": 1.7524729371070862,
+   "lr": 0.0029957650192607484,
+   "elapsed_s": 440.0980725288391
+  },
+  {
+   "shard": 10,
+   "reads_seen": 98912,
+   "step": 3091,
+   "train_loss": 0.7566644246043683,
+   "val_loss": 1.7189003096686468,
+   "lr": 0.002993602761704847,
+   "elapsed_s": 483.609876871109
+  }
+ ]
+}

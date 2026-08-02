@@ -1,0 +1,137 @@
+{
+ "id": "Q64B",
+ "block": "Q64",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.0,
+ "control": 1.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "CBD DOES NOT TRANSFER to monolayer MoS2 -- no bulk for a breakdown path, and a semiconductor rather than a wide-gap insulator. The replacement is electrochemical pore formation, which needs the SAME hardware and a different ramp program, so the rig survives and the recipe does not. ASSUMED at the mechanism level and NEEDS VERIFICATION: this is the most important single item in the 2D feasibility case.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "PORE FABRICATION. Controlled dielectric breakdown was this project's key enabler: it turned a focused-ion-beam job into a voltage ramp on a $335 rig. Does it transfer to MoS2, or does a 2D membrane need electrochemical reaction or TEM drilling? If CBD does not transfer, that is a BLOCKING item.",
+ "prediction": "one row per fabrication route with the mechanism, the equipment it needs, whether that equipment is in the existing BOM, the achievable pore-size control, and a GARAGE / WET LAB / NOT FEASIBLE verdict. State plainly which route the 2D path actually depends on and whether it is available. PREDICTION, stated so it can be wrong: dielectric breakdown as practised on SiN relies on a THICK insulator accumulating defects until it fails, and a monolayer has no thickness to accumulate defects in -- so the 2D literature uses an electrochemical reaction (a controlled etch at a defect under bias in an electrolyte) instead. That is still a voltage-and-electrolyte process and therefore still garage-shaped, which is the hopeful half of the prediction.",
+ "param_marks": {
+  "CBD": "the project's own enabler, EXTERNAL EVIDENCE for SiN",
+  "ECR": "ASSUMED, NEEDS VERIFICATION -- this run did not read a primary source on electrochemical pore formation in 2D membranes",
+  "TEM": "EXTERNAL EVIDENCE that it works; it is simply not available outside a lab"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-31 02:54:20",
+ "detail": {
+  "rows": [
+   {
+    "route": "controlled dielectric breakdown (CBD), as used on SiN",
+    "mechanism": "a high field across an INSULATOR drives defect generation until a conductive path forms; the current spike is detected and the ramp is cut. The process needs a thickness in which defects can accumulate, and it needs the membrane to be an insulator.",
+    "transfers_to_MoS2": false,
+    "why": "TWO reasons, and either alone is enough. (1) A monolayer has no thickness: there is no bulk in which a defect path can form, so the breakdown statistics that make CBD controllable do not exist. (2) MoS2 is a SEMICONDUCTOR with a ~1.8 eV gap, not a wide-gap insulator like SiN; it leaks before it breaks down and the current signature CBD triggers on is not clean.",
+    "equipment": "already in the BOM -- this was the project's enabler",
+    "in_bom": true,
+    "size_control": "sub-2 nm achievable on SiN with a feedback ramp",
+    "verdict": "DOES NOT TRANSFER",
+    "mark": "REASONED from the mechanism, ASSUMED. This run did not read a primary source on CBD in monolayer MoS2. It is the single most important thing in this block to verify."
+   },
+   {
+    "route": "electrochemical reaction (ECR) / electrochemical etching",
+    "mechanism": "a bias applied across the membrane in an electrolyte drives an oxidative etch at an existing defect or at a deliberately created nucleation site, removing atoms one at a time until the conductance step shows the target size. It is a voltage-and-electrolyte process, like CBD, but the removal is chemical rather than dielectric.",
+    "transfers_to_MoS2": true,
+    "why": "this is the route the 2D literature uses precisely BECAUSE breakdown does not work in a monolayer. It needs the same hardware CBD needs -- a voltage source, an electrolyte cell and a current amplifier with feedback -- which the project already has.",
+    "equipment": "the existing CBD rig, with a different ramp program and possibly a different electrolyte pH",
+    "in_bom": true,
+    "size_control": "reported single-atom-scale control in 2D materials; ASSUMED here, NEEDS VERIFICATION",
+    "verdict": "THE ROUTE. Garage-shaped, same hardware, different program.",
+    "mark": "ASSUMED, NEEDS VERIFICATION. This is a mechanism-level inference, not a read source, and the whole 2D path's feasibility rests on it."
+   },
+   {
+    "route": "TEM drilling",
+    "mechanism": "a focused electron beam sputters atoms out of the membrane while the operator watches the hole form.",
+    "transfers_to_MoS2": true,
+    "why": "it works and it is how most published 2D nanopores were made. It is also a $500k instrument with an operator.",
+    "equipment": "a transmission electron microscope",
+    "in_bom": false,
+    "size_control": "excellent, atom-scale, with live feedback",
+    "verdict": "NOT FEASIBLE outside a lab. Possible as a paid service on a per-chip basis, which would make each chip cost more than the entire rest of the rig.",
+    "mark": "EXTERNAL EVIDENCE that it works; ASSUMED cost"
+   },
+   {
+    "route": "use the defects that are already there",
+    "mechanism": "CVD monolayer MoS2 has intrinsic sulfur vacancies and grain-boundary defects. Some of them are already pores. Screen chips electrically and keep the ones whose conductance implies a single sub-2 nm aperture.",
+    "transfers_to_MoS2": true,
+    "why": "it needs no fabrication step at all -- only a measurement and a lot of discarded chips. It is the cheapest possible route and the least controllable.",
+    "equipment": "the existing rig",
+    "in_bom": true,
+    "size_control": "none. The distribution is whatever the growth gave, and multi-pore membranes are the common failure.",
+    "verdict": "GARAGE, low yield, worth trying FIRST because it costs one evening and rules the material in or out.",
+    "mark": "ASSUMED"
+   }
+  ],
+  "CBD_TRANSFERS": false,
+  "THE_FINDING": "CBD -- the process that made this whole project possible on a $335 budget -- DOES NOT TRANSFER to a monolayer. A monolayer has no bulk for a breakdown path to form in and MoS2 is a semiconductor rather than a wide-gap insulator. That is the single most consequential sentence in this block.",
+  "THE_REPLACEMENT": {
+   "route": "electrochemical reaction (ECR) / electrochemical etching",
+   "why_it_is_still_hopeful": "electrochemical pore formation needs exactly the hardware CBD needs: a voltage source, an electrolyte cell and a current amplifier with a feedback cutoff. The rig does not change; the ramp program does. So the loss of CBD is a loss of KNOWLEDGE and of a validated recipe, not a loss of equipment.",
+   "what_it_costs": "an unvalidated process to develop on a $60-150 chip instead of a validated one on a $40 chip",
+   "mark": "ASSUMED, NEEDS VERIFICATION. This is a mechanism-level inference, not a read source, and the whole 2D path's feasibility rests on it."
+  },
+  "is_fabrication_a_BLOCKING_item": false,
+  "what_would_settle_it": "one paper on electrochemical nanopore formation in monolayer MoS2, read properly, with its voltages and electrolyte. That is a literature search, not a simulation, and it decides whether the 2D path is buildable at all.",
+  "the_order_to_try_things_in": "1. screen as-grown defects electrically (one evening, no new process); 2. if nothing, develop the electrochemical etch on a cheap transferred film; 3. TEM drilling only as a paid service and only if the first two fail and the physics case has survived Q62.",
+  "reading": "CBD DOES NOT TRANSFER to monolayer MoS2 -- no bulk for a breakdown path, and a semiconductor rather than a wide-gap insulator. The replacement is electrochemical pore formation, which needs the SAME hardware and a different ramp program, so the rig survives and the recipe does not. ASSUMED at the mechanism level and NEEDS VERIFICATION: this is the most important single item in the 2D feasibility case."
+ },
+ "rows": [
+  {
+   "route": "controlled dielectric breakdown (CBD), as used on SiN",
+   "mechanism": "a high field across an INSULATOR drives defect generation until a conductive path forms; the current spike is detected and the ramp is cut. The process needs a thickness in which defects can accumulate, and it needs the membrane to be an insulator.",
+   "transfers_to_MoS2": false,
+   "why": "TWO reasons, and either alone is enough. (1) A monolayer has no thickness: there is no bulk in which a defect path can form, so the breakdown statistics that make CBD controllable do not exist. (2) MoS2 is a SEMICONDUCTOR with a ~1.8 eV gap, not a wide-gap insulator like SiN; it leaks before it breaks down and the current signature CBD triggers on is not clean.",
+   "equipment": "already in the BOM -- this was the project's enabler",
+   "in_bom": true,
+   "size_control": "sub-2 nm achievable on SiN with a feedback ramp",
+   "verdict": "DOES NOT TRANSFER",
+   "mark": "REASONED from the mechanism, ASSUMED. This run did not read a primary source on CBD in monolayer MoS2. It is the single most important thing in this block to verify."
+  },
+  {
+   "route": "electrochemical reaction (ECR) / electrochemical etching",
+   "mechanism": "a bias applied across the membrane in an electrolyte drives an oxidative etch at an existing defect or at a deliberately created nucleation site, removing atoms one at a time until the conductance step shows the target size. It is a voltage-and-electrolyte process, like CBD, but the removal is chemical rather than dielectric.",
+   "transfers_to_MoS2": true,
+   "why": "this is the route the 2D literature uses precisely BECAUSE breakdown does not work in a monolayer. It needs the same hardware CBD needs -- a voltage source, an electrolyte cell and a current amplifier with feedback -- which the project already has.",
+   "equipment": "the existing CBD rig, with a different ramp program and possibly a different electrolyte pH",
+   "in_bom": true,
+   "size_control": "reported single-atom-scale control in 2D materials; ASSUMED here, NEEDS VERIFICATION",
+   "verdict": "THE ROUTE. Garage-shaped, same hardware, different program.",
+   "mark": "ASSUMED, NEEDS VERIFICATION. This is a mechanism-level inference, not a read source, and the whole 2D path's feasibility rests on it."
+  },
+  {
+   "route": "TEM drilling",
+   "mechanism": "a focused electron beam sputters atoms out of the membrane while the operator watches the hole form.",
+   "transfers_to_MoS2": true,
+   "why": "it works and it is how most published 2D nanopores were made. It is also a $500k instrument with an operator.",
+   "equipment": "a transmission electron microscope",
+   "in_bom": false,
+   "size_control": "excellent, atom-scale, with live feedback",
+   "verdict": "NOT FEASIBLE outside a lab. Possible as a paid service on a per-chip basis, which would make each chip cost more than the entire rest of the rig.",
+   "mark": "EXTERNAL EVIDENCE that it works; ASSUMED cost"
+  },
+  {
+   "route": "use the defects that are already there",
+   "mechanism": "CVD monolayer MoS2 has intrinsic sulfur vacancies and grain-boundary defects. Some of them are already pores. Screen chips electrically and keep the ones whose conductance implies a single sub-2 nm aperture.",
+   "transfers_to_MoS2": true,
+   "why": "it needs no fabrication step at all -- only a measurement and a lot of discarded chips. It is the cheapest possible route and the least controllable.",
+   "equipment": "the existing rig",
+   "in_bom": true,
+   "size_control": "none. The distribution is whatever the growth gave, and multi-pore membranes are the common failure.",
+   "verdict": "GARAGE, low yield, worth trying FIRST because it costs one evening and rules the material in or out.",
+   "mark": "ASSUMED"
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "id": "Q65D",
+ "block": "Q65",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 5.0,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "Every measurement that now decides this project costs $0 and 3.1 days on hardware that is already built. Six sessions of compute have narrowed the question to four facts that no amount of further compute can supply.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Can further SIMULATION change this recommendation? If not, say so, and rank the bench measurements now worth more than any compute.",
+ "prediction": "for each of the three device paths, name the quantity that decides it and state whether that quantity is obtainable by simulation or only by measurement. Then rank the bench measurements by decision value per dollar and per day. If the answer is that simulation is exhausted, record it plainly -- a project that keeps simulating after the binding uncertainties have all become measurements is spending compute to avoid a bench.",
+ "param_marks": {
+  "ranking": "JUDGED, with the decision each measurement resolves stated on its row"
+ },
+ "seed": 1337,
+ "wall_s": 0.0009999275207519531,
+ "t": "2026-07-31 23:01:26",
+ "detail": {
+  "recommended_path": "PATH B",
+  "CAN_FURTHER_SIMULATION_CHANGE_THE_RECOMMENDATION": {
+   "answer": false,
+   "statement": "NO. Every quantity that now decides between the paths is a fact about the world rather than a consequence of the model: whether a motor enzyme can be obtained, whether a pore can be formed in a monolayer with the rig already owned, what the real translocation speed is, and what the real s_b of a fabricated pore is. The model has been run against all four and in each case it returns the assumption it was given. Further simulation would refine numbers whose uncertainty is no longer the binding one.",
+   "the_one_exception": "the JOINT region (Q62) is the last thing simulation genuinely added, because no single-axis result implies it. Now that it exists, further sweeps of the same axes are refinement rather than discovery."
+  },
+  "deciders": [
+   {
+    "path": "A protein",
+    "deciding_quantity": "access to a motor enzyme and a stable bilayer",
+    "obtainable_by_simulation": false,
+    "why": "it is a supply-chain and wet-chemistry fact about the world. No amount of modelling changes whether the builder can get a helicase."
+   },
+   {
+    "path": "B 2D",
+    "deciding_quantity": "(i) whether a pore can be formed in a monolayer with the rig owned, and (ii) the real s_b of a 2D pore",
+    "obtainable_by_simulation": false,
+    "why": "(i) is a process fact. (ii) is currently a MOLECULAR-DYNAMICS-inverted number standing in for a measurement, and simulating it again with different assumptions produces another assumption, not a measurement. This is the single largest reason more compute cannot decide path B."
+   },
+   {
+    "path": "C SiN coarse",
+    "deciding_quantity": "the real translocation speed and dwell CV",
+    "obtainable_by_simulation": false,
+    "why": "Q59A found the assumed value implies a device the BOM does not contain. The correct value is a histogram from the rig that is already built."
+   }
+  ],
+  "bench_measurements_ranked": [
+   {
+    "rank": 1,
+    "measurement": "DWELL-TIME HISTOGRAM on the existing rig, with and without LiCl / glycerol",
+    "cost_usd": 0.0,
+    "days": 1.0,
+    "decides": "W2 for every path at once. It is the parameter that Q59A found describes a motor the BOM does not contain, and every accuracy number in six sessions rides on it.",
+    "why_first": "it costs nothing, it is on hardware already owned, and it can invalidate ALL FOUR paths' numbers in one afternoon."
+   },
+   {
+    "rank": 2,
+    "measurement": "BLOCKED-LEVEL HISTOGRAM on a known template: sd / I_blocked IS s_b",
+    "cost_usd": 0.0,
+    "days": 1.0,
+    "decides": "W1. The project's most load-bearing parameter, asked for since session 11 and never measured.",
+    "why_second": "same rig, same afternoon, and it replaces a bracket that four sessions have argued about."
+   },
+   {
+    "rank": 3,
+    "measurement": "three vendor sites: is a finished MoS2 nanopore chip a catalogue product?",
+    "cost_usd": 0.0,
+    "days": 0.1,
+    "decides": "whether path B's blocking item exists at all",
+    "why_third": "thirty minutes, and it is the cheapest possible resolution of the item that carries the whole 2D path. It is ranked below the two histograms only because those decide every path rather than one."
+   },
+   {
+    "rank": 4,
+    "measurement": "read one procedure for electrochemical pore formation in monolayer MoS2",
+    "cost_usd": 0.0,
+    "days": 0.5,
+    "decides": "the same blocking item, if the vendor route fails",
+    "why_fourth": "it converts Q64B's REASONED inference into a read fact, which is the difference between a plan and a hope."
+   },
+   {
+    "rank": 5,
+    "measurement": "front-end noise floor of the existing rig, measured rather than assumed",
+    "cost_usd": 0.0,
+    "days": 0.5,
+    "decides": "W3. The 0.060 pA/rtHz figure is ASSUMED from a datasheet and has never been measured on the built rig.",
+    "why_fifth": "cheap, and it decides whether the quiet-front-end purchase on paths A and B is needed or already satisfied."
+   }
+  ],
+  "total_cost_of_the_whole_ranked_list_usd": 0.0,
+  "total_days": 3.1,
+  "THE_SENTENCE": "Every measurement that now decides this project costs $0 and 3.1 days on hardware that is already built. Six sessions of compute have narrowed the question to four facts that no amount of further compute can supply.",
+  "what_this_does_NOT_say": "it does not say the model was wasted. The model is what found that the brake was unbought, that s_b implied the wrong device class, that the reading head was longer than assumed, and that the three walls have to fall together. None of those were visible from the bench either. It says the marginal value has crossed over, which is a different claim and a smaller one.",
+  "reading": "Every measurement that now decides this project costs $0 and 3.1 days on hardware that is already built. Six sessions of compute have narrowed the question to four facts that no amount of further compute can supply."
+ },
+ "rows": [
+  {
+   "rank": 1,
+   "measurement": "DWELL-TIME HISTOGRAM on the existing rig, with and without LiCl / glycerol",
+   "cost_usd": 0.0,
+   "days": 1.0,
+   "decides": "W2 for every path at once. It is the parameter that Q59A found describes a motor the BOM does not contain, and every accuracy number in six sessions rides on it.",
+   "why_first": "it costs nothing, it is on hardware already owned, and it can invalidate ALL FOUR paths' numbers in one afternoon."
+  },
+  {
+   "rank": 2,
+   "measurement": "BLOCKED-LEVEL HISTOGRAM on a known template: sd / I_blocked IS s_b",
+   "cost_usd": 0.0,
+   "days": 1.0,
+   "decides": "W1. The project's most load-bearing parameter, asked for since session 11 and never measured.",
+   "why_second": "same rig, same afternoon, and it replaces a bracket that four sessions have argued about."
+  },
+  {
+   "rank": 3,
+   "measurement": "three vendor sites: is a finished MoS2 nanopore chip a catalogue product?",
+   "cost_usd": 0.0,
+   "days": 0.1,
+   "decides": "whether path B's blocking item exists at all",
+   "why_third": "thirty minutes, and it is the cheapest possible resolution of the item that carries the whole 2D path. It is ranked below the two histograms only because those decide every path rather than one."
+  },
+  {
+   "rank": 4,
+   "measurement": "read one procedure for electrochemical pore formation in monolayer MoS2",
+   "cost_usd": 0.0,
+   "days": 0.5,
+   "decides": "the same blocking item, if the vendor route fails",
+   "why_fourth": "it converts Q64B's REASONED inference into a read fact, which is the difference between a plan and a hope."
+  },
+  {
+   "rank": 5,
+   "measurement": "front-end noise floor of the existing rig, measured rather than assumed",
+   "cost_usd": 0.0,
+   "days": 0.5,
+   "decides": "W3. The 0.060 pA/rtHz figure is ASSUMED from a datasheet and has never been measured on the built rig.",
+   "why_fifth": "cheap, and it decides whether the quiet-front-end purchase on paths A and B is needed or already satisfied."
+  }
+ ]
+}

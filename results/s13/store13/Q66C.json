@@ -1,0 +1,92 @@
+{
+ "n_hits": 86,
+ "n_READ_reachable": 0,
+ "n_READ_unreachable": 0,
+ "n_WRITE_reachable": 0,
+ "n_WRITE_unreachable": 8,
+ "n_MENTION": 78,
+ "counts_add_up": true,
+ "READ_hits_reachable_from_the_manifest": [],
+ "READ_hits_in_dead_legacy_code": [],
+ "WRITE_hits_reachable_from_the_manifest": [],
+ "repointed": [],
+ "on_disk": {
+  "archive_exists": true,
+  "archived_reports": [
+   "report.md",
+   "report10.md",
+   "report12.md",
+   "report2.md",
+   "report3.md",
+   "report4.md",
+   "report6.md",
+   "report8.md",
+   "report9.md"
+  ],
+  "archived_plot_dirs": [
+   "plots10",
+   "plots11",
+   "plots12",
+   "plots6",
+   "plots7",
+   "plots8",
+   "plots9"
+  ],
+  "metrics_json_still_in_results": [
+   "metrics.json",
+   "metrics2.json",
+   "metrics3.json",
+   "metrics4.json",
+   "metrics6.json",
+   "metrics8.json"
+  ],
+  "metrics_json_in_archive": [],
+  "reports_still_at_root": [
+   "report13.md"
+  ],
+  "plot_dirs_still_at_root": [
+   "plots10",
+   "plots11",
+   "plots12",
+   "plots13",
+   "plots6",
+   "plots8"
+  ]
+ },
+ "import_side_effects_found": [
+  {
+   "module": "src/s10/common10.py",
+   "directory": "plots10",
+   "effect": "importing this module RE-CREATES an empty plots10/ at the repository root",
+   "reads_anything": false,
+   "reachable": true,
+   "repointed": false,
+   "why_not": "it creates an EMPTY directory and reads nothing. Repointing it means editing sessions 10-12 plumbing, which is frozen by the session-12 contract and whose edit would invalidate the determinism harness for every item behind this one. The cost of the side effect is two empty directories; the cost of the fix is a re-run of the harness and a change to frozen code. Reported, not patched."
+  },
+  {
+   "module": "src/s11/common11.py",
+   "directory": "plots11",
+   "effect": "importing this module RE-CREATES an empty plots11/ at the repository root",
+   "reads_anything": false,
+   "reachable": false,
+   "repointed": false,
+   "why_not": "it creates an EMPTY directory and reads nothing. Repointing it means editing sessions 10-12 plumbing, which is frozen by the session-12 contract and whose edit would invalidate the determinism harness for every item behind this one. The cost of the side effect is two empty directories; the cost of the fix is a re-run of the harness and a change to frozen code. Reported, not patched."
+  },
+  {
+   "module": "src/s12/common12.py",
+   "directory": "plots12",
+   "effect": "importing this module RE-CREATES an empty plots12/ at the repository root",
+   "reads_anything": false,
+   "reachable": true,
+   "repointed": false,
+   "why_not": "it creates an EMPTY directory and reads nothing. Repointing it means editing sessions 10-12 plumbing, which is frozen by the session-12 contract and whose edit would invalidate the determinism harness for every item behind this one. The cost of the side effect is two empty directories; the cost of the fix is a re-run of the harness and a change to frozen code. Reported, not patched."
+  }
+ ],
+ "THE_ANSWER": "NO code path reachable from the session-13 manifest READS any of reports 1-12, plots6-12 or metrics*.json. The session-13 tree reads only results/s13/ (raw/*.json, findings13.jsonl, state13.json, queue13.json) and data/. Every hit in src/s13 is a MENTION -- report6.md and report8.md are cited by part_q25 as the provenance of numbers this session re-derived, and part_q36/q37/q43 name report13.md, which has not moved. The remaining READ and WRITE hits are in src/analyze*.py, src/reg/, src/auto/ and src/s10-s12, none of which is in PARTS and none of which this manifest imports.",
+ "discrepancy_with_the_brief": "the brief states metrics*.json were moved into archive/. On disk they are still in results/: ['metrics.json', 'metrics2.json', 'metrics3.json', 'metrics4.json', 'metrics6.json', 'metrics8.json'], and archive/ contains no metrics file. Nothing depends on this either way -- no live path reads them -- but the audit reports what it found rather than what it was told.",
+ "marks": {
+  "scan": "MEASURED over the source tree at run time",
+  "classification": "DERIVED from the tokens on the hit line; a string that is only named is a MENTION and is not a dependency"
+ },
+ "reading": "0 live READ path(s) into archived artefacts (gate: 0). 86 total references across the tree: 78 MENTION, 0 READ in unreachable legacy modules, 0 WRITE reachable, 8 WRITE in unreachable legacy modules (src/analyze*.py, src/reg/, src/auto/ -- these are the modules that WROTE the archived reports in the first place). 3 import side effect(s) found: importing src/s10, s11 and s12 plumbing re-creates EMPTY plots10/11/12 directories at the root; they read nothing and are reported rather than patched, because the fix edits frozen prior-session code and re-runs the determinism harness. the brief states metrics*.json were moved into archive/. On disk they are still in results/: ['metrics.json', 'metrics2.json', 'metrics3.json', 'metrics4.json', 'metrics6.json', 'metrics8.json'], and archive/ contains no metrics file. Nothing depends on this either way -- no live path reads them -- but the audit reports what it found rather than what it was told."
+}

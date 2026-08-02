@@ -1,0 +1,43 @@
+{
+ "id": "P1g",
+ "block": "1",
+ "gate": [
+  "le",
+  0.0
+ ],
+ "gate_value_used": 0.0,
+ "metric": 0.0,
+ "control": 0.005729166666666785,
+ "verdict": "PASS",
+ "note": "s11 deterministic pool: 0.9154166666666667 vs 0.9154166666666667 (diff 0.00e+00); session-10 pool path: 0.9130 vs 0.9072 (diff 0.0057)",
+ "artefact_check": true,
+ "hypothesis": "With the integer-seeded pool the pipeline is bit-reproducible across processes, so session 11's numbers can be checked by anyone who re-runs them.",
+ "prediction": "metric = |acc(process A) - acc(process B)| for the C5b winner on pool 0 at seed 1337, the two processes launched separately with hashing left random. Predict exactly 0.0. Control = the same difference for the session-10 pool path, which must be > 0.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "mult_frac": "ASSUMED (held at 1.0 -- the literature's own case)",
+  "s_b_x3_enhancement": "ASSUMED (report10's single most load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (this session's new axis)"
+ },
+ "seed": 1337,
+ "wall_s": 115.33265376091003,
+ "t": "2026-07-26 13:41:21",
+ "detail": {
+  "s11_pool_two_processes": [
+   0.9154166666666667,
+   0.9154166666666667
+  ],
+  "s11_abs_diff": 0.0,
+  "s10_pool_two_processes": [
+   0.9129687500000001,
+   0.9072395833333333
+  ],
+  "s10_abs_diff": 0.005729166666666785
+ },
+ "rows": []
+}

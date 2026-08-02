@@ -1,0 +1,460 @@
+{
+ "surface": [
+  {
+   "lam": 0.0,
+   "eta": 0.6,
+   "arm": "ridge|lam0.0|eta0.6",
+   "gain_fold_A": -0.0029296875,
+   "gain_fold_B": -0.003750000000000031,
+   "mean_gain": -0.0033398437500000155
+  },
+  {
+   "lam": 0.0,
+   "eta": 0.8,
+   "arm": "ridge|lam0.0|eta0.8",
+   "gain_fold_A": -0.003320312499999978,
+   "gain_fold_B": -0.002207031249999991,
+   "mean_gain": -0.0027636718749999845
+  },
+  {
+   "lam": 0.0,
+   "eta": 1.0,
+   "arm": "ridge|lam0.0|eta1.0",
+   "gain_fold_A": -0.002753906249999938,
+   "gain_fold_B": -0.0015625000000000222,
+   "mean_gain": -0.00215820312499998
+  },
+  {
+   "lam": 0.03,
+   "eta": 0.6,
+   "arm": "ridge|lam0.03|eta0.6",
+   "gain_fold_A": -0.0028906249999999245,
+   "gain_fold_B": -0.0040234375000000044,
+   "mean_gain": -0.0034570312499999645
+  },
+  {
+   "lam": 0.03,
+   "eta": 0.8,
+   "arm": "ridge|lam0.03|eta0.8",
+   "gain_fold_A": -0.0033789062499999245,
+   "gain_fold_B": -0.002343749999999978,
+   "mean_gain": -0.002861328124999951
+  },
+  {
+   "lam": 0.03,
+   "eta": 1.0,
+   "arm": "ridge|lam0.03|eta1.0",
+   "gain_fold_A": -0.00277343749999992,
+   "gain_fold_B": -0.0015625000000000222,
+   "mean_gain": -0.002167968749999971
+  },
+  {
+   "lam": 0.1,
+   "eta": 0.6,
+   "arm": "ridge|lam0.1|eta0.6",
+   "gain_fold_A": -0.0033203124999998668,
+   "gain_fold_B": -0.00390625,
+   "mean_gain": -0.0036132812499999334
+  },
+  {
+   "lam": 0.1,
+   "eta": 0.8,
+   "arm": "ridge|lam0.1|eta0.8",
+   "gain_fold_A": -0.003671874999999769,
+   "gain_fold_B": -0.0029687499999999645,
+   "mean_gain": -0.0033203124999998668
+  },
+  {
+   "lam": 0.1,
+   "eta": 1.0,
+   "arm": "ridge|lam0.1|eta1.0",
+   "gain_fold_A": -0.0027929687499999023,
+   "gain_fold_B": -0.002207031249999991,
+   "mean_gain": -0.0024999999999999467
+  },
+  {
+   "lam": 0.3,
+   "eta": 0.6,
+   "arm": "ridge|lam0.3|eta0.6",
+   "gain_fold_A": -0.0038671874999999245,
+   "gain_fold_B": -0.004531249999999987,
+   "mean_gain": -0.004199218749999956
+  },
+  {
+   "lam": 0.3,
+   "eta": 0.8,
+   "arm": "ridge|lam0.3|eta0.8",
+   "gain_fold_A": -0.003984374999999929,
+   "gain_fold_B": -0.0037109375000000666,
+   "mean_gain": -0.0038476562499999978
+  },
+  {
+   "lam": 0.3,
+   "eta": 1.0,
+   "arm": "ridge|lam0.3|eta1.0",
+   "gain_fold_A": -0.0030664062499998757,
+   "gain_fold_B": -0.00236328124999996,
+   "mean_gain": -0.002714843749999918
+  },
+  {
+   "lam": 1.0,
+   "eta": 0.6,
+   "arm": "ridge|lam1.0|eta0.6",
+   "gain_fold_A": -0.005605468749999898,
+   "gain_fold_B": -0.006992187499999969,
+   "mean_gain": -0.006298828124999933
+  },
+  {
+   "lam": 1.0,
+   "eta": 0.8,
+   "arm": "ridge|lam1.0|eta0.8",
+   "gain_fold_A": -0.0043554687499998135,
+   "gain_fold_B": -0.005449218749999929,
+   "mean_gain": -0.004902343749999871
+  },
+  {
+   "lam": 1.0,
+   "eta": 1.0,
+   "arm": "ridge|lam1.0|eta1.0",
+   "gain_fold_A": -0.004296874999999978,
+   "gain_fold_B": -0.004375000000000018,
+   "mean_gain": -0.004335937499999998
+  }
+ ],
+ "rows_fold_A": [
+  {
+   "arm": "hmm_tuned",
+   "acc": 0.8279882812499999,
+   "sd_over_draws": 0.00897694155803242,
+   "sem_over_draws": 0.006347656250000055,
+   "ctrl": 0.32564453125000004,
+   "n_draws": 2,
+   "gain_over_iid": 0.0
+  },
+  {
+   "arm": "ridge|lam0.0|eta0.6",
+   "acc": 0.8250585937499999,
+   "sd_over_draws": 0.008424514385230304,
+   "sem_over_draws": 0.005957031249999966,
+   "ctrl": 0.32201171875,
+   "n_draws": 2,
+   "gain_over_iid": -0.0029296875
+  },
+  {
+   "arm": "ridge|lam0.0|eta0.8",
+   "acc": 0.8246679687499999,
+   "sd_over_draws": 0.009142669709872944,
+   "sem_over_draws": 0.006464843750000004,
+   "ctrl": 0.32304687499999996,
+   "n_draws": 2,
+   "gain_over_iid": -0.003320312499999978
+  },
+  {
+   "arm": "ridge|lam0.0|eta1.0",
+   "acc": 0.825234375,
+   "sd_over_draws": 0.008617863895711139,
+   "sem_over_draws": 0.0060937500000000635,
+   "ctrl": 0.32443359374999997,
+   "n_draws": 2,
+   "gain_over_iid": -0.002753906249999938
+  },
+  {
+   "arm": "ridge|lam0.03|eta0.6",
+   "acc": 0.82509765625,
+   "sd_over_draws": 0.008369271667950077,
+   "sem_over_draws": 0.005917968749999946,
+   "ctrl": 0.32212890625,
+   "n_draws": 2,
+   "gain_over_iid": -0.0028906249999999245
+  },
+  {
+   "arm": "ridge|lam0.03|eta0.8",
+   "acc": 0.824609375,
+   "sd_over_draws": 0.009556990089474375,
+   "sem_over_draws": 0.00675781249999996,
+   "ctrl": 0.32269531249999994,
+   "n_draws": 2,
+   "gain_over_iid": -0.0033789062499999245
+  },
+  {
+   "arm": "ridge|lam0.03|eta1.0",
+   "acc": 0.82521484375,
+   "sd_over_draws": 0.008755970688911667,
+   "sem_over_draws": 0.006191406250000086,
+   "ctrl": 0.323984375,
+   "n_draws": 2,
+   "gain_over_iid": -0.00277343749999992
+  },
+  {
+   "arm": "ridge|lam0.1|eta0.6",
+   "acc": 0.82466796875,
+   "sd_over_draws": 0.00847975710251061,
+   "sem_over_draws": 0.005996093750000042,
+   "ctrl": 0.32181640624999996,
+   "n_draws": 2,
+   "gain_over_iid": -0.0033203124999998668
+  },
+  {
+   "arm": "ridge|lam0.1|eta0.8",
+   "acc": 0.8243164062500001,
+   "sd_over_draws": 0.008976941558032263,
+   "sem_over_draws": 0.0063476562499999445,
+   "ctrl": 0.32230468749999996,
+   "n_draws": 2,
+   "gain_over_iid": -0.003671874999999769
+  },
+  {
+   "arm": "ridge|lam0.1|eta1.0",
+   "acc": 0.8251953125,
+   "sd_over_draws": 0.00883883476483197,
+   "sem_over_draws": 0.006250000000000089,
+   "ctrl": 0.32373046875,
+   "n_draws": 2,
+   "gain_over_iid": -0.0027929687499999023
+  },
+  {
+   "arm": "ridge|lam0.3|eta0.6",
+   "acc": 0.82412109375,
+   "sd_over_draws": 0.008424514385230383,
+   "sem_over_draws": 0.005957031250000022,
+   "ctrl": 0.3223828125,
+   "n_draws": 2,
+   "gain_over_iid": -0.0038671874999999245
+  },
+  {
+   "arm": "ridge|lam0.3|eta0.8",
+   "acc": 0.82400390625,
+   "sd_over_draws": 0.008811213406191816,
+   "sem_over_draws": 0.00623046875000005,
+   "ctrl": 0.32181640624999996,
+   "n_draws": 2,
+   "gain_over_iid": -0.003984374999999929
+  },
+  {
+   "arm": "ridge|lam0.3|eta1.0",
+   "acc": 0.824921875,
+   "sd_over_draws": 0.008452135743870378,
+   "sem_over_draws": 0.005976562499999948,
+   "ctrl": 0.32240234375,
+   "n_draws": 2,
+   "gain_over_iid": -0.0030664062499998757
+  },
+  {
+   "arm": "ridge|lam1.0|eta0.6",
+   "acc": 0.8223828125,
+   "sd_over_draws": 0.00905980563395272,
+   "sem_over_draws": 0.006406250000000057,
+   "ctrl": 0.32228515625,
+   "n_draws": 2,
+   "gain_over_iid": -0.005605468749999898
+  },
+  {
+   "arm": "ridge|lam1.0|eta0.8",
+   "acc": 0.8236328125000001,
+   "sd_over_draws": 0.008231164874749626,
+   "sem_over_draws": 0.005820312499999979,
+   "ctrl": 0.3226171875,
+   "n_draws": 2,
+   "gain_over_iid": -0.0043554687499998135
+  },
+  {
+   "arm": "ridge|lam1.0|eta1.0",
+   "acc": 0.8236914062499999,
+   "sd_over_draws": 0.007430145474186763,
+   "sem_over_draws": 0.0052539062499999956,
+   "ctrl": 0.32132812499999996,
+   "n_draws": 2,
+   "gain_over_iid": -0.004296874999999978
+  }
+ ],
+ "rows_fold_B": [
+  {
+   "arm": "hmm_tuned",
+   "acc": 0.82873046875,
+   "sd_over_draws": 0.009474126013554152,
+   "sem_over_draws": 0.006699218750000013,
+   "ctrl": 0.324140625,
+   "n_draws": 2,
+   "gain_over_iid": 0.0
+  },
+  {
+   "arm": "ridge|lam0.0|eta0.6",
+   "acc": 0.82498046875,
+   "sd_over_draws": 0.010081795903636259,
+   "sem_over_draws": 0.007128906249999955,
+   "ctrl": 0.32216796875,
+   "n_draws": 2,
+   "gain_over_iid": -0.003750000000000031
+  },
+  {
+   "arm": "ridge|lam0.0|eta0.8",
+   "acc": 0.8265234375,
+   "sd_over_draws": 0.009833203675875432,
+   "sem_over_draws": 0.006953125000000004,
+   "ctrl": 0.32201171875,
+   "n_draws": 2,
+   "gain_over_iid": -0.002207031249999991
+  },
+  {
+   "arm": "ridge|lam0.0|eta1.0",
+   "acc": 0.82716796875,
+   "sd_over_draws": 0.010855193945559127,
+   "sem_over_draws": 0.0076757812500000125,
+   "ctrl": 0.32431640625,
+   "n_draws": 2,
+   "gain_over_iid": -0.0015625000000000222
+  },
+  {
+   "arm": "ridge|lam0.03|eta0.6",
+   "acc": 0.82470703125,
+   "sd_over_draws": 0.009971310469075963,
+   "sem_over_draws": 0.007050781250000027,
+   "ctrl": 0.32197265625,
+   "n_draws": 2,
+   "gain_over_iid": -0.0040234375000000044
+  },
+  {
+   "arm": "ridge|lam0.03|eta0.8",
+   "acc": 0.82638671875,
+   "sd_over_draws": 0.010137038620916566,
+   "sem_over_draws": 0.007167968750000031,
+   "ctrl": 0.3217578125,
+   "n_draws": 2,
+   "gain_over_iid": -0.002343749999999978
+  },
+  {
+   "arm": "ridge|lam0.03|eta1.0",
+   "acc": 0.82716796875,
+   "sd_over_draws": 0.010578980359158226,
+   "sem_over_draws": 0.007480468750000079,
+   "ctrl": 0.32443359374999997,
+   "n_draws": 2,
+   "gain_over_iid": -0.0015625000000000222
+  },
+  {
+   "arm": "ridge|lam0.1|eta0.6",
+   "acc": 0.82482421875,
+   "sd_over_draws": 0.009860825034515507,
+   "sem_over_draws": 0.006972656249999986,
+   "ctrl": 0.3215234375,
+   "n_draws": 2,
+   "gain_over_iid": -0.00390625
+  },
+  {
+   "arm": "ridge|lam0.1|eta0.8",
+   "acc": 0.82576171875,
+   "sd_over_draws": 0.010468494924597772,
+   "sem_over_draws": 0.007402343750000039,
+   "ctrl": 0.32162109375000003,
+   "n_draws": 2,
+   "gain_over_iid": -0.0029687499999999645
+  },
+  {
+   "arm": "ridge|lam0.1|eta1.0",
+   "acc": 0.8265234375,
+   "sd_over_draws": 0.010440873565957697,
+   "sem_over_draws": 0.007382812500000057,
+   "ctrl": 0.322734375,
+   "n_draws": 2,
+   "gain_over_iid": -0.002207031249999991
+  },
+  {
+   "arm": "ridge|lam0.3|eta0.6",
+   "acc": 0.82419921875,
+   "sd_over_draws": 0.00980558231723528,
+   "sem_over_draws": 0.006933593749999966,
+   "ctrl": 0.32189453125,
+   "n_draws": 2,
+   "gain_over_iid": -0.004531249999999987
+  },
+  {
+   "arm": "ridge|lam0.3|eta0.8",
+   "acc": 0.8250195312499999,
+   "sd_over_draws": 0.010634223076438297,
+   "sem_over_draws": 0.007519531249999988,
+   "ctrl": 0.32205078125,
+   "n_draws": 2,
+   "gain_over_iid": -0.0037109375000000666
+  },
+  {
+   "arm": "ridge|lam0.3|eta1.0",
+   "acc": 0.8263671875,
+   "sd_over_draws": 0.010109417262276411,
+   "sem_over_draws": 0.0071484374999999925,
+   "ctrl": 0.32283203125,
+   "n_draws": 2,
+   "gain_over_iid": -0.00236328124999996
+  },
+  {
+   "arm": "ridge|lam1.0|eta0.6",
+   "acc": 0.82173828125,
+   "sd_over_draws": 0.010137038620916488,
+   "sem_over_draws": 0.007167968749999976,
+   "ctrl": 0.32177734375,
+   "n_draws": 2,
+   "gain_over_iid": -0.006992187499999969
+  },
+  {
+   "arm": "ridge|lam1.0|eta0.8",
+   "acc": 0.8232812500000001,
+   "sd_over_draws": 0.009833203675875432,
+   "sem_over_draws": 0.006953125000000004,
+   "ctrl": 0.3209375,
+   "n_draws": 2,
+   "gain_over_iid": -0.005449218749999929
+  },
+  {
+   "arm": "ridge|lam1.0|eta1.0",
+   "acc": 0.82435546875,
+   "sd_over_draws": 0.009142669709872944,
+   "sem_over_draws": 0.006464843750000004,
+   "ctrl": 0.32158203124999996,
+   "n_draws": 2,
+   "gain_over_iid": -0.004375000000000018
+  }
+ ],
+ "folds": {
+  "A": [
+   10,
+   11
+  ],
+  "B": [
+   12,
+   13
+  ],
+  "pools": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ]
+ },
+ "declared_from_Q30D": "ridge|lam0.0|eta1.0",
+ "declared_lam": 0.0,
+ "declared_eta": 1.0,
+ "chosen_on_fold_A_gain": -0.002753906249999938,
+ "confirmed_on_fold_B_gain": -0.0015625000000000222,
+ "selection_survives_the_second_fold": false,
+ "unregularised_reference": {
+  "lam": 0.0,
+  "eta": 1.0,
+  "arm": "ridge|lam0.0|eta1.0",
+  "gain_fold_A": -0.002753906249999938,
+  "gain_fold_B": -0.0015625000000000222,
+  "mean_gain": -0.00215820312499998
+ },
+ "what_this_replaces": "session 8's `ar_fit` scales the coefficient vector down whenever sum(a) > 0.9. Q24A measured that this binds in the correlated regime and not in the white one, i.e. it mis-specifies the filter exactly where the filter is now being asked to work. Ridge Yule-Walker shrinks toward zero with a strength that is cross-validated.",
+ "oracle_reference": {
+  "oracle_headroom_at_91pc_pink": 0.12096354166666679,
+  "oracle_headroom_at_5pc_pink": 0.0009635416666666785,
+  "q24d_paired_gain": 0.0042773437500000094,
+  "q24d_paired_sem": 0.0013912698833272196,
+  "q24d_verdict": "FAILS",
+  "q24d_declared_decoder": "dft|W8.0|it3"
+ },
+ "reading": "lam 0.0 eta 0.6: A -0.0029 B -0.0038; lam 0.0 eta 0.8: A -0.0033 B -0.0022; lam 0.0 eta 1.0: A -0.0028 B -0.0016; lam 0.03 eta 0.6: A -0.0029 B -0.0040; lam 0.03 eta 0.8: A -0.0034 B -0.0023; lam 0.03 eta 1.0: A -0.0028 B -0.0016; lam 0.1 eta 0.6: A -0.0033 B -0.0039; lam 0.1 eta 0.8: A -0.0037 B -0.0030; lam 0.1 eta 1.0: A -0.0028 B -0.0022; lam 0.3 eta 0.6: A -0.0039 B -0.0045; lam 0.3 eta 0.8: A -0.0040 B -0.0037; lam 0.3 eta 1.0: A -0.0031 B -0.0024; lam 1.0 eta 0.6: A -0.0056 B -0.0070; lam 1.0 eta 0.8: A -0.0044 B -0.0054; lam 1.0 eta 1.0: A -0.0043 B -0.0044"
+}

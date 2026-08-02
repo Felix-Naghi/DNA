@@ -1,0 +1,238 @@
+{
+ "id": "F1",
+ "block": "F",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.4457214718430903,
+ "control": 0.0,
+ "verdict": "MEASURED",
+ "note": "top parameter i_open S_T=0.446; mult_frac ranks 8 of 10",
+ "hypothesis": "Sobol total-effect sensitivity on the multiplicative channel, which session 9's Spearman ranking could not measure because it misses interactions.",
+ "prediction": "rank the assumption ledger by S_T. PREDICTION: s_b and f_c dominate and mult_frac is NOT top-ranked once ratiometric and lock-in are absent, because with no reference the multiplicative and additive channels are nearly the same channel (B1).",
+ "param_marks": {
+  "alpha_hooge": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4); range in A4 is EXTERNAL EVIDENCE (UNVERIFIED)",
+  "N_c": "DERIVED from geometry and concentration; geometry ASSUMED",
+  "pore_geometry": "ASSUMED (1-2 nm sequencing pore vs 10-20 nm published)",
+  "conductivity": "EXTERNAL EVIDENCE (KCl molar conductivity, standard tables)",
+  "tia_noise": "ASSUMED (cheap-part datasheet-class values, A6)",
+  "mult_frac": "DERIVED in A6 from the modelled additive/multiplicative split",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode)"
+ },
+ "seed": 1337,
+ "wall_s": 206.8087363243103,
+ "t": "2026-07-26 10:36:13",
+ "detail": {
+  "var_Y": 0.04759897549682193,
+  "N": 192,
+  "n_evaluations": 2304,
+  "mean_acc": 0.6025455729166668,
+  "mult_frac_rank": 8,
+  "rows": [
+   {
+    "parameter": "i_open",
+    "S1_first_order": 0.6303490142799301,
+    "ST_total_effect": 0.4457214718430903,
+    "interaction_share": 0.0,
+    "range": [
+     200.0,
+     3000.0
+    ]
+   },
+   {
+    "parameter": "s_b",
+    "S1_first_order": 0.10216855381494569,
+    "ST_total_effect": 0.30236325984464324,
+    "interaction_share": 0.20019470602969755,
+    "range": [
+     0.02,
+     0.15
+    ]
+   },
+   {
+    "parameter": "v_bases",
+    "S1_first_order": 0.10935525621039538,
+    "ST_total_effect": 0.13754750159096887,
+    "interaction_share": 0.028192245380573494,
+    "range": [
+     300.0,
+     3000.0
+    ]
+   },
+   {
+    "parameter": "i_white",
+    "S1_first_order": 0.16856969349733553,
+    "ST_total_effect": 0.12002766249995227,
+    "interaction_share": 0.0,
+    "range": [
+     0.04,
+     0.15
+    ]
+   },
+   {
+    "parameter": "blockade",
+    "S1_first_order": 0.19651439495934614,
+    "ST_total_effect": 0.11537527725746655,
+    "interaction_share": 0.0,
+    "range": [
+     0.05,
+     0.8
+    ]
+   },
+   {
+    "parameter": "f_c",
+    "S1_first_order": 0.18428192556288653,
+    "ST_total_effect": 0.09675797850090202,
+    "interaction_share": 0.0,
+    "range": [
+     30.0,
+     5000.0
+    ]
+   },
+   {
+    "parameter": "dwell_cv",
+    "S1_first_order": -0.04288012904237441,
+    "ST_total_effect": 0.02718206615734721,
+    "interaction_share": 0.07006219519972162,
+    "range": [
+     0.4,
+     1.4
+    ]
+   },
+   {
+    "parameter": "mult_frac",
+    "S1_first_order": 0.055933727027198295,
+    "ST_total_effect": 0.011745716371406709,
+    "interaction_share": 0.0,
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "parameter": "nc_block_exp",
+    "S1_first_order": -0.01447765405574861,
+    "ST_total_effect": 0.00775633337234468,
+    "interaction_share": 0.02223398742809329,
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   {
+    "parameter": "rho",
+    "S1_first_order": 0.0,
+    "ST_total_effect": 0.0,
+    "interaction_share": 0.0,
+    "range": [
+     0.0,
+     0.99
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "parameter": "i_open",
+   "S1_first_order": 0.6303490142799301,
+   "ST_total_effect": 0.4457214718430903,
+   "interaction_share": 0.0,
+   "range": [
+    200.0,
+    3000.0
+   ]
+  },
+  {
+   "parameter": "s_b",
+   "S1_first_order": 0.10216855381494569,
+   "ST_total_effect": 0.30236325984464324,
+   "interaction_share": 0.20019470602969755,
+   "range": [
+    0.02,
+    0.15
+   ]
+  },
+  {
+   "parameter": "v_bases",
+   "S1_first_order": 0.10935525621039538,
+   "ST_total_effect": 0.13754750159096887,
+   "interaction_share": 0.028192245380573494,
+   "range": [
+    300.0,
+    3000.0
+   ]
+  },
+  {
+   "parameter": "i_white",
+   "S1_first_order": 0.16856969349733553,
+   "ST_total_effect": 0.12002766249995227,
+   "interaction_share": 0.0,
+   "range": [
+    0.04,
+    0.15
+   ]
+  },
+  {
+   "parameter": "blockade",
+   "S1_first_order": 0.19651439495934614,
+   "ST_total_effect": 0.11537527725746655,
+   "interaction_share": 0.0,
+   "range": [
+    0.05,
+    0.8
+   ]
+  },
+  {
+   "parameter": "f_c",
+   "S1_first_order": 0.18428192556288653,
+   "ST_total_effect": 0.09675797850090202,
+   "interaction_share": 0.0,
+   "range": [
+    30.0,
+    5000.0
+   ]
+  },
+  {
+   "parameter": "dwell_cv",
+   "S1_first_order": -0.04288012904237441,
+   "ST_total_effect": 0.02718206615734721,
+   "interaction_share": 0.07006219519972162,
+   "range": [
+    0.4,
+    1.4
+   ]
+  },
+  {
+   "parameter": "mult_frac",
+   "S1_first_order": 0.055933727027198295,
+   "ST_total_effect": 0.011745716371406709,
+   "interaction_share": 0.0,
+   "range": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "parameter": "nc_block_exp",
+   "S1_first_order": -0.01447765405574861,
+   "ST_total_effect": 0.00775633337234468,
+   "interaction_share": 0.02223398742809329,
+   "range": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "parameter": "rho",
+   "S1_first_order": 0.0,
+   "ST_total_effect": 0.0,
+   "interaction_share": 0.0,
+   "range": [
+    0.0,
+    0.99
+   ]
+  }
+ ]
+}

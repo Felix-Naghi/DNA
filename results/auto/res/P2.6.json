@@ -1,0 +1,555 @@
+{
+ "id": "P2.6",
+ "block": "P2",
+ "fn": "q23_barcodes",
+ "hypothesis": "DC-free line coding, re-run with a much wider block sweep and longer codes. Pass 1 returned ARTEFACT: the DC-free code was WORSE than the unconstrained control (4.8% vs 2.8% error), which is a real negative and is reported as one. This widens the search to check the negative is not an artefact of a four-point block sweep. GATE UNCHANGED from pass 1 at < 1e-3.",
+ "params": {
+  "f_c": 5000.0,
+  "n_codes": 64,
+  "length": 200,
+  "n_trials": 120,
+  "n_workers": 20,
+  "blocks": [
+   2,
+   3,
+   5,
+   8,
+   12,
+   20,
+   40,
+   80
+  ]
+ },
+ "params_marks": {
+  "block length": "SIMULATED (swept, 8 values instead of 4)",
+  "code length": "raised 120 -> 200 bases",
+  "gate": "IDENTICAL to pass 1 -- not loosened after seeing the result"
+ },
+ "gate": [
+  "le",
+  0.001
+ ],
+ "gate_value_used": 0.001,
+ "metric": 0.011824779329176234,
+ "control": 0.008188944465588236,
+ "verdict": "ARTEFACT",
+ "wall_s": 1570.0321097373962,
+ "seed": 1337,
+ "note": "64 barcodes of 200 bases at f_c = 5000 Hz; DC-free line code vs unconstrained control",
+ "detail": {
+  "best_dc_free": {
+   "block": 40,
+   "dc_free": true,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 18,
+   "err_rate": 0.0075,
+   "ci95_lo": 0.004749357668868897,
+   "ci95_hi": 0.011824779329176234
+  },
+  "best_unconstrained": {
+   "block": 80,
+   "dc_free": false,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 11,
+   "err_rate": 0.004583333333333333,
+   "ci95_lo": 0.0025611814994503925,
+   "ci95_hi": 0.008188944465588236
+  },
+  "code_stats": [
+   {
+    "block": 2,
+    "dc_free": true,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.5766230581262474,
+    "min_separation": 128,
+    "mean_separation": 150.29315476190476,
+    "separation_relaxed": false
+   },
+   {
+    "block": 2,
+    "dc_free": false,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.692217025544909,
+    "min_separation": 130,
+    "mean_separation": 150.19345238095238,
+    "separation_relaxed": false
+   },
+   {
+    "block": 3,
+    "dc_free": true,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.4794673010910232,
+    "min_separation": 126,
+    "mean_separation": 150.04414682539684,
+    "separation_relaxed": false
+   },
+   {
+    "block": 3,
+    "dc_free": false,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.6219609956515963,
+    "min_separation": 123,
+    "mean_separation": 150.03670634920636,
+    "separation_relaxed": false
+   },
+   {
+    "block": 5,
+    "dc_free": true,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.3650419093956986,
+    "min_separation": 130,
+    "mean_separation": 149.77579365079364,
+    "separation_relaxed": false
+   },
+   {
+    "block": 5,
+    "dc_free": false,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.5139582349012501,
+    "min_separation": 128,
+    "mean_separation": 150.11309523809524,
+    "separation_relaxed": false
+   },
+   {
+    "block": 8,
+    "dc_free": true,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.26483271030489697,
+    "min_separation": 129,
+    "mean_separation": 149.94345238095238,
+    "separation_relaxed": false
+   },
+   {
+    "block": 8,
+    "dc_free": false,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.411979117930191,
+    "min_separation": 130,
+    "mean_separation": 149.98809523809524,
+    "separation_relaxed": false
+   },
+   {
+    "block": 12,
+    "dc_free": true,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.19757469422035845,
+    "min_separation": 126,
+    "mean_separation": 150.1155753968254,
+    "separation_relaxed": false
+   },
+   {
+    "block": 12,
+    "dc_free": false,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.3463301049809363,
+    "min_separation": 128,
+    "mean_separation": 149.94345238095238,
+    "separation_relaxed": false
+   },
+   {
+    "block": 20,
+    "dc_free": true,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.12009615611044877,
+    "min_separation": 130,
+    "mean_separation": 149.98214285714286,
+    "separation_relaxed": false
+   },
+   {
+    "block": 20,
+    "dc_free": false,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.285262091367792,
+    "min_separation": 128,
+    "mean_separation": 149.8720238095238,
+    "separation_relaxed": false
+   },
+   {
+    "block": 40,
+    "dc_free": true,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.04962644128270871,
+    "min_separation": 126,
+    "mean_separation": 149.80902777777777,
+    "separation_relaxed": false
+   },
+   {
+    "block": 40,
+    "dc_free": false,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.19951727712138728,
+    "min_separation": 127,
+    "mean_separation": 149.9578373015873,
+    "separation_relaxed": false
+   },
+   {
+    "block": 80,
+    "dc_free": true,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.012843547809586318,
+    "min_separation": 129,
+    "mean_separation": 149.97123015873015,
+    "separation_relaxed": false
+   },
+   {
+    "block": 80,
+    "dc_free": false,
+    "n_codes": 64,
+    "length": 200,
+    "mean_dc_imbalance": 0.1331554133280731,
+    "min_separation": 128,
+    "mean_separation": 150.18005952380952,
+    "separation_relaxed": false
+   }
+  ],
+  "n_codes": 64,
+  "length": 200,
+  "gate_is_on_the_95pct_upper_bound": true
+ },
+ "rows": [
+  {
+   "block": 2,
+   "dc_free": false,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 20,
+   "err_rate": 0.008333333333333333,
+   "ci95_lo": 0.005401009511223692,
+   "ci95_hi": 0.012837130639109011
+  },
+  {
+   "block": 2,
+   "dc_free": false,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 2324,
+   "err_rate": 0.9683333333333334,
+   "ci95_lo": 0.9605446869954984,
+   "ci95_hi": 0.974625084590117
+  },
+  {
+   "block": 2,
+   "dc_free": true,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 58,
+   "err_rate": 0.024166666666666666,
+   "ci95_lo": 0.018741158092467916,
+   "ci95_hi": 0.031113041951328652
+  },
+  {
+   "block": 2,
+   "dc_free": true,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 2327,
+   "err_rate": 0.9695833333333334,
+   "ci95_lo": 0.9619268199955209,
+   "ci95_hi": 0.9757389563185258
+  },
+  {
+   "block": 3,
+   "dc_free": false,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 18,
+   "err_rate": 0.0075,
+   "ci95_lo": 0.004749357668868897,
+   "ci95_hi": 0.011824779329176234
+  },
+  {
+   "block": 3,
+   "dc_free": false,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 2299,
+   "err_rate": 0.9579166666666666,
+   "ci95_lo": 0.9491251509175395,
+   "ci95_hi": 0.9652445812644812
+  },
+  {
+   "block": 3,
+   "dc_free": true,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 67,
+   "err_rate": 0.027916666666666666,
+   "ci95_lo": 0.022042564603736874,
+   "ci95_hi": 0.035299649625353764
+  },
+  {
+   "block": 3,
+   "dc_free": true,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 2307,
+   "err_rate": 0.96125,
+   "ci95_lo": 0.9527623623199046,
+   "ci95_hi": 0.9682633824712665
+  },
+  {
+   "block": 5,
+   "dc_free": false,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 23,
+   "err_rate": 0.009583333333333333,
+   "ci95_lo": 0.006394329819241456,
+   "ci95_hi": 0.014339815059522604
+  },
+  {
+   "block": 5,
+   "dc_free": false,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 2270,
+   "err_rate": 0.9458333333333333,
+   "ci95_lo": 0.9360443370614634,
+   "ci95_hi": 0.9541973494123874
+  },
+  {
+   "block": 5,
+   "dc_free": true,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 55,
+   "err_rate": 0.022916666666666665,
+   "ci95_lo": 0.01764872957191968,
+   "ci95_hi": 0.029709465743445528
+  },
+  {
+   "block": 5,
+   "dc_free": true,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 2281,
+   "err_rate": 0.9504166666666667,
+   "ci95_lo": 0.9409888828595163,
+   "ci95_hi": 0.9584048209519164
+  },
+  {
+   "block": 8,
+   "dc_free": false,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 17,
+   "err_rate": 0.007083333333333333,
+   "ci95_lo": 0.004427192178930608,
+   "ci95_hi": 0.011314943242970735
+  },
+  {
+   "block": 8,
+   "dc_free": false,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 2186,
+   "err_rate": 0.9108333333333334,
+   "ci95_lo": 0.898765247252595,
+   "ci95_hi": 0.921588306825178
+  },
+  {
+   "block": 8,
+   "dc_free": true,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 40,
+   "err_rate": 0.016666666666666666,
+   "ci95_lo": 0.012263387226575393,
+   "ci95_hi": 0.022614784446633028
+  },
+  {
+   "block": 8,
+   "dc_free": true,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 2192,
+   "err_rate": 0.9133333333333333,
+   "ci95_lo": 0.90140621598107,
+   "ci95_hi": 0.9239393475535657
+  },
+  {
+   "block": 12,
+   "dc_free": false,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 25,
+   "err_rate": 0.010416666666666666,
+   "ci95_lo": 0.007065586354380966,
+   "ci95_hi": 0.015332561676670665
+  },
+  {
+   "block": 12,
+   "dc_free": false,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 2048,
+   "err_rate": 0.8533333333333334,
+   "ci95_lo": 0.8386148341851761,
+   "ci95_hi": 0.8669225023847544
+  },
+  {
+   "block": 12,
+   "dc_free": true,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 37,
+   "err_rate": 0.015416666666666667,
+   "ci95_lo": 0.011205363750304521,
+   "ci95_hi": 0.02117680319447254
+  },
+  {
+   "block": 12,
+   "dc_free": true,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 2069,
+   "err_rate": 0.8620833333333333,
+   "ci95_lo": 0.847708199280012,
+   "ci95_hi": 0.875301170388938
+  },
+  {
+   "block": 20,
+   "dc_free": false,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 19,
+   "err_rate": 0.007916666666666667,
+   "ci95_lo": 0.005074024902757685,
+   "ci95_hi": 0.012332113671431232
+  },
+  {
+   "block": 20,
+   "dc_free": false,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 1801,
+   "err_rate": 0.7504166666666666,
+   "ci95_lo": 0.7327112054920827,
+   "ci95_hi": 0.7673217417703325
+  },
+  {
+   "block": 20,
+   "dc_free": true,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 35,
+   "err_rate": 0.014583333333333334,
+   "ci95_lo": 0.010504428343498571,
+   "ci95_hi": 0.02021373544899092
+  },
+  {
+   "block": 20,
+   "dc_free": true,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 1852,
+   "err_rate": 0.7716666666666666,
+   "ci95_lo": 0.754446484225049,
+   "ci95_hi": 0.7880185434206993
+  },
+  {
+   "block": 40,
+   "dc_free": false,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 19,
+   "err_rate": 0.007916666666666667,
+   "ci95_lo": 0.005074024902757685,
+   "ci95_hi": 0.012332113671431232
+  },
+  {
+   "block": 40,
+   "dc_free": false,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 1447,
+   "err_rate": 0.6029166666666667,
+   "ci95_lo": 0.5831913333082361,
+   "ci95_hi": 0.6223130559992789
+  },
+  {
+   "block": 40,
+   "dc_free": true,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 18,
+   "err_rate": 0.0075,
+   "ci95_lo": 0.004749357668868897,
+   "ci95_hi": 0.011824779329176234
+  },
+  {
+   "block": 40,
+   "dc_free": true,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 1458,
+   "err_rate": 0.6075,
+   "ci95_lo": 0.5878067144414056,
+   "ci95_hi": 0.6268496922036911
+  },
+  {
+   "block": 80,
+   "dc_free": false,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 11,
+   "err_rate": 0.004583333333333333,
+   "ci95_lo": 0.0025611814994503925,
+   "ci95_hi": 0.008188944465588236
+  },
+  {
+   "block": 80,
+   "dc_free": false,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 1134,
+   "err_rate": 0.4725,
+   "ci95_lo": 0.45258597918679055,
+   "ci95_hi": 0.49250191678771965
+  },
+  {
+   "block": 80,
+   "dc_free": true,
+   "decoder": "edit",
+   "n_trials": 2400,
+   "errors": 22,
+   "err_rate": 0.009166666666666667,
+   "ci95_lo": 0.006061298554027576,
+   "ci95_hi": 0.013840844748592698
+  },
+  {
+   "block": 80,
+   "dc_free": true,
+   "decoder": "match",
+   "n_trials": 2400,
+   "errors": 1117,
+   "err_rate": 0.46541666666666665,
+   "ci95_lo": 0.4455315518858022,
+   "ci95_hi": 0.48541231729426365
+  }
+ ],
+ "leakage_audit": {
+  "triggered": false
+ },
+ "uniform_winner_check": {
+  "checked": false
+ },
+ "t": "2026-07-26 01:50:42"
+}

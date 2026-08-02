@@ -1,0 +1,528 @@
+{
+ "ledger": [
+  {
+   "input": "molecule pool identity (which 128 reads)",
+   "source": "src/s11/reads11.pool(pool_id) via integer seed 1337000 + pool_id",
+   "treatment": "AVERAGED over 8 pools and REPORTED as sd_pool on every row",
+   "class": "averaged+reported",
+   "measured_this_session": "W2 sd_pool"
+  },
+  {
+   "input": "channel noise realisation (per-job rng)",
+   "source": "src/s12/coh2._one2: default_rng(job['seed'])",
+   "treatment": "FIXED at 1337 for every headline; VARIED over 3 seeds in W2 and REPORTED as sd_seed",
+   "class": "averaged+reported",
+   "measured_this_session": "W2 sd_seed"
+  },
+  {
+   "input": "k-mer level map draw (the pore's transfer function)",
+   "source": "src/reg/levels.level_table eps = default_rng(1337 + 991 w); src/s12/coh2.map_table adds + 7919 draw",
+   "treatment": "was SILENTLY FIXED at draw 0 in sessions 6-12; now AVERAGED over 8-12 draws and REPORTED as sd_draw",
+   "class": "averaged+reported (NEW THIS SESSION)",
+   "measured_this_session": "W2 sd_draw, W1 map-parameter sweep"
+  },
+  {
+   "input": "which reads inside a pool are used (n_reads prefix)",
+   "source": "coh2._one2: _POOLS[pool][:n_reads] -- a deterministic prefix, not a resample",
+   "treatment": "FIXED and DECLARED: n_reads is on every row",
+   "class": "fixed+declared",
+   "measured_this_session": "-"
+  },
+  {
+   "input": "the shuffled control's permutation",
+   "source": "coh2._one2: rng.shuffle(sh) on the SAME generator as the channel noise",
+   "treatment": "FIXED by the job seed. NOTE: the control consumes draws from the shared generator, so the noise realisation of read k+1 depends on the control of read k. Deterministic, but it means control and signal are not independent streams -- declared here for the first time.",
+   "class": "fixed+declared (coupling newly declared)",
+   "measured_this_session": "-"
+  },
+  {
+   "input": "the TEMPLATE CORPUS (which genomes the pools sample)",
+   "source": "src/reg/common.load_genomes -> data/genomes.fasta, 543 sequences, 19 virus families",
+   "treatment": "FIXED and, until A2, NOT DECLARED as a variance component. Pool variance samples inside this corpus and cannot see it.",
+   "class": "CANDIDATE FAULT -> measured in A2",
+   "measured_this_session": "A2 sd_family"
+  },
+  {
+   "input": "the decoder and its transition priors",
+   "source": "src/reg/s8_decoders2.decode_variant('hmm_tuned') -- 0.969 / 0.030 / 0.001 hard-coded",
+   "treatment": "FIXED, never varied at the current operating point",
+   "class": "CANDIDATE FAULT -> measured in A3",
+   "measured_this_session": "A3 decoder delta"
+  },
+  {
+   "input": "oracle calibration (scale/shift/sigma from the TRUE clean level sequence)",
+   "source": "src/s10/mchannel.prepare + prep_stats(oracle=True)",
+   "treatment": "IDEALISATION, priced by the blind arm (X1) rather than averaged",
+   "class": "fixed+declared+priced",
+   "measured_this_session": "X1 drop"
+  },
+  {
+   "input": "read length (200 bases) and pool size (128 molecules)",
+   "source": "src/s12/common12.READ_LEN / N_MOL",
+   "treatment": "FIXED and DECLARED",
+   "class": "fixed+declared",
+   "measured_this_session": "-"
+  },
+  {
+   "input": "PYTHONHASHSEED / process identity",
+   "source": "19 abs(hash(str)) sites, all replaced by stable_hash",
+   "treatment": "FIXED by the determinism harness, which re-runs whenever any source file changes and blocks scoring on failure",
+   "class": "fixed+verified",
+   "measured_this_session": "tests/determinism.py D1-D5"
+  },
+  {
+   "input": "worker scheduling order (imap_unordered)",
+   "source": "coh2.run2 / coherent.run",
+   "treatment": "IRRELEVANT by construction -- every job carries its own integer seed; verified by D1 (separate processes give identical output)",
+   "class": "fixed+verified",
+   "measured_this_session": "D1"
+  },
+  {
+   "input": "number of re-reads N and consensus rule",
+   "source": "job['n_consensus'], soft_consensus",
+   "treatment": "SWEPT and REPORTED (R1)",
+   "class": "averaged+reported",
+   "measured_this_session": "R1 ladder"
+  }
+ ],
+ "counts_by_class": {
+  "averaged+reported": 3,
+  "averaged+reported (NEW THIS SESSION)": 1,
+  "fixed+declared": 2,
+  "fixed+declared (coupling newly declared)": 1,
+  "CANDIDATE FAULT -> measured in A2": 1,
+  "CANDIDATE FAULT -> measured in A3": 1,
+  "fixed+declared+priced": 1,
+  "fixed+verified": 2
+ },
+ "candidate_faults": [
+  "the TEMPLATE CORPUS (which genomes the pools sample)",
+  "the decoder and its transition priors"
+ ],
+ "code_scan": {
+  "default_rng": {
+   "n": 87,
+   "sites": [
+    {
+     "file": "src/analyze.py",
+     "line": 28,
+     "text": "rng = np.random.default_rng(SEED)"
+    },
+    {
+     "file": "src/analyze2.py",
+     "line": 33,
+     "text": "rng = np.random.default_rng(SEED)"
+    },
+    {
+     "file": "src/analyze3.py",
+     "line": 174,
+     "text": "rng = np.random.default_rng(SEED + int(round(eps * 1000)))  # deterministic per eps"
+    },
+    {
+     "file": "src/analyze3.py",
+     "line": 285,
+     "text": "rng = np.random.default_rng(SEED + 7 * (sigma + 1))"
+    },
+    {
+     "file": "src/analyze4.py",
+     "line": 52,
+     "text": "rng = np.random.default_rng(SEED + 7 * (sigma + 1))"
+    },
+    {
+     "file": "src/analyze4.py",
+     "line": 87,
+     "text": "det_rng = np.random.default_rng(det_seed)"
+    },
+    {
+     "file": "src/auto/experiments.py",
+     "line": 353,
+     "text": "rng = np.random.default_rng(seed)"
+    },
+    {
+     "file": "src/auto/experiments.py",
+     "line": 380,
+     "text": "rng = np.random.default_rng(SEED)"
+    },
+    {
+     "file": "src/auto/experiments.py",
+     "line": 495,
+     "text": "rng = np.random.default_rng(seed)"
+    },
+    {
+     "file": "src/auto/experiments.py",
+     "line": 719,
+     "text": "rng = np.random.default_rng(SEED + 4242)"
+    },
+    {
+     "file": "src/auto/experiments.py",
+     "line": 1043,
+     "text": "rng = np.random.default_rng(SEED + 606)"
+    },
+    {
+     "file": "src/auto/pass2.py",
+     "line": 192,
+     "text": "rng = np.random.default_rng(SEED + 909)"
+    },
+    {
+     "file": "src/auto/pool.py",
+     "line": 96,
+     "text": "rng = np.random.default_rng(int(job.get(\"seed\", SEED)))"
+    },
+    {
+     "file": "src/reg/common.py",
+     "line": 61,
+     "text": "return np.random.default_rng(SEED + stable_hash(tuple(tag)))"
+    },
+    {
+     "file": "src/reg/ctc.py",
+     "line": 49,
+     "text": "rng = np.random.default_rng(SEED + 100003 * i + 17)"
+    },
+    {
+     "file": "src/reg/ctc.py",
+     "line": 158,
+     "text": "rng = np.random.default_rng(SEED + ep)"
+    },
+    {
+     "file": "src/reg/grid.py",
+     "line": 52,
+     "text": "rng = np.random.default_rng(SEED + (stable_hash(job.get(\"tag\", \"\"), 10 ** 6))"
+    },
+    {
+     "file": "src/reg/grid.py",
+     "line": 66,
+     "text": "rng = np.random.default_rng(SEED + stable_hash(seed_tag, 10 ** 6))"
+    },
+    {
+     "file": "src/reg/grid7.py",
+     "line": 52,
+     "text": "rng = np.random.default_rng("
+    },
+    {
+     "file": "src/reg/grid7.py",
+     "line": 67,
+     "text": "rng = np.random.default_rng(SEED + stable_hash(seed_tag, 10 ** 6))"
+    },
+    {
+     "file": "src/reg/levels.py",
+     "line": 77,
+     "text": "eps = np.random.default_rng(seed + 991 * w).normal(0, 1, 4 ** w)"
+    },
+    {
+     "file": "src/reg/p1_sanity.py",
+     "line": 113,
+     "text": "rng = np.random.default_rng(SEED + int(round(eps * 1000)))"
+    },
+    {
+     "file": "src/reg/p1_sanity.py",
+     "line": 154,
+     "text": "rngs = np.random.default_rng(SEED + 4242 + int(snr * 100))"
+    },
+    {
+     "file": "src/reg/p1_sanity.py",
+     "line": 184,
+     "text": "rng = np.random.default_rng(SEED)"
+    },
+    {
+     "file": "src/reg/p4_decoders.py",
+     "line": 66,
+     "text": "rng = np.random.default_rng(SEED + int(v) + int(snr * 31))"
+    }
+   ]
+  },
+  "legacy_np_random": {
+   "n": 0,
+   "sites": []
+  },
+  "hash_of_str": {
+   "n": 8,
+   "sites": [
+    {
+     "file": "src/reg/common.py",
+     "line": 41,
+     "text": "\"\"\"Process-stable replacement for `abs(hash(x))`."
+    },
+    {
+     "file": "src/reg/common.py",
+     "line": 45,
+     "text": "unless pinned. Every RNG in this tree that was seeded from `abs(hash(tag))`"
+    },
+    {
+     "file": "src/s11/part1r.py",
+     "line": 8,
+     "text": "rng = np.random.default_rng(SEED + abs(hash(seed_tag)) % 10 ** 6)"
+    },
+    {
+     "file": "src/s11/part1r.py",
+     "line": 129,
+     "text": "\"np.random.default_rng(SEED + abs(hash(seed_tag)) \""
+    },
+    {
+     "file": "src/s11/reads11.py",
+     "line": 5,
+     "text": "rng = np.random.default_rng(SEED + abs(hash(seed_tag)) % 10 ** 6)"
+    },
+    {
+     "file": "src/s12/part1.py",
+     "line": 79,
+     "text": "\"no `abs(hash(` seed site survives in src/ -- while a CHANGED \""
+    },
+    {
+     "file": "src/s12/part_audit2.py",
+     "line": 191,
+     "text": "\"source\": \"19 abs(hash(str)) sites, all replaced by stable_hash\","
+    },
+    {
+     "file": "src/s12/part_audit2.py",
+     "line": 234,
+     "text": "+ f\"; {len(scan['hash_of_str'])} abs(hash(str)) sites remain; \""
+    }
+   ]
+  },
+  "stable_hash": {
+   "n": 21,
+   "sites": [
+    {
+     "file": "src/auto/experiments.py",
+     "line": 529,
+     "text": "SEED + 7919 * i + stable_hash(name, 9999), list(Ns)))"
+    },
+    {
+     "file": "src/auto/experiments.py",
+     "line": 1052,
+     "text": "n_reads=len(reads), seed=SEED + stable_hash(name, 9999),"
+    },
+    {
+     "file": "src/auto/pass2.py",
+     "line": 143,
+     "text": "seed=SEED + stable_hash(key, 9999) + int(m * 100),"
+    },
+    {
+     "file": "src/auto/pass2.py",
+     "line": 264,
+     "text": "SEED + 7919 * i + stable_hash(name, 9999), list(Ns)))"
+    },
+    {
+     "file": "src/auto/pass3.py",
+     "line": 116,
+     "text": "SEED + 7919 * i + stable_hash(name, 9999), list(Ns)))"
+    },
+    {
+     "file": "src/auto/pass3.py",
+     "line": 188,
+     "text": "seed=SEED + stable_hash(tag, 99991),"
+    },
+    {
+     "file": "src/reg/common.py",
+     "line": 40,
+     "text": "def stable_hash(obj, mod: int = 2 ** 31) -> int:"
+    },
+    {
+     "file": "src/reg/common.py",
+     "line": 61,
+     "text": "return np.random.default_rng(SEED + stable_hash(tuple(tag)))"
+    },
+    {
+     "file": "src/reg/grid.py",
+     "line": 52,
+     "text": "rng = np.random.default_rng(SEED + (stable_hash(job.get(\"tag\", \"\"), 10 ** 6))"
+    },
+    {
+     "file": "src/reg/grid.py",
+     "line": 66,
+     "text": "rng = np.random.default_rng(SEED + stable_hash(seed_tag, 10 ** 6))"
+    },
+    {
+     "file": "src/reg/grid7.py",
+     "line": 53,
+     "text": "SEED + (stable_hash(job.get(\"tag\", \"\"), 10 ** 6))"
+    },
+    {
+     "file": "src/reg/grid7.py",
+     "line": 67,
+     "text": "rng = np.random.default_rng(SEED + stable_hash(seed_tag, 10 ** 6))"
+    },
+    {
+     "file": "src/reg/p5_homopolymer.py",
+     "line": 137,
+     "text": "SEED + 31 * L + stable_hash(tag, 9999)))"
+    },
+    {
+     "file": "src/reg/s8_ctc.py",
+     "line": 89,
+     "text": "rng = np.random.default_rng(SEED + stable_hash(tag, 10 ** 6))"
+    },
+    {
+     "file": "src/reg/s8_ctc.py",
+     "line": 320,
+     "text": "rng = np.random.default_rng(SEED + stable_hash(tag, 10 ** 6))"
+    },
+    {
+     "file": "src/reg/s8_grid.py",
+     "line": 57,
+     "text": "SEED + (stable_hash(job.get(\"tag\", \"\"), 10 ** 6))"
+    },
+    {
+     "file": "src/reg/s8_grid.py",
+     "line": 134,
+     "text": "rng = np.random.default_rng(SEED + stable_hash(seed_tag, 10 ** 6))"
+    },
+    {
+     "file": "src/reg/s8_part0.py",
+     "line": 330,
+     "text": "L, n_reads, SEED + 31 * L + stable_hash(tag, 9999))"
+    },
+    {
+     "file": "src/reg/s8_partB.py",
+     "line": 368,
+     "text": "SEED + 7919 * i + stable_hash(tag, 9999), Ns))"
+    },
+    {
+     "file": "src/reg/s8_partF.py",
+     "line": 76,
+     "text": "SEED + 7919 * i + stable_hash(tag, 9999), list(Ns)))"
+    },
+    {
+     "file": "src/s12/part1.py",
+     "line": 130,
+     "text": "\"replacement\": \"src/reg/common.stable_hash(obj, mod) -- blake2b of \""
+    }
+   ]
+  },
+  "counter_hash": {
+   "n": 34,
+   "sites": [
+    {
+     "file": "src/reg/p5_homopolymer.py",
+     "line": 6,
+     "text": "reframe that the enzyme is a brake and not a counter)."
+    },
+    {
+     "file": "src/s10/partC.py",
+     "line": 32,
+     "text": "countervailing terms (C3). Neither is free."
+    },
+    {
+     "file": "src/s10/partC.py",
+     "line": 40,
+     "text": "If a model shows a clean monotone win with no countervailing term, that is a"
+    },
+    {
+     "file": "src/s10/partC.py",
+     "line": 107,
+     "text": "\"\"\"Map a (geometry, salt) point onto an MPore, with every countervailing"
+    },
+    {
+     "file": "src/s10/partC.py",
+     "line": 144,
+     "text": "\"report accuracy vs concentration with every countervailing term \""
+    },
+    {
+     "file": "src/s10/partC.py",
+     "line": 149,
+     "text": "\"The countervailing terms must be individually visible.\","
+    },
+    {
+     "file": "src/s10/partC.py",
+     "line": 150,
+     "text": "\"ablate each countervailing term in turn and report how much of the \""
+    },
+    {
+     "file": "src/s10/partC.py",
+     "line": 202,
+     "text": "\"slope means the additive floor and the countervailing \""
+    },
+    {
+     "file": "src/s10/partC.py",
+     "line": 250,
+     "text": "\"\"\"Ablate each countervailing term and see how much shape it explains.\"\"\""
+    },
+    {
+     "file": "src/s10/partC.py",
+     "line": 303,
+     "text": "\"bug_check\": \"with every countervailing term REMOVED the sweep \""
+    },
+    {
+     "file": "src/s10/partC2.py",
+     "line": 14,
+     "text": "countervailing term is then explicit and large: length buys carriers and"
+    },
+    {
+     "file": "src/s10/partE2.py",
+     "line": 21,
+     "text": "brief names -- a clean monotone win with no countervailing term. The corrected"
+    },
+    {
+     "file": "src/s10/plots10.py",
+     "line": 137,
+     "text": "a1.set_title(\"C2 \u2014 salt sweep, all countervailing terms on\", fontsize=10)"
+    },
+    {
+     "file": "src/s10/plots10.py",
+     "line": 146,
+     "text": "a2.set_title(\"C3 \u2014 ablating each countervailing term\\n\""
+    },
+    {
+     "file": "src/s11/geom11.py",
+     "line": 41,
+     "text": "4**w level tables die at w ~ 12. `levels_ondemand` reproduces `full4`"
+    },
+    {
+     "file": "src/s11/geom11.py",
+     "line": 43,
+     "text": "drawing the idiosyncratic part from a counter-based hash of the k-mer index,"
+    },
+    {
+     "file": "src/s11/geom11.py",
+     "line": 189,
+     "text": "def levels_ondemand(kidx, w, rho=0.55, sd=None, seed=1337):"
+    },
+    {
+     "file": "src/s11/geom11.py",
+     "line": 193,
+     "text": "var = var(c) * sum g_j^2), idiosyncratic part from a counter hash. Both"
+    },
+    {
+     "file": "src/s11/geom11.py",
+     "line": 241,
+     "text": "s_in = levels_ondemand(k_s, w_phys, pore.rho_lv, sd_phys) * sig_lv"
+    },
+    {
+     "file": "src/s11/geom11.py",
+     "line": 300,
+     "text": "lv = levels_ondemand(k, w)"
+    },
+    {
+     "file": "src/s11/geom11.py",
+     "line": 306,
+     "text": "lv = levels_ondemand(k, 6)"
+    },
+    {
+     "file": "src/s12/coherent.py",
+     "line": 55,
+     "text": "from src.s11.geom11 import (BASE_RISE_NM, levels_ondemand, profile,"
+    },
+    {
+     "file": "src/s12/coherent.py",
+     "line": 150,
+     "text": "evaluating `levels_ondemand` over all 4**w k-mer indices with the SAME"
+    },
+    {
+     "file": "src/s12/coherent.py",
+     "line": 155,
+     "text": "simulator's comes from a counter hash: two different level maps, and the"
+    },
+    {
+     "file": "src/s12/coherent.py",
+     "line": 166,
+     "text": "_LV[key] = levels_ondemand(idx, int(w), rho, profile_sd(int(w)))"
+    }
+   ]
+  }
+ },
+ "n_default_rng_sites": 87,
+ "n_legacy_np_random_sites": 0,
+ "n_hash_of_str_sites_remaining": 8,
+ "the_check": "for each row: is this input FIXED-and-declared, AVERAGED, or REPORTED as variance? Anything else is the next fault. Two rows fail that test and are measured in A2 and A3.",
+ "what_would_have_caught_all_five": "faults 1, 3 and 5 (silent reseed, pool hash, level-map draw) are all the same failure: an input that was stochastic in the code and fixed in the write-up, with no row on any table for it. This enumeration, run in session 6, would have caught all three, because it asks the question per INPUT rather than per RESULT."
+}

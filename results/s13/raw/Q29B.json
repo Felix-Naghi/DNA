@@ -1,0 +1,133 @@
+{
+ "id": "Q29B",
+ "block": "Q29",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": -0.0306770833333333,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "depth 0.0: 0.8366 (+0.0000); depth 0.1: 0.8390 (+0.0024); depth 0.2: 0.8308 (-0.0058); depth 0.4: 0.8300 (-0.0066); depth 0.8: 0.8059 (-0.0307)",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "R2 established that dwell time carries NO base information in this model BY CONSTRUCTION, and declined to compute a value-if-true on the grounds that the number would be a function of the invented modulation depth alone. That is right as far as it goes, but the SHAPE of the curve is informative even when its position is not: if even a large modulation buys little, the channel is not worth measuring, and that conclusion does not depend on the depth.",
+ "prediction": "inject an explicit per-k-mer dwell modulation of depth in [0, 10, 20, 40, 80]% into the SIMULATOR ONLY, decode with the unchanged decoder and with a decoder given the modulation, and report the accuracy gain against depth at the measured blockade. Every point marked ASSUMED. DELIVERABLE: the curve and the depth at which a dwell channel would start to be worth the experiment that measures it. No gate.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 111.40466833114624,
+ "t": "2026-07-30 08:40:34",
+ "detail": {
+  "rows": [
+   {
+    "modulation_depth_ASSUMED": 0.0,
+    "acc_draw_and_pool_averaged": 0.8365842013888889,
+    "sd_over_draws": 0.004200559311751136,
+    "sem_over_draws": 0.0017148711580144624,
+    "ctrl": 0.32536024305555555,
+    "cost_of_not_modelling_it": 0.0
+   },
+   {
+    "modulation_depth_ASSUMED": 0.1,
+    "acc_draw_and_pool_averaged": 0.8389973958333332,
+    "sd_over_draws": 0.0036965501436352203,
+    "sem_over_draws": 0.001509110276753026,
+    "ctrl": 0.32650607638888884,
+    "cost_of_not_modelling_it": 0.002413194444444322
+   },
+   {
+    "modulation_depth_ASSUMED": 0.2,
+    "acc_draw_and_pool_averaged": 0.8308289930555556,
+    "sd_over_draws": 0.003386875353480187,
+    "sem_over_draws": 0.0013826860730724783,
+    "ctrl": 0.3248654513888889,
+    "cost_of_not_modelling_it": -0.005755208333333317
+   },
+   {
+    "modulation_depth_ASSUMED": 0.4,
+    "acc_draw_and_pool_averaged": 0.8299565972222224,
+    "sd_over_draws": 0.004890918040859743,
+    "sem_over_draws": 0.0019967089289798564,
+    "ctrl": 0.32983506944444446,
+    "cost_of_not_modelling_it": -0.006627604166666523
+   },
+   {
+    "modulation_depth_ASSUMED": 0.8,
+    "acc_draw_and_pool_averaged": 0.8059071180555556,
+    "sd_over_draws": 0.005159495418738482,
+    "sem_over_draws": 0.0021063551843561188,
+    "ctrl": 0.3417491319444444,
+    "cost_of_not_modelling_it": -0.0306770833333333
+   }
+  ],
+  "structural_fact_from_R2": "dwell time carries NO base information in this model by construction: `reg/channel.motion_path` draws the per-base dwell from a base-independent distribution, and the decoder's transition model uses the same parameters.",
+  "what_this_measures": "NOT the value of a dwell channel -- the model cannot produce that number. It measures the COST of an unmodelled per-k-mer dwell modulation, i.e. how much accuracy the decoder loses if real pores have base-dependent dwells and the decoder assumes they do not. That is the same physics from the other side and it is computable without inventing an information content.",
+  "the_shape_argument": "the position of this curve depends on the invented depth; its SHAPE does not. If the cost is negligible even at 80% modulation, then a real dwell channel is not worth the experiment that would measure it, and that conclusion survives not knowing the depth.",
+  "mark": "ASSUMED depth axis throughout; the accuracy values are SIMULATED and the structural fact is STRUCTURAL",
+  "reading": "depth 0.0: 0.8366 (+0.0000); depth 0.1: 0.8390 (+0.0024); depth 0.2: 0.8308 (-0.0058); depth 0.4: 0.8300 (-0.0066); depth 0.8: 0.8059 (-0.0307)"
+ },
+ "rows": [
+  {
+   "modulation_depth_ASSUMED": 0.0,
+   "acc_draw_and_pool_averaged": 0.8365842013888889,
+   "sd_over_draws": 0.004200559311751136,
+   "sem_over_draws": 0.0017148711580144624,
+   "ctrl": 0.32536024305555555,
+   "cost_of_not_modelling_it": 0.0
+  },
+  {
+   "modulation_depth_ASSUMED": 0.1,
+   "acc_draw_and_pool_averaged": 0.8389973958333332,
+   "sd_over_draws": 0.0036965501436352203,
+   "sem_over_draws": 0.001509110276753026,
+   "ctrl": 0.32650607638888884,
+   "cost_of_not_modelling_it": 0.002413194444444322
+  },
+  {
+   "modulation_depth_ASSUMED": 0.2,
+   "acc_draw_and_pool_averaged": 0.8308289930555556,
+   "sd_over_draws": 0.003386875353480187,
+   "sem_over_draws": 0.0013826860730724783,
+   "ctrl": 0.3248654513888889,
+   "cost_of_not_modelling_it": -0.005755208333333317
+  },
+  {
+   "modulation_depth_ASSUMED": 0.4,
+   "acc_draw_and_pool_averaged": 0.8299565972222224,
+   "sd_over_draws": 0.004890918040859743,
+   "sem_over_draws": 0.0019967089289798564,
+   "ctrl": 0.32983506944444446,
+   "cost_of_not_modelling_it": -0.006627604166666523
+  },
+  {
+   "modulation_depth_ASSUMED": 0.8,
+   "acc_draw_and_pool_averaged": 0.8059071180555556,
+   "sd_over_draws": 0.005159495418738482,
+   "sem_over_draws": 0.0021063551843561188,
+   "ctrl": 0.3417491319444444,
+   "cost_of_not_modelling_it": -0.0306770833333333
+  }
+ ]
+}

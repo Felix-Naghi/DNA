@@ -1,0 +1,214 @@
+{
+ "id": "F5",
+ "block": "F",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.235,
+ "control": 0.3275,
+ "verdict": "ARTEFACT",
+ "note": "P(acc >= 0.90): 0.235 under CASE L, 0.328 under CASE N",
+ "hypothesis": "P(spec works) under Part A's two cases, with the session-10 architecture available.",
+ "prediction": "report P(acc >= t) for t in {0.7, 0.8, 0.9, 0.95} under CASE L (mult_frac ~ 1) and CASE N (mult_frac ~ 0.3).",
+ "param_marks": {
+  "alpha_hooge": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4); range in A4 is EXTERNAL EVIDENCE (UNVERIFIED)",
+  "N_c": "DERIVED from geometry and concentration; geometry ASSUMED",
+  "pore_geometry": "ASSUMED (1-2 nm sequencing pore vs 10-20 nm published)",
+  "conductivity": "EXTERNAL EVIDENCE (KCl molar conductivity, standard tables)",
+  "tia_noise": "ASSUMED (cheap-part datasheet-class values, A6)",
+  "mult_frac": "DERIVED in A6 from the modelled additive/multiplicative split",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode)"
+ },
+ "seed": 1337,
+ "wall_s": 80.94195771217346,
+ "t": "2026-07-26 10:38:27",
+ "detail": {
+  "architecture": "lock-in + reference channel, N=1, rho sampled from the ledger",
+  "rows": [
+   {
+    "case": "L (literature right, mult_frac ~ 1)",
+    "threshold": 0.7,
+    "P": 0.4375,
+    "k": 175,
+    "n": 400,
+    "ci_lo": 0.3897069912730114,
+    "ci_hi": 0.48648208880194865
+   },
+   {
+    "case": "L (literature right, mult_frac ~ 1)",
+    "threshold": 0.8,
+    "P": 0.36,
+    "k": 144,
+    "n": 400,
+    "ci_lo": 0.3144971029865448,
+    "ci_hi": 0.40816643638136574
+   },
+   {
+    "case": "L (literature right, mult_frac ~ 1)",
+    "threshold": 0.9,
+    "P": 0.235,
+    "k": 94,
+    "n": 400,
+    "ci_lo": 0.1960903097272598,
+    "ci_hi": 0.27895138979057094
+   },
+   {
+    "case": "L (literature right, mult_frac ~ 1)",
+    "threshold": 0.95,
+    "P": 0.1225,
+    "k": 49,
+    "n": 400,
+    "ci_lo": 0.09391269296642375,
+    "ci_hi": 0.15826935068633516
+   },
+   {
+    "case": "L (literature right, mult_frac ~ 1)",
+    "threshold": "median_accuracy",
+    "P": 0.63625,
+    "k": null,
+    "n": 400,
+    "ci_lo": null,
+    "ci_hi": null
+   },
+   {
+    "case": "N (does not transfer, mult_frac ~ 0.3)",
+    "threshold": 0.7,
+    "P": 0.535,
+    "k": 214,
+    "n": 400,
+    "ci_lo": 0.4860191592087707,
+    "ci_hi": 0.5833149559492518
+   },
+   {
+    "case": "N (does not transfer, mult_frac ~ 0.3)",
+    "threshold": 0.8,
+    "P": 0.4225,
+    "k": 169,
+    "n": 400,
+    "ci_lo": 0.375054573432128,
+    "ci_hi": 0.4714198858608225
+   },
+   {
+    "case": "N (does not transfer, mult_frac ~ 0.3)",
+    "threshold": 0.9,
+    "P": 0.3275,
+    "k": 131,
+    "n": 400,
+    "ci_lo": 0.2833392679681935,
+    "ci_hi": 0.37494259303869637
+   },
+   {
+    "case": "N (does not transfer, mult_frac ~ 0.3)",
+    "threshold": 0.95,
+    "P": 0.2125,
+    "k": 85,
+    "n": 400,
+    "ci_lo": 0.17524287819884768,
+    "ci_hi": 0.2552268901459687
+   },
+   {
+    "case": "N (does not transfer, mult_frac ~ 0.3)",
+    "threshold": "median_accuracy",
+    "P": 0.7278125,
+    "k": null,
+    "n": 400,
+    "ci_lo": null,
+    "ci_hi": null
+   }
+  ]
+ },
+ "rows": [
+  {
+   "case": "L (literature right, mult_frac ~ 1)",
+   "threshold": 0.7,
+   "P": 0.4375,
+   "k": 175,
+   "n": 400,
+   "ci_lo": 0.3897069912730114,
+   "ci_hi": 0.48648208880194865
+  },
+  {
+   "case": "L (literature right, mult_frac ~ 1)",
+   "threshold": 0.8,
+   "P": 0.36,
+   "k": 144,
+   "n": 400,
+   "ci_lo": 0.3144971029865448,
+   "ci_hi": 0.40816643638136574
+  },
+  {
+   "case": "L (literature right, mult_frac ~ 1)",
+   "threshold": 0.9,
+   "P": 0.235,
+   "k": 94,
+   "n": 400,
+   "ci_lo": 0.1960903097272598,
+   "ci_hi": 0.27895138979057094
+  },
+  {
+   "case": "L (literature right, mult_frac ~ 1)",
+   "threshold": 0.95,
+   "P": 0.1225,
+   "k": 49,
+   "n": 400,
+   "ci_lo": 0.09391269296642375,
+   "ci_hi": 0.15826935068633516
+  },
+  {
+   "case": "L (literature right, mult_frac ~ 1)",
+   "threshold": "median_accuracy",
+   "P": 0.63625,
+   "k": null,
+   "n": 400,
+   "ci_lo": null,
+   "ci_hi": null
+  },
+  {
+   "case": "N (does not transfer, mult_frac ~ 0.3)",
+   "threshold": 0.7,
+   "P": 0.535,
+   "k": 214,
+   "n": 400,
+   "ci_lo": 0.4860191592087707,
+   "ci_hi": 0.5833149559492518
+  },
+  {
+   "case": "N (does not transfer, mult_frac ~ 0.3)",
+   "threshold": 0.8,
+   "P": 0.4225,
+   "k": 169,
+   "n": 400,
+   "ci_lo": 0.375054573432128,
+   "ci_hi": 0.4714198858608225
+  },
+  {
+   "case": "N (does not transfer, mult_frac ~ 0.3)",
+   "threshold": 0.9,
+   "P": 0.3275,
+   "k": 131,
+   "n": 400,
+   "ci_lo": 0.2833392679681935,
+   "ci_hi": 0.37494259303869637
+  },
+  {
+   "case": "N (does not transfer, mult_frac ~ 0.3)",
+   "threshold": 0.95,
+   "P": 0.2125,
+   "k": 85,
+   "n": 400,
+   "ci_lo": 0.17524287819884768,
+   "ci_hi": 0.2552268901459687
+  },
+  {
+   "case": "N (does not transfer, mult_frac ~ 0.3)",
+   "threshold": "median_accuracy",
+   "P": 0.7278125,
+   "k": null,
+   "n": 400,
+   "ci_lo": null,
+   "ci_hi": null
+  }
+ ]
+}

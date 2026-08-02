@@ -1,0 +1,48 @@
+{
+ "id": "P1b",
+ "block": "1",
+ "gate": [
+  "le",
+  1e-09
+ ],
+ "gate_value_used": 1e-09,
+ "metric": 0.002083333333333215,
+ "control": 0.3772395833333333,
+ "verdict": "FAIL",
+ "note": "re-run at seed 1337: 0.9144791667 vs reported 0.9123958333, |delta| = 2.08e-03",
+ "artefact_check": false,
+ "hypothesis": "The number printed in report10 is the number this code produces for that configuration at the session-10 seed.",
+ "prediction": "metric = |acc(C5b winner, seed 1337, 96 reads) - 0.9123958333|. Predict < 1e-9 (bit-identical). Control = the shuffled-sequence control of the re-run, which must stay near 0.39 as reported.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "mult_frac": "ASSUMED (held at 1.0 -- the literature's own case)",
+  "s_b_x3_enhancement": "ASSUMED (report10's single most load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (this session's new axis)"
+ },
+ "seed": 1337,
+ "wall_s": 36.69909954071045,
+ "t": "2026-07-26 11:06:14",
+ "detail": {
+  "acc": 0.9144791666666666,
+  "reported": 0.9123958333333334,
+  "abs_delta": 0.002083333333333215,
+  "sem": 0.004069491291029655,
+  "shuffled_control": 0.3772395833333333,
+  "diag": {
+   "snr_base": 4.700315970325883,
+   "noise_sd_pA": 5.715809416022121,
+   "sigma_level_pA": 26.866110281467837,
+   "i_dc_pA": 188.3924587731278,
+   "level_headroom": 7.012271475081391,
+   "physical": true,
+   "snr_effective": 4.700315970325883,
+   "noise_sd_eff_pA": 5.715809416022121
+  }
+ },
+ "rows": []
+}

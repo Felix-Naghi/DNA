@@ -1,0 +1,44 @@
+{
+ "rows": [
+  {
+   "arm": "iid|noclock",
+   "acc_draw_and_pool_averaged": 0.8365842013888889,
+   "sd_over_draws": 0.004200559311751146,
+   "sem_over_draws": 0.0017148711580144665,
+   "ctrl": 0.32536024305555555,
+   "beats_control_by": 0.5112239583333333
+  },
+  {
+   "arm": "iid|clock",
+   "acc_draw_and_pool_averaged": 0.6455598958333333,
+   "sd_over_draws": 0.01691854552309941,
+   "sem_over_draws": 0.0069069672869403785,
+   "ctrl": 0.22401475694444442,
+   "beats_control_by": 0.4215451388888889
+  },
+  {
+   "arm": "corr|noclock",
+   "acc_draw_and_pool_averaged": 0.8457986111111112,
+   "sd_over_draws": 0.008114437356053966,
+   "sem_over_draws": 0.0033127051786851405,
+   "ctrl": 0.32414496527777775,
+   "beats_control_by": 0.5216536458333334
+  },
+  {
+   "arm": "corr|clock",
+   "acc_draw_and_pool_averaged": 0.5169487847222224,
+   "sd_over_draws": 0.013561588077647424,
+   "sem_over_draws": 0.005536495148674668,
+   "ctrl": 0.17861979166666664,
+   "beats_control_by": 0.33832899305555575
+  }
+ ],
+ "baseline_iid_noclock": 0.8365842013888889,
+ "main_effect_clock_recovery": -0.1910243055555556,
+ "main_effect_correlated_emissions": 0.009214409722222316,
+ "both": -0.3196354166666665,
+ "interaction": -0.13782552083333321,
+ "additive": false,
+ "session8_reference": "clock recovery took the SNR requirement from 9.9 to 3.4 -- an SNR statement that Q25c shows is not well defined, so it is re-expressed here in accuracy terms instead",
+ "reading": "clock recovery -0.1910, correlated emissions +0.0092, both -0.3196, interaction -0.1378 -- the two corrections are NOT additive"
+}

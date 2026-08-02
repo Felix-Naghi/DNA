@@ -1,0 +1,272 @@
+{
+ "VERDICT": "NON-EMPTY (conditionally, and not for a monolayer)",
+ "ONE_SENTENCE": "NON-EMPTY, but not for the device the 2D path proposed: exactly 1 SIMULATED point survives all four checks -- w_eff = 3 (L_eff 1.02 nm, a 2-3 layer membrane, NOT a monolayer), s_b 0.1157 from a SIMULATED-SOURCE MD inversion that needs verification, coverage 20, 0.9100 +- 0.0028 -- while the MONOLAYER configuration the whole case rests on is EMPTY at every s_b and every coverage measured, topping out at 0.6994.",
+ "n_simulated_rows_examined": 78,
+ "n_clearing_before_the_audits": 7,
+ "n_surviving_all_four": 1,
+ "what_killed_the_others": {
+  "SELF-CONSISTENCY": 6
+ },
+ "survivors": [
+  {
+   "source": "Q60E",
+   "s_b": 0.1157,
+   "w_eff": 3,
+   "coverage": 20,
+   "acc": 0.9100260416666667,
+   "sem": 0.002848898482439145,
+   "ctrl": 0.4774088541666667,
+   "single_read_acc": 0.79889453125,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": true,
+   "audit_failures": [],
+   "SURVIVES": true
+  }
+ ],
+ "rows_clearing_before_the_audits": [
+  {
+   "source": "Q60E",
+   "s_b": 0.1157,
+   "w_eff": 3,
+   "coverage": 20,
+   "acc": 0.9100260416666667,
+   "sem": 0.002848898482439145,
+   "ctrl": 0.4774088541666667,
+   "single_read_acc": 0.79889453125,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": true,
+   "audit_failures": [],
+   "SURVIVES": true
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 3,
+   "coverage": 5,
+   "acc": 0.9272786458333333,
+   "sem": 0.002211762896998048,
+   "ctrl": 0.4701171875,
+   "single_read_acc": 0.8556250000000001,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": true,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 3,
+   "coverage": 20,
+   "acc": 0.9366536458333333,
+   "sem": 0.001965948724746097,
+   "ctrl": 0.47213541666666664,
+   "single_read_acc": 0.855765625,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": true,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 3,
+   "coverage": 50,
+   "acc": 0.9296223958333333,
+   "sem": 0.0024615673009931874,
+   "ctrl": 0.47610677083333336,
+   "single_read_acc": 0.855796875,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": true,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.2426,
+   "w_eff": 7,
+   "coverage": 1,
+   "acc": 0.92265625,
+   "sem": 0.0037467433775880687,
+   "ctrl": 0.4689453125,
+   "single_read_acc": 0.89078125,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.09169418115203852,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": true,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=7 exceeds the monolayer-derived ceiling 0.0917 = 0.2426/sqrt(7). The 2D bracket was inverted at w=1; carrying it unchanged to w=7 takes the monolayer's contrast AND the 7-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.2426,
+   "w_eff": 7,
+   "coverage": 20,
+   "acc": 0.9874999999999999,
+   "sem": 0.0012095065630214868,
+   "ctrl": 0.47037760416666663,
+   "single_read_acc": 0.88494140625,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.09169418115203852,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": true,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=7 exceeds the monolayer-derived ceiling 0.0917 = 0.2426/sqrt(7). The 2D bracket was inverted at w=1; carrying it unchanged to w=7 takes the monolayer's contrast AND the 7-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.2426,
+   "w_eff": 7,
+   "coverage": 50,
+   "acc": 0.9822916666666666,
+   "sem": 0.001880469041086327,
+   "ctrl": 0.4720052083333333,
+   "single_read_acc": 0.8862812499999999,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.09169418115203852,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": true,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=7 exceeds the monolayer-derived ceiling 0.0917 = 0.2426/sqrt(7). The 2D bracket was inverted at w=1; carrying it unchanged to w=7 takes the monolayer's contrast AND the 7-mer's context."
+   ],
+   "SURVIVES": false
+  }
+ ],
+ "THE_MONOLAYER_RESULT": {
+  "best_w1_point": {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 1,
+   "coverage": 20,
+   "acc": 0.6994140625,
+   "sem": 0.001972099056444706,
+   "ctrl": 0.47871093750000004,
+   "single_read_acc": 0.6812636718749999,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  "verdict": "EMPTY",
+  "why_this_is_the_headline": "the 2D case was built on ONE argument: a monolayer is one base thick, so the reading head is one base and the k-mer degeneracy that costs the SiN pore its accuracy disappears. The measured grid says the opposite. At FIXED s_b the accuracy RISES steeply with w -- at the top of the 2D bracket, coverage 20: w=1 gives 0.6994, w=2 gives 0.8853, w=3 gives 0.9367. The k-mer context the 1-base head throws away is worth more than the contrast it buys, and a 1-base head is the WORST configuration in the grid, not the best.",
+  "margin_below_the_gate_in_combined_sd": 27.739023066843682
+ },
+ "the_four_checks": [
+  "1. channel-vs-decoder parity (brief's requirement)",
+  "2. leakage: shuffled control present and beaten; single-read below the consensus (brief's requirement)",
+  "3. s_b-vs-w self-consistency: s_b(w) <= s_b_monolayer/sqrt(w), because the 2D bracket was inverted from a MONOLAYER SNR (found here; invisible to checks 1 and 2)",
+  "4. capped-brake feasibility: what unbraked start the row's v_bases implies under 1/(1-f) (Q67A)"
+ ],
+ "s_b_monolayer_ceiling_used": 0.2426,
+ "n_rows_where_parity_could_not_be_checked": 42,
+ "why_the_self_consistency_rule_is_applied_to_2D_ROWS_ONLY": "the 2D s_b axis is an inversion of a MONOLAYER SNR, so carrying it to a wider head over-states the contrast and the rule is the unfavourable direction. The SiN bracket was measured at the SiN geometry (a ~4-7 base head), so carrying IT to a narrower head UNDER-states s_b -- the pessimistic direction. Applying the rule symmetrically would therefore have made the SiN rows look better, which is why it is not applied symmetrically. The asymmetry is stated rather than left for a reader to find.",
+ "STOP_REFINING_PATH_B": false,
+ "what_would_reopen_it": "one measurement: a bench s_b on a real MoS2 pore at or above 0.10. Everything else on the 2D ledger -- the brake, the front end, the fabrication route -- is downstream of an s_b that has never been measured outside a molecular-dynamics simulation.",
+ "marks": {
+  "rows": "SIMULATED only; no PREDICTED-FROM-FIT row is counted anywhere in this item",
+  "audits": "APPLIED per row and reported per row"
+ },
+ "reading": "NON-EMPTY (conditionally, and not for a monolayer). 7 SIMULATED row(s) cleared 0.90 before the audits; 1 survive all four. Killed by: {'SELF-CONSISTENCY': 6}. NON-EMPTY, but not for the device the 2D path proposed: exactly 1 SIMULATED point survives all four checks -- w_eff = 3 (L_eff 1.02 nm, a 2-3 layer membrane, NOT a monolayer), s_b 0.1157 from a SIMULATED-SOURCE MD inversion that needs verification, coverage 20, 0.9100 +- 0.0028 -- while the MONOLAYER configuration the whole case rests on is EMPTY at every s_b and every coverage measured, topping out at 0.6994."
+}

@@ -1,0 +1,84 @@
+{
+ "rows": [
+  {
+   "fc_mult": 0.005,
+   "decoder": "hmm_tuned",
+   "pink_frac_of_variance": 0.050479533645972866,
+   "acc_draw_and_pool_averaged": 0.9693098958333333,
+   "sd_over_draws": 0.0021145288118997138,
+   "sem_over_draws": 0.0008632527725946416,
+   "ctrl": 0.3629557291666667,
+   "prior_gain": 0.0
+  },
+  {
+   "fc_mult": 0.005,
+   "decoder": "hmm_prior",
+   "pink_frac_of_variance": 0.050479533645972866,
+   "acc_draw_and_pool_averaged": 0.9694531250000001,
+   "sd_over_draws": 0.0021898548832564755,
+   "sem_over_draws": 0.0008940045124533985,
+   "ctrl": 0.3628255208333333,
+   "prior_gain": 0.00014322916666686947
+  },
+  {
+   "fc_mult": 1.0,
+   "decoder": "hmm_tuned",
+   "pink_frac_of_variance": 0.9140349712560967,
+   "acc_draw_and_pool_averaged": 0.8365842013888889,
+   "sd_over_draws": 0.004200559311751151,
+   "sem_over_draws": 0.0017148711580144687,
+   "ctrl": 0.32536024305555555,
+   "prior_gain": 0.0
+  },
+  {
+   "fc_mult": 1.0,
+   "decoder": "hmm_prior",
+   "pink_frac_of_variance": 0.9140349712560967,
+   "acc_draw_and_pool_averaged": 0.8377170138888891,
+   "sd_over_draws": 0.004253574970414324,
+   "sem_over_draws": 0.0017365147100315247,
+   "ctrl": 0.3252430555555556,
+   "prior_gain": 0.001132812500000191
+  },
+  {
+   "fc_mult": 10.0,
+   "decoder": "hmm_tuned",
+   "pink_frac_of_variance": 0.9906826256035847,
+   "acc_draw_and_pool_averaged": 0.6886328125,
+   "sd_over_draws": 0.009590205727638858,
+   "sem_over_draws": 0.003915185093505312,
+   "ctrl": 0.33763020833333335,
+   "prior_gain": 0.0
+  },
+  {
+   "fc_mult": 10.0,
+   "decoder": "hmm_prior",
+   "pink_frac_of_variance": 0.9906826256035847,
+   "acc_draw_and_pool_averaged": 0.6896571180555555,
+   "sd_over_draws": 0.008299204473062866,
+   "sem_over_draws": 0.0033881360383379603,
+   "ctrl": 0.3375130208333333,
+   "prior_gain": 0.0010243055555555491
+  }
+ ],
+ "prior_gain_by_pink_fraction": [
+  [
+   0.050479533645972866,
+   0.00014322916666686947
+  ],
+  [
+   0.9140349712560967,
+   0.001132812500000191
+  ],
+  [
+   0.9906826256035847,
+   0.0010243055555555491
+  ]
+ ],
+ "rise_from_lowest_to_highest_pink": 0.0008810763888886797,
+ "prior_pools": "16-23, DISJOINT from every scored pool -- the prior cannot memorise the reads it later helps decode",
+ "session6_finding": "a sequence prior was worth very little",
+ "the_hypothesis": "a prior corrects a SYSTEMATICALLY WRONG likelihood better than it corrects a merely noisy one, so at 91% pink -- where the decoder is mismatch-limited -- it should pay more than session 6 found in a variance-limited regime",
+ "verdict": "the hypothesis FAILS: the prior's value is flat across noise colour and session 6's finding stands at the new operating point",
+ "reading": "5% pink: prior +0.0001; 91% pink: prior +0.0011; 99% pink: prior +0.0010"
+}

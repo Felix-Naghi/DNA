@@ -1,0 +1,69 @@
+{
+ "verdicts": [
+  {
+   "genome": "5 kb insert",
+   "hours_best": 0.003968253968253968,
+   "hours_worst": 1.984126984126984,
+   "one_pore_suffices_in_24h": true,
+   "verdict": "one pore is enough"
+  },
+  {
+   "genome": "50 kb (lambda-scale)",
+   "hours_best": 0.03968253968253968,
+   "hours_worst": 19.84126984126984,
+   "one_pore_suffices_in_24h": true,
+   "verdict": "one pore is enough"
+  },
+  {
+   "genome": "phiX174 (5,386 bp)",
+   "hours_best": 0.004285714285714286,
+   "hours_worst": 2.1428571428571423,
+   "one_pore_suffices_in_24h": true,
+   "verdict": "one pore is enough"
+  },
+  {
+   "genome": "SARS-CoV-2-scale (~30 kb)",
+   "hours_best": 0.023809523809523808,
+   "hours_worst": 11.904761904761902,
+   "one_pore_suffices_in_24h": true,
+   "verdict": "one pore is enough"
+  }
+ ],
+ "n_genome_sizes_tested": 4,
+ "n_where_one_pore_insufficient": 0,
+ "array_options": [
+  {
+   "option": "serial single-pore chips, run one after another",
+   "cost_usd": [
+    20,
+    20
+   ],
+   "per_extra_pore": true,
+   "garage_feasible": true,
+   "note": "the $20 arm IS the pore. N chips is N x $20 and needs no fabrication at all. This is the garage array and it multiplies throughput linearly with operator time."
+  },
+  {
+   "option": "parallel multi-channel amplifier + multiplexed chip",
+   "cost_usd": [
+    3000,
+    25000
+   ],
+   "per_extra_pore": false,
+   "garage_feasible": false,
+   "note": "the real array. It needs a multi-channel front end and a lithographically defined pore array, which breaks the garage constraint outright."
+  },
+  {
+   "option": "one chip, multiple pores, single amplifier",
+   "cost_usd": [
+    20,
+    100
+   ],
+   "per_extra_pore": false,
+   "garage_feasible": true,
+   "note": "cheap and USELESS -- two pores on one amplifier superimpose their events and the model has no way to demultiplex them. Listed because it is the tempting cheap answer and it is wrong."
+  }
+ ],
+ "decision": "NO ARRAY NEEDED",
+ "garage_constraint": "INTACT -- the only array that would be needed is more $20 chips run serially, which is not fabrication",
+ "reading": "0 of 4 genome sizes need more than one pore within 24 h. NO ARRAY NEEDED. INTACT -- the only array that would be needed is more $20 chips run serially, which is not fabrication. Array fabrication is the thing that would break the garage constraint, and Q41B says it is not required."
+}

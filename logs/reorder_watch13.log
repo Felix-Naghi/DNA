@@ -1,0 +1,29 @@
+[2026-07-29 14:03:17] reorder_watch13: up (pid 15517); waiting for 'A5' to settle before restarting driver13
+[2026-07-29 14:43:22] reorder_watch13: 'A5' has settled -- restarting driver13 to pick up the re-ordered manifest
+[2026-07-29 14:43:23] reorder_watch13: killing driver13 pid 16760 (supervisor will relaunch within 60s)
+SUCCESS: The process with PID 9116 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 12828 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 6596 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 31332 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 56292 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 56612 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 39160 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 38684 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 48772 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 2020 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 32648 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 54716 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 29260 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 13896 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 46288 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 48860 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 50680 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 5852 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 53516 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 11796 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 34236 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 24744 (child process of PID 16760) has been terminated.
+SUCCESS: The process with PID 16760 (child process of PID 2936) has been terminated.
+[2026-07-29 14:43:24] reorder_watch13: taskkill returned 0
+[2026-07-29 14:43:24] reorder_watch13: done; exiting after one restart
+[2026-07-29 20:21:48] reorder_watch13: up (pid 17657); waiting for 'N1' to settle before restarting driver13

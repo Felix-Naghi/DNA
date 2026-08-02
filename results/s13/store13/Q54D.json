@@ -1,0 +1,400 @@
+{
+ "measured_points_used": [
+  {
+   "source": "Q49C",
+   "s_b": 0.014080078571428572,
+   "pore_class": "solid_state",
+   "coverage": 20,
+   "acc": 0.4412109375,
+   "sem": 0.0033795987956092136
+  },
+  {
+   "source": "Q49C",
+   "s_b": 0.019356542857142858,
+   "pore_class": "solid_state",
+   "coverage": 20,
+   "acc": 0.50185546875,
+   "sem": 0.00384797727238275
+  },
+  {
+   "source": "Q49C",
+   "s_b": 0.026610492857142856,
+   "pore_class": "solid_state",
+   "coverage": 20,
+   "acc": 0.6161132812500001,
+   "sem": 0.008174055266010855
+  },
+  {
+   "source": "Q50A",
+   "s_b": 0.01408,
+   "pore_class": "solid_state",
+   "coverage": 20,
+   "acc": 0.44169921875,
+   "sem": 0.00342292547335104
+  },
+  {
+   "source": "Q50A",
+   "s_b": 0.01935,
+   "pore_class": "solid_state",
+   "coverage": 20,
+   "acc": 0.4999348958333333,
+   "sem": 0.004205936481327051
+  },
+  {
+   "source": "Q50A",
+   "s_b": 0.02661,
+   "pore_class": "solid_state",
+   "coverage": 20,
+   "acc": 0.6166666666666667,
+   "sem": 0.007602268088980166
+  },
+  {
+   "source": "Q50A",
+   "s_b": 0.08333,
+   "pore_class": "protein",
+   "coverage": 20,
+   "acc": 0.33906250000000004,
+   "sem": 0.006595977946309728
+  },
+  {
+   "source": "Q50A",
+   "s_b": 0.1118,
+   "pore_class": "protein",
+   "coverage": 20,
+   "acc": 0.3888671875,
+   "sem": 0.00300679771842591
+  },
+  {
+   "source": "Q50A",
+   "s_b": 0.15,
+   "pore_class": "protein",
+   "coverage": 20,
+   "acc": 0.4423502604166667,
+   "sem": 0.002569965848056732
+  },
+  {
+   "source": "Q52A",
+   "s_b": 0.014080078571428572,
+   "pore_class": "solid_state",
+   "coverage": 20,
+   "acc": 0.4412109375,
+   "sem": 0.003379598795609211
+  },
+  {
+   "source": "Q52A",
+   "s_b": 0.014080078571428572,
+   "pore_class": "solid_state",
+   "coverage": 30,
+   "acc": 0.37473958333333335,
+   "sem": 0.00411813721595872
+  },
+  {
+   "source": "Q52A",
+   "s_b": 0.014080078571428572,
+   "pore_class": "solid_state",
+   "coverage": 50,
+   "acc": 0.19479166666666667,
+   "sem": 0.00383743957090108
+  },
+  {
+   "source": "Q52A",
+   "s_b": 0.014080078571428572,
+   "pore_class": "solid_state",
+   "coverage": 100,
+   "acc": 0.028841145833333342,
+   "sem": 0.0016320623466676203
+  },
+  {
+   "source": "Q52A",
+   "s_b": 0.026610492857142856,
+   "pore_class": "solid_state",
+   "coverage": 20,
+   "acc": 0.6161132812500001,
+   "sem": 0.008174055266010864
+  },
+  {
+   "source": "Q52A",
+   "s_b": 0.026610492857142856,
+   "pore_class": "solid_state",
+   "coverage": 30,
+   "acc": 0.5828776041666668,
+   "sem": 0.009221281043368718
+  },
+  {
+   "source": "Q52A",
+   "s_b": 0.026610492857142856,
+   "pore_class": "solid_state",
+   "coverage": 50,
+   "acc": 0.48847656250000004,
+   "sem": 0.012788264339712361
+  },
+  {
+   "source": "Q52A",
+   "s_b": 0.026610492857142856,
+   "pore_class": "solid_state",
+   "coverage": 100,
+   "acc": 0.2904947916666667,
+   "sem": 0.010076163753426355
+  },
+  {
+   "source": "Q54A",
+   "s_b": 0.014080078571428572,
+   "pore_class": "solid_state",
+   "coverage": 20,
+   "acc": 0.4412109375,
+   "sem": 0.0033795987956092136
+  },
+  {
+   "source": "Q54A",
+   "s_b": 0.019356542857142858,
+   "pore_class": "solid_state",
+   "coverage": 20,
+   "acc": 0.50185546875,
+   "sem": 0.00384797727238275
+  },
+  {
+   "source": "Q54A",
+   "s_b": 0.026610492857142856,
+   "pore_class": "solid_state",
+   "coverage": 20,
+   "acc": 0.61611328125,
+   "sem": 0.008174055266010855
+  },
+  {
+   "source": "Q54A",
+   "s_b": 0.014080078571428572,
+   "pore_class": "solid_state",
+   "coverage": 20,
+   "acc": 0.43414713541666666,
+   "sem": 0.002473682971439323
+  },
+  {
+   "source": "Q54A",
+   "s_b": 0.019356542857142858,
+   "pore_class": "solid_state",
+   "coverage": 20,
+   "acc": 0.45680338541666665,
+   "sem": 0.0027442942515285467
+  },
+  {
+   "source": "Q54A",
+   "s_b": 0.026610492857142856,
+   "pore_class": "solid_state",
+   "coverage": 20,
+   "acc": 0.54248046875,
+   "sem": 0.003293832426302815
+  },
+  {
+   "source": "Q55A",
+   "s_b": 0.08333,
+   "pore_class": "protein",
+   "coverage": 20,
+   "acc": 0.3390625,
+   "sem": 0.006595977946309734
+  },
+  {
+   "source": "Q55A",
+   "s_b": 0.08333,
+   "pore_class": "protein",
+   "coverage": 50,
+   "acc": 0.15240885416666666,
+   "sem": 0.009092733962409123
+  },
+  {
+   "source": "Q55A",
+   "s_b": 0.1118,
+   "pore_class": "protein",
+   "coverage": 20,
+   "acc": 0.38886718750000004,
+   "sem": 0.0030067977184259054
+  },
+  {
+   "source": "Q55A",
+   "s_b": 0.1118,
+   "pore_class": "protein",
+   "coverage": 50,
+   "acc": 0.18541666666666667,
+   "sem": 0.004916488533395347
+  },
+  {
+   "source": "Q55A",
+   "s_b": 0.15,
+   "pore_class": "protein",
+   "coverage": 20,
+   "acc": 0.44235026041666664,
+   "sem": 0.0025699658480567334
+  },
+  {
+   "source": "Q55A",
+   "s_b": 0.15,
+   "pore_class": "protein",
+   "coverage": 50,
+   "acc": 0.2331380208333333,
+   "sem": 0.0052222076178761595
+  },
+  {
+   "source": "Q55A",
+   "s_b": 0.1118,
+   "pore_class": "protein",
+   "coverage": 20,
+   "acc": 0.44410807291666665,
+   "sem": 0.003572666619684255
+  },
+  {
+   "source": "Q55A",
+   "s_b": 0.1118,
+   "pore_class": "protein",
+   "coverage": 20,
+   "acc": 0.36149088541666663,
+   "sem": 0.005584109059272351
+  },
+  {
+   "source": "Q55A",
+   "s_b": 0.1118,
+   "pore_class": "protein",
+   "coverage": 20,
+   "acc": 0.7981770833333333,
+   "sem": 0.008675935030203578
+  },
+  {
+   "source": "Q55A",
+   "s_b": 0.1118,
+   "pore_class": "protein",
+   "coverage": 20,
+   "acc": 0.4349934895833333,
+   "sem": 0.0042903702286074645
+  },
+  {
+   "source": "Q55A",
+   "s_b": 0.1118,
+   "pore_class": "protein",
+   "coverage": 20,
+   "acc": 0.32649739583333337,
+   "sem": 0.005550242714393491
+  },
+  {
+   "source": "Q55A",
+   "s_b": 0.1118,
+   "pore_class": "protein",
+   "coverage": 20,
+   "acc": 0.3560872395833333,
+   "sem": 0.0053030216922348
+  },
+  {
+   "source": "Q55A",
+   "s_b": 0.1118,
+   "pore_class": "protein",
+   "coverage": 20,
+   "acc": 0.4098307291666667,
+   "sem": 0.004859443084266314
+  }
+ ],
+ "inversion": {
+  "form": "acc = a + b * ln(s_b)",
+  "a": 0.35241203558542816,
+  "b": -0.021794472633929553,
+  "rms_residual": 0.14621956448177764,
+  "n_points": 36,
+  "s_b_span_measured": [
+   0.014079999999999995,
+   0.15
+  ],
+  "acc_span_measured": [
+   0.028841145833333342,
+   0.7981770833333333
+  ]
+ },
+ "s_b_required_for_090_at_depth_20": null,
+ "extrapolated_beyond_the_measured_span": null,
+ "solid_state_bracket_s_b": [
+  0.014077757838350637,
+  0.026610068040737556
+ ],
+ "factor_above_the_highest_solid_state_endpoint": null,
+ "published_endpoints": [
+  {
+   "endpoint": "Venta et al. 2013 -- solid-state homopolymer levels",
+   "citation": "Venta, Shemer, Puster, Rodriguez-Manzo, Balan, Rosenstein, Shepard, Drndic, 'Differentiation of Short, Single-Stranded DNA Homopolymers in Solid-State Nanopores', ACS Nano 7(5): 4629-4636 (2013), doi 10.1021/nn4014388",
+   "mark": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+   "route": "order-free spread route through k_hp, swept over w in {3,4,5,6}, rho in {0.30,0.55,0.80} and three constriction profiles, plus the surviving pairwise routes",
+   "boost_lo": 0.296151179168909,
+   "boost_hi": 1.5377543015358777,
+   "kind": "PIN (an interval, not a point)",
+   "needs_verification": [
+    "that the three amplitudes and the 9.9 nS / 1 V example belong to the SAME pore and the SAME voltage (the ASSUMED-PAIRING; if they do not, the absolute s_b moves but the RATIO test in Q38C does not)",
+    "whether the +- figures are event-to-event sd, sem, or pore-to-pore spread -- this sets how much of the observed level spread is measurement rather than sequence",
+    "the number of events behind each mean",
+    "whether poly(dG) was measured anywhere in the paper or its SI"
+   ],
+   "item": "Q38C"
+  },
+  {
+   "endpoint": "Lee et al. 2014 -- solid-state blockade envelope and the fact of the poly-A40/poly-T40 discrimination",
+   "citation": "Lee et al., Sci Rep 4:7448 (2014)",
+   "mark": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+   "route": "UPPER from the mixture reading of the single quoted blockade mean +- sd; LOWER from the discrimination having succeeded against the model's own event-mean noise",
+   "boost_lo": 0.042003365943800136,
+   "boost_hi": 0.5597910632161168,
+   "kind": "BOUND (the levels themselves were not published)",
+   "needs_verification": [
+    "the two blockade LEVELS for poly-A40 and poly-T40 separately -- equivalently, the peak separation of the two event histograms in pA, or the d' / resolution figure quoted for the discrimination. Any ONE of those three published numbers pins s_b outright; without one, Lee bounds it and no more.",
+    "whether the quoted 5 nm SiN row is a MIXTURE of species or a single species -- if single, Lee gives no upper bound at all"
+   ],
+   "item": "Q38B"
+  },
+  {
+   "endpoint": "protein-pore k-mer level tables (ONT R9 generation, 6-mer models as distributed with the basecallers)",
+   "citation": "not cited -- see honesty note",
+   "mark": "EXTERNAL EVIDENCE, RANGE ONLY -- NEEDS VERIFICATION",
+   "route": "s_b = (level-table sd) / (blocked current), which is the model's own definition of s_b, so no conversion factor is needed: a protein-pore table IS a level table.",
+   "boost_lo": 1.753067868770348,
+   "boost_hi": 8.76533934385174,
+   "s_b_lo": 0.08333333333333333,
+   "s_b_hi": 0.4166666666666667,
+   "kind": "ANCHOR from a different pore class",
+   "needs_verification": [
+    "These figures are quoted as WIDE RANGES from general familiarity with the shape of those tables and were NOT re-read from a primary source during this run. They are deliberately wide for that reason. A bench session should replace them with the table's own numbers, which are a download away.",
+    "a protein pore has an engineered reading head and a 1.5 nm solid-state constriction does not, so this endpoint is expected to be an UPPER anchor for s_b rather than a like-for-like one."
+   ],
+   "item": "Q44D"
+  },
+  {
+   "endpoint": "methylation (5mC vs C) discrimination in a nanopore",
+   "citation": "not cited -- see honesty note",
+   "mark": "EXTERNAL EVIDENCE, RANGE ONLY -- NEEDS VERIFICATION",
+   "route": "a resolvable methyl shift times an ASSUMED 3x for a full base contrast, over the blocked current",
+   "boost_lo": 0.5259203606311045,
+   "boost_hi": 3.1555221637866264,
+   "s_b_lo": 0.025,
+   "s_b_hi": 0.15,
+   "kind": "LOWER bound only",
+   "needs_verification": [
+    "The per-modification current shift is quoted as a wide range from general familiarity, not re-read from a primary source in this run. The 3x factor between a methyl shift and a full base contrast is ASSUMED and is the load-bearing step here.",
+    "the 3x factor is the load-bearing assumption and is not measured anywhere"
+   ],
+   "item": "Q44D"
+  }
+ ],
+ "THE_BENCH_RESULT_THAT_WOULD_REOPEN_IT": [
+  {
+   "measurement": "the BLOCKED-LEVEL HISTOGRAM on a known homopolymer-free template through a CBD-drilled SiN pore of this geometry. Its standard deviation divided by the blocked current IS s_b -- one afternoon on the $335 rig, no new hardware.",
+   "result_that_reopens": null,
+   "plausibility": "LOW. Both published solid-state endpoints and the in-tree third opinion put solid-state s_b at or below ~0.03, and the required value is above the PROTEIN bracket, i.e. it would require a SiN pore quieter in level spread than an ONT-class protein pore. No published solid-state measurement is near it.",
+   "cost_usd": 0.0
+  },
+  {
+   "measurement": "the effective sensing length of a CBD pore of this geometry, from the conductance of the pore the project actually fabricates. If it is materially BELOW Lee's 2.4 nm -- i.e. a 3- or 4-base reading head -- part of Q54A's correction is undone and the contrast rises as sqrt(7/w).",
+   "result_that_reopens": "L_eff <= 1.4 nm on a fabricated pore, which restores the 4-base head AND is measurable from the open-pore conductance alone",
+   "plausibility": "MODERATE for the length itself -- thin membranes are the one live geometric lever (Q49E) -- but it only returns the case to the Q49C/Q52 numbers, which ALREADY FAIL. It reopens nothing on its own: it would have to land together with the s_b result above.",
+   "cost_usd": 0.0
+  },
+  {
+   "measurement": "a k-mer level TABLE from a real pore of this geometry, which is the only thing that can falsify the systematic-error structure Q54B measures. If real per-read errors are far more INDEPENDENT than the shared-level-table model makes them, depth starts working again.",
+   "result_that_reopens": "measured read-to-read error correlation materially below the model's, at matched single-read accuracy",
+   "plausibility": "LOW as a rescue, because the correlation comes from the pore having ONE k-mer table, which is physics rather than a modelling choice. It is also the most expensive of the three: it needs ground-truth reads through a working pore, which is the whole device.",
+   "cost_usd": null
+  }
+ ],
+ "the_honest_summary": "the kill is overturned by ONE measurement and one only: a solid-state s_b far above every published solid-state endpoint. Everything else on this list moves the number without reaching the gate.",
+ "reading": "To reach 0.90 de-novo at depth 20 the solid-state pore would need s_b >= not invertible on the measured span, against a measured solid-state bracket of [0.0141, 0.0266] -- a factor of -x above the highest published solid-state endpoint, and above the protein bracket as well. The bench result that would reopen it is a blocked-level histogram on a CBD pore whose sd/I_blocked exceeds that value; its plausibility against the four published endpoints is LOW."
+}

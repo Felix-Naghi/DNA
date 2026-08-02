@@ -1,0 +1,133 @@
+{
+ "routes": {
+  "per_mol_denovo": {
+   "err_at_c1": 0.1416341145833333,
+   "err_at_c20": 0.04482421875000009,
+   "stochastic_removed_by_depth": 0.09680989583333321,
+   "stochastic_fraction_of_c1_error": 0.683521029648356,
+   "systematic_surviving_depth": 0.04482421875000009,
+   "systematic_fraction_of_c1_error": 0.316478970351644,
+   "sd_over_draws_c1": 0.009910935277123795,
+   "sd_over_draws_c20": 0.003328235906658647,
+   "draw_sd_ratio": 0.3358145133225528,
+   "depth_averages_over_map_draw": true,
+   "residual_at_c20": {
+    "sub": 0.003759765625,
+    "ins": 0.026985677083333333,
+    "del": 0.014078776041666668
+   },
+   "frac_target_covered_at_c20": 1.0,
+   "homopolymer_err_by_run_length_at_c20": {
+    "2": {
+     "n_bases": 704,
+     "n_errors": 14,
+     "err_per_base": 0.019886363636363636
+    },
+    "3": {
+     "n_bases": 504,
+     "n_errors": 4,
+     "err_per_base": 0.007936507936507936
+    },
+    "4": {
+     "n_bases": 32,
+     "n_errors": 0,
+     "err_per_base": 0.0
+    }
+   },
+   "acc_by_c": {
+    "1": 0.8583658854166667,
+    "20": 0.9551757812499999
+   }
+  },
+  "cross_span_denovo": {
+   "err_at_c1": 0.14964192708333335,
+   "err_at_c20": 0.044791666666666785,
+   "stochastic_removed_by_depth": 0.10485026041666656,
+   "stochastic_fraction_of_c1_error": 0.7006743528388072,
+   "systematic_surviving_depth": 0.044791666666666785,
+   "systematic_fraction_of_c1_error": 0.29932564716119286,
+   "sd_over_draws_c1": 0.005231417408035641,
+   "sd_over_draws_c20": 0.0034771790016511384,
+   "draw_sd_ratio": 0.6646724454275181,
+   "depth_averages_over_map_draw": false,
+   "residual_at_c20": {
+    "sub": 0.004166666666666667,
+    "ins": 0.025325520833333334,
+    "del": 0.015299479166666664
+   },
+   "frac_target_covered_at_c20": 1.0,
+   "homopolymer_err_by_run_length_at_c20": {
+    "2": {
+     "n_bases": 704,
+     "n_errors": 15,
+     "err_per_base": 0.02130681818181818
+    },
+    "3": {
+     "n_bases": 504,
+     "n_errors": 14,
+     "err_per_base": 0.027777777777777776
+    },
+    "4": {
+     "n_bases": 32,
+     "n_errors": 0,
+     "err_per_base": 0.0
+    }
+   },
+   "acc_by_c": {
+    "1": 0.8503580729166667,
+    "20": 0.9552083333333332
+   }
+  },
+  "cross_shotgun_refguided": {
+   "err_at_c1": 0.19954427083333337,
+   "err_at_c20": 0.0009114583333332815,
+   "stochastic_removed_by_depth": 0.1986328125000001,
+   "stochastic_fraction_of_c1_error": 0.9954323001631324,
+   "systematic_surviving_depth": 0.0009114583333332815,
+   "systematic_fraction_of_c1_error": 0.004567699836867603,
+   "sd_over_draws_c1": 0.02129385446924165,
+   "sd_over_draws_c20": 0.0003409654534937187,
+   "draw_sd_ratio": 0.016012387704923657,
+   "depth_averages_over_map_draw": true,
+   "residual_at_c20": {
+    "sub": 0.00087890625,
+    "ins": 0.0,
+    "del": 3.255208333333333e-05
+   },
+   "frac_target_covered_at_c20": 0.9999674479166667,
+   "homopolymer_err_by_run_length_at_c20": {
+    "2": {
+     "n_bases": 704,
+     "n_errors": 0,
+     "err_per_base": 0.0
+    },
+    "3": {
+     "n_bases": 504,
+     "n_errors": 0,
+     "err_per_base": 0.0
+    },
+    "4": {
+     "n_bases": 32,
+     "n_errors": 0,
+     "err_per_base": 0.0
+    }
+   },
+   "acc_by_c": {
+    "1": 0.8004557291666666,
+    "20": 0.9990885416666667
+   }
+  }
+ },
+ "c_values": [
+  1,
+  20
+ ],
+ "blockade": 0.25,
+ "what_each_route_can_remove": {
+  "both_can_remove": "independent noise on each event -- thermal and 1/f realisations, dwell-time jitter, and the decoder's own stochastic path errors. This is the term that falls with depth until it hits the floor.",
+  "neither_can_remove": "THE LEVEL-MAP DRAW. It is a property of the pore, identical for every event through it, so k-mer degeneracy and homopolymer collapse survive any depth on BOTH routes. The draw-to-draw sd ratio is the direct measurement: a ratio near 1 means depth never touched it.",
+  "only_cross_molecule_suffers": "COVERAGE GAPS, in the shotgun geometry: a target position no fragment covered has no call at all. With SPANNING fragments this term is zero by construction, which is why the head-to-head uses spanning fragments and the shotgun arm is reported separately.",
+  "only_per_molecule_suffers": "nothing measured here -- but the per-molecule route needs a MECHANISM to re-read one molecule, which is the hardware cost Q34D exists to delete."
+ },
+ "reading": "per_mol_denovo: err 0.1416 -> 0.0448 at c=20, 31.6% systematic, draw sd ratio 0.34; cross_span_denovo: err 0.1496 -> 0.0448 at c=20, 29.9% systematic, draw sd ratio 0.66; cross_shotgun_refguided: err 0.1995 -> 0.0009 at c=20, 0.5% systematic, draw sd ratio 0.02"
+}

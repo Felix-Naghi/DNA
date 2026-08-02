@@ -1,0 +1,381 @@
+{
+ "id": "V4",
+ "block": "2",
+ "gate": [
+  "le",
+  0.02
+ ],
+ "gate_value_used": 0.02,
+ "metric": 0.0019921874999999645,
+ "control": 0.02,
+ "sd_pool": 0.0038227590204773913,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "PASS",
+ "note": "max |divide - subtract| over 8 pools = 0.0020; largest row +0.0020 +- 0.0013",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "B2f's finding -- dividing by a reference and subtracting it are the same thing here -- survives pool averaging. Its max |delta| of 0.0097 was measured on one pool at 32 reads.",
+ "prediction": "metric = max |acc(divide) - acc(subtract)| over (mult_frac, rho), each arm averaged over 8 pools. Gate 0.02, B2f's own predicted tolerance. Control = 0.02. Report the pool sd of the DIFFERENCE, which is the quantity that matters and is smaller than the pool sd of either arm because the two arms share a pool.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 483.1345736980438,
+ "t": "2026-07-26 15:53:08",
+ "detail": {
+  "rows": [
+   {
+    "mult_frac": 0.5,
+    "rho": 0.5,
+    "acc_divide": 0.53587890625,
+    "acc_subtract": 0.5372656250000001,
+    "delta": -0.001386718750000071,
+    "sd_pool_divide": 0.010206755431835959,
+    "sd_pool_delta": 0.00352608810064733,
+    "sem_pool_delta": 0.0012466604035144603
+   },
+   {
+    "mult_frac": 0.5,
+    "rho": 0.9,
+    "acc_divide": 0.5640234375,
+    "acc_subtract": 0.5633984375000001,
+    "delta": 0.0006249999999998757,
+    "sd_pool_divide": 0.010722618132738644,
+    "sd_pool_delta": 0.005660848071875603,
+    "sem_pool_delta": 0.0020014120294450156
+   },
+   {
+    "mult_frac": 0.5,
+    "rho": 0.98,
+    "acc_divide": 0.57197265625,
+    "acc_subtract": 0.57259765625,
+    "delta": -0.0006249999999999867,
+    "sd_pool_divide": 0.009440595481878,
+    "sd_pool_delta": 0.0030447279523089415,
+    "sem_pool_delta": 0.0010764738909729418
+   },
+   {
+    "mult_frac": 1.0,
+    "rho": 0.5,
+    "acc_divide": 0.60443359375,
+    "acc_subtract": 0.6035742187500001,
+    "delta": 0.0008593749999999956,
+    "sd_pool_divide": 0.007791461628119291,
+    "sd_pool_delta": 0.0060733977898936985,
+    "sem_pool_delta": 0.0021472703810386123
+   },
+   {
+    "mult_frac": 1.0,
+    "rho": 0.9,
+    "acc_divide": 0.823984375,
+    "acc_subtract": 0.8231445312500001,
+    "delta": 0.0008398437499999023,
+    "sd_pool_divide": 0.006118026277788784,
+    "sd_pool_delta": 0.0010628200017062195,
+    "sem_pool_delta": 0.00037576361519358286
+   },
+   {
+    "mult_frac": 1.0,
+    "rho": 0.98,
+    "acc_divide": 0.9456249999999999,
+    "acc_subtract": 0.9436328125,
+    "delta": 0.0019921874999999645,
+    "sd_pool_divide": 0.003846416757841,
+    "sd_pool_delta": 0.0035686722064325574,
+    "sem_pool_delta": 0.0012617161585002099
+   }
+  ],
+  "per_pool": {
+   "m0.5|rho0.5": [
+    [
+     0.538125,
+     0.53734375
+    ],
+    [
+     0.5384374999999999,
+     0.534375
+    ],
+    [
+     0.5349999999999999,
+     0.53953125
+    ],
+    [
+     0.52265625,
+     0.52609375
+    ],
+    [
+     0.5565625000000001,
+     0.56
+    ],
+    [
+     0.5254687499999999,
+     0.5303125
+    ],
+    [
+     0.5337500000000001,
+     0.5365625
+    ],
+    [
+     0.5370312500000001,
+     0.53390625
+    ]
+   ],
+   "m0.5|rho0.9": [
+    [
+     0.56421875,
+     0.5539062499999999
+    ],
+    [
+     0.5795312499999999,
+     0.57828125
+    ],
+    [
+     0.5557812499999999,
+     0.5653125
+    ],
+    [
+     0.55546875,
+     0.5582812500000001
+    ],
+    [
+     0.58109375,
+     0.5768749999999999
+    ],
+    [
+     0.5546875,
+     0.55296875
+    ],
+    [
+     0.55734375,
+     0.5575
+    ],
+    [
+     0.5640624999999999,
+     0.5640624999999999
+    ]
+   ],
+   "m0.5|rho0.98": [
+    [
+     0.575,
+     0.57015625
+    ],
+    [
+     0.58109375,
+     0.58421875
+    ],
+    [
+     0.5701562499999999,
+     0.57125
+    ],
+    [
+     0.55984375,
+     0.5625
+    ],
+    [
+     0.5828125,
+     0.5825
+    ],
+    [
+     0.55640625,
+     0.55375
+    ],
+    [
+     0.5753125,
+     0.57734375
+    ],
+    [
+     0.57515625,
+     0.5790625
+    ]
+   ],
+   "m1.0|rho0.5": [
+    [
+     0.61671875,
+     0.6065624999999999
+    ],
+    [
+     0.5981249999999999,
+     0.5921875000000001
+    ],
+    [
+     0.6084375,
+     0.6131249999999999
+    ],
+    [
+     0.6128125,
+     0.6117187500000001
+    ],
+    [
+     0.6018749999999999,
+     0.6015625
+    ],
+    [
+     0.59765625,
+     0.59203125
+    ],
+    [
+     0.5946875,
+     0.5990625
+    ],
+    [
+     0.60515625,
+     0.61234375
+    ]
+   ],
+   "m1.0|rho0.9": [
+    [
+     0.82203125,
+     0.8221875000000001
+    ],
+    [
+     0.81234375,
+     0.8121875000000001
+    ],
+    [
+     0.829375,
+     0.82984375
+    ],
+    [
+     0.81984375,
+     0.8184374999999999
+    ],
+    [
+     0.82765625,
+     0.8271875
+    ],
+    [
+     0.825625,
+     0.8228125000000001
+    ],
+    [
+     0.83171875,
+     0.8303125
+    ],
+    [
+     0.82328125,
+     0.8221875000000001
+    ]
+   ],
+   "m1.0|rho0.98": [
+    [
+     0.948125,
+     0.9478125
+    ],
+    [
+     0.93921875,
+     0.93421875
+    ],
+    [
+     0.94765625,
+     0.9453125
+    ],
+    [
+     0.9498437500000001,
+     0.9453125
+    ],
+    [
+     0.94796875,
+     0.9423437499999999
+    ],
+    [
+     0.94078125,
+     0.9456249999999999
+    ],
+    [
+     0.9473437499999999,
+     0.94359375
+    ],
+    [
+     0.9440625,
+     0.94484375
+    ]
+   ]
+  },
+  "b2f_reported_max_delta": 0.0097,
+  "largest_delta_row": {
+   "mult_frac": 1.0,
+   "rho": 0.98,
+   "acc_divide": 0.9456249999999999,
+   "acc_subtract": 0.9436328125,
+   "delta": 0.0019921874999999645,
+   "sd_pool_divide": 0.003846416757841,
+   "sd_pool_delta": 0.0035686722064325574,
+   "sem_pool_delta": 0.0012617161585002099
+  },
+  "largest_delta_in_sem": 1.5789506114973269,
+  "paired_design": "both arms share each pool and each rng draw, so the pool component cancels in the DIFFERENCE and sd_pool_delta is the right error bar"
+ },
+ "rows": [
+  {
+   "mult_frac": 0.5,
+   "rho": 0.5,
+   "acc_divide": 0.53587890625,
+   "acc_subtract": 0.5372656250000001,
+   "delta": -0.001386718750000071,
+   "sd_pool_divide": 0.010206755431835959,
+   "sd_pool_delta": 0.00352608810064733,
+   "sem_pool_delta": 0.0012466604035144603
+  },
+  {
+   "mult_frac": 0.5,
+   "rho": 0.9,
+   "acc_divide": 0.5640234375,
+   "acc_subtract": 0.5633984375000001,
+   "delta": 0.0006249999999998757,
+   "sd_pool_divide": 0.010722618132738644,
+   "sd_pool_delta": 0.005660848071875603,
+   "sem_pool_delta": 0.0020014120294450156
+  },
+  {
+   "mult_frac": 0.5,
+   "rho": 0.98,
+   "acc_divide": 0.57197265625,
+   "acc_subtract": 0.57259765625,
+   "delta": -0.0006249999999999867,
+   "sd_pool_divide": 0.009440595481878,
+   "sd_pool_delta": 0.0030447279523089415,
+   "sem_pool_delta": 0.0010764738909729418
+  },
+  {
+   "mult_frac": 1.0,
+   "rho": 0.5,
+   "acc_divide": 0.60443359375,
+   "acc_subtract": 0.6035742187500001,
+   "delta": 0.0008593749999999956,
+   "sd_pool_divide": 0.007791461628119291,
+   "sd_pool_delta": 0.0060733977898936985,
+   "sem_pool_delta": 0.0021472703810386123
+  },
+  {
+   "mult_frac": 1.0,
+   "rho": 0.9,
+   "acc_divide": 0.823984375,
+   "acc_subtract": 0.8231445312500001,
+   "delta": 0.0008398437499999023,
+   "sd_pool_divide": 0.006118026277788784,
+   "sd_pool_delta": 0.0010628200017062195,
+   "sem_pool_delta": 0.00037576361519358286
+  },
+  {
+   "mult_frac": 1.0,
+   "rho": 0.98,
+   "acc_divide": 0.9456249999999999,
+   "acc_subtract": 0.9436328125,
+   "delta": 0.0019921874999999645,
+   "sd_pool_divide": 0.003846416757841,
+   "sd_pool_delta": 0.0035686722064325574,
+   "sem_pool_delta": 0.0012617161585002099
+  }
+ ]
+}

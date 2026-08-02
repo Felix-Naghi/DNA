@@ -1,0 +1,2342 @@
+{
+ "started": "2026-07-26 00:20:16",
+ "env": {
+  "seed": 1337,
+  "python": "3.12.0",
+  "numpy": "2.5.1",
+  "cpu_count": 24,
+  "started": "2026-07-26 00:20:16",
+  "scipy": "1.18.0",
+  "matplotlib": "3.11.0",
+  "torch": "2.11.0+cu128",
+  "cuda": true
+ },
+ "seed": 1337,
+ "queue": [
+  {
+   "id": "Q0.1",
+   "block": "Q0",
+   "fn": "q0_baseline",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "Establish best-known accuracy vs f_c for the session-8 spec, so the breakthrough rule has a measured baseline rather than a remembered one.",
+   "params": {
+    "n_reads": 32
+   },
+   "params_marks": {
+    "f_c": "SIMULATED (swept)",
+    "spec params": "ASSUMED (session 8 D4)",
+    "decoder": "MEASURED (session 8 tuned HMM, verbatim)"
+   },
+   "note": "runs first, always",
+   "status": "DONE",
+   "started": "00:20:18",
+   "verdict": "MEASURED",
+   "metric": 0.7850000000000001,
+   "control": 0.37967261904761906,
+   "wall_s": 10.245699167251587
+  },
+  {
+   "id": "Q2.1a",
+   "block": "Q2",
+   "fn": "q21_scan",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "Analytic ceiling on the lock-in SNR gain over the front-end design space. Costs no simulation and bounds what Q2.1b can possibly find.",
+   "params": {
+    "f_c": 5000.0
+   },
+   "params_marks": {
+    "f_mod, c_mem, nulling, mult_frac": "SIMULATED (swept)",
+    "TIA e_n, C_in, phase jitter, AM noise": "ASSUMED",
+    "membrane RC and feedthrough physics": "MEASURED (circuit identity)"
+   },
+   "note": "the mult_frac=1 column is the paired physics control",
+   "status": "DONE",
+   "started": "00:20:30",
+   "verdict": "MEASURED",
+   "metric": 1.5000040558669838,
+   "control": 1.0,
+   "wall_s": 0.19696855545043945
+  },
+  {
+   "id": "Q2.1b",
+   "block": "Q2",
+   "fn": "q21_sim",
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "hypothesis": "AC-BIAS LOCK-IN DETECTION. Driving the pore at a carrier f_mod far above f_c moves the k-mer signal away from the 1/f noise instead of trying to filter it, which is the standard answer to D2's finding that the signal IS the DC level. PREDICTION: effective noise becomes the white floor at f_mod, so accuracy at f_c = 5 kHz recovers from 0.40 to >= 0.90.",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 32,
+    "f_mods": [
+     20000.0,
+     32000.0,
+     50000.0,
+     80000.0,
+     125000.0,
+     200000.0,
+     320000.0,
+     500000.0
+    ],
+    "mult_fracs": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ]
+   },
+   "params_marks": {
+    "f_mod": "SIMULATED (swept)",
+    "mult_frac (additive vs conductance 1/f share)": "ASSUMED -- and it is the parameter the whole answer hinges on, so it is swept 0..1 rather than fixed",
+    "carrier feedthrough, RC roll-off, capacitive amp noise, ADC dynamic range": "MEASURED (circuit identities) with ASSUMED component values",
+    "accuracy": "SIMULATED end to end through the session-7 channel"
+   },
+   "note": "THE GATE EXPERIMENT of the night",
+   "status": "DONE",
+   "started": "00:20:30",
+   "verdict": "PASS",
+   "metric": 0.945,
+   "control": 0.5664583333333334,
+   "wall_s": 20.73626708984375
+  },
+  {
+   "id": "Q2.1b-BT1",
+   "block": "Q2",
+   "fn": "q21_sim",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 1: 3x read count, tighter error bar",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 96,
+    "f_mods": [
+     20000.0,
+     32000.0,
+     50000.0,
+     80000.0,
+     125000.0,
+     200000.0,
+     320000.0,
+     500000.0
+    ],
+    "mult_fracs": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ]
+   },
+   "params_marks": {
+    "f_mod": "SIMULATED (swept)",
+    "mult_frac (additive vs conductance 1/f share)": "ASSUMED -- and it is the parameter the whole answer hinges on, so it is swept 0..1 rather than fixed",
+    "carrier feedthrough, RC roll-off, capacitive amp noise, ADC dynamic range": "MEASURED (circuit identities) with ASSUMED component values",
+    "accuracy": "SIMULATED end to end through the session-7 channel"
+   },
+   "note": "BREAKTHROUGH step 1: 3x read count, tighter error bar",
+   "status": "DONE",
+   "spawned_by": "Q2.1b",
+   "ablation": false,
+   "started": "00:22:19",
+   "verdict": "MEASURED",
+   "metric": 0.945,
+   "control": 0.5664583333333334,
+   "wall_s": 29.69906973838806
+  },
+  {
+   "id": "Q2.1b-BT2",
+   "block": "Q2",
+   "fn": "q21_sim",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 2: local log-space refinement",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 32,
+    "f_mods": [
+     4999.999999999999,
+     15811.388300841894,
+     49999.99999999999,
+     158113.88300841895,
+     499999.99999999994
+    ],
+    "mult_fracs": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ]
+   },
+   "params_marks": {
+    "f_mod": "SIMULATED (swept)",
+    "mult_frac (additive vs conductance 1/f share)": "ASSUMED -- and it is the parameter the whole answer hinges on, so it is swept 0..1 rather than fixed",
+    "carrier feedthrough, RC roll-off, capacitive amp noise, ADC dynamic range": "MEASURED (circuit identities) with ASSUMED component values",
+    "accuracy": "SIMULATED end to end through the session-7 channel"
+   },
+   "note": "BREAKTHROUGH step 2: local log-space refinement",
+   "status": "DONE",
+   "spawned_by": "Q2.1b",
+   "ablation": false,
+   "started": "00:22:49",
+   "verdict": "MEASURED",
+   "metric": 0.9422916666666667,
+   "control": 0.5664583333333334,
+   "wall_s": 19.61958146095276
+  },
+  {
+   "id": "Q2.1b-BT3",
+   "block": "Q2",
+   "fn": "q31_oat",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 3: OAT robustness at +/-50%",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 32,
+    "f_mods": [
+     20000.0,
+     32000.0,
+     50000.0,
+     80000.0,
+     125000.0,
+     200000.0,
+     320000.0,
+     500000.0
+    ],
+    "mult_fracs": [
+     0.0,
+     0.1,
+     0.25,
+     0.5,
+     0.75,
+     0.9,
+     1.0
+    ]
+   },
+   "params_marks": {
+    "f_mod": "SIMULATED (swept)",
+    "mult_frac (additive vs conductance 1/f share)": "ASSUMED -- and it is the parameter the whole answer hinges on, so it is swept 0..1 rather than fixed",
+    "carrier feedthrough, RC roll-off, capacitive amp noise, ADC dynamic range": "MEASURED (circuit identities) with ASSUMED component values",
+    "accuracy": "SIMULATED end to end through the session-7 channel"
+   },
+   "note": "BREAKTHROUGH step 3: OAT robustness at +/-50%",
+   "status": "DONE",
+   "spawned_by": "Q2.1b",
+   "ablation": false,
+   "started": "00:23:09",
+   "verdict": "MEASURED",
+   "metric": 0.12374999999999992,
+   "control": 0.0,
+   "wall_s": 18.084463834762573
+  },
+  {
+   "id": "Q2.1b-BT4",
+   "block": "Q2",
+   "fn": "q21_sim",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 4: ABLATION. Accuracy must collapse back. If it does not, the effect is not what it appears and the entry is flagged SUSPECT",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 32,
+    "f_mods": [
+     20000.0,
+     32000.0,
+     50000.0,
+     80000.0,
+     125000.0,
+     200000.0,
+     320000.0,
+     500000.0
+    ],
+    "mult_fracs": [
+     1.0
+    ]
+   },
+   "params_marks": {
+    "f_mod": "SIMULATED (swept)",
+    "mult_frac (additive vs conductance 1/f share)": "ASSUMED -- and it is the parameter the whole answer hinges on, so it is swept 0..1 rather than fixed",
+    "carrier feedthrough, RC roll-off, capacitive amp noise, ADC dynamic range": "MEASURED (circuit identities) with ASSUMED component values",
+    "accuracy": "SIMULATED end to end through the session-7 channel"
+   },
+   "note": "BREAKTHROUGH step 4: ABLATION. Accuracy must collapse back. If it does not, the effect is not what it appears and the entry is flagged SUSPECT",
+   "status": "DONE",
+   "spawned_by": "Q2.1b",
+   "ablation": true,
+   "started": "00:23:30",
+   "verdict": "MEASURED",
+   "metric": 0.5866666666666666,
+   "control": 0.5664583333333334,
+   "wall_s": 7.889702558517456
+  },
+  {
+   "id": "Q2.1b-BT5",
+   "block": "Q2",
+   "fn": "q25_combo",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 5: combination with the other passing mechanisms",
+   "params": {
+    "f_c": 5000.0,
+    "n_mol": 6,
+    "Ns": [
+     1,
+     5,
+     20
+    ]
+   },
+   "params_marks": {
+    "f_mod": "SIMULATED (swept)",
+    "mult_frac (additive vs conductance 1/f share)": "ASSUMED -- and it is the parameter the whole answer hinges on, so it is swept 0..1 rather than fixed",
+    "carrier feedthrough, RC roll-off, capacitive amp noise, ADC dynamic range": "MEASURED (circuit identities) with ASSUMED component values",
+    "accuracy": "SIMULATED end to end through the session-7 channel"
+   },
+   "note": "BREAKTHROUGH step 5: combination with the other passing mechanisms",
+   "status": "DONE",
+   "spawned_by": "Q2.1b",
+   "ablation": false,
+   "started": "00:23:38",
+   "verdict": "MEASURED",
+   "metric": 0.9616666666666666,
+   "control": 0.64,
+   "wall_s": 23.15070652961731
+  },
+  {
+   "id": "Q2.1b-BT6",
+   "block": "Q2",
+   "fn": "q21_fcdep",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 6: f_c dependence at the winning parameters",
+   "params": {
+    "n_reads": 12
+   },
+   "params_marks": {
+    "f_mod": "SIMULATED (swept)",
+    "mult_frac (additive vs conductance 1/f share)": "ASSUMED -- and it is the parameter the whole answer hinges on, so it is swept 0..1 rather than fixed",
+    "carrier feedthrough, RC roll-off, capacitive amp noise, ADC dynamic range": "MEASURED (circuit identities) with ASSUMED component values",
+    "accuracy": "SIMULATED end to end through the session-7 channel"
+   },
+   "note": "BREAKTHROUGH step 6: f_c dependence at the winning parameters",
+   "status": "DONE",
+   "spawned_by": "Q2.1b",
+   "ablation": false,
+   "started": "00:24:01",
+   "verdict": "MEASURED",
+   "metric": 0.04874999999999996,
+   "control": 0.5183333333333333,
+   "wall_s": 6.748157501220703
+  },
+  {
+   "id": "Q2.1c",
+   "block": "Q2",
+   "fn": "q21_brake",
+   "gate": [
+    "gt_control",
+    0.1
+   ],
+   "hypothesis": "Lock-in should RESTORE THE VALUE OF BRAKING. Under 1/f, in-band noise grows only logarithmically with bandwidth, so slowing the molecule buys almost nothing -- session 6's central negative. If lock-in leaves a white floor instead, halving the bandwidth buys sqrt(2) without limit and braking pays again. Sharper and more falsifiable than 'accuracy becomes independent of f_c'.",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 24,
+    "v_bases": [
+     10000.0,
+     3000.0,
+     1000.0,
+     300.0,
+     100.0,
+     30.0,
+     10.0
+    ],
+    "mult_fracs": [
+     0.0,
+     0.25,
+     0.5,
+     0.8,
+     1.0
+    ]
+   },
+   "params_marks": {
+    "v_bases": "SIMULATED (swept)",
+    "throughput cost of braking": "MEASURED (bases/s is the definition)"
+   },
+   "note": "control is the best DC accuracy over the same v grid",
+   "status": "DONE",
+   "started": "00:24:08",
+   "verdict": "PASS",
+   "metric": 0.9777083333333333,
+   "control": 0.5708333333333333,
+   "wall_s": 24.71126413345337
+  },
+  {
+   "id": "Q2.1c-BT1",
+   "block": "Q2",
+   "fn": "q21_brake",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 1: 3x read count, tighter error bar",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 72,
+    "v_bases": [
+     10000.0,
+     3000.0,
+     1000.0,
+     300.0,
+     100.0,
+     30.0,
+     10.0
+    ],
+    "mult_fracs": [
+     0.0,
+     0.25,
+     0.5,
+     0.8,
+     1.0
+    ]
+   },
+   "params_marks": {
+    "v_bases": "SIMULATED (swept)",
+    "throughput cost of braking": "MEASURED (bases/s is the definition)"
+   },
+   "note": "BREAKTHROUGH step 1: 3x read count, tighter error bar",
+   "status": "DONE",
+   "spawned_by": "Q2.1c",
+   "ablation": false,
+   "started": "00:25:47",
+   "verdict": "MEASURED",
+   "metric": 0.9777083333333333,
+   "control": 0.5708333333333333,
+   "wall_s": 25.270181894302368
+  },
+  {
+   "id": "Q2.1c-BT2",
+   "block": "Q2",
+   "fn": "q21_brake",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 2: local log-space refinement",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 24,
+    "v_bases": [
+     10.0,
+     56.23413251903491,
+     316.22776601683796,
+     1778.2794100389228,
+     10000.0
+    ],
+    "mult_fracs": [
+     0.0,
+     0.25,
+     0.5,
+     0.8,
+     1.0
+    ]
+   },
+   "params_marks": {
+    "v_bases": "SIMULATED (swept)",
+    "throughput cost of braking": "MEASURED (bases/s is the definition)"
+   },
+   "note": "BREAKTHROUGH step 2: local log-space refinement",
+   "status": "DONE",
+   "spawned_by": "Q2.1c",
+   "ablation": false,
+   "started": "00:26:12",
+   "verdict": "MEASURED",
+   "metric": 0.978125,
+   "control": 0.5906250000000001,
+   "wall_s": 18.429383993148804
+  },
+  {
+   "id": "Q2.1c-BT3",
+   "block": "Q2",
+   "fn": "q31_oat",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 3: OAT robustness at +/-50%",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 24,
+    "v_bases": [
+     10000.0,
+     3000.0,
+     1000.0,
+     300.0,
+     100.0,
+     30.0,
+     10.0
+    ],
+    "mult_fracs": [
+     0.0,
+     0.25,
+     0.5,
+     0.8,
+     1.0
+    ]
+   },
+   "params_marks": {
+    "v_bases": "SIMULATED (swept)",
+    "throughput cost of braking": "MEASURED (bases/s is the definition)"
+   },
+   "note": "BREAKTHROUGH step 3: OAT robustness at +/-50%",
+   "status": "DONE",
+   "spawned_by": "Q2.1c",
+   "ablation": false,
+   "started": "00:26:31",
+   "verdict": "MEASURED",
+   "metric": 0.12374999999999992,
+   "control": 0.0,
+   "wall_s": 18.38520836830139
+  },
+  {
+   "id": "Q2.1c-BT4",
+   "block": "Q2",
+   "fn": "q21_brake",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 4: ABLATION. Accuracy must collapse back. If it does not, the effect is not what it appears and the entry is flagged SUSPECT",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 24,
+    "v_bases": [
+     10000.0,
+     3000.0,
+     1000.0,
+     300.0,
+     100.0,
+     30.0,
+     10.0
+    ],
+    "mult_fracs": [
+     1.0
+    ]
+   },
+   "params_marks": {
+    "v_bases": "SIMULATED (swept)",
+    "throughput cost of braking": "MEASURED (bases/s is the definition)"
+   },
+   "note": "BREAKTHROUGH step 4: ABLATION. Accuracy must collapse back. If it does not, the effect is not what it appears and the entry is flagged SUSPECT",
+   "status": "DONE",
+   "spawned_by": "Q2.1c",
+   "ablation": true,
+   "started": "00:26:52",
+   "verdict": "MEASURED",
+   "metric": 0.5704166666666667,
+   "control": 0.5708333333333333,
+   "wall_s": 11.111478805541992
+  },
+  {
+   "id": "Q2.1c-BT5",
+   "block": "Q2",
+   "fn": "q25_combo",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 5: combination with the other passing mechanisms",
+   "params": {
+    "f_c": 5000.0,
+    "n_mol": 6,
+    "Ns": [
+     1,
+     5,
+     20
+    ]
+   },
+   "params_marks": {
+    "v_bases": "SIMULATED (swept)",
+    "throughput cost of braking": "MEASURED (bases/s is the definition)"
+   },
+   "note": "BREAKTHROUGH step 5: combination with the other passing mechanisms",
+   "status": "DONE",
+   "spawned_by": "Q2.1c",
+   "ablation": false,
+   "started": "00:27:03",
+   "verdict": "MEASURED",
+   "metric": 0.9616666666666666,
+   "control": 0.64,
+   "wall_s": 23.84532594680786
+  },
+  {
+   "id": "Q2.1c-BT6",
+   "block": "Q2",
+   "fn": "q21_fcdep",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 6: f_c dependence at the winning parameters",
+   "params": {
+    "n_reads": 12
+   },
+   "params_marks": {
+    "v_bases": "SIMULATED (swept)",
+    "throughput cost of braking": "MEASURED (bases/s is the definition)"
+   },
+   "note": "BREAKTHROUGH step 6: f_c dependence at the winning parameters",
+   "status": "DONE",
+   "spawned_by": "Q2.1c",
+   "ablation": false,
+   "started": "00:27:27",
+   "verdict": "MEASURED",
+   "metric": 0.04874999999999996,
+   "control": 0.5183333333333333,
+   "wall_s": 6.661566972732544
+  },
+  {
+   "id": "Q2.1d",
+   "block": "Q2",
+   "fn": "q21_fcdep",
+   "gate": [
+    "le",
+    0.1
+   ],
+   "hypothesis": "Is accuracy under lock-in actually independent of f_c? Metric is the accuracy SPAN across f_c = 100 Hz .. 30 kHz; flat means small. The mult_frac=1 arm must stay f_c-DEPENDENT -- if both arms go flat, 1/f has been deleted from the simulation and this is a bug report, not a finding.",
+   "params": {
+    "n_reads": 24
+   },
+   "params_marks": {
+    "f_c": "SIMULATED (swept)"
+   },
+   "note": "carries its own bug-signature flag",
+   "status": "DONE",
+   "started": "00:27:34",
+   "verdict": "PASS",
+   "metric": 0.04312499999999986,
+   "control": 0.5191666666666667,
+   "wall_s": 11.906633853912354
+  },
+  {
+   "id": "Q2.2",
+   "block": "Q2",
+   "fn": "q22_rho",
+   "gate": [
+    "ge",
+    0.85
+   ],
+   "hypothesis": "DIFFERENTIAL / COMMON-MODE REJECTION. 1/f from surface charge, wetting and electrode drift is a property of the membrane and bath, not of the individual pore, so it is substantially common-mode. Two pores or a reference channel on one membrane, subtracted, should divide the effective corner by 1/(1-rho) at a sqrt(2) cost in white noise. At rho = 0.9, f_c = 5 kHz should reach >= 0.85.",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 32,
+    "rhos": [
+     0.0,
+     0.3,
+     0.5,
+     0.7,
+     0.8,
+     0.9,
+     0.95,
+     0.98,
+     0.99
+    ]
+   },
+   "params_marks": {
+    "rho": "ASSUMED (swept 0..0.99); nobody has measured the common-mode fraction on a garage pore, and that is the falsification item",
+    "sqrt(2) white penalty": "MEASURED (variance identity)",
+    "second front end +$150, second pore on one membrane": "ASSUMED cost"
+   },
+   "note": "rho=0 arm must LOSE; if it does not, the model is wrong",
+   "status": "DONE",
+   "started": "00:27:46",
+   "verdict": "FAIL",
+   "metric": 0.8047916666666667,
+   "control": 0.5664583333333334,
+   "wall_s": 10.785902738571167
+  },
+  {
+   "id": "Q2.3",
+   "block": "Q2",
+   "fn": "q23_barcodes",
+   "gate": [
+    "le",
+    0.001
+   ],
+   "hypothesis": "DC-FREE LINE CODING. For barcode reading the sequence is a design variable, so the payload can be placed at frequencies where 1/f is weak -- the same reason Manchester and 8b/10b exist. GATE: >= 64 barcodes at < 1e-3 error at f_c = 5 kHz. Metric is the 95% UPPER bound on the error rate, not the point estimate.",
+   "params": {
+    "f_c": 5000.0,
+    "n_codes": 64,
+    "length": 120,
+    "n_trials": 200,
+    "n_workers": 20,
+    "blocks": [
+     4,
+     8,
+     16,
+     32
+    ]
+   },
+   "params_marks": {
+    "block length": "SIMULATED (swept, optimised against the noise PSD)",
+    "unconstrained control code": "SIMULATED (paired)",
+    "error rate": "MEASURED with a Wilson interval"
+   },
+   "note": "control arm is the unconstrained code at the same M and length",
+   "status": "DONE",
+   "started": "00:27:57",
+   "verdict": "ARTEFACT",
+   "metric": 0.05533543559163455,
+   "control": 0.03385476188137836,
+   "wall_s": 628.7335057258606
+  },
+  {
+   "id": "Q2.4",
+   "block": "Q2",
+   "fn": "q24_baseline",
+   "gate": [
+    "ge",
+    0.05
+   ],
+   "hypothesis": "HIGH-PASS-TOLERANT DECODING. D2 showed you cannot FILTER the drift out, because the signal is the DC level. The untried option is to INFER it: make the baseline a latent state and maximise over it jointly with the sequence, so a slow excursion is charged to the baseline rather than explained as a spurious k-mer transition. GATE: beats the tuned HMM by >= 0.05 at every f_c >= 1 kHz.",
+   "params": {
+    "n_reads": 24,
+    "f_cs": [
+     1000.0,
+     3000.0,
+     5000.0,
+     10000.0
+    ]
+   },
+   "params_marks": {
+    "baseline grid (bins, span)": "SIMULATED (swept, to show the answer is not a discretisation artefact)",
+    "random-walk rate": "DERIVED from the channel, not fitted -- a decoder tuned per operating point would not be a fair comparison"
+   },
+   "note": "metric is the WORST f_c at the best single setting, so it cannot pass by winning at one point and losing elsewhere",
+   "status": "DONE",
+   "started": "00:38:25",
+   "verdict": "ARTEFACT",
+   "metric": -0.014791666666666758,
+   "control": 0.0,
+   "wall_s": 87.5331654548645
+  },
+  {
+   "id": "Q2.5",
+   "block": "Q2",
+   "fn": "q25_combo",
+   "gate": [
+    "gt_control",
+    0.1
+   ],
+   "hypothesis": "The combination sweep: lock-in x differential x re-reads at f_c = 5 kHz. Mechanisms that each buy a little may or may not compose; B5 showed re-reads are worth more than anything else in the project, so they are the third axis.",
+   "params": {
+    "f_c": 5000.0,
+    "n_mol": 10,
+    "Ns": [
+     1,
+     3,
+     5,
+     10,
+     20
+    ],
+    "mult_fracs": [
+     0.0,
+     0.5,
+     0.8
+    ]
+   },
+   "params_marks": {
+    "re-read count N": "SIMULATED (swept)",
+    "soft consensus": "MEASURED (session 8 Part B, verbatim)"
+   },
+   "note": "control is the same point with neither front end",
+   "status": "DONE",
+   "started": "00:39:53",
+   "verdict": "PASS",
+   "metric": 0.9605,
+   "control": 0.6565,
+   "wall_s": 40.93056297302246
+  },
+  {
+   "id": "Q2.5-BT1",
+   "block": "Q2",
+   "fn": "q25_combo",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 1: 3x read count, tighter error bar",
+   "params": {
+    "f_c": 5000.0,
+    "n_mol": 10,
+    "Ns": [
+     1,
+     3,
+     5,
+     10,
+     20
+    ],
+    "mult_fracs": [
+     0.0,
+     0.5,
+     0.8
+    ],
+    "n_reads": 36
+   },
+   "params_marks": {
+    "re-read count N": "SIMULATED (swept)",
+    "soft consensus": "MEASURED (session 8 Part B, verbatim)"
+   },
+   "note": "BREAKTHROUGH step 1: 3x read count, tighter error bar",
+   "status": "DONE",
+   "spawned_by": "Q2.5",
+   "ablation": false,
+   "started": "00:42:29",
+   "verdict": "MEASURED",
+   "metric": 0.9605,
+   "control": 0.6565,
+   "wall_s": 38.22029972076416
+  },
+  {
+   "id": "Q2.5-BT2",
+   "block": "Q2",
+   "fn": "q25_combo",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 2: local log-space refinement",
+   "params": {
+    "f_c": 5000.0,
+    "n_mol": 10,
+    "Ns": [
+     1,
+     3,
+     5,
+     10,
+     20
+    ],
+    "mult_fracs": [
+     0.0,
+     0.5,
+     0.8
+    ]
+   },
+   "params_marks": {
+    "re-read count N": "SIMULATED (swept)",
+    "soft consensus": "MEASURED (session 8 Part B, verbatim)"
+   },
+   "note": "BREAKTHROUGH step 2: local log-space refinement",
+   "status": "DONE",
+   "spawned_by": "Q2.5",
+   "ablation": false,
+   "started": "00:43:08",
+   "verdict": "MEASURED",
+   "metric": 0.9605,
+   "control": 0.6565,
+   "wall_s": 38.16139078140259
+  },
+  {
+   "id": "Q2.5-BT3",
+   "block": "Q2",
+   "fn": "q31_oat",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 3: OAT robustness at +/-50%",
+   "params": {
+    "f_c": 5000.0,
+    "n_mol": 10,
+    "Ns": [
+     1,
+     3,
+     5,
+     10,
+     20
+    ],
+    "mult_fracs": [
+     0.0,
+     0.5,
+     0.8
+    ]
+   },
+   "params_marks": {
+    "re-read count N": "SIMULATED (swept)",
+    "soft consensus": "MEASURED (session 8 Part B, verbatim)"
+   },
+   "note": "BREAKTHROUGH step 3: OAT robustness at +/-50%",
+   "status": "DONE",
+   "spawned_by": "Q2.5",
+   "ablation": false,
+   "started": "00:43:46",
+   "verdict": "MEASURED",
+   "metric": 0.14333333333333342,
+   "control": 0.0,
+   "wall_s": 9.5738046169281
+  },
+  {
+   "id": "Q2.5-BT4",
+   "block": "Q2",
+   "fn": "q25_combo",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 4: ABLATION. Accuracy must collapse back. If it does not, the effect is not what it appears and the entry is flagged SUSPECT",
+   "params": {
+    "f_c": 5000.0,
+    "n_mol": 10,
+    "Ns": [
+     1,
+     3,
+     5,
+     10,
+     20
+    ],
+    "mult_fracs": [
+     1.0
+    ]
+   },
+   "params_marks": {
+    "re-read count N": "SIMULATED (swept)",
+    "soft consensus": "MEASURED (session 8 Part B, verbatim)"
+   },
+   "note": "BREAKTHROUGH step 4: ABLATION. Accuracy must collapse back. If it does not, the effect is not what it appears and the entry is flagged SUSPECT",
+   "status": "DONE",
+   "spawned_by": "Q2.5",
+   "ablation": true,
+   "started": "00:43:55",
+   "verdict": "MEASURED",
+   "metric": 0.9019999999999999,
+   "control": 0.6565,
+   "wall_s": 19.52733016014099
+  },
+  {
+   "id": "Q2.5-BT5",
+   "block": "Q2",
+   "fn": "q25_combo",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 5: combination with the other passing mechanisms",
+   "params": {
+    "f_c": 5000.0,
+    "n_mol": 6,
+    "Ns": [
+     1,
+     5,
+     20
+    ]
+   },
+   "params_marks": {
+    "re-read count N": "SIMULATED (swept)",
+    "soft consensus": "MEASURED (session 8 Part B, verbatim)"
+   },
+   "note": "BREAKTHROUGH step 5: combination with the other passing mechanisms",
+   "status": "DONE",
+   "spawned_by": "Q2.5",
+   "ablation": false,
+   "started": "00:44:15",
+   "verdict": "MEASURED",
+   "metric": 0.9616666666666666,
+   "control": 0.64,
+   "wall_s": 22.75380253791809
+  },
+  {
+   "id": "Q2.5-BT6",
+   "block": "Q2",
+   "fn": "q21_fcdep",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 6: f_c dependence at the winning parameters",
+   "params": {
+    "n_reads": 12
+   },
+   "params_marks": {
+    "re-read count N": "SIMULATED (swept)",
+    "soft consensus": "MEASURED (session 8 Part B, verbatim)"
+   },
+   "note": "BREAKTHROUGH step 6: f_c dependence at the winning parameters",
+   "status": "DONE",
+   "spawned_by": "Q2.5",
+   "ablation": false,
+   "started": "00:44:38",
+   "verdict": "MEASURED",
+   "metric": 0.04874999999999996,
+   "control": 0.5183333333333333,
+   "wall_s": 6.501315355300903
+  },
+  {
+   "id": "Q1.1",
+   "block": "Q1",
+   "fn": "q1_pricing",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "Enumerate and price the physical routes to a lower corner, extended with the two front-end routes session 8 could not price, and find the cheapest subset reaching f_c <= 300 Hz and <= 100 Hz by exhaustive search.",
+   "params": {},
+   "params_marks": {
+    "f_c multipliers and dollar figures": "ASSUMED (carried from session 8 s8_a5.py unchanged)",
+    "de-rating exponent GAMMA = 0.5": "ASSUMED and on the falsification list"
+   },
+   "note": "session 8 already actioned A5; this reruns and extends it",
+   "status": "DONE",
+   "started": "00:44:44",
+   "verdict": "MEASURED",
+   "metric": 138.67504905630727,
+   "control": 5000.0,
+   "wall_s": 0.0010008811950683594
+  },
+  {
+   "id": "Q1.4",
+   "block": "Q1",
+   "fn": "q1_exchange",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "The exchange rate: dollars per decade of corner against dollars per doubling of SNR, on gradients measured tonight rather than session 8's grid. Where does a marginal $100 go?",
+   "params": {
+    "n_reads": 24
+   },
+   "params_marks": {
+    "accuracy gradients": "MEASURED tonight",
+    "$120/decade and $150/doubling": "ASSUMED (session 8 A5d)"
+   },
+   "note": "",
+   "status": "DONE",
+   "started": "00:44:44",
+   "verdict": "MEASURED",
+   "metric": 0.2094444444444444,
+   "control": 0.0,
+   "wall_s": 15.518658876419067
+  },
+  {
+   "id": "Q3.4",
+   "block": "Q3",
+   "fn": "q34_mc",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "P(spec works) as a NUMBER. Sample every ASSUMED parameter from its plausible range and report the DISTRIBUTION of achieved accuracy, not a point estimate. Every draw is a real simulate-and-decode; no surrogate. The single most honest thing computable tonight.",
+   "params": {
+    "n_draws": 2000,
+    "n_reads": 8,
+    "thresholds": [
+     0.7,
+     0.8,
+     0.9,
+     0.95,
+     0.966
+    ]
+   },
+   "params_marks": {
+    "every ledger range": "ASSUMED -- and the ranges ARE the claim, so they are printed in full in the result",
+    "accuracy per draw": "SIMULATED end to end"
+   },
+   "note": "read this one first in the morning",
+   "status": "DONE",
+   "started": "00:45:03",
+   "verdict": "MEASURED",
+   "metric": 0.2565,
+   "control": 0.0,
+   "wall_s": 308.7782037258148
+  },
+  {
+   "id": "Q3.1",
+   "block": "Q3",
+   "fn": "q31_oat",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "Full one-at-a-time +/-50% sweep of the spec, ranked by elasticity. Which parameters is 0.966 most fragile to?",
+   "params": {
+    "n_reads": 32
+   },
+   "params_marks": {
+    "all spec parameters": "ASSUMED, perturbed +/-50%"
+   },
+   "note": "",
+   "status": "DONE",
+   "started": "00:50:15",
+   "verdict": "MEASURED",
+   "metric": 0.12374999999999992,
+   "control": 0.0,
+   "wall_s": 17.748332738876343
+  },
+  {
+   "id": "Q3.2",
+   "block": "Q3",
+   "fn": "q32_v",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "Settle the unresolved v ~ 1000 (session 7) vs v ~ 4000 (session 8) discrepancy on a fine log grid. They were measured at different dwell CV, so CV is held fixed within each curve and swept between.",
+   "params": {
+    "n_reads": 32
+   },
+   "params_marks": {
+    "v_bases and dwell_cv": "SIMULATED (swept)"
+   },
+   "note": "",
+   "status": "DONE",
+   "started": "00:50:35",
+   "verdict": "MEASURED",
+   "metric": 0.9735416666666666,
+   "control": 0.0,
+   "wall_s": 28.96347737312317
+  },
+  {
+   "id": "Q3.3",
+   "block": "Q3",
+   "fn": "q33_motion",
+   "gate": [
+    "lt_control",
+    -0.0
+   ],
+   "hypothesis": "RO2 on the session-8 channel: is an enzyme ratchet worth more than a regularised passive brake? The whole no-enzyme claim rests on this. Gate is written so that PASS means the ratchet does NOT beat the brake, i.e. the no-enzyme claim survives.",
+   "params": {
+    "n_reads": 32
+   },
+   "params_marks": {
+    "motion model": "SIMULATED (session 6 motion models, verbatim)",
+    "dwell CV": "SIMULATED (swept)"
+   },
+   "note": "metric = ratchet accuracy, control = braked accuracy",
+   "status": "DONE",
+   "started": "00:51:04",
+   "verdict": "PASS",
+   "metric": 0.9560416666666667,
+   "control": 0.9741666666666666,
+   "wall_s": 10.934959173202515
+  },
+  {
+   "id": "Q4.5",
+   "block": "Q4",
+   "fn": "q45_min_bom",
+   "gate": [
+    "le",
+    565.0
+   ],
+   "hypothesis": "Minimum viable BOM: the cheapest configuration reaching 0.90 rather than 0.966. Control is session 8's $565 all-in.",
+   "params": {
+    "n_reads": 24
+   },
+   "params_marks": {
+    "per-axis prices": "ASSUMED, consistent with A5"
+   },
+   "note": "",
+   "status": "DONE",
+   "started": "00:51:18",
+   "verdict": "PASS",
+   "metric": 455.0,
+   "control": 565.0,
+   "wall_s": 19.323156356811523
+  },
+  {
+   "id": "Q4.1",
+   "block": "Q4",
+   "fn": "q41_dwell_info",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "Dwell time as an independent information channel. The simulator's dwell is k-mer INDEPENDENT by construction, so this can only bound what a sequence-dependent dwell would be worth. Logged as a bound and marked MISSING for the spec, not as a measurement.",
+   "params": {},
+   "params_marks": {
+    "k-mer-dependent friction": "NOT IN MODEL -- this is why the result is a bound"
+   },
+   "note": "honest non-measurement",
+   "status": "DONE",
+   "started": "00:51:37",
+   "verdict": "MISSING",
+   "metric": 0.9159968513580704,
+   "control": 0.0,
+   "wall_s": 0.0009837150573730469
+  },
+  {
+   "id": "Q4.3",
+   "block": "Q4",
+   "fn": "q43_homopolymer",
+   "gate": [
+    "gt_control",
+    0.05
+   ],
+   "hypothesis": "Homopolymer ceiling under an AC front end. Inside a run the k-mer does not change, so the only evidence for the run's length is its DURATION -- which is exactly what baseline wander corrupts. If the lock-in path helps anywhere, this is where it should show up most.",
+   "params": {
+    "n_reads": 24,
+    "f_c": 5000.0,
+    "mult_fracs": [
+     0.0,
+     0.8
+    ],
+    "run_lens": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     10
+    ]
+   },
+   "params_marks": {
+    "homopolymer run lengths": "SIMULATED (constructed reads)",
+    "control": "the same constructed reads under a DC bias"
+   },
+   "note": "",
+   "status": "DONE",
+   "started": "00:51:37",
+   "verdict": "PASS",
+   "metric": 0.8384353741496599,
+   "control": 0.5249433106575964,
+   "wall_s": 4.803646802902222
+  },
+  {
+   "id": "Q4.4",
+   "block": "Q4",
+   "fn": "q44_prior",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "Does a sequence prior help now that the operating point has moved twice since session 6 measured RO3? The prior is estimated from the same genomes the reads are drawn from, so the answer is an UPPER bound on its value.",
+   "params": {
+    "n_reads": 32,
+    "f_cs": [
+     100.0,
+     1000.0,
+     5000.0
+    ]
+   },
+   "params_marks": {
+    "order-3 Markov prior": "MEASURED from the genomes in data/",
+    "same-genome estimation": "OPTIMISTIC by construction, stated"
+   },
+   "note": "",
+   "status": "DONE",
+   "started": "00:51:42",
+   "verdict": "MEASURED",
+   "metric": 0.0024999999999998357,
+   "control": 0.0,
+   "wall_s": 7.133898735046387
+  },
+  {
+   "id": "P2.1",
+   "block": "P2",
+   "fn": "p2_critical_mult",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "THE BENCH DELIVERABLE. Pass 1 showed the entire AC-front-end result is a function of one unmeasured number: `mult_frac`, the share of the pore's 1/f power that is conductance noise rather than additive current noise. Map accuracy finely over (mult_frac x f_c) and extract the CRITICAL mult_frac at each corner -- the value above which the front end stops being worth building. That number is what a bias-dependence measurement gets compared against.",
+   "params": {
+    "n_reads": 96,
+    "f_cs": [
+     1000.0,
+     3000.0,
+     5000.0,
+     10000.0,
+     30000.0
+    ],
+    "mult_fracs": [
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9,
+     1.0
+    ],
+    "margin": 0.05
+   },
+   "params_marks": {
+    "mult_frac": "ASSUMED (swept 0-1) -- the whole point of the entry",
+    "f_c": "SIMULATED (swept)",
+    "accuracy": "SIMULATED end to end, 96 reads per point"
+   },
+   "note": "no gate: this is a measurement, not a test",
+   "status": "DONE",
+   "started": "00:58:27",
+   "verdict": "MEASURED",
+   "metric": 0.6488738957698439,
+   "control": 0.0,
+   "wall_s": 99.98612713813782
+  },
+  {
+   "id": "P2.2",
+   "block": "P2",
+   "fn": "p2_frontend_oat",
+   "gate": [
+    "ge",
+    0.85
+   ],
+   "hypothesis": "FRONT-END ROBUSTNESS -- the sweep pass 1 skipped. The breakthrough protocol's step 3 swept the CHANNEL at +/-50% and never touched the front end, where all the new assumptions live: membrane capacitance, bridge nulling depth, carrier phase jitter, amplifier voltage noise, input capacitance, series resistance, drive amplitude, TIA range. GATE: with additive 1/f, the AC advantage must survive every one of those varied across its plausible decade one at a time -- the WORST accuracy anywhere in the sweep must still be >= 0.85. A mechanism that only works at its nominal component values is not a design.",
+   "params": {
+    "n_reads": 64,
+    "f_c": 5000.0,
+    "mult_fracs": [
+     0.0,
+     0.25
+    ]
+   },
+   "params_marks": {
+    "every LockIn field": "ASSUMED, each swept over ~1 decade",
+    "channel": "held at the session-8 spec with f_c = 5 kHz"
+   },
+   "note": "metric is the WORST case, deliberately",
+   "status": "DONE",
+   "started": "01:00:07",
+   "verdict": "ARTEFACT",
+   "metric": 0.47046875,
+   "control": 0.578359375,
+   "wall_s": 99.75500774383545
+  },
+  {
+   "id": "P2.3",
+   "block": "P2",
+   "fn": "p2_mc_ac",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "P(spec works) with the AC front end and mult_frac INSIDE the ledger. Pass 1's Q3.4 answered 'does the DC spec work' (P(>=0.90) = 0.257). The question pass 1 created is 'does it work if you BUILD the AC front end, not knowing mult_frac' -- the decision a builder actually faces. Reported with the conditional curve P(works | mult_frac) so the marginal can be recomputed against any prior.",
+   "params": {
+    "n_draws": 3000,
+    "n_reads": 8,
+    "thresholds": [
+     0.7,
+     0.8,
+     0.9,
+     0.95,
+     0.966
+    ]
+   },
+   "params_marks": {
+    "mult_frac prior": "ASSUMED uniform[0,1] -- a statement of ignorance, and optimistic, since Hooge flicker argues for the high end",
+    "all ledger ranges": "ASSUMED, unchanged from Q3.4"
+   },
+   "note": "read alongside Q3.4, not instead of it",
+   "status": "DONE",
+   "started": "01:01:47",
+   "verdict": "MEASURED",
+   "metric": 0.3626666666666667,
+   "control": 0.0,
+   "wall_s": 467.62991666793823
+  },
+  {
+   "id": "P2.4",
+   "block": "P2",
+   "fn": "p2_v_lockin",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "The v/CV joint optimum re-measured under the AC front end. Q3.2 settled the session-7-vs-session-8 dispute at v ~ 767 b/s under a DC bias. Q2.1c found that lock-in restores the value of braking, so the optimum must move, and the throughput cost of the new optimum is a number the spec needs.",
+   "params": {
+    "n_reads": 48,
+    "f_c": 5000.0,
+    "cvs": [
+     0.5,
+     0.75,
+     1.0
+    ],
+    "mult_fracs": [
+     0.0,
+     0.5
+    ]
+   },
+   "params_marks": {
+    "v_bases, dwell_cv": "SIMULATED (swept on a log grid)"
+   },
+   "note": "",
+   "status": "DONE",
+   "started": "01:09:41",
+   "verdict": "MEASURED",
+   "metric": 0.9828125,
+   "control": 0.5947916666666667,
+   "wall_s": 96.09804892539978
+  },
+  {
+   "id": "P2.5",
+   "block": "P2",
+   "fn": "p2_rereads_deep",
+   "gate": [
+    "gt_control",
+    0.02
+   ],
+   "hypothesis": "Re-reads to N = 50 under each front end. Pass 1 capped at N = 20 because session 8's B5 found N ~ 20 optimal under a DC bias; if the AC front end changes the error PROFILE the optimal N moves with it, so the cap is re-tested rather than inherited. GATE: the best AC arm must beat the best DC arm by >= 0.02 at matched N.",
+   "params": {
+    "n_mol": 16,
+    "f_c": 5000.0,
+    "Ns": [
+     1,
+     3,
+     5,
+     10,
+     20,
+     35,
+     50
+    ],
+    "mult_fracs": [
+     0.0,
+     0.25,
+     0.5
+    ]
+   },
+   "params_marks": {
+    "N": "SIMULATED (swept)",
+    "soft consensus": "MEASURED (session 8 Part B, verbatim)"
+   },
+   "note": "",
+   "status": "DONE",
+   "started": "01:11:23",
+   "verdict": "PASS",
+   "metric": 0.97875,
+   "control": 0.6653125,
+   "wall_s": 111.25161457061768
+  },
+  {
+   "id": "P2.5-BT1",
+   "block": "P2",
+   "fn": "p2_rereads_deep",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 1: 3x read count, tighter error bar",
+   "params": {
+    "n_mol": 16,
+    "f_c": 5000.0,
+    "Ns": [
+     1,
+     3,
+     5,
+     10,
+     20,
+     35,
+     50
+    ],
+    "mult_fracs": [
+     0.0,
+     0.25,
+     0.5
+    ],
+    "n_reads": 36
+   },
+   "params_marks": {
+    "N": "SIMULATED (swept)",
+    "soft consensus": "MEASURED (session 8 Part B, verbatim)"
+   },
+   "note": "BREAKTHROUGH step 1: 3x read count, tighter error bar",
+   "status": "DONE",
+   "spawned_by": "P2.5",
+   "ablation": false,
+   "started": "01:18:49",
+   "verdict": "MEASURED",
+   "metric": 0.97875,
+   "control": 0.6653125,
+   "wall_s": 111.16477560997009
+  },
+  {
+   "id": "P2.5-BT2",
+   "block": "P2",
+   "fn": "p2_rereads_deep",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 2: local log-space refinement",
+   "params": {
+    "n_mol": 16,
+    "f_c": 5000.0,
+    "Ns": [
+     1,
+     3,
+     5,
+     10,
+     20,
+     35,
+     50
+    ],
+    "mult_fracs": [
+     0.0,
+     0.25,
+     0.5
+    ]
+   },
+   "params_marks": {
+    "N": "SIMULATED (swept)",
+    "soft consensus": "MEASURED (session 8 Part B, verbatim)"
+   },
+   "note": "BREAKTHROUGH step 2: local log-space refinement",
+   "status": "DONE",
+   "spawned_by": "P2.5",
+   "ablation": false,
+   "started": "01:20:40",
+   "verdict": "MEASURED",
+   "metric": 0.97875,
+   "control": 0.6653125,
+   "wall_s": 110.64862775802612
+  },
+  {
+   "id": "P2.5-BT3",
+   "block": "P2",
+   "fn": "q31_oat",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 3: OAT robustness at +/-50%",
+   "params": {
+    "n_mol": 16,
+    "f_c": 5000.0,
+    "Ns": [
+     1,
+     3,
+     5,
+     10,
+     20,
+     35,
+     50
+    ],
+    "mult_fracs": [
+     0.0,
+     0.25,
+     0.5
+    ]
+   },
+   "params_marks": {
+    "N": "SIMULATED (swept)",
+    "soft consensus": "MEASURED (session 8 Part B, verbatim)"
+   },
+   "note": "BREAKTHROUGH step 3: OAT robustness at +/-50%",
+   "status": "DONE",
+   "spawned_by": "P2.5",
+   "ablation": false,
+   "started": "01:22:31",
+   "verdict": "MEASURED",
+   "metric": 0.12083333333333324,
+   "control": 0.0,
+   "wall_s": 11.44560980796814
+  },
+  {
+   "id": "P2.5-BT4",
+   "block": "P2",
+   "fn": "p2_rereads_deep",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 4: ABLATION. Accuracy must collapse back. If it does not, the effect is not what it appears and the entry is flagged SUSPECT",
+   "params": {
+    "n_mol": 16,
+    "f_c": 5000.0,
+    "Ns": [
+     1,
+     3,
+     5,
+     10,
+     20,
+     35,
+     50
+    ],
+    "mult_fracs": [
+     1.0
+    ]
+   },
+   "params_marks": {
+    "N": "SIMULATED (swept)",
+    "soft consensus": "MEASURED (session 8 Part B, verbatim)"
+   },
+   "note": "BREAKTHROUGH step 4: ABLATION. Accuracy must collapse back. If it does not, the effect is not what it appears and the entry is flagged SUSPECT",
+   "status": "DONE",
+   "spawned_by": "P2.5",
+   "ablation": true,
+   "started": "01:22:49",
+   "verdict": "MEASURED",
+   "metric": 0.9278124999999999,
+   "control": 0.6653125,
+   "wall_s": 72.07035684585571
+  },
+  {
+   "id": "P2.5-BT5",
+   "block": "P2",
+   "fn": "q25_combo",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 5: combination with the other passing mechanisms",
+   "params": {
+    "f_c": 5000.0,
+    "n_mol": 6,
+    "Ns": [
+     1,
+     5,
+     20
+    ]
+   },
+   "params_marks": {
+    "N": "SIMULATED (swept)",
+    "soft consensus": "MEASURED (session 8 Part B, verbatim)"
+   },
+   "note": "BREAKTHROUGH step 5: combination with the other passing mechanisms",
+   "status": "DONE",
+   "spawned_by": "P2.5",
+   "ablation": false,
+   "started": "01:24:01",
+   "verdict": "MEASURED",
+   "metric": 0.9833333333333334,
+   "control": 0.6858333333333334,
+   "wall_s": 22.83991765975952
+  },
+  {
+   "id": "P2.5-BT6",
+   "block": "P2",
+   "fn": "q21_fcdep",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 6: f_c dependence at the winning parameters",
+   "params": {
+    "n_reads": 12
+   },
+   "params_marks": {
+    "N": "SIMULATED (swept)",
+    "soft consensus": "MEASURED (session 8 Part B, verbatim)"
+   },
+   "note": "BREAKTHROUGH step 6: f_c dependence at the winning parameters",
+   "status": "DONE",
+   "spawned_by": "P2.5",
+   "ablation": false,
+   "started": "01:24:24",
+   "verdict": "MEASURED",
+   "metric": 0.04250000000000009,
+   "control": 0.5258333333333334,
+   "wall_s": 8.2999427318573
+  },
+  {
+   "id": "P2.6",
+   "block": "P2",
+   "fn": "q23_barcodes",
+   "gate": [
+    "le",
+    0.001
+   ],
+   "hypothesis": "DC-free line coding, re-run with a much wider block sweep and longer codes. Pass 1 returned ARTEFACT: the DC-free code was WORSE than the unconstrained control (4.8% vs 2.8% error), which is a real negative and is reported as one. This widens the search to check the negative is not an artefact of a four-point block sweep. GATE UNCHANGED from pass 1 at < 1e-3.",
+   "params": {
+    "f_c": 5000.0,
+    "n_codes": 64,
+    "length": 200,
+    "n_trials": 120,
+    "n_workers": 20,
+    "blocks": [
+     2,
+     3,
+     5,
+     8,
+     12,
+     20,
+     40,
+     80
+    ]
+   },
+   "params_marks": {
+    "block length": "SIMULATED (swept, 8 values instead of 4)",
+    "code length": "raised 120 -> 200 bases",
+    "gate": "IDENTICAL to pass 1 -- not loosened after seeing the result"
+   },
+   "note": "re-test of a negative, not a second chance at a gate",
+   "status": "DONE",
+   "started": "01:24:32",
+   "verdict": "ARTEFACT",
+   "metric": 0.011824779329176234,
+   "control": 0.008188944465588236,
+   "wall_s": 1570.0321097373962
+  },
+  {
+   "id": "P2.7",
+   "block": "P2",
+   "fn": "q24_baseline",
+   "gate": [
+    "ge",
+    0.05
+   ],
+   "hypothesis": "Baseline-tracking decoder, re-run over a much wider grid. Pass 1 returned ARTEFACT (-0.015, i.e. slightly WORSE than the tuned HMM) at 9 settings; this tries 36, including finer bins and a wider baseline span, to check the negative is not a discretisation artefact. GATE UNCHANGED from pass 1 at +0.05.",
+   "params": {
+    "n_reads": 48,
+    "f_cs": [
+     1000.0,
+     3000.0,
+     5000.0,
+     10000.0
+    ],
+    "grids": [
+     {
+      "n_bins": 5,
+      "span": 1.0
+     },
+     {
+      "n_bins": 9,
+      "span": 1.5
+     },
+     {
+      "n_bins": 15,
+      "span": 2.0
+     },
+     {
+      "n_bins": 21,
+      "span": 3.0
+     },
+     {
+      "n_bins": 31,
+      "span": 4.0
+     },
+     {
+      "n_bins": 41,
+      "span": 6.0
+     }
+    ],
+    "drift_scales": [
+     0.25,
+     0.5,
+     1.0,
+     2.0,
+     4.0,
+     8.0
+    ]
+   },
+   "params_marks": {
+    "baseline grid": "SIMULATED, 36 settings instead of 9",
+    "gate": "IDENTICAL to pass 1 -- not loosened after seeing the result"
+   },
+   "note": "re-test of a negative, not a second chance at a gate",
+   "status": "DONE",
+   "started": "01:50:42",
+   "verdict": "ARTEFACT",
+   "metric": -0.006458333333333344,
+   "control": 0.0,
+   "wall_s": 950.7364273071289
+  },
+  {
+   "id": "P2.8",
+   "block": "P2",
+   "fn": "q0_baseline",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "The f_c ladder re-measured at 96 reads. Pass 1 asked for 32 and the molecule pool silently supplied 24, so every pass-1 error bar is wider than its queue entry implies. Nothing was fabricated -- the rows report the 24 actually used -- but the headline table deserves the count it was supposed to have.",
+   "params": {
+    "n_reads": 96
+   },
+   "params_marks": {
+    "same channel as Q0.1": "identical, only the read count changes"
+   },
+   "note": "supersedes Q0.1's error bars, not its numbers",
+   "status": "DONE",
+   "started": "02:06:33",
+   "verdict": "MEASURED",
+   "metric": 0.7866145833333333,
+   "control": 0.38039434523809523,
+   "wall_s": 48.72971296310425
+  },
+  {
+   "id": "P2.9",
+   "block": "P2",
+   "fn": "q21_sim",
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "hypothesis": "The gate experiment re-measured at 96 reads on the enlarged molecule pool, with a finer mult_frac grid. GATE UNCHANGED from Q2.1b.",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 96,
+    "f_mods": [
+     20000.0,
+     32000.0,
+     50000.0,
+     80000.0,
+     125000.0,
+     200000.0,
+     320000.0,
+     500000.0
+    ],
+    "mult_fracs": [
+     0.0,
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.5,
+     0.7,
+     0.85,
+     1.0
+    ]
+   },
+   "params_marks": {
+    "gate": "IDENTICAL to Q2.1b"
+   },
+   "note": "confirmation at 4x the reads",
+   "status": "DONE",
+   "started": "02:07:27",
+   "verdict": "PASS",
+   "metric": 0.9469270833333333,
+   "control": 0.57859375,
+   "wall_s": 144.73058080673218
+  },
+  {
+   "id": "P2.9-BT1",
+   "block": "P2",
+   "fn": "q21_sim",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 1: 3x read count, tighter error bar",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 288,
+    "f_mods": [
+     20000.0,
+     32000.0,
+     50000.0,
+     80000.0,
+     125000.0,
+     200000.0,
+     320000.0,
+     500000.0
+    ],
+    "mult_fracs": [
+     0.0,
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.5,
+     0.7,
+     0.85,
+     1.0
+    ]
+   },
+   "params_marks": {
+    "gate": "IDENTICAL to Q2.1b"
+   },
+   "note": "BREAKTHROUGH step 1: 3x read count, tighter error bar",
+   "status": "DONE",
+   "spawned_by": "P2.9",
+   "ablation": false,
+   "started": "02:17:07",
+   "verdict": "MEASURED",
+   "metric": 0.9468359375,
+   "control": 0.5708984374999999,
+   "wall_s": 192.4709153175354
+  },
+  {
+   "id": "P2.9-BT2",
+   "block": "P2",
+   "fn": "q21_sim",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 2: local log-space refinement",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 96,
+    "f_mods": [
+     3200.0000000000023,
+     10119.28851253882,
+     32000.000000000022,
+     101192.8851253882,
+     320000.00000000023
+    ],
+    "mult_fracs": [
+     0.0,
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.5,
+     0.7,
+     0.85,
+     1.0
+    ]
+   },
+   "params_marks": {
+    "gate": "IDENTICAL to Q2.1b"
+   },
+   "note": "BREAKTHROUGH step 2: local log-space refinement",
+   "status": "DONE",
+   "spawned_by": "P2.9",
+   "ablation": false,
+   "started": "02:20:19",
+   "verdict": "MEASURED",
+   "metric": 0.9469270833333333,
+   "control": 0.57859375,
+   "wall_s": 100.50509428977966
+  },
+  {
+   "id": "P2.9-BT3",
+   "block": "P2",
+   "fn": "q31_oat",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 3: OAT robustness at +/-50%",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 96,
+    "f_mods": [
+     20000.0,
+     32000.0,
+     50000.0,
+     80000.0,
+     125000.0,
+     200000.0,
+     320000.0,
+     500000.0
+    ],
+    "mult_fracs": [
+     0.0,
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.5,
+     0.7,
+     0.85,
+     1.0
+    ]
+   },
+   "params_marks": {
+    "gate": "IDENTICAL to Q2.1b"
+   },
+   "note": "BREAKTHROUGH step 3: OAT robustness at +/-50%",
+   "status": "DONE",
+   "spawned_by": "P2.9",
+   "ablation": false,
+   "started": "02:22:00",
+   "verdict": "MEASURED",
+   "metric": 0.11583333333333334,
+   "control": 0.0,
+   "wall_s": 68.14527893066406
+  },
+  {
+   "id": "P2.9-BT4",
+   "block": "P2",
+   "fn": "q21_sim",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 4: ABLATION. Accuracy must collapse back. If it does not, the effect is not what it appears and the entry is flagged SUSPECT",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 96,
+    "f_mods": [
+     20000.0,
+     32000.0,
+     50000.0,
+     80000.0,
+     125000.0,
+     200000.0,
+     320000.0,
+     500000.0
+    ],
+    "mult_fracs": [
+     1.0
+    ]
+   },
+   "params_marks": {
+    "gate": "IDENTICAL to Q2.1b"
+   },
+   "note": "BREAKTHROUGH step 4: ABLATION. Accuracy must collapse back. If it does not, the effect is not what it appears and the entry is flagged SUSPECT",
+   "status": "DONE",
+   "spawned_by": "P2.9",
+   "ablation": true,
+   "started": "02:23:14",
+   "verdict": "MEASURED",
+   "metric": 0.5736458333333333,
+   "control": 0.57859375,
+   "wall_s": 27.35293436050415
+  },
+  {
+   "id": "P2.9-BT5",
+   "block": "P2",
+   "fn": "q25_combo",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 5: combination with the other passing mechanisms",
+   "params": {
+    "f_c": 5000.0,
+    "n_mol": 6,
+    "Ns": [
+     1,
+     5,
+     20
+    ]
+   },
+   "params_marks": {
+    "gate": "IDENTICAL to Q2.1b"
+   },
+   "note": "BREAKTHROUGH step 5: combination with the other passing mechanisms",
+   "status": "DONE",
+   "spawned_by": "P2.9",
+   "ablation": false,
+   "started": "02:23:42",
+   "verdict": "MEASURED",
+   "metric": 0.9833333333333334,
+   "control": 0.6858333333333334,
+   "wall_s": 23.236048460006714
+  },
+  {
+   "id": "P2.9-BT6",
+   "block": "P2",
+   "fn": "q21_fcdep",
+   "gate": [
+    "none",
+    null
+   ],
+   "hypothesis": "BREAKTHROUGH step 6: f_c dependence at the winning parameters",
+   "params": {
+    "n_reads": 12
+   },
+   "params_marks": {
+    "gate": "IDENTICAL to Q2.1b"
+   },
+   "note": "BREAKTHROUGH step 6: f_c dependence at the winning parameters",
+   "status": "DONE",
+   "spawned_by": "P2.9",
+   "ablation": false,
+   "started": "02:24:05",
+   "verdict": "MEASURED",
+   "metric": 0.04250000000000009,
+   "control": 0.5258333333333334,
+   "wall_s": 8.357163429260254
+  },
+  {
+   "id": "P2.10",
+   "block": "P2",
+   "fn": "q22_rho",
+   "gate": [
+    "ge",
+    0.85
+   ],
+   "hypothesis": "Differential rejection re-measured at 96 reads with a finer rho grid. Pass 1 measured 0.805 against a 0.85 gate -- close enough that the verdict could turn on the error bar. GATE UNCHANGED.",
+   "params": {
+    "f_c": 5000.0,
+    "n_reads": 96,
+    "rhos": [
+     0.0,
+     0.5,
+     0.8,
+     0.85,
+     0.9,
+     0.92,
+     0.95,
+     0.97,
+     0.99
+    ]
+   },
+   "params_marks": {
+    "gate": "IDENTICAL to Q2.2"
+   },
+   "note": "a FAIL by 0.045 deserves a tighter measurement",
+   "status": "DONE",
+   "started": "02:24:13",
+   "verdict": "FAIL",
+   "metric": 0.8005729166666667,
+   "control": 0.57859375,
+   "wall_s": 39.90018343925476
+  },
+  {
+   "id": "P3.1",
+   "block": "P3",
+   "fn": "p3_reverify",
+   "gate": [
+    "gt_control",
+    0.0
+   ],
+   "hypothesis": "INTEGRITY REPAIR. P2.5's breakthrough verification re-ran on the ORIGINAL seed because `_set_seed_offset` rebound SEED in `experiments` but not in `pass2`; all three 'fresh seed' metrics came back bit-identical, which is exactly the signature the check exists to raise. Redone with seeds threaded through the experiment itself. GATE: the mean must still clear best-known + 0.10, AND the three metrics must not be identical.",
+   "params": {
+    "seeds": [
+     11,
+     23,
+     47
+    ],
+    "best_known": 0.785,
+    "delta": 0.1,
+    "inner": {
+     "n_mol": 16,
+     "f_c": 5000.0,
+     "Ns": [
+      1,
+      3,
+      5,
+      10,
+      20,
+      35,
+      50
+     ],
+     "mult_fracs": [
+      0.0,
+      0.25,
+      0.5
+     ]
+    }
+   },
+   "params_marks": {
+    "seeds": "MEASURED (three independent draws)",
+    "everything else": "identical to P2.5"
+   },
+   "note": "repairs a fault in this session's machinery, not in the physics",
+   "status": "DONE",
+   "started": "02:27:12",
+   "verdict": "PASS",
+   "metric": 0.9789583333333334,
+   "control": 0.885,
+   "wall_s": 318.8627281188965
+  },
+  {
+   "id": "P3.2",
+   "block": "P3",
+   "fn": "p3_ablate_clean",
+   "gate": [
+    "lt_control",
+    0.05
+   ],
+   "hypothesis": "INTEGRITY REPAIR. P2.5's ablation forced mult_frac = 1 but left a differential arm in the comparison, so the 'collapse' was measured against an arm that was never ablated -- it passed by 0.001, for the wrong reason. Redone with only DC and lock-in arms present. GATE: the ablated run must land within 0.05 of the DC baseline, i.e. disabling the mechanism must remove the effect.",
+   "params": {
+    "n_mol": 16,
+    "f_c": 5000.0,
+    "Ns": [
+     1,
+     3,
+     5,
+     10,
+     20,
+     35,
+     50
+    ]
+   },
+   "params_marks": {
+    "ablation": "mult_frac = 1, which disables lock-in BY PHYSICS rather than by switching code off"
+   },
+   "note": "metric = ablated accuracy, control = DC accuracy",
+   "status": "DONE",
+   "started": "02:32:31",
+   "verdict": "PASS",
+   "metric": 0.605,
+   "control": 0.6196875,
+   "wall_s": 70.86436009407043
+  },
+  {
+   "id": "P3.3",
+   "block": "P3",
+   "fn": "p3_envelope",
+   "gate": [
+    "ge",
+    0.25
+   ],
+   "hypothesis": "THE BUILD INSTRUCTION. P2.2 found front-end component values at which the AC front end is WORSE than doing nothing. That is a boundary nobody has drawn, not a verdict. This evaluates the full product of the three dominant axes (membrane capacitance, bridge nulling, carrier phase stability) against the unmeasured mult_frac, and reports the region where the AC front end beats DC by >= 0.10. GATE: at least 25% of the searched component space must be inside that region for the front end to count as buildable rather than knife-edge.",
+   "params": {
+    "n_reads": 48,
+    "f_c": 5000.0,
+    "mult_fracs": [
+     0.0,
+     0.25,
+     0.5
+    ],
+    "advantage": 0.1
+   },
+   "params_marks": {
+    "component axes": "ASSUMED ranges, swept as a full factorial",
+    "per-axis prices": "ASSUMED, consistent with A5",
+    "mult_frac": "ASSUMED, three values spanning the plausible range"
+   },
+   "note": "produces the cheapest point inside the envelope, or says there is none",
+   "status": "DONE",
+   "started": "02:33:42",
+   "verdict": "PASS",
+   "metric": 0.49074074074074076,
+   "control": 0.0,
+   "wall_s": 103.65276956558228
+  }
+ ],
+ "best_known_high_fc": 0.7866145833333333,
+ "breakthroughs": [
+  {
+   "id": "Q2.1b",
+   "why": "0.9450 vs best-known 0.7850",
+   "verification": {
+    "seeds": [
+     11,
+     23,
+     47
+    ],
+    "metrics": [
+     0.9464583333333333,
+     0.9466666666666667,
+     0.9499999999999998
+    ],
+    "mean": 0.9477083333333333,
+    "verified": true
+   },
+   "t": "2026-07-26 00:22:19"
+  },
+  {
+   "id": "Q2.1c",
+   "why": "0.9777 vs best-known 0.7850",
+   "verification": {
+    "seeds": [
+     11,
+     23,
+     47
+    ],
+    "metrics": [
+     0.9685416666666665,
+     0.9818749999999999,
+     0.9783333333333334
+    ],
+    "mean": 0.97625,
+    "verified": true
+   },
+   "t": "2026-07-26 00:25:47"
+  },
+  {
+   "id": "Q2.5",
+   "why": "0.9605 vs best-known 0.7850",
+   "verification": {
+    "seeds": [
+     11,
+     23,
+     47
+    ],
+    "metrics": [
+     0.966,
+     0.9629999999999999,
+     0.9650000000000001
+    ],
+    "mean": 0.9646666666666667,
+    "verified": true
+   },
+   "t": "2026-07-26 00:42:29"
+  },
+  {
+   "id": "P2.5",
+   "why": "0.9788 vs best-known 0.7850",
+   "verification": {
+    "seeds": [
+     11,
+     23,
+     47
+    ],
+    "metrics": [
+     0.97875,
+     0.97875,
+     0.97875
+    ],
+    "mean": 0.9787500000000001,
+    "verified": true
+   },
+   "t": "2026-07-26 01:18:49"
+  },
+  {
+   "id": "P2.9",
+   "why": "0.9469 vs best-known 0.7866",
+   "verification": {
+    "seeds": [
+     11,
+     23,
+     47
+    ],
+    "metrics": [
+     0.9458854166666667,
+     0.9483333333333333,
+     0.9479166666666666
+    ],
+    "mean": 0.9473784722222222,
+    "verified": true
+   },
+   "t": "2026-07-26 02:17:07"
+  }
+ ],
+ "notes": [],
+ "preflight": {
+  "mult1_pink_coeff_preserved": true,
+  "mult1_snr_ratio": 0.9213062339041905,
+  "mult1_never_gains": true,
+  "mult0_fc_eff": 0.0,
+  "mult0_corner_collapses": true,
+  "mult0_snr_gain": 1.6350306618365273,
+  "pink_coeff_vs_mult_frac": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "pink_linear_in_mult_frac": true,
+  "real_worse_than_ideal": true,
+  "real_snr_gain": 0.32260186163992666,
+  "real_flags": [
+   "ADC_TOO_SLOW_FOR_BOM"
+  ],
+  "f_mod_optimum_Hz": 28460.156777333596,
+  "f_mod_interior_optimum": true,
+  "nulling_snr_with": 5.305063481443373,
+  "nulling_snr_without": 4.049300724272592,
+  "nulling_matters": true,
+  "diff_rho0_snr_gain": 0.7071067811865475,
+  "diff_rho0_loses": true,
+  "diff_rho90_snr_gain": 1.3859139021701483,
+  "ALL_PASS": true
+ },
+ "deadline": "2026-07-26 06:27:12",
+ "elapsed_h": 0.1371043676800198,
+ "finished": "2026-07-26 02:35:26"
+}

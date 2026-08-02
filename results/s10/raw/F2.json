@@ -1,0 +1,130 @@
+{
+ "id": "F2",
+ "block": "F",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 295.0,
+ "control": 565.0,
+ "verdict": "MEASURED",
+ "note": "cheapest BOM subset that resolves a top parameter",
+ "hypothesis": "Cheapest bench measurement per top parameter, with the minimum BOM subset that makes it.",
+ "prediction": "each measurement priced against the session-8 $565 BOM.",
+ "param_marks": {
+  "alpha_hooge": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4); range in A4 is EXTERNAL EVIDENCE (UNVERIFIED)",
+  "N_c": "DERIVED from geometry and concentration; geometry ASSUMED",
+  "pore_geometry": "ASSUMED (1-2 nm sequencing pore vs 10-20 nm published)",
+  "conductivity": "EXTERNAL EVIDENCE (KCl molar conductivity, standard tables)",
+  "tia_noise": "ASSUMED (cheap-part datasheet-class values, A6)",
+  "mult_frac": "DERIVED in A6 from the modelled additive/multiplicative split",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-26 10:36:13",
+ "detail": {
+  "session8_full_bom_usd": 565.0,
+  "rows": [
+   {
+    "parameter": "s_b (fractional modulation of the residual current)",
+    "measurement": "Translocate a known homopolymer-alternating template and histogram the blocked-level distribution; s_b is its sd over its mean.",
+    "bom_subset": "pore + flow cell + TIA + ADC (no lock-in, no second channel)",
+    "usd": 295,
+    "resolves": "the top variance contributor in F1 and session 9's top two",
+    "hours": 6
+   },
+   {
+    "parameter": "f_c (1/f corner of a garage-treated pore)",
+    "measurement": "Open-pore current-noise PSD at the working bias, fitted for the corner. Same rig, no template needed.",
+    "bom_subset": "pore + flow cell + TIA + ADC",
+    "usd": 295,
+    "resolves": "which pore class wins (D1: the ranking flips between f_c = 100 Hz and f_c = 5 kHz)",
+    "hours": 3
+   },
+   {
+    "parameter": "mult_frac (bias exponent n in S_I ~ V^n)",
+    "measurement": "Open-pore noise PSD at 2-3 bias voltages; fit the exponent in the flicker band. n=2 -> mult_frac 1.",
+    "bom_subset": "pore + flow cell + TIA + ADC + a settable bias DAC",
+    "usd": 310,
+    "resolves": "whether the AC front end is worth building at all",
+    "hours": 4
+   },
+   {
+    "parameter": "rho (common-mode fraction between two pores)",
+    "measurement": "Two pores on one membrane, two TIAs, cross-spectrum in the flicker band. rho is the coherence.",
+    "bom_subset": "2x pore + flow cell + 2x TIA + 2-channel ADC",
+    "usd": 480,
+    "resolves": "the entire value of Part B's only working route and of session 9's differential front end",
+    "hours": 8
+   },
+   {
+    "parameter": "nc_block_exp (does delta grow when the pore is threaded?)",
+    "measurement": "Compare the flicker PSD of the OPEN pore with that of the BLOCKED level during a long translocation.",
+    "bom_subset": "pore + flow cell + TIA + ADC + template",
+    "usd": 295,
+    "resolves": "A1; decides whether an open-pore n=2 transfers to the blockade level",
+    "hours": 6
+   },
+   {
+    "parameter": "alpha_H / N_c (the salt lever)",
+    "measurement": "Noise PSD at 1 M and 4 M KCl on the same pore. sigma_delta should fall as 1/sqrt(C).",
+    "bom_subset": "pore + flow cell + TIA + ADC + $0.15 of KCl",
+    "usd": 295,
+    "resolves": "Part C's whole lever, and it is the cheapest test in the list",
+    "hours": 3
+   }
+  ]
+ },
+ "rows": [
+  {
+   "parameter": "s_b (fractional modulation of the residual current)",
+   "measurement": "Translocate a known homopolymer-alternating template and histogram the blocked-level distribution; s_b is its sd over its mean.",
+   "bom_subset": "pore + flow cell + TIA + ADC (no lock-in, no second channel)",
+   "usd": 295,
+   "resolves": "the top variance contributor in F1 and session 9's top two",
+   "hours": 6
+  },
+  {
+   "parameter": "f_c (1/f corner of a garage-treated pore)",
+   "measurement": "Open-pore current-noise PSD at the working bias, fitted for the corner. Same rig, no template needed.",
+   "bom_subset": "pore + flow cell + TIA + ADC",
+   "usd": 295,
+   "resolves": "which pore class wins (D1: the ranking flips between f_c = 100 Hz and f_c = 5 kHz)",
+   "hours": 3
+  },
+  {
+   "parameter": "mult_frac (bias exponent n in S_I ~ V^n)",
+   "measurement": "Open-pore noise PSD at 2-3 bias voltages; fit the exponent in the flicker band. n=2 -> mult_frac 1.",
+   "bom_subset": "pore + flow cell + TIA + ADC + a settable bias DAC",
+   "usd": 310,
+   "resolves": "whether the AC front end is worth building at all",
+   "hours": 4
+  },
+  {
+   "parameter": "rho (common-mode fraction between two pores)",
+   "measurement": "Two pores on one membrane, two TIAs, cross-spectrum in the flicker band. rho is the coherence.",
+   "bom_subset": "2x pore + flow cell + 2x TIA + 2-channel ADC",
+   "usd": 480,
+   "resolves": "the entire value of Part B's only working route and of session 9's differential front end",
+   "hours": 8
+  },
+  {
+   "parameter": "nc_block_exp (does delta grow when the pore is threaded?)",
+   "measurement": "Compare the flicker PSD of the OPEN pore with that of the BLOCKED level during a long translocation.",
+   "bom_subset": "pore + flow cell + TIA + ADC + template",
+   "usd": 295,
+   "resolves": "A1; decides whether an open-pore n=2 transfers to the blockade level",
+   "hours": 6
+  },
+  {
+   "parameter": "alpha_H / N_c (the salt lever)",
+   "measurement": "Noise PSD at 1 M and 4 M KCl on the same pore. sigma_delta should fall as 1/sqrt(C).",
+   "bom_subset": "pore + flow cell + TIA + ADC + $0.15 of KCl",
+   "usd": 295,
+   "resolves": "Part C's whole lever, and it is the cheapest test in the list",
+   "hours": 3
+  }
+ ]
+}

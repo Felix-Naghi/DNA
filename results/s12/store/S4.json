@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "parameter": "L_eff",
+   "assumed": true,
+   "ST_total_effect": 1.0333914502956991,
+   "above_noise_floor": true,
+   "measurement": "same measurement as d -- the PAIR (G, blockade depth) resolves both; no electron microscope needed",
+   "bom_subset": "pore + flow cell + TIA + ADC",
+   "usd": 295,
+   "hours": 4
+  },
+  {
+   "parameter": "i_white",
+   "assumed": false,
+   "ST_total_effect": 0.09912163217395001,
+   "above_noise_floor": true,
+   "measurement": "amplifier noise floor with the cell disconnected",
+   "bom_subset": "TIA + ADC only",
+   "usd": 150,
+   "hours": 1
+  },
+  {
+   "parameter": "f_c_mult",
+   "assumed": true,
+   "ST_total_effect": 0.08586436704502787,
+   "above_noise_floor": true,
+   "measurement": "open-pore noise PSD at the working bias",
+   "bom_subset": "pore + flow cell + TIA + ADC",
+   "usd": 295,
+   "hours": 3
+  },
+  {
+   "parameter": "v_bases",
+   "assumed": false,
+   "ST_total_effect": 0.07061842542361202,
+   "above_noise_floor": true,
+   "measurement": "event duration histogram from the same run",
+   "bom_subset": "pore + flow cell + TIA + ADC + template",
+   "usd": 295,
+   "hours": 6
+  },
+  {
+   "parameter": "d",
+   "assumed": true,
+   "ST_total_effect": 0.04898987773892791,
+   "above_noise_floor": true,
+   "measurement": "open-pore conductance plus blocked-level depth on the fabricated pore (H6 shows G alone is degenerate with L_eff)",
+   "bom_subset": "pore + flow cell + TIA + ADC",
+   "usd": 295,
+   "hours": 4
+  },
+  {
+   "parameter": "C",
+   "assumed": false,
+   "ST_total_effect": 0.04766322072475864,
+   "above_noise_floor": true,
+   "measurement": "none needed -- it is a knob, not an unknown",
+   "bom_subset": "-",
+   "usd": 0,
+   "hours": 0
+  },
+  {
+   "parameter": "dwell_cv",
+   "assumed": true,
+   "ST_total_effect": 0.034740259724045194,
+   "above_noise_floor": true,
+   "measurement": "dwell-time histogram from the same template run",
+   "bom_subset": "pore + flow cell + TIA + ADC + template",
+   "usd": 295,
+   "hours": 6
+  },
+  {
+   "parameter": "mult_frac",
+   "assumed": true,
+   "ST_total_effect": 0.006433374562017968,
+   "above_noise_floor": true,
+   "measurement": "open-pore PSD at 2-3 bias voltages, fit n in S_I ~ V^n",
+   "bom_subset": "+ settable bias DAC",
+   "usd": 310,
+   "hours": 4
+  },
+  {
+   "parameter": "blockade_mult",
+   "assumed": true,
+   "ST_total_effect": 0.0056598585590436155,
+   "above_noise_floor": true,
+   "measurement": "blocked-level mean on a known template",
+   "bom_subset": "pore + flow cell + TIA + ADC + template",
+   "usd": 295,
+   "hours": 6
+  },
+  {
+   "parameter": "nc_block_exp",
+   "assumed": true,
+   "ST_total_effect": 0.002923421204432492,
+   "above_noise_floor": true,
+   "measurement": "open-pore PSD against blocked-level PSD",
+   "bom_subset": "pore + flow cell + TIA + ADC + template",
+   "usd": 295,
+   "hours": 6
+  }
+ ],
+ "top3_assumed": [
+  {
+   "parameter": "L_eff",
+   "assumed": true,
+   "ST_total_effect": 1.0333914502956991,
+   "above_noise_floor": true,
+   "measurement": "same measurement as d -- the PAIR (G, blockade depth) resolves both; no electron microscope needed",
+   "bom_subset": "pore + flow cell + TIA + ADC",
+   "usd": 295,
+   "hours": 4
+  },
+  {
+   "parameter": "f_c_mult",
+   "assumed": true,
+   "ST_total_effect": 0.08586436704502787,
+   "above_noise_floor": true,
+   "measurement": "open-pore noise PSD at the working bias",
+   "bom_subset": "pore + flow cell + TIA + ADC",
+   "usd": 295,
+   "hours": 3
+  },
+  {
+   "parameter": "d",
+   "assumed": true,
+   "ST_total_effect": 0.04898987773892791,
+   "above_noise_floor": true,
+   "measurement": "open-pore conductance plus blocked-level depth on the fabricated pore (H6 shows G alone is degenerate with L_eff)",
+   "bom_subset": "pore + flow cell + TIA + ADC",
+   "usd": 295,
+   "hours": 4
+  }
+ ],
+ "cheapest_resolving_all_top3": 295,
+ "note": "ranking is S3's, restricted to parameters marked ASSUMED; the cost column is the minimum BOM subset that makes the measurement, not an incremental cost."
+}

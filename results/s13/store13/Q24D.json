@@ -1,0 +1,100 @@
+{
+ "rows": [
+  {
+   "draw": 0,
+   "acc_iid": 0.8412890625,
+   "acc_correlated": 0.8536458333333333,
+   "paired_gain": 0.012356770833333308,
+   "ctrl_iid": 0.32826822916666665,
+   "ctrl_corr": 0.32916666666666666,
+   "sd_pool_iid": 0.004075238537119608,
+   "sd_pool_corr": 0.007675888927891903
+  },
+  {
+   "draw": 1,
+   "acc_iid": 0.8369270833333333,
+   "acc_correlated": 0.837734375,
+   "paired_gain": 0.0008072916666667096,
+   "ctrl_iid": 0.3332682291666667,
+   "ctrl_corr": 0.32950520833333335,
+   "sd_pool_iid": 0.00382043637913053,
+   "sd_pool_corr": 0.0083234223056966
+  },
+  {
+   "draw": 2,
+   "acc_iid": 0.8384375000000001,
+   "acc_correlated": 0.8425911458333334,
+   "paired_gain": 0.00415364583333333,
+   "ctrl_iid": 0.32684895833333333,
+   "ctrl_corr": 0.32679687500000004,
+   "sd_pool_iid": 0.0068263520522509075,
+   "sd_pool_corr": 0.0065238700283137005
+  },
+  {
+   "draw": 3,
+   "acc_iid": 0.8344010416666666,
+   "acc_correlated": 0.8406770833333334,
+   "paired_gain": 0.006276041666666732,
+   "ctrl_iid": 0.32959635416666666,
+   "ctrl_corr": 0.3243880208333333,
+   "sd_pool_iid": 0.007354269947338953,
+   "sd_pool_corr": 0.007829643887987377
+  },
+  {
+   "draw": 4,
+   "acc_iid": 0.835,
+   "acc_correlated": 0.8353124999999999,
+   "paired_gain": 0.00031249999999993783,
+   "ctrl_iid": 0.328359375,
+   "ctrl_corr": 0.3276953125,
+   "sd_pool_iid": 0.005101584623879416,
+   "sd_pool_corr": 0.0057546780487221115
+  },
+  {
+   "draw": 5,
+   "acc_iid": 0.8324479166666667,
+   "acc_correlated": 0.8354557291666667,
+   "paired_gain": 0.003007812499999929,
+   "ctrl_iid": 0.3271614583333333,
+   "ctrl_corr": 0.32096354166666663,
+   "sd_pool_iid": 0.005193132579865811,
+   "sd_pool_corr": 0.0045527719935113216
+  },
+  {
+   "draw": 6,
+   "acc_iid": 0.8287890624999998,
+   "acc_correlated": 0.8303255208333333,
+   "paired_gain": 0.0015364583333334902,
+   "ctrl_iid": 0.32839843750000003,
+   "ctrl_corr": 0.3242317708333333,
+   "sd_pool_iid": 0.004658121394733666,
+   "sd_pool_corr": 0.003624913407216976
+  },
+  {
+   "draw": 7,
+   "acc_iid": 0.8326822916666666,
+   "acc_correlated": 0.8384505208333333,
+   "paired_gain": 0.0057682291666666385,
+   "ctrl_iid": 0.32660156250000005,
+   "ctrl_corr": 0.3234505208333333,
+   "sd_pool_iid": 0.006399925497923239,
+   "sd_pool_corr": 0.00756265936389219
+  }
+ ],
+ "declared_decoder": "dft|W8.0|it3",
+ "acc_iid_draw_and_pool_averaged": 0.8349967447916666,
+ "acc_correlated_draw_and_pool_averaged": 0.8392740885416667,
+ "paired_gain_mean": 0.0042773437500000094,
+ "paired_gain_sem": 0.0013912698833272196,
+ "paired_gain_sd_over_draws": 0.003935105475845175,
+ "gate": 0.03,
+ "verdict_2sem": "FAILS",
+ "draws_with_positive_gain": 8,
+ "n_draws": 8,
+ "n_pools": 8,
+ "combined_sd": 0.00723118247591637,
+ "clears": false,
+ "oracle_headroom_reference": 0.12096354166666679,
+ "reading": "correlated emissions (dft|W8.0|it3) are worth +0.0043 +-0.0014 over the tuned iid HMM at 91% pink, 8/8 draws positive. Gate +0.03: FAILS.",
+ "if_it_fails": "a FAIL is a deliverable. It says the 1/f penalty is not recoverable by an emission-model correction that has to estimate its own noise, and it moves the remaining budget from software to alpha_H / N_c. Read it beside Q24G: if the oracle headroom is large and this is small, the barrier is ESTIMATION and a better estimator is still worth looking for; if both are small the question is closed."
+}

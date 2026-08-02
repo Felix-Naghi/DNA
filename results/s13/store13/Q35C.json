@@ -1,0 +1,23 @@
+{
+ "oracle_retention_ratio": 0.4363499024318595,
+ "sem_ratio": 0.008034597273664823,
+ "gate": "ge 0.5",
+ "verdict_2sem": "FAILS",
+ "oracle_gain_N1": 0.15513997395833332,
+ "oracle_gain_N5": 0.06769531249999997,
+ "em_retention": {
+  "gain_N1": -0.0022102864583333354,
+  "gain_N5": -0.0010546875000000122,
+  "sem_gain_N1": 0.0003245684542785078,
+  "sem_gain_N5": 0.0006227094062147264,
+  "retention_ratio": 0.4771723122238637,
+  "sem_ratio": 0.2903153363213127,
+  "median_per_draw_ratio": 0.29059829059830095,
+  "n_draws": 8
+ },
+ "reread_gain_N1_to_N5_iid": 0.08869791666666682,
+ "conclusion": "REDUNDANT",
+ "why_the_oracle_bounds_the_programme": "the oracle arm reproduces Q24G's oracle to 1.3e-15 with s_hat = truth. No estimator can beat a perfect s_hat, so the oracle's retention ratio is an UPPER BOUND on the retention ratio of every estimator Q30B/C/D could find. A fail here is therefore a statement about the whole estimation programme's value FOR THE SPEC, not about one construction.",
+ "what_this_does_not_say": "it does not say the headroom is absent or that Q30 is resolved. The +0.117 oracle headroom at N = 1 is a real statement about the emission model and Q30E's gate stands on its own. It says the gain does not STACK with the re-reads the spec already assumes, so it is not a lever for the live configuration.",
+ "recommendation": "DEPRIORITISE Q30 FOR THE SPEC. The oracle's gain at N = 5 retains only 0.44 of its N = 1 value against a pre-registered 0.5, so the estimation programme and the re-read ladder are capturing the same gain rather than stacking. Q30B/C/D/E/F remain queued and remain worth scoring as an emission-model result, but no configuration they can produce moves the live spec, because the spec already runs at N = 5 where the gain has collapsed."
+}

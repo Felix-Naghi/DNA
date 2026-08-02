@@ -1,0 +1,427 @@
+{
+ "id": "Q55B",
+ "block": "Q55",
+ "gate": [
+  "ge",
+  0.9
+ ],
+ "gate_value_used": 0.9,
+ "metric": 0.42262369791666665,
+ "control": 0.9,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "FAIL",
+ "note": "PROTEIN PATH: DOES NOT CLEAR ANYWHERE. Over the bracket the best measured de-novo consensus accuracy spans [0.4226, 0.4747]; 0 of 10 configurations clear 0.90 on the +-2 sem rule, at coverages -.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Does the protein path clear 0.90 de-novo base accuracy, and at what coverage? This is the question the whole project has been asking, asked for the first time at a pore class whose published s_b supports it.",
+ "prediction": "the gate is the project's own 0.90, applied on the standing +-2 sem rule to the WORST bracket endpoint at each coverage, with the shallowest clearing coverage reported per endpoint and per variant. The headline is an INTERVAL over the bracket and the variants. A point estimate would hide exactly the uncertainty this item exists to expose.",
+ "param_marks": {
+  "gate": "0.90 de-novo base accuracy, the project's own",
+  "rule": "+-2 sem = UNRESOLVED",
+  "interval": "over the s_b bracket AND the ASSUMED-parameter variants"
+ },
+ "seed": 1337,
+ "wall_s": 0.0020034313201904297,
+ "t": "2026-07-30 18:11:26",
+ "detail": {
+  "rows": [
+   {
+    "variant": "amp_quiet",
+    "s_b": 0.1118,
+    "endpoint": "MID",
+    "coverages_measured": [
+     1,
+     20
+    ],
+    "shallowest_clearing_coverage": null,
+    "accuracy_there": null,
+    "sem_there": null,
+    "first_unresolved_coverage": null,
+    "best_accuracy_measured": 0.7981770833333333,
+    "best_coverage": 20,
+    "verdict": "FAILS"
+   },
+   {
+    "variant": "baseline",
+    "s_b": 0.08333,
+    "endpoint": "LOW (worst)",
+    "coverages_measured": [
+     1,
+     2,
+     3,
+     5,
+     10,
+     20,
+     50
+    ],
+    "shallowest_clearing_coverage": null,
+    "accuracy_there": null,
+    "sem_there": null,
+    "first_unresolved_coverage": null,
+    "best_accuracy_measured": 0.42262369791666665,
+    "best_coverage": 5,
+    "verdict": "FAILS"
+   },
+   {
+    "variant": "baseline",
+    "s_b": 0.1118,
+    "endpoint": "MID",
+    "coverages_measured": [
+     1,
+     2,
+     3,
+     5,
+     10,
+     20,
+     50
+    ],
+    "shallowest_clearing_coverage": null,
+    "accuracy_there": null,
+    "sem_there": null,
+    "first_unresolved_coverage": null,
+    "best_accuracy_measured": 0.4456705729166666,
+    "best_coverage": 5,
+    "verdict": "FAILS"
+   },
+   {
+    "variant": "baseline",
+    "s_b": 0.15,
+    "endpoint": "HIGH (best)",
+    "coverages_measured": [
+     1,
+     2,
+     3,
+     5,
+     10,
+     20,
+     50
+    ],
+    "shallowest_clearing_coverage": null,
+    "accuracy_there": null,
+    "sem_there": null,
+    "first_unresolved_coverage": null,
+    "best_accuracy_measured": 0.4746744791666667,
+    "best_coverage": 5,
+    "verdict": "FAILS"
+   },
+   {
+    "variant": "blockade_high",
+    "s_b": 0.1118,
+    "endpoint": "MID",
+    "coverages_measured": [
+     1,
+     20
+    ],
+    "shallowest_clearing_coverage": null,
+    "accuracy_there": null,
+    "sem_there": null,
+    "first_unresolved_coverage": null,
+    "best_accuracy_measured": 0.40201822916666663,
+    "best_coverage": 1,
+    "verdict": "FAILS"
+   },
+   {
+    "variant": "blockade_low",
+    "s_b": 0.1118,
+    "endpoint": "MID",
+    "coverages_measured": [
+     1,
+     20
+    ],
+    "shallowest_clearing_coverage": null,
+    "accuracy_there": null,
+    "sem_there": null,
+    "first_unresolved_coverage": null,
+    "best_accuracy_measured": 0.46953125,
+    "best_coverage": 1,
+    "verdict": "FAILS"
+   },
+   {
+    "variant": "fc_high",
+    "s_b": 0.1118,
+    "endpoint": "MID",
+    "coverages_measured": [
+     1,
+     20
+    ],
+    "shallowest_clearing_coverage": null,
+    "accuracy_there": null,
+    "sem_there": null,
+    "first_unresolved_coverage": null,
+    "best_accuracy_measured": 0.4253255208333333,
+    "best_coverage": 1,
+    "verdict": "FAILS"
+   },
+   {
+    "variant": "fc_low",
+    "s_b": 0.1118,
+    "endpoint": "MID",
+    "coverages_measured": [
+     1,
+     20
+    ],
+    "shallowest_clearing_coverage": null,
+    "accuracy_there": null,
+    "sem_there": null,
+    "first_unresolved_coverage": null,
+    "best_accuracy_measured": 0.4717122395833333,
+    "best_coverage": 1,
+    "verdict": "FAILS"
+   },
+   {
+    "variant": "i_open_low",
+    "s_b": 0.1118,
+    "endpoint": "MID",
+    "coverages_measured": [
+     1,
+     20
+    ],
+    "shallowest_clearing_coverage": null,
+    "accuracy_there": null,
+    "sem_there": null,
+    "first_unresolved_coverage": null,
+    "best_accuracy_measured": 0.41744791666666664,
+    "best_coverage": 1,
+    "verdict": "FAILS"
+   },
+   {
+    "variant": "ont_acquisition",
+    "s_b": 0.1118,
+    "endpoint": "MID",
+    "coverages_measured": [
+     1,
+     20
+    ],
+    "shallowest_clearing_coverage": null,
+    "accuracy_there": null,
+    "sem_there": null,
+    "first_unresolved_coverage": null,
+    "best_accuracy_measured": 0.45107421875,
+    "best_coverage": 1,
+    "verdict": "FAILS"
+   }
+  ],
+  "protein_bracket_s_b": [
+   0.08333333333333333,
+   0.15
+  ],
+  "n_configurations": 10,
+  "n_clearing": 0,
+  "coverage_interval_to_clear": null,
+  "accuracy_interval_over_everything": [
+   0.40201822916666663,
+   0.7981770833333333
+  ],
+  "accuracy_interval_over_the_BRACKET_only": [
+   0.42262369791666665,
+   0.4746744791666667
+  ],
+  "worst_bracket_endpoint": {
+   "variant": "baseline",
+   "s_b": 0.08333,
+   "endpoint": "LOW (worst)",
+   "coverages_measured": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    20,
+    50
+   ],
+   "shallowest_clearing_coverage": null,
+   "accuracy_there": null,
+   "sem_there": null,
+   "first_unresolved_coverage": null,
+   "best_accuracy_measured": 0.42262369791666665,
+   "best_coverage": 5,
+   "verdict": "FAILS"
+  },
+  "VERDICT": "DOES NOT CLEAR ANYWHERE",
+  "the_interval_not_the_point": "the headline is the interval over the s_b bracket AND the ASSUMED-parameter variants. Every protein parameter in it is ASSUMED or EXTERNAL-EVIDENCE-RANGE and none was re-read from a primary source in this run, so a point estimate would be a statement the evidence cannot support.",
+  "what_this_does_not_settle": "clearing 0.90 in simulation at a protein-class s_b says the CHANNEL supports base resolution. It says nothing about whether this project can build the channel, which is Q55C/Q55D/Q55E and is where the protein path is actually decided.",
+  "reading": "PROTEIN PATH: DOES NOT CLEAR ANYWHERE. Over the bracket the best measured de-novo consensus accuracy spans [0.4226, 0.4747]; 0 of 10 configurations clear 0.90 on the +-2 sem rule, at coverages -."
+ },
+ "rows": [
+  {
+   "variant": "amp_quiet",
+   "s_b": 0.1118,
+   "endpoint": "MID",
+   "coverages_measured": [
+    1,
+    20
+   ],
+   "shallowest_clearing_coverage": null,
+   "accuracy_there": null,
+   "sem_there": null,
+   "first_unresolved_coverage": null,
+   "best_accuracy_measured": 0.7981770833333333,
+   "best_coverage": 20,
+   "verdict": "FAILS"
+  },
+  {
+   "variant": "baseline",
+   "s_b": 0.08333,
+   "endpoint": "LOW (worst)",
+   "coverages_measured": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    20,
+    50
+   ],
+   "shallowest_clearing_coverage": null,
+   "accuracy_there": null,
+   "sem_there": null,
+   "first_unresolved_coverage": null,
+   "best_accuracy_measured": 0.42262369791666665,
+   "best_coverage": 5,
+   "verdict": "FAILS"
+  },
+  {
+   "variant": "baseline",
+   "s_b": 0.1118,
+   "endpoint": "MID",
+   "coverages_measured": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    20,
+    50
+   ],
+   "shallowest_clearing_coverage": null,
+   "accuracy_there": null,
+   "sem_there": null,
+   "first_unresolved_coverage": null,
+   "best_accuracy_measured": 0.4456705729166666,
+   "best_coverage": 5,
+   "verdict": "FAILS"
+  },
+  {
+   "variant": "baseline",
+   "s_b": 0.15,
+   "endpoint": "HIGH (best)",
+   "coverages_measured": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    20,
+    50
+   ],
+   "shallowest_clearing_coverage": null,
+   "accuracy_there": null,
+   "sem_there": null,
+   "first_unresolved_coverage": null,
+   "best_accuracy_measured": 0.4746744791666667,
+   "best_coverage": 5,
+   "verdict": "FAILS"
+  },
+  {
+   "variant": "blockade_high",
+   "s_b": 0.1118,
+   "endpoint": "MID",
+   "coverages_measured": [
+    1,
+    20
+   ],
+   "shallowest_clearing_coverage": null,
+   "accuracy_there": null,
+   "sem_there": null,
+   "first_unresolved_coverage": null,
+   "best_accuracy_measured": 0.40201822916666663,
+   "best_coverage": 1,
+   "verdict": "FAILS"
+  },
+  {
+   "variant": "blockade_low",
+   "s_b": 0.1118,
+   "endpoint": "MID",
+   "coverages_measured": [
+    1,
+    20
+   ],
+   "shallowest_clearing_coverage": null,
+   "accuracy_there": null,
+   "sem_there": null,
+   "first_unresolved_coverage": null,
+   "best_accuracy_measured": 0.46953125,
+   "best_coverage": 1,
+   "verdict": "FAILS"
+  },
+  {
+   "variant": "fc_high",
+   "s_b": 0.1118,
+   "endpoint": "MID",
+   "coverages_measured": [
+    1,
+    20
+   ],
+   "shallowest_clearing_coverage": null,
+   "accuracy_there": null,
+   "sem_there": null,
+   "first_unresolved_coverage": null,
+   "best_accuracy_measured": 0.4253255208333333,
+   "best_coverage": 1,
+   "verdict": "FAILS"
+  },
+  {
+   "variant": "fc_low",
+   "s_b": 0.1118,
+   "endpoint": "MID",
+   "coverages_measured": [
+    1,
+    20
+   ],
+   "shallowest_clearing_coverage": null,
+   "accuracy_there": null,
+   "sem_there": null,
+   "first_unresolved_coverage": null,
+   "best_accuracy_measured": 0.4717122395833333,
+   "best_coverage": 1,
+   "verdict": "FAILS"
+  },
+  {
+   "variant": "i_open_low",
+   "s_b": 0.1118,
+   "endpoint": "MID",
+   "coverages_measured": [
+    1,
+    20
+   ],
+   "shallowest_clearing_coverage": null,
+   "accuracy_there": null,
+   "sem_there": null,
+   "first_unresolved_coverage": null,
+   "best_accuracy_measured": 0.41744791666666664,
+   "best_coverage": 1,
+   "verdict": "FAILS"
+  },
+  {
+   "variant": "ont_acquisition",
+   "s_b": 0.1118,
+   "endpoint": "MID",
+   "coverages_measured": [
+    1,
+    20
+   ],
+   "shallowest_clearing_coverage": null,
+   "accuracy_there": null,
+   "sem_there": null,
+   "first_unresolved_coverage": null,
+   "best_accuracy_measured": 0.45107421875,
+   "best_coverage": 1,
+   "verdict": "FAILS"
+  }
+ ]
+}

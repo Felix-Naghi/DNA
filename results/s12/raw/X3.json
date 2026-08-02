@@ -1,0 +1,43 @@
+{
+ "id": "X3",
+ "block": "audit",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.0,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "0 factors help or hurt at EVERY setting of the others: []",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "UNIFORM-WINNER FLAG. A real mechanism has a regime where it does nothing. Any factor that helps at EVERY setting of every other factor is suspicious.",
+ "prediction": "from the G1 factorial and the S1 OAT, flag any factor whose effect has the same sign in 100% of cells. Report the flagged list; a flag is a prompt to look, not a verdict.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-26 21:08:11",
+ "detail": {
+  "uniform_factors": [],
+  "criterion": "same sign of effect in 100% of the factorial's matched cell pairs",
+  "reading": "a flag is a prompt to look, not a verdict: a factor can be uniformly helpful over a range that simply does not contain its saturation point. What it rules OUT is the claim that the range explored has captured the trade-off.",
+  "oat_arms_below_base": 27
+ },
+ "rows": []
+}

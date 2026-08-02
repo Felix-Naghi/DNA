@@ -1,0 +1,108 @@
+{
+ "rows": [
+  {
+   "family": "Coronaviridae",
+   "pool_id": 0,
+   "acc_draw_averaged": 0.8411588541666667,
+   "sd_over_draws": 0.004515633009732713,
+   "ctrl": 0.32815104166666664,
+   "margin_over_control": 0.5130078125,
+   "n_draws": 4
+  },
+  {
+   "family": "Flaviviridae",
+   "pool_id": 1,
+   "acc_draw_averaged": 0.8467578125,
+   "sd_over_draws": 0.007344103985755301,
+   "ctrl": 0.323984375,
+   "margin_over_control": 0.5227734375,
+   "n_draws": 4
+  },
+  {
+   "family": "Picornaviridae",
+   "pool_id": 2,
+   "acc_draw_averaged": 0.8472265625,
+   "sd_over_draws": 0.0038827708726995322,
+   "ctrl": 0.31983072916666666,
+   "margin_over_control": 0.5273958333333333,
+   "n_draws": 4
+  },
+  {
+   "family": "Retroviridae",
+   "pool_id": 3,
+   "acc_draw_averaged": 0.8525651041666668,
+   "sd_over_draws": 0.002485626722868837,
+   "ctrl": 0.3321744791666667,
+   "margin_over_control": 0.5203906250000001,
+   "n_draws": 4
+  },
+  {
+   "family": "Herpesviridae",
+   "pool_id": 4,
+   "acc_draw_averaged": 0.8385677083333333,
+   "sd_over_draws": 0.0061743834271948865,
+   "ctrl": 0.35138020833333333,
+   "margin_over_control": 0.48718749999999994,
+   "n_draws": 4
+  },
+  {
+   "family": "Papillomaviridae",
+   "pool_id": 5,
+   "acc_draw_averaged": 0.844609375,
+   "sd_over_draws": 0.004471185557472621,
+   "ctrl": 0.3296223958333333,
+   "margin_over_control": 0.5149869791666667,
+   "n_draws": 4
+  },
+  {
+   "family": "Poxviridae",
+   "pool_id": 6,
+   "acc_draw_averaged": 0.8388020833333334,
+   "sd_over_draws": 0.002331953336956091,
+   "ctrl": 0.36993489583333333,
+   "margin_over_control": 0.46886718750000006,
+   "n_draws": 4
+  },
+  {
+   "family": "Reoviridae",
+   "pool_id": 7,
+   "acc_draw_averaged": 0.8433723958333332,
+   "sd_over_draws": 0.00292514114836313,
+   "ctrl": 0.3426822916666667,
+   "margin_over_control": 0.5006901041666665,
+   "n_draws": 4
+  }
+ ],
+ "families": [
+  "Coronaviridae",
+  "Flaviviridae",
+  "Picornaviridae",
+  "Retroviridae",
+  "Herpesviridae",
+  "Papillomaviridae",
+  "Poxviridae",
+  "Reoviridae"
+ ],
+ "sd_across_families_at_fixed_map": 0.0053732362190834744,
+ "sd_across_families_of_draw_means": 0.004729878997130625,
+ "sd_family_per_draw": [
+  0.003982052213538796,
+  0.005601557570812092,
+  0.006845113243717733,
+  0.005064221848265275
+ ],
+ "range": [
+  0.8385677083333333,
+  0.8525651041666668
+ ],
+ "sd_draw_W2": 0.0030778046885852578,
+ "sd_pool_W2": 0.0007095727627731873,
+ "ratio_family_over_pool": 7.5724950293801125,
+ "ratio_family_over_draw": 1.7458015575229153,
+ "verdict": "the corpus IS a variance component nobody measured: the spread across virus families at a fixed level map is 0.0054, against a pool sd of 0.0007 and a level-map sd of 0.0031. Every session's pools mix all 19 families, so the mixture AVERAGES this away -- which is the right thing for a general claim and the wrong thing for a claim about sequencing one organism.",
+ "caveat": "one pool per family, so each family's number carries its own within-family sampling noise; the reported sd_family is therefore an UPPER bound on the true between-family component.",
+ "marks": {
+  "corpus": "FIXED, now DECLARED",
+  "family_pools": "MEASURED (real genomes, family-restricted samplers, integer seeded)"
+ }
+}

@@ -1,0 +1,775 @@
+{
+ "derived_boost_used": 0.9517738986049264,
+ "boost_provenance": "EXTERNAL-DERIVED (Q38C, order-free homopolymer-spread route)",
+ "d_prime_criterion": 2.0,
+ "d_prime_criterion_mark": "ASSUMED -- 'discriminated' is taken to mean a d' of at least 2 on the event means. The papers do not all state a criterion, so the criterion is stated here instead of inferred.",
+ "rows": [
+  {
+   "target": "VENTA2013",
+   "boost": 0.9517738986049264,
+   "s_b": 0.04524325210868418,
+   "salt_M": 1.0,
+   "n_events": 300,
+   "n_map_draws": 8,
+   "per_draw": [
+    {
+     "draw": 0,
+     "d_primes": {
+      "A/C": 1.1902323278124418,
+      "A/T": 0.872433477676411,
+      "C/T": 0.3190252357819517
+     },
+     "min_d_prime": 0.3190252357819517,
+     "means_pA": {
+      "A": 672.8566581788798,
+      "C": 633.578135812693,
+      "T": 643.9619565785969
+     },
+     "sds_pA": {
+      "A": 33.56410119826094,
+      "C": 32.42754992944161,
+      "T": 32.669176413155114
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 1.359367641498753,
+     "ratio_fold_error": 2.2069084980516305
+    },
+    {
+     "draw": 1,
+     "d_primes": {
+      "A/C": 1.9278482265491743,
+      "A/T": 1.9634812832287754,
+      "C/T": 0.03015252036390478
+     },
+     "min_d_prime": 0.03015252036390478,
+     "means_pA": {
+      "A": 688.2521276777393,
+      "C": 624.5395868474495,
+      "T": 623.5740949252632
+     },
+     "sds_pA": {
+      "A": 33.940874335086704,
+      "C": 32.13140355333931,
+      "T": 31.908754642184196
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 0.9850723362925826,
+     "ratio_fold_error": 3.045461627001726
+    },
+    {
+     "draw": 2,
+     "d_primes": {
+      "A/C": 2.046217855363652,
+      "A/T": 2.3918564818117907,
+      "C/T": 0.23178028933672395
+     },
+     "min_d_prime": 0.23178028933672395,
+     "means_pA": {
+      "A": 695.726237901391,
+      "C": 624.7047747528411,
+      "T": 617.5996867632077
+     },
+     "sds_pA": {
+      "A": 36.495286191293154,
+      "C": 32.824916026299135,
+      "T": 28.318025656752344
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 0.9090566793731041,
+     "ratio_fold_error": 3.300124258554301
+    },
+    {
+     "draw": 3,
+     "d_primes": {
+      "A/C": 1.3602744029073275,
+      "A/T": 1.8326719982364383,
+      "C/T": 0.45483833007252217
+     },
+     "min_d_prime": 0.45483833007252217,
+     "means_pA": {
+      "A": 677.0266446681569,
+      "C": 631.6996717117487,
+      "T": 617.2732776397329
+     },
+     "sds_pA": {
+      "A": 34.16719239860582,
+      "C": 32.45466753076838,
+      "T": 30.96305410302386
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 0.7585676792882095,
+     "ratio_fold_error": 3.9548218068228334
+    },
+    {
+     "draw": 4,
+     "d_primes": {
+      "A/C": 2.556724309247259,
+      "A/T": 2.459317561960488,
+      "C/T": 0.029487888345901516
+     },
+     "min_d_prime": 0.029487888345901516,
+     "means_pA": {
+      "A": 685.605199020179,
+      "C": 606.7567192401189,
+      "T": 607.6647260486625
+     },
+     "sds_pA": {
+      "A": 31.737690434182547,
+      "C": 29.914659990270493,
+      "T": 31.646065078064808
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 1.0116500038288896,
+     "ratio_fold_error": 2.9654524674003953
+    },
+    {
+     "draw": 5,
+     "d_primes": {
+      "A/C": 2.0192023409189863,
+      "A/T": 2.2912319319950707,
+      "C/T": 0.3595427418332971
+     },
+     "min_d_prime": 0.3595427418332971,
+     "means_pA": {
+      "A": 666.7113642651519,
+      "C": 605.5453204224345,
+      "T": 594.894513492033
+     },
+     "sds_pA": {
+      "A": 31.977204534832403,
+      "C": 28.507734265953754,
+      "T": 30.698162305091547
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 0.8516948764009549,
+     "ratio_fold_error": 3.5223882203885437
+    },
+    {
+     "draw": 6,
+     "d_primes": {
+      "A/C": 2.4713223590410176,
+      "A/T": 2.2998123642526096,
+      "C/T": 0.23466498291412277
+     },
+     "min_d_prime": 0.23466498291412277,
+     "means_pA": {
+      "A": 675.2735939934272,
+      "C": 595.6953079258915,
+      "T": 602.7275021260604
+     },
+     "sds_pA": {
+      "A": 33.67361639996853,
+      "C": 30.65707875994805,
+      "T": 29.260552044429897
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 1.0969341561917016,
+     "ratio_fold_error": 2.7348952378466334
+    },
+    {
+     "draw": 7,
+     "d_primes": {
+      "A/C": 2.087143053484854,
+      "A/T": 1.765100693565703,
+      "C/T": 0.2354524667527543
+     },
+     "min_d_prime": 0.2354524667527543,
+     "means_pA": {
+      "A": 669.8920442586142,
+      "C": 605.1728698184169,
+      "T": 612.6712868239135
+     },
+     "sds_pA": {
+      "A": 31.594657611544445,
+      "C": 30.411045681075603,
+      "T": 33.22063695806873
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 1.1310436516687798,
+     "ratio_fold_error": 2.652417522147531
+    }
+   ],
+   "min_d_prime": 0.23686805692514729,
+   "min_d_prime_sd_over_draws": 0.14884340309600116,
+   "min_d_prime_sem_over_draws": 0.05262408983203259,
+   "frac_draws_reproducing_d2": 0.0,
+   "reported_d_primes": {
+    "A/C": 3.086974532565157,
+    "A/T": 0.9486832980505132,
+    "C/T": 3.794733192202053
+   },
+   "cfg_I_open_pA": 1231.6990039785908,
+   "cfg_i_dc_pA": 646.6419770887602,
+   "cfg_s_b": 0.03140853865396257,
+   "cfg_f_c_Hz": 9234.401221405737,
+   "cfg_w": 4,
+   "cfg_w_phys": 5,
+   "cfg_N_carriers": 4.8823924722002765,
+   "model_d_primes": {
+    "A/C": 1.957370609415589,
+    "A/T": 1.9844882240909107,
+    "C/T": 0.23686805692514729
+   },
+   "d_prime_fold_error_by_pair": {
+    "A/C": 1.5771027304261165,
+    "A/T": 2.0918342593033037,
+    "C/T": 16.020451391642172
+   },
+   "max_d_prime_fold_error": 16.020451391642172,
+   "ratio_reported": 3.0,
+   "ratio_model": 1.012923378067872,
+   "ratio_model_sd_over_draws": 0.18642918299290367,
+   "ratio_fold_error": 3.047808704776699,
+   "frac_draws_reproducing_ratio": 0.0,
+   "discriminated_at_d2": false,
+   "reported_min_d_prime": 0.9486832980505132
+  },
+  {
+   "target": "VENTA2013",
+   "boost": 0.9517738986049264,
+   "s_b": 0.04524325210868418,
+   "salt_M": 4.0,
+   "n_events": 300,
+   "n_map_draws": 8,
+   "per_draw": [
+    {
+     "draw": 0,
+     "d_primes": {
+      "A/C": 1.7496035351234769,
+      "A/T": 1.2648023856337516,
+      "C/T": 0.48777219224585733
+     },
+     "min_d_prime": 0.48777219224585733,
+     "means_pA": {
+      "A": 1682.4297382002,
+      "C": 1539.5148704081619,
+      "T": 1578.353138571999
+     },
+     "sds_pA": {
+      "A": 84.2821297628133,
+      "C": 79.00076893802225,
+      "T": 80.24196397341204
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 1.3731700334424954,
+     "ratio_fold_error": 2.1847258001101957
+    },
+    {
+     "draw": 1,
+     "d_primes": {
+      "A/C": 2.7307068047523964,
+      "A/T": 2.788792832711917,
+      "C/T": 0.05463223738139919
+     },
+     "min_d_prime": 0.05463223738139919,
+     "means_pA": {
+      "A": 1732.6496564001238,
+      "C": 1510.1718385327406,
+      "T": 1505.9511901784613
+     },
+     "sds_pA": {
+      "A": 85.3069234498646,
+      "C": 77.44870591464868,
+      "T": 77.06208638356166
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 0.9813821044993202,
+     "ratio_fold_error": 3.0569132922293654
+    },
+    {
+     "draw": 2,
+     "d_primes": {
+      "A/C": 2.923187030323785,
+      "A/T": 3.4068484314086356,
+      "C/T": 0.3335686707521268
+     },
+     "min_d_prime": 0.3335686707521268,
+     "means_pA": {
+      "A": 1761.6320597275576,
+      "C": 1510.0474706844625,
+      "T": 1485.43101111774
+     },
+     "sds_pA": {
+      "A": 92.37907638949957,
+      "C": 79.24981551592471,
+      "T": 67.90834191590767
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 0.9108748511614174,
+     "ratio_fold_error": 3.2935369729165633
+    },
+    {
+     "draw": 3,
+     "d_primes": {
+      "A/C": 1.9863121051267043,
+      "A/T": 2.6757082622042496,
+      "C/T": 0.6625696891137053
+     },
+     "min_d_prime": 0.6625696891137053,
+     "means_pA": {
+      "A": 1698.1307001517894,
+      "C": 1534.4917462912765,
+      "T": 1483.7004909298767
+     },
+     "sds_pA": {
+      "A": 85.63246578980622,
+      "C": 79.00062237900626,
+      "T": 74.24145809401595
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 0.7631338627812639,
+     "ratio_fold_error": 3.931158275517235
+    },
+    {
+     "draw": 4,
+     "d_primes": {
+      "A/C": 3.712309501299468,
+      "A/T": 3.581286981899896,
+      "C/T": 0.02795279755198362
+     },
+     "min_d_prime": 0.02795279755198362,
+     "means_pA": {
+      "A": 1726.3221078966321,
+      "C": 1446.1958074598892,
+      "T": 1448.2428915251066
+     },
+     "sds_pA": {
+      "A": 79.74993993549691,
+      "C": 70.90837988487255,
+      "T": 75.48723559608352
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 1.0073615140747607,
+     "ratio_fold_error": 2.978076845386965
+    },
+    {
+     "draw": 5,
+     "d_primes": {
+      "A/C": 2.907714751183791,
+      "A/T": 3.296759615617031,
+      "C/T": 0.5109392336343563
+     },
+     "min_d_prime": 0.5109392336343563,
+     "means_pA": {
+      "A": 1656.8072918612627,
+      "C": 1441.9248564048432,
+      "T": 1405.9774618414642
+     },
+     "sds_pA": {
+      "A": 79.37358223827476,
+      "C": 67.98889485176919,
+      "T": 72.64508287560538
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 0.8566861263648681,
+     "ratio_fold_error": 3.5018659783014634
+    },
+    {
+     "draw": 6,
+     "d_primes": {
+      "A/C": 3.551785852010215,
+      "A/T": 3.3736775084618946,
+      "C/T": 0.26842461702946513
+     },
+     "min_d_prime": 0.26842461702946513,
+     "means_pA": {
+      "A": 1687.5481465475696,
+      "C": 1409.0406456261917,
+      "T": 1428.0284024193697
+     },
+     "sds_pA": {
+      "A": 84.03727236215062,
+      "C": 72.35364735811005,
+      "T": 69.08409212511691
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 1.073164979631755,
+     "ratio_fold_error": 2.795469528859782
+    },
+    {
+     "draw": 7,
+     "d_primes": {
+      "A/C": 2.9986575742879866,
+      "A/T": 2.528777933428928,
+      "C/T": 0.34834225347590136
+     },
+     "min_d_prime": 0.34834225347590136,
+     "means_pA": {
+      "A": 1668.0987036605338,
+      "C": 1441.6841133247744,
+      "T": 1468.1552730368985
+     },
+     "sds_pA": {
+      "A": 78.59975641285129,
+      "C": 72.27851716501826,
+      "T": 79.53192772049452
+     },
+     "ratio_reported": 3.0,
+     "ratio_model": 1.1323932455773063,
+     "ratio_fold_error": 2.6492563530530138
+    }
+   ],
+   "min_d_prime": 0.3367752113980994,
+   "min_d_prime_sd_over_draws": 0.220086690638437,
+   "min_d_prime_sem_over_draws": 0.07781239569967231,
+   "frac_draws_reproducing_d2": 0.0,
+   "reported_d_primes": {
+    "A/C": 3.086974532565157,
+    "A/T": 0.9486832980505132,
+    "C/T": 3.794733192202053
+   },
+   "cfg_I_open_pA": 3022.574242892248,
+   "cfg_i_dc_pA": 1586.8514775184303,
+   "cfg_s_b": 0.04524325210868418,
+   "cfg_f_c_Hz": 13370.200341164453,
+   "cfg_w": 4,
+   "cfg_w_phys": 5,
+   "cfg_N_carriers": 19.529569888801106,
+   "model_d_primes": {
+    "A/C": 2.820034644263478,
+    "A/T": 2.864581743920788,
+    "C/T": 0.3367752113980994
+   },
+   "d_prime_fold_error_by_pair": {
+    "A/C": 1.0946583719617378,
+    "A/T": 3.0195342848422966,
+    "C/T": 11.267851860142782
+   },
+   "max_d_prime_fold_error": 11.267851860142782,
+   "ratio_reported": 3.0,
+   "ratio_model": 1.0122708396916482,
+   "ratio_model_sd_over_draws": 0.1874341465077628,
+   "ratio_fold_error": 3.048875380796823,
+   "frac_draws_reproducing_ratio": 0.0,
+   "discriminated_at_d2": false,
+   "reported_min_d_prime": 0.9486832980505132
+  },
+  {
+   "target": "LEE2014",
+   "boost": 0.9517738986049264,
+   "s_b": 0.04524325210868418,
+   "salt_M": 1.0,
+   "n_events": 300,
+   "n_map_draws": 8,
+   "per_draw": [
+    {
+     "draw": 0,
+     "d_primes": {
+      "A/T": 1.0835470289078897
+     },
+     "min_d_prime": 1.0835470289078897,
+     "means_pA": {
+      "A": 867.0377041540324,
+      "T": 821.2244160287936
+     },
+     "sds_pA": {
+      "A": 45.532213355092544,
+      "T": 38.757681843728044
+     }
+    },
+    {
+     "draw": 1,
+     "d_primes": {
+      "A/T": 1.8599997827184966
+     },
+     "min_d_prime": 1.8599997827184966,
+     "means_pA": {
+      "A": 876.0027873625722,
+      "T": 798.006571462099
+     },
+     "sds_pA": {
+      "A": 44.989571187496445,
+      "T": 38.63635159630627
+     }
+    },
+    {
+     "draw": 2,
+     "d_primes": {
+      "A/T": 2.4356536545126817
+     },
+     "min_d_prime": 2.4356536545126817,
+     "means_pA": {
+      "A": 895.3370953472381,
+      "T": 789.0061566818397
+     },
+     "sds_pA": {
+      "A": 47.55035921740144,
+      "T": 39.37840872089748
+     }
+    },
+    {
+     "draw": 3,
+     "d_primes": {
+      "A/T": 1.8169489290835092
+     },
+     "min_d_prime": 1.8169489290835092,
+     "means_pA": {
+      "A": 868.4015895284656,
+      "T": 791.1757424630589
+     },
+     "sds_pA": {
+      "A": 45.00102601382388,
+      "T": 39.84876309091294
+     }
+    },
+    {
+     "draw": 4,
+     "d_primes": {
+      "A/T": 2.656298612862966
+     },
+     "min_d_prime": 2.656298612862966,
+     "means_pA": {
+      "A": 881.0621608082083,
+      "T": 775.0073127767265
+     },
+     "sds_pA": {
+      "A": 43.464058760742354,
+      "T": 36.04184595538946
+     }
+    },
+    {
+     "draw": 5,
+     "d_primes": {
+      "A/T": 2.12672184315244
+     },
+     "min_d_prime": 2.12672184315244,
+     "means_pA": {
+      "A": 853.0326986125764,
+      "T": 765.3896265479717
+     },
+     "sds_pA": {
+      "A": 42.237680988979534,
+      "T": 40.15686171934931
+     }
+    },
+    {
+     "draw": 6,
+     "d_primes": {
+      "A/T": 2.335001967800575
+     },
+     "min_d_prime": 2.335001967800575,
+     "means_pA": {
+      "A": 864.968842821198,
+      "T": 766.737209190541
+     },
+     "sds_pA": {
+      "A": 44.73204295349087,
+      "T": 39.22597692054713
+     }
+    },
+    {
+     "draw": 7,
+     "d_primes": {
+      "A/T": 1.6619916970622461
+     },
+     "min_d_prime": 1.6619916970622461,
+     "means_pA": {
+      "A": 852.2372426309001,
+      "T": 781.7937271006624
+     },
+     "sds_pA": {
+      "A": 43.848403009445484,
+      "T": 40.86922734064547
+     }
+    }
+   ],
+   "min_d_prime": 1.9970204395126006,
+   "min_d_prime_sd_over_draws": 0.5008534308177952,
+   "min_d_prime_sem_over_draws": 0.17707842865590515,
+   "frac_draws_reproducing_d2": 0.5,
+   "reported_d_primes": null,
+   "cfg_I_open_pA": 1106.2881951987713,
+   "cfg_i_dc_pA": 826.3972818134821,
+   "cfg_s_b": 0.03140853865396257,
+   "cfg_f_c_Hz": 5040.215719266413,
+   "cfg_w": 4,
+   "cfg_w_phys": 7,
+   "cfg_N_carriers": 7.23656078771612,
+   "discriminated_at_d2": false,
+   "reported_min_d_prime": null
+  },
+  {
+   "target": "LEE2014",
+   "boost": 0.9517738986049264,
+   "s_b": 0.04524325210868418,
+   "salt_M": 4.0,
+   "n_events": 300,
+   "n_map_draws": 8,
+   "per_draw": [
+    {
+     "draw": 0,
+     "d_primes": {
+      "A/T": 1.4874156642811927
+     },
+     "min_d_prime": 1.4874156642811927,
+     "means_pA": {
+      "A": 2168.021131108032,
+      "T": 2012.3405001673545
+     },
+     "sds_pA": {
+      "A": 113.58676882747889,
+      "T": 94.90862193315816
+     }
+    },
+    {
+     "draw": 1,
+     "d_primes": {
+      "A/T": 2.681904868354793
+     },
+     "min_d_prime": 2.681904868354793,
+     "means_pA": {
+      "A": 2205.328516843974,
+      "T": 1926.9320861148012
+     },
+     "sds_pA": {
+      "A": 113.55402306105546,
+      "T": 93.0410690354882
+     }
+    },
+    {
+     "draw": 2,
+     "d_primes": {
+      "A/T": 3.415032629538577
+     },
+     "min_d_prime": 3.415032629538577,
+     "means_pA": {
+      "A": 2267.1015826158164,
+      "T": 1897.7741443081222
+     },
+     "sds_pA": {
+      "A": 120.22006792499933,
+      "T": 94.5458816429769
+     }
+    },
+    {
+     "draw": 3,
+     "d_primes": {
+      "A/T": 2.641380074764112
+     },
+     "min_d_prime": 2.641380074764112,
+     "means_pA": {
+      "A": 2178.228285920869,
+      "T": 1901.5955696774565
+     },
+     "sds_pA": {
+      "A": 113.018256988807,
+      "T": 95.72760821799676
+     }
+    },
+    {
+     "draw": 4,
+     "d_primes": {
+      "A/T": 3.769552162073303
+     },
+     "min_d_prime": 3.769552162073303,
+     "means_pA": {
+      "A": 2218.4048936749164,
+      "T": 1847.1698784778725
+     },
+     "sds_pA": {
+      "A": 109.61868390147363,
+      "T": 85.91483932855824
+     }
+    },
+    {
+     "draw": 5,
+     "d_primes": {
+      "A/T": 3.1057177119807835
+     },
+     "min_d_prime": 3.1057177119807835,
+     "means_pA": {
+      "A": 2120.1360807165443,
+      "T": 1809.0250428445124
+     },
+     "sds_pA": {
+      "A": 105.01367009417963,
+      "T": 95.08756009894907
+     }
+    },
+    {
+     "draw": 6,
+     "d_primes": {
+      "A/T": 3.3610769078193976
+     },
+     "min_d_prime": 3.3610769078193976,
+     "means_pA": {
+      "A": 2161.9469181197883,
+      "T": 1816.1401335016344
+     },
+     "sds_pA": {
+      "A": 111.87483208692161,
+      "T": 93.032041052991
+     }
+    },
+    {
+     "draw": 7,
+     "d_primes": {
+      "A/T": 2.3946953619382105
+     },
+     "min_d_prime": 2.3946953619382105,
+     "means_pA": {
+      "A": 2122.256905697805,
+      "T": 1873.6307525635414
+     },
+     "sds_pA": {
+      "A": 109.22718721430898,
+      "T": 98.12311885846297
+     }
+    }
+   ],
+   "min_d_prime": 2.8570969225937963,
+   "min_d_prime_sd_over_draws": 0.7197958943375702,
+   "min_d_prime_sem_over_draws": 0.2544862789781657,
+   "frac_draws_reproducing_d2": 0.875,
+   "reported_d_primes": null,
+   "cfg_I_open_pA": 2714.8176569295006,
+   "cfg_i_dc_pA": 2027.9687897263368,
+   "cfg_s_b": 0.04524325210868418,
+   "cfg_f_c_Hz": 7325.425080384566,
+   "cfg_w": 4,
+   "cfg_w_phys": 7,
+   "cfg_N_carriers": 28.94624315086448,
+   "discriminated_at_d2": true,
+   "reported_min_d_prime": null
+  }
+ ],
+ "venta_min_d_prime": 0.23686805692514729,
+ "lee_min_d_prime": 1.9970204395126006,
+ "venta_reported_min_d_prime": 0.9486832980505132,
+ "venta_reported_d_primes": {
+  "A/C": 3.086974532565157,
+  "A/T": 0.9486832980505132,
+  "C/T": 3.794733192202053
+ },
+ "n_map_draws": 8,
+ "frac_draws_reproducing_d2_venta": 0.0,
+ "frac_draws_reproducing_ratio_venta": 0.0,
+ "ratio_fold_error_venta": 3.048875380796823,
+ "max_d_prime_fold_error_venta": 16.020451391642172,
+ "d_prime_fold_gate": 2.0,
+ "d_prime_fold_verdict": "NOT REPRODUCED",
+ "d_prime_fold_by_pair": {
+  "1.0": {
+   "A/C": 1.5771027304261165,
+   "A/T": 2.0918342593033037,
+   "C/T": 16.020451391642172
+  },
+  "4.0": {
+   "A/C": 1.0946583719617378,
+   "A/T": 3.0195342848422966,
+   "C/T": 11.267851860142782
+  }
+ },
+ "ratio_gate": 2.0,
+ "ratio_verdict": "NOT REPRODUCED",
+ "voltage_extrapolation": {
+  "v_from_V": 0.2,
+  "v_to_V": 1.0,
+  "pink_frac_of_variance_used": 0.9140349712560967,
+  "d_prime_multiplier": 1.0440065377910361,
+  "mark": "DERIVED -- signal and Hooge 1/f both scale with V so their ratio is V-independent; only the white terms improve. `partC.V_BIAS` is NOT edited (part_q24 and part_q34 are live against it), so every simulated row is at 200 mV and this multiplier is reported beside it."
+ },
+ "margin_statement": "the model is scored as reproducing a target when every pairwise d' on the event means is at least 2.0, and as reproducing its SPACING when the scale-free separation ratio is within a factor of 2.0.",
+ "why_the_ratio_matters_more": "the d' test can be passed by rescaling s_b, which is exactly how B3's validation survived boost /300. The separation RATIO cannot: it is invariant to s_b, to I_0, to the voltage and to the blockade. It tests the model's per-base contrast vector and nothing else.",
+ "reading": "three-state target (Venta): model min pairwise d' = 0.24 over 8 level-map draws against a gate of 2.0 -- FAIL -- and against a REPORTED min d' of 0.95 implied by the paper's own quoted means and spreads. LIKE-FOR-LIKE: the largest pairwise d' fold error is 16.02 against a gate of 2.0 -- NOT REPRODUCED. Two-state anchor (Lee): min d' = 2.00. SPACING: the scale-free separation ratio is off by a factor of 3.05 against a gate of 2.0 -- NOT REPRODUCED. No value of s_b, sensing length or blockade can fix the ratio, because it is invariant to all three. At 1 V rather than the model's 200 mV every d' would rise by about 1.04x, which does not touch the ratio either."
+}

@@ -1,0 +1,23 @@
+{
+ "cbd_requirement": "up to +-20 V across the membrane with sub-nA current sensing to detect the breakdown event [EXTERNAL EVIDENCE: Kwok / Tabard-Cossa, PLoS ONE 2014 and follow-ups]",
+ "sensing_requirement": "+-200 mV bias with pA-resolution, low-noise transimpedance at ~0.06 pA/rtHz and 16 kS/s",
+ "conflict": "the two jobs are at opposite ends of BOTH axes. A TIA sized for pA resolution has a feedback resistor of order 500 M-1 G-ohm; 20 V across that path is far outside its input range and would saturate or damage it. And a 20 V-capable driver cannot also present the low input capacitance the pA path needs.",
+ "resolution": "they do not need to be simultaneous. CBD happens once, before any sequencing, in the same flow cell and the same electrolyte. A relay or a manual 2-pole switch between an HV source and the TIA input is sufficient, with the TIA input clamped while the HV path is live.",
+ "bom_delta": [
+  {
+   "item": "HV source, 0-30 V, current-limited (bench supply or a boost module + op-amp buffer)",
+   "usd": 25
+  },
+  {
+   "item": "series resistor + sub-nA sensing (measure across a 1 M-ohm series resistor with the existing ADC)",
+   "usd": 5
+  },
+  {
+   "item": "DPDT relay or manual switch + TIA input clamp diodes",
+   "usd": 10
+  }
+ ],
+ "delta_usd_total": 40,
+ "verdict": "ONE RIG, +$40. The $295 core rig cannot do CBD as-is, but the addition is a switch and a bench supply, not a second instrument. Prices ASSUMED, carried from session 9's BOM conventions.",
+ "revised_stage0_cost": 355
+}

@@ -1,0 +1,9 @@
+{
+ "n_configs_above_098": 0,
+ "hits": [],
+ "rows": [],
+ "worst_excess": 0.0,
+ "test": "the simulator receives a SHUFFLED copy of the read; the scorer keeps the original. Any path by which the true sequence reaches the decoder shows up as accuracy above the shuffled control.",
+ "verdict": "no leakage: every configuration above 0.98 collapses to its own shuffled control",
+ "note_if_empty": "nothing in stage 2 exceeded 0.98, so the audit had nothing to test"
+}

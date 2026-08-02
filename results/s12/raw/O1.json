@@ -1,0 +1,117 @@
+{
+ "id": "O1",
+ "block": "Q7",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": -0.04337438438658147,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "accuracy falls -0.0434 per unit dwell_cv at the winner; CV 0.4 -> 1.4 costs +0.0475",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Dwell time is an independent information channel at the new operating point.",
+ "prediction": "measure accuracy against dwell_cv at the winner and report the slope; a channel that is independent should show accuracy degrading with CV even when the amplitude channel is unchanged.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 106.7833194732666,
+ "t": "2026-07-26 21:09:57",
+ "detail": {
+  "rows": [
+   {
+    "dwell_cv": 0.4,
+    "acc": 0.8497005208333335,
+    "sem_pool": 0.0015342419319460585,
+    "ctrl": 0.3323893229166667
+   },
+   {
+    "dwell_cv": 0.6,
+    "acc": 0.8451041666666668,
+    "sem_pool": 0.001512691995143966,
+    "ctrl": 0.3288802083333333
+   },
+   {
+    "dwell_cv": 0.75,
+    "acc": 0.844921875,
+    "sem_pool": 0.0014770797652586345,
+    "ctrl": 0.3322981770833333
+   },
+   {
+    "dwell_cv": 1.0,
+    "acc": 0.8346744791666667,
+    "sem_pool": 0.0020183251705276684,
+    "ctrl": 0.33461588541666665
+   },
+   {
+    "dwell_cv": 1.2,
+    "acc": 0.8266080729166667,
+    "sem_pool": 0.001087685029579259,
+    "ctrl": 0.3418424479166667
+   },
+   {
+    "dwell_cv": 1.4,
+    "acc": 0.8021809895833334,
+    "sem_pool": 0.0014724628243883509,
+    "ctrl": 0.34442057291666667
+   }
+  ],
+  "slope_acc_per_unit_cv": -0.04337438438658147,
+  "cost_cv0.4_to_1.4": 0.04751953125000008,
+  "reading": "the amplitude channel is unchanged across this sweep, so any accuracy dependence is the dwell channel acting through the decoder's duration model"
+ },
+ "rows": [
+  {
+   "dwell_cv": 0.4,
+   "acc": 0.8497005208333335,
+   "sem_pool": 0.0015342419319460585,
+   "ctrl": 0.3323893229166667
+  },
+  {
+   "dwell_cv": 0.6,
+   "acc": 0.8451041666666668,
+   "sem_pool": 0.001512691995143966,
+   "ctrl": 0.3288802083333333
+  },
+  {
+   "dwell_cv": 0.75,
+   "acc": 0.844921875,
+   "sem_pool": 0.0014770797652586345,
+   "ctrl": 0.3322981770833333
+  },
+  {
+   "dwell_cv": 1.0,
+   "acc": 0.8346744791666667,
+   "sem_pool": 0.0020183251705276684,
+   "ctrl": 0.33461588541666665
+  },
+  {
+   "dwell_cv": 1.2,
+   "acc": 0.8266080729166667,
+   "sem_pool": 0.001087685029579259,
+   "ctrl": 0.3418424479166667
+  },
+  {
+   "dwell_cv": 1.4,
+   "acc": 0.8021809895833334,
+   "sem_pool": 0.0014724628243883509,
+   "ctrl": 0.34442057291666667
+  }
+ ]
+}

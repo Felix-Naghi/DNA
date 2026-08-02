@@ -1,0 +1,131 @@
+{
+ "t": "2026-07-28 23:30:23",
+ "written_before_any_rung_ran": true,
+ "candidate_inputs": [
+  {
+   "input": "level-map DRAW (eps)",
+   "differs": "no on the ladder (both rungs draw 0); yes between G0's two arms, where the session-12 arm used the counter-hash on-demand generator",
+   "measured_by": "X5a (sd 0.0031 over 12 draws), W2, B3"
+  },
+  {
+   "input": "level-map POSITION WEIGHTING (constriction profile spread in bases)",
+   "differs": "yes: 0.9 fixed vs w/4 spanning",
+   "measured_by": "B1 rung map.spread_bases, H4, H4b"
+  },
+  {
+   "input": "blockade convention (clip before or after halving)",
+   "differs": "yes: 0.50 vs 0.95",
+   "measured_by": "B1 rung pore.blockade, W5, W5b, W6"
+  },
+  {
+   "input": "s0 / s_b enhancement",
+   "differs": "no (both 0.033 x min(1,(2.2/d)^2) x boost)",
+   "measured_by": "Z1, Z2"
+  },
+  {
+   "input": "molecule pool",
+   "differs": "no (8 fixed integer-seeded pools on both)",
+   "measured_by": "V1 (sd_pool), A2"
+  },
+  {
+   "input": "channel seed",
+   "differs": "no (1337 on both)",
+   "measured_by": "V1 (sd_seed)"
+  },
+  {
+   "input": "read length",
+   "differs": "no (200 bases)",
+   "measured_by": "pool construction, fixed"
+  },
+  {
+   "input": "read count",
+   "differs": "no (96 on both)",
+   "measured_by": "V1 read-count sweep"
+  },
+  {
+   "input": "decoder window w / decoder-exactness",
+   "differs": "no (w = w_phys = 4 on both; the map path refuses a mismatched window)",
+   "measured_by": "W0, H3 withdrawal"
+  },
+  {
+   "input": "level-table generation CALL SITE",
+   "differs": "yes in G0 (levels.level_table vs geom11.levels_ondemand); no on the ladder, which puts both endpoints through coh2.map_table",
+   "measured_by": "W0 equivalence check, B1 endpoint offset"
+  },
+  {
+   "input": "level standardisation / normalisation",
+   "differs": "no (both zero-mean unit-variance; the 1e-12 epsilon difference is 2.5e-12 per level)",
+   "measured_by": "W0"
+  },
+  {
+   "input": "i_open, i_white, f_c, spread_frac, v_bases, f_sample, dwell_cv, motion, nc_block_exp, spread_ref, mult_frac, alpha",
+   "differs": "no -- verified field by field in code",
+   "measured_by": "B1 field diff"
+  },
+  {
+   "input": "route / reference channel",
+   "differs": "no (none)",
+   "measured_by": "B1 job construction"
+  },
+  {
+   "input": "n_consensus / re-reads",
+   "differs": "no (1 on both)",
+   "measured_by": "N1, R1"
+  }
+ ],
+ "fields_that_actually_differ": {
+  "pore.blockade": {
+   "s12": 0.5,
+   "s10": 0.95
+  },
+  "map.kind": {
+   "s12": "span",
+   "s10": "s10"
+  },
+  "map.spread_bases": {
+   "s12": null,
+   "s10": 0.9
+  }
+ },
+ "diag_s12": {
+  "G_nS": 18.83924587731276,
+  "I_open_pA": 3767.8491754625525,
+  "N_carriers": 20.43264222413963,
+  "i_thermal_pA": 0.017608060679606102,
+  "i_white_pA": 0.06253034304157215,
+  "f_c_Hz": 19546.70470344358,
+  "sigma_delta": 0.006302259867002061,
+  "spread_of_blocked": 0.14260714285714288,
+  "v_bases": 1000.0,
+  "tia_saturated": false,
+  "salt": "KCl",
+  "c_molar": 4.0,
+  "d_nm": 1.5,
+  "L_nm": 1.4,
+  "w_phys": 4,
+  "w_dec": 4,
+  "boost": 3.0,
+  "area_ratio": 1.0,
+  "s0": 0.099,
+  "blockade": 0.5,
+  "profile_sd_bases": 1.0,
+  "decoder_matched": true
+ },
+ "diag_s10": {
+  "G_nS": 18.83924587731276,
+  "I_open_pA": 3767.8491754625525,
+  "N_carriers": 20.43264222413963,
+  "i_thermal_pA": 0.017608060679606102,
+  "i_white_pA": 0.06253034304157215,
+  "f_c_Hz": 19546.70470344358,
+  "sigma_delta": 0.006302259867002061,
+  "spread_of_blocked": 0.14260714285714288,
+  "v_bases": 1000.0,
+  "tia_saturated": false,
+  "salt": "KCl",
+  "c_molar": 4.0,
+  "d_nm": 1.5,
+  "L_nm": 1.4,
+  "w": 4
+ }
+}

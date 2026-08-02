@@ -1,0 +1,53 @@
+[
+ {
+  "length": 300,
+  "dist_fraction": 0.5,
+  "target_min_dist_subs": 150,
+  "composition": "no_homopolymer",
+  "gc_band": [
+   0.4,
+   0.6
+  ],
+  "alphabet_size": 4,
+  "max_homopolymer": 1,
+  "n_codewords": 0,
+  "payload_bits": 0.0,
+  "achieved_min_weighted_dist": null,
+  "bits_per_base": 0.0,
+  "tries": 400
+ },
+ {
+  "length": 300,
+  "dist_fraction": 0.5,
+  "target_min_dist_subs": 150,
+  "composition": "binary_AT_only",
+  "gc_band": [
+   0.0,
+   1.0
+  ],
+  "alphabet_size": 2,
+  "max_homopolymer": 1,
+  "n_codewords": 0,
+  "payload_bits": 0.0,
+  "achieved_min_weighted_dist": null,
+  "bits_per_base": 0.0,
+  "tries": 400
+ },
+ {
+  "length": 300,
+  "dist_fraction": 0.5,
+  "target_min_dist_subs": 150,
+  "composition": "ternary_ACG",
+  "gc_band": [
+   0.4,
+   0.6
+  ],
+  "alphabet_size": 3,
+  "max_homopolymer": 2,
+  "n_codewords": 0,
+  "payload_bits": 0.0,
+  "achieved_min_weighted_dist": null,
+  "bits_per_base": 0.0,
+  "tries": 400
+ }
+]

@@ -1,0 +1,182 @@
+{
+ "id": "B4c",
+ "block": "B",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.8897916666666666,
+ "control": 0.9,
+ "verdict": "ARTEFACT",
+ "note": "rho required for the combined plateau to clear 0.90: None; additive-floor-limited: False",
+ "hypothesis": "Locate the rho at which the combined plateau clears 0.90, and test whether the plateau is set by the ADDITIVE floor.",
+ "prediction": "if the plateau is additive-floor-limited its effective noise sd must be flat in mult_frac to within 5%.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 15.915393352508545,
+ "t": "2026-07-26 09:45:44",
+ "detail": {
+  "rho_required_for_plateau_0.90": null,
+  "plateau_is_additive_floor_limited": false,
+  "rows": [
+   {
+    "rho": 0.9,
+    "acc_m0.0": 0.8897916666666666,
+    "acc_m0.5": 0.8402083333333333,
+    "acc_m1.0": 0.7834374999999999,
+    "worst": 0.7834374999999999,
+    "span": 0.10635416666666675,
+    "resid_m0.0": 11.851205235478112,
+    "resid_m0.5": 11.68725601268423,
+    "resid_m1.0": 11.838944435828745,
+    "resid_span_frac": 0.01402803383582484
+   },
+   {
+    "rho": 0.95,
+    "acc_m0.0": 0.8897916666666666,
+    "acc_m0.5": 0.8691666666666666,
+    "acc_m1.0": 0.8479166666666668,
+    "worst": 0.8479166666666668,
+    "span": 0.041874999999999885,
+    "resid_m0.0": 11.851205235478112,
+    "resid_m0.5": 11.440792453214721,
+    "resid_m1.0": 11.342326402242795,
+    "resid_span_frac": 0.044865472495544866
+   },
+   {
+    "rho": 0.98,
+    "acc_m0.0": 0.8897916666666666,
+    "acc_m0.5": 0.8857291666666667,
+    "acc_m1.0": 0.8822916666666666,
+    "worst": 0.8822916666666666,
+    "span": 0.007500000000000062,
+    "resid_m0.0": 11.851205235478112,
+    "resid_m0.5": 11.292482812115315,
+    "resid_m1.0": 11.036427352852618,
+    "resid_span_frac": 0.07382623530022112
+   },
+   {
+    "rho": 0.99,
+    "acc_m0.0": 0.8897916666666666,
+    "acc_m0.5": 0.8931250000000001,
+    "acc_m1.0": 0.8940625,
+    "worst": 0.8897916666666666,
+    "span": 0.004270833333333335,
+    "resid_m0.0": 11.851205235478112,
+    "resid_m0.5": 11.243775821022927,
+    "resid_m1.0": 10.93415032886451,
+    "resid_span_frac": 0.08387070591051922
+   },
+   {
+    "rho": 0.995,
+    "acc_m0.0": 0.8897916666666666,
+    "acc_m0.5": 0.895,
+    "acc_m1.0": 0.90125,
+    "worst": 0.8897916666666666,
+    "span": 0.011458333333333348,
+    "resid_m0.0": 11.851205235478112,
+    "resid_m0.5": 11.22006564387336,
+    "resid_m1.0": 10.883665263768082,
+    "resid_span_frac": 0.08889835806793767
+   },
+   {
+    "rho": 0.999,
+    "acc_m0.0": 0.8897916666666666,
+    "acc_m0.5": 0.896875,
+    "acc_m1.0": 0.9067708333333334,
+    "worst": 0.8897916666666666,
+    "span": 0.016979166666666767,
+    "resid_m0.0": 11.851205235478112,
+    "resid_m0.5": 11.202390761081611,
+    "resid_m1.0": 10.844998513558787,
+    "resid_span_frac": 0.09278071552166015
+   }
+  ]
+ },
+ "rows": [
+  {
+   "rho": 0.9,
+   "acc_m0.0": 0.8897916666666666,
+   "acc_m0.5": 0.8402083333333333,
+   "acc_m1.0": 0.7834374999999999,
+   "worst": 0.7834374999999999,
+   "span": 0.10635416666666675,
+   "resid_m0.0": 11.851205235478112,
+   "resid_m0.5": 11.68725601268423,
+   "resid_m1.0": 11.838944435828745,
+   "resid_span_frac": 0.01402803383582484
+  },
+  {
+   "rho": 0.95,
+   "acc_m0.0": 0.8897916666666666,
+   "acc_m0.5": 0.8691666666666666,
+   "acc_m1.0": 0.8479166666666668,
+   "worst": 0.8479166666666668,
+   "span": 0.041874999999999885,
+   "resid_m0.0": 11.851205235478112,
+   "resid_m0.5": 11.440792453214721,
+   "resid_m1.0": 11.342326402242795,
+   "resid_span_frac": 0.044865472495544866
+  },
+  {
+   "rho": 0.98,
+   "acc_m0.0": 0.8897916666666666,
+   "acc_m0.5": 0.8857291666666667,
+   "acc_m1.0": 0.8822916666666666,
+   "worst": 0.8822916666666666,
+   "span": 0.007500000000000062,
+   "resid_m0.0": 11.851205235478112,
+   "resid_m0.5": 11.292482812115315,
+   "resid_m1.0": 11.036427352852618,
+   "resid_span_frac": 0.07382623530022112
+  },
+  {
+   "rho": 0.99,
+   "acc_m0.0": 0.8897916666666666,
+   "acc_m0.5": 0.8931250000000001,
+   "acc_m1.0": 0.8940625,
+   "worst": 0.8897916666666666,
+   "span": 0.004270833333333335,
+   "resid_m0.0": 11.851205235478112,
+   "resid_m0.5": 11.243775821022927,
+   "resid_m1.0": 10.93415032886451,
+   "resid_span_frac": 0.08387070591051922
+  },
+  {
+   "rho": 0.995,
+   "acc_m0.0": 0.8897916666666666,
+   "acc_m0.5": 0.895,
+   "acc_m1.0": 0.90125,
+   "worst": 0.8897916666666666,
+   "span": 0.011458333333333348,
+   "resid_m0.0": 11.851205235478112,
+   "resid_m0.5": 11.22006564387336,
+   "resid_m1.0": 10.883665263768082,
+   "resid_span_frac": 0.08889835806793767
+  },
+  {
+   "rho": 0.999,
+   "acc_m0.0": 0.8897916666666666,
+   "acc_m0.5": 0.896875,
+   "acc_m1.0": 0.9067708333333334,
+   "worst": 0.8897916666666666,
+   "span": 0.016979166666666767,
+   "resid_m0.0": 11.851205235478112,
+   "resid_m0.5": 11.202390761081611,
+   "resid_m1.0": 10.844998513558787,
+   "resid_span_frac": 0.09278071552166015
+  }
+ ]
+}

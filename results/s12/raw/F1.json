@@ -1,0 +1,235 @@
+{
+ "id": "F1",
+ "block": "Q16",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.9405577256944445,
+ "control": 0.9,
+ "sd_pool": 0.003149704852861432,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "1.02nm 0.8899+-0.0058 [0/6]; 1.36nm 0.9090+-0.0038 [6/6]; 1.7nm 0.9241+-0.0022 [6/6]; 2.04nm 0.9406+-0.0011 [6/6]; at N=3 the lengths clearing 0.90 on the mean are [1.36, 1.7, 2.04] (window 0.68 nm, OPEN at the top of the sweep)",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The effective-sensing-length tolerance measured at N = 1 is not the tolerance the buyer faces. At N = 3 -- the operating point C3 showed clears 0.90 on every level-map draw -- a RANGE of lengths clears, and that range is the real fabrication specification.",
+ "prediction": "length sweep w in {3,4,5,6} (L_eff 1.02-2.04 nm), decoder-exact at every point, at N = 3 re-reads with the read budget held at 96, 6 level-map draws x 8 pools, session-12 (conservative) blockade convention. DELIVERABLE: draw-averaged accuracy vs L_eff, the fraction of draws clearing 0.90 at each length, and the WIDTH of the length window that clears on the mean and at the strict lower 2-sem bound. Control = the shuffled control on every row. No gate: the window is the finding, and if no length clears, that is the answer.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 2224.0198674201965,
+ "t": "2026-07-29 02:27:19",
+ "detail": {
+  "rows": [
+   {
+    "w": 3,
+    "L_eff_nm": 1.02,
+    "N": 3,
+    "n_reads": 96,
+    "acc_draw_and_pool_averaged": 0.8898535156249999,
+    "sd_over_draws": 0.005783007472052982,
+    "sem_over_draws": 0.0023609029142053766,
+    "lower_2sem": 0.8851317097965892,
+    "ctrl": 0.35782118055555556,
+    "beats_control": true,
+    "mean_sd_pool": 0.0027238141726291677,
+    "n_draws_clearing_090": 0,
+    "n_draws": 6,
+    "frac_draws_clearing_090": 0.0,
+    "wilson_95": [
+     0.0,
+     0.3903430336530645
+    ],
+    "clears_on_mean": false,
+    "clears_at_lower_2sem": false
+   },
+   {
+    "w": 4,
+    "L_eff_nm": 1.36,
+    "N": 3,
+    "n_reads": 96,
+    "acc_draw_and_pool_averaged": 0.909045138888889,
+    "sd_over_draws": 0.0038493571013923098,
+    "sem_over_draws": 0.0015714934560283416,
+    "lower_2sem": 0.9059021519768323,
+    "ctrl": 0.3468706597222222,
+    "beats_control": true,
+    "mean_sd_pool": 0.0033590095834364615,
+    "n_draws_clearing_090": 6,
+    "n_draws": 6,
+    "frac_draws_clearing_090": 1.0,
+    "wilson_95": [
+     0.6096569663469354,
+     1.0
+    ],
+    "clears_on_mean": true,
+    "clears_at_lower_2sem": true
+   },
+   {
+    "w": 5,
+    "L_eff_nm": 1.7,
+    "N": 3,
+    "n_reads": 96,
+    "acc_draw_and_pool_averaged": 0.924091796875,
+    "sd_over_draws": 0.002206421414333219,
+    "sem_over_draws": 0.0009007677704443955,
+    "lower_2sem": 0.9222902613341112,
+    "ctrl": 0.3469390190972222,
+    "beats_control": true,
+    "mean_sd_pool": 0.0032490091576544296,
+    "n_draws_clearing_090": 6,
+    "n_draws": 6,
+    "frac_draws_clearing_090": 1.0,
+    "wilson_95": [
+     0.6096569663469354,
+     1.0
+    ],
+    "clears_on_mean": true,
+    "clears_at_lower_2sem": true
+   },
+   {
+    "w": 6,
+    "L_eff_nm": 2.04,
+    "N": 3,
+    "n_reads": 96,
+    "acc_draw_and_pool_averaged": 0.9405577256944445,
+    "sd_over_draws": 0.0010632980773459422,
+    "sem_over_draws": 0.00043408962232999334,
+    "lower_2sem": 0.9396895464497845,
+    "ctrl": 0.3502886284722222,
+    "beats_control": true,
+    "mean_sd_pool": 0.003149704852861432,
+    "n_draws_clearing_090": 6,
+    "n_draws": 6,
+    "frac_draws_clearing_090": 1.0,
+    "wilson_95": [
+     0.6096569663469354,
+     1.0
+    ],
+    "clears_on_mean": true,
+    "clears_at_lower_2sem": true
+   }
+  ],
+  "N": 3,
+  "blockade_convention": "session-12 (0.50) -- the CONSERVATIVE one",
+  "lengths_clearing_on_mean": [
+   1.36,
+   1.7,
+   2.04
+  ],
+  "lengths_clearing_strict": [
+   1.36,
+   1.7,
+   2.04
+  ],
+  "window_width_nm_on_mean": 0.6799999999999999,
+  "window_width_nm_strict": 0.6799999999999999,
+  "sweep_is_truncated_at": "w = 6 (L_eff 2.04 nm); w = 7 was dropped from this sweep for cost (2.97 s/read against 1.35 at w = 6, MEASURED), so a window extending past the top of the sweep is reported as OPEN rather than closed",
+  "window_open_at_top": true,
+  "n1_comparison": "at N = 1 the same sweep (Y1, conservative convention) cleared 0.90 nowhere; E1 at the session-10 convention also cleared nowhere"
+ },
+ "rows": [
+  {
+   "w": 3,
+   "L_eff_nm": 1.02,
+   "N": 3,
+   "n_reads": 96,
+   "acc_draw_and_pool_averaged": 0.8898535156249999,
+   "sd_over_draws": 0.005783007472052982,
+   "sem_over_draws": 0.0023609029142053766,
+   "lower_2sem": 0.8851317097965892,
+   "ctrl": 0.35782118055555556,
+   "beats_control": true,
+   "mean_sd_pool": 0.0027238141726291677,
+   "n_draws_clearing_090": 0,
+   "n_draws": 6,
+   "frac_draws_clearing_090": 0.0,
+   "wilson_95": [
+    0.0,
+    0.3903430336530645
+   ],
+   "clears_on_mean": false,
+   "clears_at_lower_2sem": false
+  },
+  {
+   "w": 4,
+   "L_eff_nm": 1.36,
+   "N": 3,
+   "n_reads": 96,
+   "acc_draw_and_pool_averaged": 0.909045138888889,
+   "sd_over_draws": 0.0038493571013923098,
+   "sem_over_draws": 0.0015714934560283416,
+   "lower_2sem": 0.9059021519768323,
+   "ctrl": 0.3468706597222222,
+   "beats_control": true,
+   "mean_sd_pool": 0.0033590095834364615,
+   "n_draws_clearing_090": 6,
+   "n_draws": 6,
+   "frac_draws_clearing_090": 1.0,
+   "wilson_95": [
+    0.6096569663469354,
+    1.0
+   ],
+   "clears_on_mean": true,
+   "clears_at_lower_2sem": true
+  },
+  {
+   "w": 5,
+   "L_eff_nm": 1.7,
+   "N": 3,
+   "n_reads": 96,
+   "acc_draw_and_pool_averaged": 0.924091796875,
+   "sd_over_draws": 0.002206421414333219,
+   "sem_over_draws": 0.0009007677704443955,
+   "lower_2sem": 0.9222902613341112,
+   "ctrl": 0.3469390190972222,
+   "beats_control": true,
+   "mean_sd_pool": 0.0032490091576544296,
+   "n_draws_clearing_090": 6,
+   "n_draws": 6,
+   "frac_draws_clearing_090": 1.0,
+   "wilson_95": [
+    0.6096569663469354,
+    1.0
+   ],
+   "clears_on_mean": true,
+   "clears_at_lower_2sem": true
+  },
+  {
+   "w": 6,
+   "L_eff_nm": 2.04,
+   "N": 3,
+   "n_reads": 96,
+   "acc_draw_and_pool_averaged": 0.9405577256944445,
+   "sd_over_draws": 0.0010632980773459422,
+   "sem_over_draws": 0.00043408962232999334,
+   "lower_2sem": 0.9396895464497845,
+   "ctrl": 0.3502886284722222,
+   "beats_control": true,
+   "mean_sd_pool": 0.003149704852861432,
+   "n_draws_clearing_090": 6,
+   "n_draws": 6,
+   "frac_draws_clearing_090": 1.0,
+   "wilson_95": [
+    0.6096569663469354,
+    1.0
+   ],
+   "clears_on_mean": true,
+   "clears_at_lower_2sem": true
+  }
+ ]
+}

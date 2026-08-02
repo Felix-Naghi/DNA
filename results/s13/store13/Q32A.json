@@ -1,0 +1,47 @@
+{
+ "rows": [
+  {
+   "ask": "32a Q19 published-experiment validation, reported prominently",
+   "items": "B1, B2, B3, B4, B5, Q28A",
+   "n_done": 6,
+   "n_items": 6,
+   "status": "COMPLETE",
+   "outstanding": ""
+  },
+  {
+   "ask": "32b the SNR-ordering void audit (RO10 gradients, session-8 contours)",
+   "items": "Q25A, Q25B, Q25C, Q25D, Q25E",
+   "n_done": 5,
+   "n_items": 5,
+   "status": "COMPLETE",
+   "outstanding": ""
+  },
+  {
+   "ask": "32c alpha_H / N_c pricing (f_c x0.1 and x0.01, LiCl, the substrate)",
+   "items": "Q26A, Q26B, Q26C, Q26D, Q26E",
+   "n_done": 5,
+   "n_items": 5,
+   "status": "COMPLETE",
+   "outstanding": ""
+  },
+  {
+   "ask": "32d revised BOM and kill criterion",
+   "items": "R3, P4, Q28D, Q28E, Q32D",
+   "n_done": 4,
+   "n_items": 5,
+   "status": "PARTIAL",
+   "outstanding": "Q32D"
+  }
+ ],
+ "complete": [
+  "32a Q19 published-experiment validation, reported prominently",
+  "32b the SNR-ordering void audit (RO10 gradients, session-8 contours)",
+  "32c alpha_H / N_c pricing (f_c x0.1 and x0.01, LiCl, the substrate)"
+ ],
+ "partial": [
+  "32d revised BOM and kill criterion"
+ ],
+ "not_run": [],
+ "note": "an ask is COMPLETE only when every item carrying it is done. PARTIAL is reported as PARTIAL and never rounded up.",
+ "reading": "32a Q19 published-experiment validation,: COMPLETE (6/6); 32b the SNR-ordering void audit (RO10 gr: COMPLETE (5/5); 32c alpha_H / N_c pricing (f_c x0.1 and : COMPLETE (5/5); 32d revised BOM and kill criterion: PARTIAL (4/5)"
+}

@@ -1,0 +1,276 @@
+{
+ "id": "S4",
+ "block": "Q5",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "L_eff S_T=1.0334 ($295); f_c_mult S_T=0.0859 ($295); d S_T=0.0490 ($295)",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "Rank every ASSUMED parameter by variance contribution and name the cheapest bench measurement for the top three.",
+ "prediction": "take S3's ranking restricted to parameters marked ASSUMED, and attach the measurement, the minimum BOM subset and the cost. No gate.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-26 21:04:20",
+ "detail": {
+  "rows": [
+   {
+    "parameter": "L_eff",
+    "assumed": true,
+    "ST_total_effect": 1.0333914502956991,
+    "above_noise_floor": true,
+    "measurement": "same measurement as d -- the PAIR (G, blockade depth) resolves both; no electron microscope needed",
+    "bom_subset": "pore + flow cell + TIA + ADC",
+    "usd": 295,
+    "hours": 4
+   },
+   {
+    "parameter": "i_white",
+    "assumed": false,
+    "ST_total_effect": 0.09912163217395001,
+    "above_noise_floor": true,
+    "measurement": "amplifier noise floor with the cell disconnected",
+    "bom_subset": "TIA + ADC only",
+    "usd": 150,
+    "hours": 1
+   },
+   {
+    "parameter": "f_c_mult",
+    "assumed": true,
+    "ST_total_effect": 0.08586436704502787,
+    "above_noise_floor": true,
+    "measurement": "open-pore noise PSD at the working bias",
+    "bom_subset": "pore + flow cell + TIA + ADC",
+    "usd": 295,
+    "hours": 3
+   },
+   {
+    "parameter": "v_bases",
+    "assumed": false,
+    "ST_total_effect": 0.07061842542361202,
+    "above_noise_floor": true,
+    "measurement": "event duration histogram from the same run",
+    "bom_subset": "pore + flow cell + TIA + ADC + template",
+    "usd": 295,
+    "hours": 6
+   },
+   {
+    "parameter": "d",
+    "assumed": true,
+    "ST_total_effect": 0.04898987773892791,
+    "above_noise_floor": true,
+    "measurement": "open-pore conductance plus blocked-level depth on the fabricated pore (H6 shows G alone is degenerate with L_eff)",
+    "bom_subset": "pore + flow cell + TIA + ADC",
+    "usd": 295,
+    "hours": 4
+   },
+   {
+    "parameter": "C",
+    "assumed": false,
+    "ST_total_effect": 0.04766322072475864,
+    "above_noise_floor": true,
+    "measurement": "none needed -- it is a knob, not an unknown",
+    "bom_subset": "-",
+    "usd": 0,
+    "hours": 0
+   },
+   {
+    "parameter": "dwell_cv",
+    "assumed": true,
+    "ST_total_effect": 0.034740259724045194,
+    "above_noise_floor": true,
+    "measurement": "dwell-time histogram from the same template run",
+    "bom_subset": "pore + flow cell + TIA + ADC + template",
+    "usd": 295,
+    "hours": 6
+   },
+   {
+    "parameter": "mult_frac",
+    "assumed": true,
+    "ST_total_effect": 0.006433374562017968,
+    "above_noise_floor": true,
+    "measurement": "open-pore PSD at 2-3 bias voltages, fit n in S_I ~ V^n",
+    "bom_subset": "+ settable bias DAC",
+    "usd": 310,
+    "hours": 4
+   },
+   {
+    "parameter": "blockade_mult",
+    "assumed": true,
+    "ST_total_effect": 0.0056598585590436155,
+    "above_noise_floor": true,
+    "measurement": "blocked-level mean on a known template",
+    "bom_subset": "pore + flow cell + TIA + ADC + template",
+    "usd": 295,
+    "hours": 6
+   },
+   {
+    "parameter": "nc_block_exp",
+    "assumed": true,
+    "ST_total_effect": 0.002923421204432492,
+    "above_noise_floor": true,
+    "measurement": "open-pore PSD against blocked-level PSD",
+    "bom_subset": "pore + flow cell + TIA + ADC + template",
+    "usd": 295,
+    "hours": 6
+   }
+  ],
+  "top3_assumed": [
+   {
+    "parameter": "L_eff",
+    "assumed": true,
+    "ST_total_effect": 1.0333914502956991,
+    "above_noise_floor": true,
+    "measurement": "same measurement as d -- the PAIR (G, blockade depth) resolves both; no electron microscope needed",
+    "bom_subset": "pore + flow cell + TIA + ADC",
+    "usd": 295,
+    "hours": 4
+   },
+   {
+    "parameter": "f_c_mult",
+    "assumed": true,
+    "ST_total_effect": 0.08586436704502787,
+    "above_noise_floor": true,
+    "measurement": "open-pore noise PSD at the working bias",
+    "bom_subset": "pore + flow cell + TIA + ADC",
+    "usd": 295,
+    "hours": 3
+   },
+   {
+    "parameter": "d",
+    "assumed": true,
+    "ST_total_effect": 0.04898987773892791,
+    "above_noise_floor": true,
+    "measurement": "open-pore conductance plus blocked-level depth on the fabricated pore (H6 shows G alone is degenerate with L_eff)",
+    "bom_subset": "pore + flow cell + TIA + ADC",
+    "usd": 295,
+    "hours": 4
+   }
+  ],
+  "cheapest_resolving_all_top3": 295,
+  "note": "ranking is S3's, restricted to parameters marked ASSUMED; the cost column is the minimum BOM subset that makes the measurement, not an incremental cost."
+ },
+ "rows": [
+  {
+   "parameter": "L_eff",
+   "assumed": true,
+   "ST_total_effect": 1.0333914502956991,
+   "above_noise_floor": true,
+   "measurement": "same measurement as d -- the PAIR (G, blockade depth) resolves both; no electron microscope needed",
+   "bom_subset": "pore + flow cell + TIA + ADC",
+   "usd": 295,
+   "hours": 4
+  },
+  {
+   "parameter": "i_white",
+   "assumed": false,
+   "ST_total_effect": 0.09912163217395001,
+   "above_noise_floor": true,
+   "measurement": "amplifier noise floor with the cell disconnected",
+   "bom_subset": "TIA + ADC only",
+   "usd": 150,
+   "hours": 1
+  },
+  {
+   "parameter": "f_c_mult",
+   "assumed": true,
+   "ST_total_effect": 0.08586436704502787,
+   "above_noise_floor": true,
+   "measurement": "open-pore noise PSD at the working bias",
+   "bom_subset": "pore + flow cell + TIA + ADC",
+   "usd": 295,
+   "hours": 3
+  },
+  {
+   "parameter": "v_bases",
+   "assumed": false,
+   "ST_total_effect": 0.07061842542361202,
+   "above_noise_floor": true,
+   "measurement": "event duration histogram from the same run",
+   "bom_subset": "pore + flow cell + TIA + ADC + template",
+   "usd": 295,
+   "hours": 6
+  },
+  {
+   "parameter": "d",
+   "assumed": true,
+   "ST_total_effect": 0.04898987773892791,
+   "above_noise_floor": true,
+   "measurement": "open-pore conductance plus blocked-level depth on the fabricated pore (H6 shows G alone is degenerate with L_eff)",
+   "bom_subset": "pore + flow cell + TIA + ADC",
+   "usd": 295,
+   "hours": 4
+  },
+  {
+   "parameter": "C",
+   "assumed": false,
+   "ST_total_effect": 0.04766322072475864,
+   "above_noise_floor": true,
+   "measurement": "none needed -- it is a knob, not an unknown",
+   "bom_subset": "-",
+   "usd": 0,
+   "hours": 0
+  },
+  {
+   "parameter": "dwell_cv",
+   "assumed": true,
+   "ST_total_effect": 0.034740259724045194,
+   "above_noise_floor": true,
+   "measurement": "dwell-time histogram from the same template run",
+   "bom_subset": "pore + flow cell + TIA + ADC + template",
+   "usd": 295,
+   "hours": 6
+  },
+  {
+   "parameter": "mult_frac",
+   "assumed": true,
+   "ST_total_effect": 0.006433374562017968,
+   "above_noise_floor": true,
+   "measurement": "open-pore PSD at 2-3 bias voltages, fit n in S_I ~ V^n",
+   "bom_subset": "+ settable bias DAC",
+   "usd": 310,
+   "hours": 4
+  },
+  {
+   "parameter": "blockade_mult",
+   "assumed": true,
+   "ST_total_effect": 0.0056598585590436155,
+   "above_noise_floor": true,
+   "measurement": "blocked-level mean on a known template",
+   "bom_subset": "pore + flow cell + TIA + ADC + template",
+   "usd": 295,
+   "hours": 6
+  },
+  {
+   "parameter": "nc_block_exp",
+   "assumed": true,
+   "ST_total_effect": 0.002923421204432492,
+   "above_noise_floor": true,
+   "measurement": "open-pore PSD against blocked-level PSD",
+   "bom_subset": "pore + flow cell + TIA + ADC + template",
+   "usd": 295,
+   "hours": 6
+  }
+ ]
+}

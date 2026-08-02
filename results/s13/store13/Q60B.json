@@ -1,0 +1,310 @@
+{
+ "extrapolation_being_tested": {
+  "form": "s_b multiplier = 1/sqrt(w_eff) x area ratio",
+  "Q49D_range": [
+   1.2909944487358054,
+   4.073969435988839
+  ],
+  "value_at_w1_vs_w7": 2.6457513110645907,
+  "mark": "MODELLED (Q49D)"
+ },
+ "THE_LIMITATION_THAT_IS_THE_HEADLINE": "THE CONTRAST HALF OF THIS SCALING CANNOT BE MEASURED IN THIS MODEL. `coh2.map_table` standardises the k-mer level table to unit spread at EVERY w, so the simulator's level contrast is set by s_b and is independent of the window. The 1/sqrt(w) term is therefore IMPOSED (Q60A's contrast_scaled arm) rather than emergent, and no simulation in this tree can confirm or refute it. What IS measured here is the DEGENERACY half: how accuracy moves with w at fixed contrast. Reporting the fitted exponent as if it tested the whole scaling would be exactly the kind of favourable 2D result the brief warns about, so it is not reported that way.",
+ "measured_fits": {
+  "fixed_s_b | LOW (worst)": {
+   "form": "ln(error) = a + b * ln(w_eff)",
+   "a": -0.5831141039542375,
+   "b": 0.006711512576939657,
+   "rms_residual": 0.01046578249358931,
+   "n_points": 6,
+   "w_span": [
+    1.0,
+    6.999999999999999
+   ],
+   "points": [
+    {
+     "w_eff": 1,
+     "acc": 0.4374348958333333
+    },
+    {
+     "w_eff": 2,
+     "acc": 0.43782552083333337
+    },
+    {
+     "w_eff": 3,
+     "acc": 0.4493489583333333
+    },
+    {
+     "w_eff": 4,
+     "acc": 0.439453125
+    },
+    {
+     "w_eff": 5,
+     "acc": 0.43229166666666674
+    },
+    {
+     "w_eff": 7,
+     "acc": 0.42916666666666664
+    }
+   ]
+  },
+  "fixed_s_b | HIGH (best)": {
+   "form": "ln(error) = a + b * ln(w_eff)",
+   "a": -0.8738310531932751,
+   "b": -0.011099524263261612,
+   "rms_residual": 0.08240186177743665,
+   "n_points": 6,
+   "w_span": [
+    1.0,
+    6.999999999999999
+   ],
+   "points": [
+    {
+     "w_eff": 1,
+     "acc": 0.5362630208333333
+    },
+    {
+     "w_eff": 2,
+     "acc": 0.6177734375
+    },
+    {
+     "w_eff": 3,
+     "acc": 0.6264322916666667
+    },
+    {
+     "w_eff": 4,
+     "acc": 0.6063151041666666
+    },
+    {
+     "w_eff": 5,
+     "acc": 0.586328125
+    },
+    {
+     "w_eff": 7,
+     "acc": 0.5452473958333333
+    }
+   ]
+  },
+  "contrast_scaled | LOW (worst)": {
+   "form": "ln(error) = a + b * ln(w_eff)",
+   "a": -0.9826373410016636,
+   "b": 0.2125728789891376,
+   "rms_residual": 0.05876065250540918,
+   "n_points": 6,
+   "w_span": [
+    1.0,
+    6.999999999999999
+   ],
+   "points": [
+    {
+     "w_eff": 1,
+     "acc": 0.5984375
+    },
+    {
+     "w_eff": 2,
+     "acc": 0.6108072916666667
+    },
+    {
+     "w_eff": 3,
+     "acc": 0.5453125
+    },
+    {
+     "w_eff": 4,
+     "acc": 0.4766927083333333
+    },
+    {
+     "w_eff": 5,
+     "acc": 0.45774739583333335
+    },
+    {
+     "w_eff": 7,
+     "acc": 0.42916666666666664
+    }
+   ]
+  },
+  "contrast_scaled | HIGH (best)": {
+   "form": "ln(error) = a + b * ln(w_eff)",
+   "a": -1.3917694777866267,
+   "b": 0.11924847118809379,
+   "rms_residual": 0.2621015681419632,
+   "n_points": 6,
+   "w_span": [
+    1.0,
+    6.999999999999999
+   ],
+   "points": [
+    {
+     "w_eff": 1,
+     "acc": 0.6547526041666666
+    },
+    {
+     "w_eff": 2,
+     "acc": 0.7890625
+    },
+    {
+     "w_eff": 3,
+     "acc": 0.7822916666666666
+    },
+    {
+     "w_eff": 4,
+     "acc": 0.7570963541666668
+    },
+    {
+     "w_eff": 5,
+     "acc": 0.6988932291666667
+    },
+    {
+     "w_eff": 7,
+     "acc": 0.5452473958333333
+    }
+   ]
+  }
+ },
+ "level_table_geometry": [
+  {
+   "n_kmers": 16384,
+   "sd": 1.0,
+   "iqr": 1.4421646465735227,
+   "kurtosis": 2.588133988017008,
+   "mean_gap": 0.00042504977315431817,
+   "median_gap": 0.00016047689217546512,
+   "min_gap": 3.190937736263777e-09,
+   "mean_nn_over_sigma": 0.00024030789046150134,
+   "n_clusters": 1,
+   "clusters_per_kmer": 6.103515625e-05,
+   "pair_frac_sep": 0.1612484525689739,
+   "isolated_frac": 0.0,
+   "n_clusters_halfsigma": 1,
+   "pair_frac_sep_halfsigma": 0.730985591068581,
+   "isolated_frac_halfsigma": 0.0,
+   "sigma_lv": 1.0,
+   "w": 7,
+   "draw": 0,
+   "rho": 0.55
+  },
+  {
+   "n_kmers": 1024,
+   "sd": 1.0,
+   "iqr": 1.4834750700161958,
+   "kurtosis": 2.4701077335023056,
+   "mean_gap": 0.005230687950041921,
+   "median_gap": 0.002533436996741356,
+   "min_gap": 6.755504025068859e-07,
+   "mean_nn_over_sigma": 0.0029300391519940343,
+   "n_clusters": 1,
+   "clusters_per_kmer": 0.0009765625,
+   "pair_frac_sep": 0.16267068365102644,
+   "isolated_frac": 0.0,
+   "n_clusters_halfsigma": 1,
+   "pair_frac_sep_halfsigma": 0.7331588312561095,
+   "isolated_frac_halfsigma": 0.0,
+   "sigma_lv": 1.0,
+   "w": 5,
+   "draw": 0,
+   "rho": 0.55
+  },
+  {
+   "n_kmers": 256,
+   "sd": 1.0,
+   "iqr": 1.3069903750007659,
+   "kurtosis": 2.643624073207645,
+   "mean_gap": 0.020376847440443217,
+   "median_gap": 0.010404090755738227,
+   "min_gap": 0.00014720423634884128,
+   "mean_nn_over_sigma": 0.01222927903935512,
+   "n_clusters": 1,
+   "clusters_per_kmer": 0.00390625,
+   "pair_frac_sep": 0.16102941176470587,
+   "isolated_frac": 0.0,
+   "n_clusters_halfsigma": 1,
+   "pair_frac_sep_halfsigma": 0.7316789215686275,
+   "isolated_frac_halfsigma": 0.0,
+   "sigma_lv": 1.0,
+   "w": 4,
+   "draw": 0,
+   "rho": 0.55
+  },
+  {
+   "n_kmers": 64,
+   "sd": 0.9999999999999999,
+   "iqr": 1.444665741690284,
+   "kurtosis": 2.2722133720500066,
+   "mean_gap": 0.06502100681039653,
+   "median_gap": 0.0449991318602776,
+   "min_gap": 0.0012082295129745013,
+   "mean_nn_over_sigma": 0.03992036834894092,
+   "n_clusters": 1,
+   "clusters_per_kmer": 0.015625,
+   "pair_frac_sep": 0.16815476190476186,
+   "isolated_frac": 0.0,
+   "n_clusters_halfsigma": 1,
+   "pair_frac_sep_halfsigma": 0.746031746031746,
+   "isolated_frac_halfsigma": 0.0,
+   "sigma_lv": 1.0,
+   "w": 3,
+   "draw": 0,
+   "rho": 0.55
+  },
+  {
+   "n_kmers": 16,
+   "sd": 1.0,
+   "iqr": 1.312604105066701,
+   "kurtosis": 2.092119879289542,
+   "mean_gap": 0.2367999006123367,
+   "median_gap": 0.1935952254330604,
+   "min_gap": 0.007452680733824046,
+   "mean_nn_over_sigma": 0.14969045539042464,
+   "n_clusters": 1,
+   "clusters_per_kmer": 0.0625,
+   "pair_frac_sep": 0.19166666666666665,
+   "isolated_frac": 0.0,
+   "n_clusters_halfsigma": 3,
+   "pair_frac_sep_halfsigma": 0.8,
+   "isolated_frac_halfsigma": 0.0625,
+   "sigma_lv": 1.0,
+   "w": 2,
+   "draw": 0,
+   "rho": 0.55
+  },
+  {
+   "n_kmers": 4,
+   "sd": 0.9999999999999999,
+   "iqr": 0.9604208161274441,
+   "kurtosis": 2.0997888088385936,
+   "mean_gap": 0.8851273246090289,
+   "median_gap": 0.500458929894948,
+   "min_gap": 0.39543376356089677,
+   "mean_nn_over_sigma": 0.7627039343469959,
+   "n_clusters": 1,
+   "clusters_per_kmer": 0.25,
+   "pair_frac_sep": 0.33333333333333337,
+   "isolated_frac": 0.0,
+   "n_clusters_halfsigma": 3,
+   "pair_frac_sep_halfsigma": 0.8333333333333334,
+   "isolated_frac_halfsigma": 0.5,
+   "sigma_lv": 1.0,
+   "w": 1,
+   "draw": 0,
+   "rho": 0.55
+  }
+ ],
+ "n_kmers_by_w": {
+  "7": 16384,
+  "5": 1024,
+  "4": 256,
+  "3": 64,
+  "2": 16,
+  "1": 4
+ },
+ "mean_nearest_neighbour_gap_over_sigma_by_w": {
+  "7": 0.00024030789046150134,
+  "5": 0.0029300391519940343,
+  "4": 0.01222927903935512,
+  "3": 0.03992036834894092,
+  "2": 0.14969045539042464,
+  "1": 0.7627039343469959
+ },
+ "nn_gap_ratio_w1_over_w7": 3173.861386250175,
+ "where_an_EXCESS_would_come_from": "at w = 1 the table has 4 entries and at w = 7 it has 16384, in the SAME standardised span. The mean nearest-neighbour gap in units of the level spread is therefore 3174x larger at w = 1. That is a DEGENERACY effect, not a contrast effect, and it is measurable -- it is what Q60A's fixed_s_b arm and Q60C measure. If the total w-scaling exceeds 1/sqrt(w), this is where the excess is, and it is additional to the contrast term rather than a correction to it.",
+ "does_the_measured_scaling_exceed_the_extrapolation": "answered per arm in `measured_fits`: the fixed_s_b arm's exponent is the degeneracy scaling with the contrast term held at 1, so any |b| > 0 there is scaling the 1/sqrt(w) extrapolation does NOT account for. The contrast_scaled arm's exponent contains both and is not separable from the imposed term.",
+ "reading": "The 1/sqrt(w) contrast term cannot be tested in this model -- the level table is unit-standardised at every w -- so only the DEGENERACY half is measured. Fitted ln(error) ~ b ln(w_eff) at the high endpoint, fixed s_b: b = -0.011 (residual 0.082). The k-mer count falls from 16384 at w = 7 to 4 at w = 1 and the mean nearest-neighbour gap rises by 3174x, which is where any excess over the extrapolation lives."
+}

@@ -1,0 +1,177 @@
+{
+ "coverage_used": 50,
+ "codebook": {
+  "n_achieved": 16,
+  "n_requested": 16,
+  "length": 48,
+  "min_weighted_dist": 24.48603787847967,
+  "tries": 128,
+  "alphabet": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "gc_band": [
+   0.3,
+   0.7
+  ],
+  "max_homopolymer": 2,
+  "greedy_is_a_lower_bound": true
+ },
+ "axes_swept": [
+  "s_b bracket endpoints [0.0141, 0.0266] (BENCH-MEASURED, Q49B)",
+  "blockade 0.25 +- 2 sd = [0.160, 0.340] (MEASURED, Lee 2014)",
+  "all 8 level-map draws (the pore you actually get)",
+  "the joint worst corner (lowest s_b AND lowest blockade)"
+ ],
+ "rows": [
+  {
+   "axis": "s_b",
+   "value": 0.0141,
+   "coverage": 50,
+   "vote_id_acc": 0.796875,
+   "single_read_id_acc": 0.27328125000000003,
+   "worst_draw": 3,
+   "worst_draw_acc": 0.5625,
+   "per_draw": {
+    "2": 0.875,
+    "5": 0.8125,
+    "4": 0.875,
+    "1": 0.9375,
+    "3": 0.5625,
+    "0": 0.875,
+    "6": 0.75,
+    "7": 0.6875
+   },
+   "n_cells": 128
+  },
+  {
+   "axis": "s_b",
+   "value": 0.0266,
+   "coverage": 50,
+   "vote_id_acc": 1.0,
+   "single_read_id_acc": 0.66921875,
+   "worst_draw": 5,
+   "worst_draw_acc": 1.0,
+   "per_draw": {
+    "5": 1.0,
+    "2": 1.0,
+    "0": 1.0,
+    "3": 1.0,
+    "4": 1.0,
+    "7": 1.0,
+    "6": 1.0,
+    "1": 1.0
+   },
+   "n_cells": 128
+  },
+  {
+   "axis": "blockade",
+   "value": 0.16,
+   "coverage": 50,
+   "vote_id_acc": 1.0,
+   "single_read_id_acc": 0.67296875,
+   "worst_draw": 2,
+   "worst_draw_acc": 1.0,
+   "per_draw": {
+    "2": 1.0,
+    "6": 1.0,
+    "5": 1.0,
+    "0": 1.0,
+    "4": 1.0,
+    "1": 1.0,
+    "7": 1.0,
+    "3": 1.0
+   },
+   "n_cells": 128
+  },
+  {
+   "axis": "blockade",
+   "value": 0.25,
+   "coverage": 50,
+   "vote_id_acc": 1.0,
+   "single_read_id_acc": 0.66921875,
+   "worst_draw": 4,
+   "worst_draw_acc": 1.0,
+   "per_draw": {
+    "4": 1.0,
+    "5": 1.0,
+    "0": 1.0,
+    "2": 1.0,
+    "6": 1.0,
+    "1": 1.0,
+    "3": 1.0,
+    "7": 1.0
+   },
+   "n_cells": 128
+  },
+  {
+   "axis": "blockade",
+   "value": 0.33999999999999997,
+   "coverage": 50,
+   "vote_id_acc": 0.9921875,
+   "single_read_id_acc": 0.6659375000000001,
+   "worst_draw": 3,
+   "worst_draw_acc": 0.9375,
+   "per_draw": {
+    "5": 1.0,
+    "2": 1.0,
+    "4": 1.0,
+    "6": 1.0,
+    "1": 1.0,
+    "0": 1.0,
+    "3": 0.9375,
+    "7": 1.0
+   },
+   "n_cells": 128
+  },
+  {
+   "axis": "joint_worst",
+   "value": [
+    0.0141,
+    0.16
+   ],
+   "coverage": 50,
+   "vote_id_acc": 0.8125,
+   "single_read_id_acc": 0.27875000000000005,
+   "worst_draw": 3,
+   "worst_draw_acc": 0.5625,
+   "per_draw": {
+    "4": 0.8125,
+    "1": 0.9375,
+    "5": 0.9375,
+    "6": 0.8125,
+    "3": 0.5625,
+    "0": 0.9375,
+    "2": 0.8125,
+    "7": 0.6875
+   },
+   "n_cells": 128
+  }
+ ],
+ "WORST_CASE_CONFIGURATION": {
+  "axis": "s_b",
+  "value": 0.0141,
+  "coverage": 50,
+  "vote_id_acc": 0.796875,
+  "single_read_id_acc": 0.27328125000000003,
+  "worst_draw": 3,
+  "worst_draw_acc": 0.5625,
+  "per_draw": {
+   "2": 0.875,
+   "5": 0.8125,
+   "4": 0.875,
+   "1": 0.9375,
+   "3": 0.5625,
+   "0": 0.875,
+   "6": 0.75,
+   "7": 0.6875
+  },
+  "n_cells": 128
+ },
+ "worst_single_level_map_draw": 0.5625,
+ "what_the_product_can_promise": "identification accuracy >= 0.7969 at coverage 50 across the whole measured s_b bracket and the +-2 sd blockade range; the worst individual level-map draw gives 0.5625",
+ "why_the_worst_draw_matters": "a level-map draw is THE PORE YOU MADE. You do not get the mean over draws; you get one draw. A spec quoted at the mean over draws is a spec for a pore nobody has.",
+ "reading": "Worst case over the s_b bracket, the +-2 sd blockade range and 8 level-map draws at coverage 50: 0.7969 at s_b = 0.0141; worst single draw 0.5625. That is the number the product can promise."
+}

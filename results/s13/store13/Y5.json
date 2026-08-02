@@ -1,0 +1,48 @@
+{
+ "thick": {
+  "membrane_nm": 10.0,
+  "L_eff_nm": 4.8,
+  "implied_w": 14,
+  "window_lo_nm": null,
+  "window_hi_nm": null,
+  "membrane_inside_window": false,
+  "p_diameter_inside_0.2nm": 0.2534574328232634,
+  "p_geometry_inside": 0.0,
+  "nearest_scored_L_eff_nm": null,
+  "p_map_clears_given_inside": 0.0,
+  "joint_yield": 0.0,
+  "pores_per_usable_pore": null,
+  "n_simulated": 19017
+ },
+ "thin": {
+  "membrane_nm": 5.0,
+  "L_eff_nm": 2.4,
+  "implied_w": 7,
+  "window_lo_nm": null,
+  "window_hi_nm": null,
+  "membrane_inside_window": false,
+  "p_diameter_inside_0.2nm": 0.2534574328232634,
+  "p_geometry_inside": 0.0,
+  "nearest_scored_L_eff_nm": null,
+  "p_map_clears_given_inside": 0.0,
+  "joint_yield": 0.0,
+  "pores_per_usable_pore": null,
+  "n_simulated": 19017
+ },
+ "acc_at_10nm_L_eff": {
+  "nearest_scored_L_eff_nm": 1.02,
+  "acc": 0.88383056640625,
+  "extrapolated": true
+ },
+ "acc_at_5nm_L_eff": {
+  "nearest_scored_L_eff_nm": 1.02,
+  "acc": 0.88383056640625,
+  "extrapolated": true
+ },
+ "joint_yield_delta": 0.0,
+ "price": null,
+ "price_mark": "UNPRICED -- this run has no vendor quote and will not invent one. 5 nm low-stress SiN windows are a catalogue item from the usual TEM-grid suppliers, but the number belongs in the BOM only once someone has read it off a quote.",
+ "decision_rule": "buy the 5 nm membranes if and only if Y2's window contains 5 x 0.48 = 2.4 nm and does NOT contain 10 x 0.48 = 4.8 nm. On that condition the thinner membrane moves the geometry from outside the window to inside it without touching the drilling process, and it is then the highest-leverage purchase in the BOM regardless of price, because no other line item can substitute for it.",
+ "cbd_feasibility_at_5nm": "ASSUMED FEASIBLE, UNVERIFIED. CBD breakdown voltage scales with membrane thickness, so a 5 nm membrane breaks down at roughly half the voltage of a 10 nm one, which is easier rather than harder; the risk is the opposite one -- a thinner membrane is more fragile and more prone to multiple pores at a given over-voltage. Neither is measured here and both are flagged as open.",
+ "the_published_rig_used_5nm": true
+}

@@ -1,0 +1,98 @@
+{
+ "(3, 0)": {
+  "acc": 0.8934114583333332,
+  "sd_pool": 0.0020775589618779455,
+  "sem_pool": 0.0007345280151293896,
+  "ctrl": 0.3573763020833333,
+  "beats_control": true,
+  "physical": true,
+  "decoder_matched": true,
+  "w_phys": 3,
+  "w_dec": 3,
+  "n_pools": 8
+ },
+ "(3, 1)": {
+  "acc": 0.8895182291666667,
+  "sd_pool": 0.0033943620370244813,
+  "sem_pool": 0.0012000882070910966,
+  "ctrl": 0.35982421875,
+  "beats_control": true,
+  "physical": true,
+  "decoder_matched": true,
+  "w_phys": 3,
+  "w_dec": 3,
+  "n_pools": 8
+ },
+ "(3, 2)": {
+  "acc": 0.8784960937499999,
+  "sd_pool": 0.003385523979526286,
+  "sem_pool": 0.0011969634818963515,
+  "ctrl": 0.3539713541666667,
+  "beats_control": true,
+  "physical": true,
+  "decoder_matched": true,
+  "w_phys": 3,
+  "w_dec": 3,
+  "n_pools": 8
+ },
+ "(3, 3)": {
+  "acc": 0.8873567708333333,
+  "sd_pool": 0.0015032800405966806,
+  "sem_pool": 0.0005314897553641506,
+  "ctrl": 0.35238932291666664,
+  "beats_control": true,
+  "physical": true,
+  "decoder_matched": true,
+  "w_phys": 3,
+  "w_dec": 3,
+  "n_pools": 8
+ },
+ "(3, 4)": {
+  "acc": 0.8797916666666667,
+  "sd_pool": 0.0017080066470447888,
+  "sem_pool": 0.000603871541218534,
+  "ctrl": 0.355078125,
+  "beats_control": true,
+  "physical": true,
+  "decoder_matched": true,
+  "w_phys": 3,
+  "w_dec": 3,
+  "n_pools": 8
+ },
+ "(3, 5)": {
+  "acc": 0.8790104166666667,
+  "sd_pool": 0.003448979749074201,
+  "sem_pool": 0.0012193984843727223,
+  "ctrl": 0.3518489583333333,
+  "beats_control": true,
+  "physical": true,
+  "decoder_matched": true,
+  "w_phys": 3,
+  "w_dec": 3,
+  "n_pools": 8
+ },
+ "(3, 6)": {
+  "acc": 0.9003450520833334,
+  "sd_pool": 0.0024038971277218265,
+  "sem_pool": 0.0008499059801434838,
+  "ctrl": 0.36192708333333334,
+  "beats_control": true,
+  "physical": true,
+  "decoder_matched": true,
+  "w_phys": 3,
+  "w_dec": 3,
+  "n_pools": 8
+ },
+ "(3, 7)": {
+  "acc": 0.8627148437500001,
+  "sd_pool": 0.004295211844434058,
+  "sem_pool": 0.0015185867109160501,
+  "ctrl": 0.3502278645833333,
+  "beats_control": true,
+  "physical": true,
+  "decoder_matched": true,
+  "w_phys": 3,
+  "w_dec": 3,
+  "n_pools": 8
+ }
+}

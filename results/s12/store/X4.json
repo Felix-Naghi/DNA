@@ -1,0 +1,86 @@
+{
+ "rows": [
+  {
+   "sweep": "L_eff (expect fall)",
+   "n_points": 12,
+   "monotone_increasing": false,
+   "monotone_decreasing": false,
+   "has_interior_turning_point": true,
+   "range": [
+    0.15656901041666665,
+    0.8703125
+   ],
+   "expected": "expect monotone fall",
+   "FLAG_missing_physics": false
+  },
+  {
+   "sweep": "s_b boost",
+   "n_points": 9,
+   "monotone_increasing": true,
+   "monotone_decreasing": false,
+   "has_interior_turning_point": false,
+   "range": [
+    0.70849609375,
+    0.8640950520833333
+   ],
+   "expected": "expect monotone rise",
+   "FLAG_missing_physics": false
+  },
+  {
+   "sweep": "salt KCl",
+   "n_points": 5,
+   "monotone_increasing": true,
+   "monotone_decreasing": false,
+   "has_interior_turning_point": false,
+   "range": [
+    0.43854817708333327,
+    0.8504752604166665
+   ],
+   "expected": "expect a turning point",
+   "FLAG_missing_physics": true
+  },
+  {
+   "sweep": "salt LiCl",
+   "n_points": 9,
+   "monotone_increasing": false,
+   "monotone_decreasing": false,
+   "has_interior_turning_point": true,
+   "range": [
+    0.23958984375,
+    0.5804427083333333
+   ],
+   "expected": "expect a turning point",
+   "FLAG_missing_physics": false
+  },
+  {
+   "sweep": "re-read ladder (cheap)",
+   "n_points": 6,
+   "monotone_increasing": false,
+   "monotone_decreasing": false,
+   "has_interior_turning_point": true,
+   "range": [
+    0.844921875,
+    0.9601171875
+   ],
+   "expected": "expect saturation",
+   "FLAG_missing_physics": false
+  },
+  {
+   "sweep": "dwell_cv",
+   "n_points": 6,
+   "monotone_increasing": false,
+   "monotone_decreasing": true,
+   "has_interior_turning_point": false,
+   "range": [
+    0.8021809895833334,
+    0.8497005208333335
+   ],
+   "expected": "expect monotone fall",
+   "FLAG_missing_physics": false
+  }
+ ],
+ "flagged": [
+  "salt KCl"
+ ],
+ "rule": "a clean monotone win with no countervailing term is a missing-physics bug until proven otherwise"
+}

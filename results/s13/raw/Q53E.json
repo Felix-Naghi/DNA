@@ -1,0 +1,171 @@
+{
+ "id": "Q53E",
+ "block": "Q53",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 15.0,
+ "control": 15.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "This is a solid-state nanopore whose single most important parameter has never been measured; the published evidence for its own pore class brackets it over a range that spans [0.4412, 0.6161] of consensus accuracy at coverage 20, and $335 plus one afternoon would replace that whole range with a number.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The kill criterion and the ONE-PAGE HANDOFF: $400 and a bench tomorrow.",
+ "prediction": "what to buy, what to measure FIRST, what result means STOP, and what the device is good for at each achievable tier. Written so that someone who has not read the other 33 report sections can act on it, and with every number carrying its item id.",
+ "param_marks": {
+  "handoff": "assembled from the session's own findings; every line degrades to NOT RUN with the item named"
+ },
+ "seed": 1337,
+ "wall_s": 0.00500178337097168,
+ "t": "2026-07-30 15:22:05",
+ "detail": {
+  "handoff": [
+   {
+    "heading": "WHAT THIS DEVICE IS",
+    "text": "a solid-state CBD nanopore in SiN, 1.5 nm, 4 M KCl, read with a tuned HMM and a de-novo soft consensus. Its binding parameter is s_b, the k-mer level spread as a fraction of the blocked current. The published solid-state evidence brackets s_b at [0.0141, 0.0266] and NOTHING in fourteen sessions has measured it on a real pore."
+   },
+   {
+    "heading": "THE HEADLINE, AS AN INTERVAL",
+    "text": "THE NUMBER TO QUOTE. Pore class SOLID-STATE; s_b bracket [0.0141, 0.0266] (boost [0.296, 0.560], Q49B). Single-read accuracy [0.4487, 0.5740]. De-novo consensus [0.4670, 0.5864] at coverage 1, [0.4672, 0.5898] at 5, [0.4412, 0.6161] at 20 and [0.0288, 0.2905] at 100. Reference-guided at coverage 20: [0.2776, 0.9882] -- a DIFFERENT product, requiring a known reference. Asymptotic ceiling [0.0070, 0.3692]; systematic fraction of the per-read error [0.978, 1.139]. Combined sampling sd 0.00723 -- the uncertainty is the PARAMETER, not the sampling. THIS SUPERSEDES Q43F's 0.7655 and Q48B's mixed-class interval."
+   },
+   {
+    "heading": "WHY IT IS AN INTERVAL AND NOT A NUMBER",
+    "text": "STRATIFIED -- s_b is PORE-TYPE-DEPENDENT and the empty four-way intersection is a MODELLING ERROR, not a data conflict"
+   },
+   {
+    "heading": "WHAT TO BUY, $400",
+    "text": "$335 MEASURE s_b ON ONE FABRICATED PORE; $0 DOWNLOAD ONE PUBLISHED k-MER LEVEL TABLE; $150 A SECOND PORE (multi-pore averaging)"
+   },
+   {
+    "heading": "WHAT TO MEASURE FIRST",
+    "text": "s_b. Fabricate one pore, thread one homopolymer, histogram the blocked current, divide its sd by its mean. That single number collapses the interval that dominates every result here. It costs $335 and one afternoon and it has been top of the ranking since session 11."
+   },
+   {
+    "heading": "WHAT TO DO WHILE THE PORE IS FABRICATING, $0",
+    "text": "download one published k-mer level table and rank-correlate it against `coh2.map_table` at w = 4-6. Two external structural validations have already failed and 61% of that failure is the level table's SHAPE, which three published homopolymers cannot test. This is the cheapest test the project has and it has never been run."
+   },
+   {
+    "heading": "WHAT RESULT MEANS STOP",
+    "text": "if the MEASURED s_b lands at or below 0.0141 -- the bottom of the published bracket -- then single-read accuracy is around [0.4487, 0.5740] and de-novo consensus plateaus at [0.0070, 0.3692]. At that ceiling the device cannot do de-novo assembly or variant calling at any depth, and the honest move is to stop building a SEQUENCER and either (a) sell it as the highest rung that clears -- rung None -- or (b) stop."
+   },
+   {
+    "heading": "WHAT RESULT MEANS CONTINUE",
+    "text": "if the measured s_b lands at or above the TOP of the bracket (0.0266), the consensus curve and the task ladder move up to the best-endpoint column of Q52D and the device is worth building out. Anything in between is the interval, and the interval is the honest answer."
+   },
+   {
+    "heading": "WHAT THE DEVICE IS GOOD FOR, PER TIER",
+    "text": "0.2962: highest clearing rung None (nothing); 0.5598: highest clearing rung None (nothing)"
+   },
+   {
+    "heading": "RESEQUENCING IS A DIFFERENT AND STRONGER PRODUCT",
+    "text": "reference-guided at coverage 20 reaches [0.2776, 0.9882] against de-novo [0.4412, 0.6161]. It REQUIRES a known reference, cannot discover novel sequence, and biases toward the reference. If the buyer has a reference, this is the product."
+   },
+   {
+    "heading": "THE PORE-CLASS FORK",
+    "text": "NEITHER CLASS WINS OUTRIGHT -- the accuracy brackets overlap -- the class decision is NOT DECIDABLE on the current evidence, and the reason is the protein bracket's quality rather than the measurement. Keep solid-state on feasibility alone -- which is a legitimate tie-break -- and record that the accuracy argument was never available."
+   },
+   {
+    "heading": "IS THERE A CHEAP WAY OUT ON s_b",
+    "text": "NO cheap solid-state route reaches protein-like s_b. Diameter is saturated and buys nothing; membrane thinning is the only live geometric term and the model has already spent it (1.36 nm effective assumed against Lee's 2.4 nm MEASURED); surface chemistry improves noise, not s_b; and the one route that addresses the residual -- a functionalised constriction -- is not garage-feasible at any price this project can pay."
+   },
+   {
+    "heading": "THE VALIDATION STATUS",
+    "text": "The corrected contrast vector (sign_flip) gives a worst pairwise d' fold error of 12.39 against a gate of 2.0 and a baseline of 13.04 -- FAIL. 61% of what is left is scale-free shape, so the sign of BASE_C was one structural error and not the only one. Q51B names the $0 next step."
+   },
+   {
+    "heading": "P(USEFUL DEVICE)",
+    "text": "P(useful device) = - for the highest rung that clears anywhere in the bracket (rung None, requiring - at depth None), over the fabrication lottery and a log-uniform prior on where in the solid-state bracket the true s_b sits. Per endpoint: {'0.2962': None, '0.5598': None}. This is NOT a probability that the model is right -- two external structural validations have failed and nothing here prices that."
+   },
+   {
+    "heading": "WHAT NO NUMBER HERE COVERS",
+    "text": "MODEL ERROR. Q51D's structural validation and Q40C before it both failed, and Q44E attributed 61% of that failure to the level table's SHAPE. Q51C measured whether shape is worth accuracy; whatever it found, no interval here covers the chance that the model is wrong in a way nothing measured has caught.; The +1.21x noise pessimism (Q47), which is the one term with a KNOWN SIGN and makes real devices better than the model to that extent -- and only to that extent.; Fabrication yield. Every number here assumes a pore that threads ssDNA at the modelled geometry.; The brake. 1000 bases/s is an ASSUMED braked translocation in both pore classes and has never been bought or measured."
+   }
+  ],
+  "kill_criterion": {
+   "criterion": "measured s_b <= 0.0141 on a real pore",
+   "why_that_threshold": "it is the bottom of the bracket the published solid-state evidence supports. Below it, the device is outside its own evidence and the ceiling forbids the tasks the project set out to do.",
+   "what_to_do_if_it_fires": "stop building a sequencer. Either sell the highest clearing rung honestly, or stop. Do NOT respond by re-tuning the decoder: Q52B measures how much of the error is SYSTEMATIC, and a decoder cannot remove it.",
+   "second_criterion": "if the published k-mer table rank-correlates poorly with `coh2.map_table`, the model's level structure is wrong in a way no parameter fixes, and every accuracy number here is on a different footing than it looks. That is a $0 test and it should be run BEFORE the $335 one."
+  },
+  "degraded_lines": [],
+  "n_findings_on_disk": 170,
+  "bracket": [
+   0.296151179168909,
+   0.5597910632161168
+  ],
+  "bracket_source": "Q49B",
+  "supersedes": "Q48E and Q37E, both of which were written before s_b was stratified by pore class and therefore quoted a device at evidence from a different pore class.",
+  "the_one_sentence_version": "This is a solid-state nanopore whose single most important parameter has never been measured; the published evidence for its own pore class brackets it over a range that spans [0.4412, 0.6161] of consensus accuracy at coverage 20, and $335 plus one afternoon would replace that whole range with a number.",
+  "reading": "This is a solid-state nanopore whose single most important parameter has never been measured; the published evidence for its own pore class brackets it over a range that spans [0.4412, 0.6161] of consensus accuracy at coverage 20, and $335 plus one afternoon would replace that whole range with a number."
+ },
+ "rows": [
+  {
+   "heading": "WHAT THIS DEVICE IS",
+   "text": "a solid-state CBD nanopore in SiN, 1.5 nm, 4 M KCl, read with a tuned HMM and a de-novo soft consensus. Its binding parameter is s_b, the k-mer level spread as a fraction of the blocked current. The published solid-state evidence brackets s_b at [0.0141, 0.0266] and NOTHING in fourteen sessions has "
+  },
+  {
+   "heading": "THE HEADLINE, AS AN INTERVAL",
+   "text": "THE NUMBER TO QUOTE. Pore class SOLID-STATE; s_b bracket [0.0141, 0.0266] (boost [0.296, 0.560], Q49B). Single-read accuracy [0.4487, 0.5740]. De-novo consensus [0.4670, 0.5864] at coverage 1, [0.4672, 0.5898] at 5, [0.4412, 0.6161] at 20 and [0.0288, 0.2905] at 100. Reference-guided at coverage 20:"
+  },
+  {
+   "heading": "WHY IT IS AN INTERVAL AND NOT A NUMBER",
+   "text": "STRATIFIED -- s_b is PORE-TYPE-DEPENDENT and the empty four-way intersection is a MODELLING ERROR, not a data conflict"
+  },
+  {
+   "heading": "WHAT TO BUY, $400",
+   "text": "$335 MEASURE s_b ON ONE FABRICATED PORE; $0 DOWNLOAD ONE PUBLISHED k-MER LEVEL TABLE; $150 A SECOND PORE (multi-pore averaging)"
+  },
+  {
+   "heading": "WHAT TO MEASURE FIRST",
+   "text": "s_b. Fabricate one pore, thread one homopolymer, histogram the blocked current, divide its sd by its mean. That single number collapses the interval that dominates every result here. It costs $335 and one afternoon and it has been top of the ranking since session 11."
+  },
+  {
+   "heading": "WHAT TO DO WHILE THE PORE IS FABRICATING, $0",
+   "text": "download one published k-mer level table and rank-correlate it against `coh2.map_table` at w = 4-6. Two external structural validations have already failed and 61% of that failure is the level table's SHAPE, which three published homopolymers cannot test. This is the cheapest test the project has an"
+  },
+  {
+   "heading": "WHAT RESULT MEANS STOP",
+   "text": "if the MEASURED s_b lands at or below 0.0141 -- the bottom of the published bracket -- then single-read accuracy is around [0.4487, 0.5740] and de-novo consensus plateaus at [0.0070, 0.3692]. At that ceiling the device cannot do de-novo assembly or variant calling at any depth, and the honest move i"
+  },
+  {
+   "heading": "WHAT RESULT MEANS CONTINUE",
+   "text": "if the measured s_b lands at or above the TOP of the bracket (0.0266), the consensus curve and the task ladder move up to the best-endpoint column of Q52D and the device is worth building out. Anything in between is the interval, and the interval is the honest answer."
+  },
+  {
+   "heading": "WHAT THE DEVICE IS GOOD FOR, PER TIER",
+   "text": "0.2962: highest clearing rung None (nothing); 0.5598: highest clearing rung None (nothing)"
+  },
+  {
+   "heading": "RESEQUENCING IS A DIFFERENT AND STRONGER PRODUCT",
+   "text": "reference-guided at coverage 20 reaches [0.2776, 0.9882] against de-novo [0.4412, 0.6161]. It REQUIRES a known reference, cannot discover novel sequence, and biases toward the reference. If the buyer has a reference, this is the product."
+  },
+  {
+   "heading": "THE PORE-CLASS FORK",
+   "text": "NEITHER CLASS WINS OUTRIGHT -- the accuracy brackets overlap -- the class decision is NOT DECIDABLE on the current evidence, and the reason is the protein bracket's quality rather than the measurement. Keep solid-state on feasibility alone -- which is a legitimate tie-break -- and record that the ac"
+  },
+  {
+   "heading": "IS THERE A CHEAP WAY OUT ON s_b",
+   "text": "NO cheap solid-state route reaches protein-like s_b. Diameter is saturated and buys nothing; membrane thinning is the only live geometric term and the model has already spent it (1.36 nm effective assumed against Lee's 2.4 nm MEASURED); surface chemistry improves noise, not s_b; and the one route th"
+  },
+  {
+   "heading": "THE VALIDATION STATUS",
+   "text": "The corrected contrast vector (sign_flip) gives a worst pairwise d' fold error of 12.39 against a gate of 2.0 and a baseline of 13.04 -- FAIL. 61% of what is left is scale-free shape, so the sign of BASE_C was one structural error and not the only one. Q51B names the $0 next step."
+  },
+  {
+   "heading": "P(USEFUL DEVICE)",
+   "text": "P(useful device) = - for the highest rung that clears anywhere in the bracket (rung None, requiring - at depth None), over the fabrication lottery and a log-uniform prior on where in the solid-state bracket the true s_b sits. Per endpoint: {'0.2962': None, '0.5598': None}. This is NOT a probability "
+  },
+  {
+   "heading": "WHAT NO NUMBER HERE COVERS",
+   "text": "MODEL ERROR. Q51D's structural validation and Q40C before it both failed, and Q44E attributed 61% of that failure to the level table's SHAPE. Q51C measured whether shape is worth accuracy; whatever it found, no interval here covers the chance that the model is wrong in a way nothing measured has cau"
+  }
+ ]
+}

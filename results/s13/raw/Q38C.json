@@ -1,0 +1,749 @@
+{
+ "id": "Q38C",
+ "block": "Q38",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.9517738986049264,
+ "control": 3.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "order-free route: s_b = 0.0452 of the blocked current, boost-equivalent 0.95. Reported interval [0.30, 1.54] over w in [3, 4, 5, 6], rho in [0.3, 0.55, 0.8] and three profiles, plus the surviving pairwise routes. The historic x3 is ABOVE that interval. FALSIFICATION: measured blockade order ATC vs model order AGCT; the (A-C)/(A-T) separation ratio is 3.00 measured against 0.95 in the model (p = 0.000 on level-map draws) -- the model's per-base contrast vector is INCONSISTENT with the measured level spacing.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Venta et al. report THREE homopolymer blockade amplitudes, which is one more than the mapping needs. The prediction is (a) that the order-free spread route pins s_b near the BOTTOM of the historic 1.0-4.0 boost axis, and (b) that the third level FALSIFIES the model's per-base contrast vector: the pairwise s_b estimates will disagree with one another by much more than the level-map draw spread can explain.",
+ "prediction": "compute s_b three ways -- the order-free homopolymer-spread route, each pairwise route, and a scale-free RATIO test that is invariant to I_0, to the voltage and to s_b itself. Then sweep the mapping over w in {3,4,5,6}, rho in {0.30,0.55,0.80} and profile in {gauss, uniform, edge}, and report the interval that sweep produces. DELIVERABLE: s_b and its boost equivalent as an INTERVAL, the ratio test, and the falsification verdict. metric = the central boost-equivalent; control = the historic 3.0. No gate.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 0.09746098518371582,
+ "t": "2026-07-30 04:56:15",
+ "detail": {
+  "source": {
+   "citation": "Venta, Shemer, Puster, Rodriguez-Manzo, Balan, Rosenstein, Shepard, Drndic, 'Differentiation of Short, Single-Stranded DNA Homopolymers in Solid-State Nanopores', ACS Nano 7(5): 4629-4636 (2013), doi 10.1021/nn4014388",
+   "mark": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+   "pore_d_nm": [
+    0.8,
+    2.0
+   ],
+   "membrane_nm": [
+    5.0,
+    8.0
+   ],
+   "L_eff_nm_example": 1.7,
+   "G_nS_example": 9.9,
+   "v_bias_V_max": 1.0,
+   "n_nt": 30,
+   "snr_reported": 10.0,
+   "bandwidth_Hz": 1000000.0,
+   "dI_nA": {
+    "A": 5.1,
+    "C": 4.2,
+    "T": 4.8
+   },
+   "dI_sd_nA": {
+    "A": 0.4,
+    "C": 0.1,
+    "T": 0.2
+   },
+   "G_missing": true,
+   "needs_verification": [
+    "that the three amplitudes and the 9.9 nS / 1 V example belong to the SAME pore and the SAME voltage (the ASSUMED-PAIRING; if they do not, the absolute s_b moves but the RATIO test in Q38C does not)",
+    "whether the +- figures are event-to-event sd, sem, or pore-to-pore spread -- this sets how much of the observed level spread is measurement rather than sequence",
+    "the number of events behind each mean",
+    "whether poly(dG) was measured anywhere in the paper or its SI"
+   ]
+  },
+  "I_open_nA_assumed": 9.9,
+  "assumed_pairing_note": "I_0 = G x V = 9.9 nS x 1 V. ASSUMED-PAIRING. Every ABSOLUTE number below scales as 1/I_0; the ratio test does not.",
+  "central_order_free": {
+   "b": {
+    "A": 0.5151515151515151,
+    "C": 0.42424242424242425,
+    "T": 0.4848484848484848
+   },
+   "bbar": 0.47474747474747475,
+   "sd_of_b": 0.04628864338339231,
+   "sd_frac_of_blocked": 0.08812645567222765,
+   "k_hp": 1.9478364521747604,
+   "s_b": 0.045243252108684184,
+   "boost_equiv": 0.9517738986049264
+  },
+  "central_using_4base_k_hp": {
+   "b": {
+    "A": 0.5151515151515151,
+    "C": 0.42424242424242425,
+    "T": 0.4848484848484848
+   },
+   "bbar": 0.47474747474747475,
+   "sd_of_b": 0.04628864338339231,
+   "sd_frac_of_blocked": 0.08812645567222765,
+   "k_hp": 1.7777494958195514,
+   "s_b": 0.04957191993554801,
+   "boost_equiv": 1.0428352803871859
+  },
+  "pairwise": [
+   {
+    "pair": "A/T",
+    "delta_b": 0.03030303030303033,
+    "z_model": 3.320300178088894,
+    "z_draw_sd": 0.7778174593052024,
+    "s_b": 0.017375630093034063,
+    "s_b_lo": 0.014077757838350639,
+    "s_b_hi": 0.022691327365209152,
+    "boost_equiv": 0.3655279057888458,
+    "boost_lo": 0.296151179168909,
+    "boost_hi": 0.47735324284436986
+   },
+   {
+    "pair": "A/C",
+    "delta_b": 0.09090909090909088,
+    "z_model": 3.1455475371368475,
+    "z_draw_sd": 0.7778174593052024,
+    "s_b": 0.05502282862794112,
+    "s_b_lo": 0.04411440771732426,
+    "s_b_hi": 0.07309824911943762,
+    "boost_equiv": 1.15750503499801,
+    "boost_lo": 0.92802660862891,
+    "boost_hi": 1.5377543015358777
+   },
+   {
+    "pair": "T/C",
+    "delta_b": 0.06060606060606055,
+    "z_model": -0.17475264095204704,
+    "z_draw_sd": 0.7778174593052024,
+    "s_b": 0.6602739435352931,
+    "s_b_lo": 0.1211297891393554,
+    "s_b_hi": 115384.61538461527,
+    "boost_equiv": 13.890060419976114,
+    "boost_lo": 2.548184895493577,
+    "boost_hi": 2427324.741374326
+   }
+  ],
+  "falsification": {
+   "measured_order_by_blockade": "ATC",
+   "model_order_by_c_vector": "AGCT",
+   "ratio_(A-C)/(A-T)_measured": 2.9999999999999964,
+   "ratio_(A-C)/(A-T)_model_deterministic": 0.9473684210526316,
+   "p_ratio_this_extreme_on_level_map_draws": 0.00025,
+   "pairwise_boost_spread_x": 37.99999999999993,
+   "verdict": "the model's per-base contrast vector is INCONSISTENT with the measured level spacing",
+   "what_it_does_NOT_invalidate": "the order-free spread route, which uses only sd({b_X}) and k_hp. k_hp does depend on the c-vector through var(c_subset), so it is not immune -- the (w, rho, profile) sweep is reported for that reason."
+  },
+  "sensitivity_grid": [
+   {
+    "w": 3,
+    "rho": 0.3,
+    "profile": "gauss",
+    "k_hp": 2.034576127010959,
+    "s_b": 0.043314405640695386,
+    "boost_equiv": 0.9111971134030584
+   },
+   {
+    "w": 3,
+    "rho": 0.3,
+    "profile": "uniform",
+    "k_hp": 2.130044167786918,
+    "s_b": 0.041373064936859806,
+    "boost_equiv": 0.8703574892802964
+   },
+   {
+    "w": 3,
+    "rho": 0.3,
+    "profile": "edge",
+    "k_hp": 2.1194048108902916,
+    "s_b": 0.0415807566442244,
+    "boost_equiv": 0.8747266611857876
+   },
+   {
+    "w": 3,
+    "rho": 0.55,
+    "profile": "gauss",
+    "k_hp": 1.845636749939126,
+    "s_b": 0.04774853755763928,
+    "boost_equiv": 1.0044771236768595
+   },
+   {
+    "w": 3,
+    "rho": 0.55,
+    "profile": "uniform",
+    "k_hp": 1.9264266839091733,
+    "s_b": 0.04574607297974005,
+    "boost_equiv": 0.9623516479584684
+   },
+   {
+    "w": 3,
+    "rho": 0.55,
+    "profile": "edge",
+    "k_hp": 1.9174112684360882,
+    "s_b": 0.04596116499519003,
+    "boost_equiv": 0.9668764987718415
+   },
+   {
+    "w": 3,
+    "rho": 0.8,
+    "profile": "gauss",
+    "k_hp": 1.497330960932881,
+    "s_b": 0.05885569588257381,
+    "boost_equiv": 1.238136352150313
+   },
+   {
+    "w": 3,
+    "rho": 0.8,
+    "profile": "uniform",
+    "k_hp": 1.5489634025502,
+    "s_b": 0.05689382688263456,
+    "boost_equiv": 1.1968648780719515
+   },
+   {
+    "w": 3,
+    "rho": 0.8,
+    "profile": "edge",
+    "k_hp": 1.5431791186275483,
+    "s_b": 0.05710708148423131,
+    "boost_equiv": 1.201351075551072
+   },
+   {
+    "w": 4,
+    "rho": 0.3,
+    "profile": "gauss",
+    "k_hp": 2.155297159836962,
+    "s_b": 0.04088830872810782,
+    "boost_equiv": 0.860159762875296
+   },
+   {
+    "w": 4,
+    "rho": 0.3,
+    "profile": "uniform",
+    "k_hp": 2.453456923532743,
+    "s_b": 0.03591930016253719,
+    "boost_equiv": 0.755627651803938
+   },
+   {
+    "w": 4,
+    "rho": 0.3,
+    "profile": "edge",
+    "k_hp": 2.4254475429953524,
+    "s_b": 0.03633410086593512,
+    "boost_equiv": 0.764353737224781
+   },
+   {
+    "w": 4,
+    "rho": 0.55,
+    "profile": "gauss",
+    "k_hp": 1.9478364521747604,
+    "s_b": 0.045243252108684184,
+    "boost_equiv": 0.9517738986049264
+   },
+   {
+    "w": 4,
+    "rho": 0.55,
+    "profile": "uniform",
+    "k_hp": 2.201664451720499,
+    "s_b": 0.0400271965164178,
+    "boost_equiv": 0.8420447050786615
+   },
+   {
+    "w": 4,
+    "rho": 0.55,
+    "profile": "edge",
+    "k_hp": 2.1777471117315073,
+    "s_b": 0.040466799472487464,
+    "boost_equiv": 0.8512925508862877
+   },
+   {
+    "w": 4,
+    "rho": 0.8,
+    "profile": "gauss",
+    "k_hp": 1.562721669548109,
+    "s_b": 0.05639293124905033,
+    "boost_equiv": 1.186327629581825
+   },
+   {
+    "w": 4,
+    "rho": 0.8,
+    "profile": "uniform",
+    "k_hp": 1.7279226921132371,
+    "s_b": 0.05100138801027587,
+    "boost_equiv": 1.072906735002047
+   },
+   {
+    "w": 4,
+    "rho": 0.8,
+    "profile": "edge",
+    "k_hp": 1.712207777963489,
+    "s_b": 0.051469486826561335,
+    "boost_equiv": 1.0827540429329205
+   },
+   {
+    "w": 5,
+    "rho": 0.3,
+    "profile": "gauss",
+    "k_hp": 2.187118066542111,
+    "s_b": 0.04029341489166052,
+    "boost_equiv": 0.8476450916352326
+   },
+   {
+    "w": 5,
+    "rho": 0.3,
+    "profile": "uniform",
+    "k_hp": 2.7389438830575625,
+    "s_b": 0.032175341823305094,
+    "boost_equiv": 0.6768666950056669
+   },
+   {
+    "w": 5,
+    "rho": 0.3,
+    "profile": "edge",
+    "k_hp": 2.6845956084480127,
+    "s_b": 0.03282671527693301,
+    "boost_equiv": 0.6905695174711678
+   },
+   {
+    "w": 5,
+    "rho": 0.55,
+    "profile": "gauss",
+    "k_hp": 1.9748365052105012,
+    "s_b": 0.04462468434207626,
+    "boost_equiv": 0.9387612032893579
+   },
+   {
+    "w": 5,
+    "rho": 0.55,
+    "profile": "uniform",
+    "k_hp": 2.4461261102940206,
+    "s_b": 0.03602694697602283,
+    "boost_equiv": 0.7578921978427041
+   },
+   {
+    "w": 5,
+    "rho": 0.55,
+    "profile": "edge",
+    "k_hp": 2.399500834692202,
+    "s_b": 0.0367269952142076,
+    "boost_equiv": 0.7726189827181164
+   },
+   {
+    "w": 5,
+    "rho": 0.8,
+    "profile": "gauss",
+    "k_hp": 1.5801150178326893,
+    "s_b": 0.055772177770389966,
+    "boost_equiv": 1.1732689538474224
+   },
+   {
+    "w": 5,
+    "rho": 0.8,
+    "profile": "uniform",
+    "k_hp": 1.8900121791670605,
+    "s_b": 0.04662745385644314,
+    "boost_equiv": 0.9808930938996303
+   },
+   {
+    "w": 5,
+    "rho": 0.8,
+    "profile": "edge",
+    "k_hp": 1.8589076578344048,
+    "s_b": 0.04740765648084609,
+    "boost_equiv": 0.9973060717232837
+   },
+   {
+    "w": 6,
+    "rho": 0.3,
+    "profile": "gauss",
+    "k_hp": 2.195029414011773,
+    "s_b": 0.04014818895349663,
+    "boost_equiv": 0.8445900005243469
+   },
+   {
+    "w": 6,
+    "rho": 0.3,
+    "profile": "uniform",
+    "k_hp": 2.99736155867892,
+    "s_b": 0.029401343130279277,
+    "boost_equiv": 0.6185105992846129
+   },
+   {
+    "w": 6,
+    "rho": 0.3,
+    "profile": "edge",
+    "k_hp": 2.9169925177093394,
+    "s_b": 0.03021140957242898,
+    "boost_equiv": 0.635551816700234
+   },
+   {
+    "w": 6,
+    "rho": 0.55,
+    "profile": "gauss",
+    "k_hp": 1.9815529775391718,
+    "s_b": 0.04447342900802436,
+    "boost_equiv": 0.9355792728960797
+   },
+   {
+    "w": 6,
+    "rho": 0.55,
+    "profile": "uniform",
+    "k_hp": 2.668284006052314,
+    "s_b": 0.033027389690278665,
+    "boost_equiv": 0.6947910678646151
+   },
+   {
+    "w": 6,
+    "rho": 0.55,
+    "profile": "edge",
+    "k_hp": 2.5991164243548757,
+    "s_b": 0.03390631325570629,
+    "boost_equiv": 0.71328081980449
+   },
+   {
+    "w": 6,
+    "rho": 0.8,
+    "profile": "gauss",
+    "k_hp": 1.5844489756003373,
+    "s_b": 0.05561962362267748,
+    "boost_equiv": 1.1700597005521933
+   },
+   {
+    "w": 6,
+    "rho": 0.8,
+    "profile": "uniform",
+    "k_hp": 2.039258503691914,
+    "s_b": 0.04321495068559565,
+    "boost_equiv": 0.9091048979689543
+   },
+   {
+    "w": 6,
+    "rho": 0.8,
+    "profile": "edge",
+    "k_hp": 1.9926194382595208,
+    "s_b": 0.04422643580612806,
+    "boost_equiv": 0.9303833227434904
+   }
+  ],
+  "interval_boost_equiv_reported": [
+   0.296151179168909,
+   1.5377543015358777
+  ],
+  "interval_boost_equiv_including_rejected_pair": [
+   0.3655279057888458,
+   1.238136352150313
+  ],
+  "rejected_from_interval": [
+   "T/C pairwise -- the model places C and T 0.10 apart on a 1.90 span while the measurement places them furthest apart of the three, so that pair divides by a near-zero model separation and returns an absurd s_b. It is reported and excluded, not dropped."
+  ],
+  "historic_boost": 3.0,
+  "historic_inside_reported_interval": false,
+  "reading": "order-free route: s_b = 0.0452 of the blocked current, boost-equivalent 0.95. Reported interval [0.30, 1.54] over w in [3, 4, 5, 6], rho in [0.3, 0.55, 0.8] and three profiles, plus the surviving pairwise routes. The historic x3 is ABOVE that interval. FALSIFICATION: measured blockade order ATC vs model order AGCT; the (A-C)/(A-T) separation ratio is 3.00 measured against 0.95 in the model (p = 0.000 on level-map draws) -- the model's per-base contrast vector is INCONSISTENT with the measured level spacing."
+ },
+ "rows": [
+  {
+   "w": 3,
+   "rho": 0.3,
+   "profile": "gauss",
+   "k_hp": 2.034576127010959,
+   "s_b": 0.043314405640695386,
+   "boost_equiv": 0.9111971134030584
+  },
+  {
+   "w": 3,
+   "rho": 0.3,
+   "profile": "uniform",
+   "k_hp": 2.130044167786918,
+   "s_b": 0.041373064936859806,
+   "boost_equiv": 0.8703574892802964
+  },
+  {
+   "w": 3,
+   "rho": 0.3,
+   "profile": "edge",
+   "k_hp": 2.1194048108902916,
+   "s_b": 0.0415807566442244,
+   "boost_equiv": 0.8747266611857876
+  },
+  {
+   "w": 3,
+   "rho": 0.55,
+   "profile": "gauss",
+   "k_hp": 1.845636749939126,
+   "s_b": 0.04774853755763928,
+   "boost_equiv": 1.0044771236768595
+  },
+  {
+   "w": 3,
+   "rho": 0.55,
+   "profile": "uniform",
+   "k_hp": 1.9264266839091733,
+   "s_b": 0.04574607297974005,
+   "boost_equiv": 0.9623516479584684
+  },
+  {
+   "w": 3,
+   "rho": 0.55,
+   "profile": "edge",
+   "k_hp": 1.9174112684360882,
+   "s_b": 0.04596116499519003,
+   "boost_equiv": 0.9668764987718415
+  },
+  {
+   "w": 3,
+   "rho": 0.8,
+   "profile": "gauss",
+   "k_hp": 1.497330960932881,
+   "s_b": 0.05885569588257381,
+   "boost_equiv": 1.238136352150313
+  },
+  {
+   "w": 3,
+   "rho": 0.8,
+   "profile": "uniform",
+   "k_hp": 1.5489634025502,
+   "s_b": 0.05689382688263456,
+   "boost_equiv": 1.1968648780719515
+  },
+  {
+   "w": 3,
+   "rho": 0.8,
+   "profile": "edge",
+   "k_hp": 1.5431791186275483,
+   "s_b": 0.05710708148423131,
+   "boost_equiv": 1.201351075551072
+  },
+  {
+   "w": 4,
+   "rho": 0.3,
+   "profile": "gauss",
+   "k_hp": 2.155297159836962,
+   "s_b": 0.04088830872810782,
+   "boost_equiv": 0.860159762875296
+  },
+  {
+   "w": 4,
+   "rho": 0.3,
+   "profile": "uniform",
+   "k_hp": 2.453456923532743,
+   "s_b": 0.03591930016253719,
+   "boost_equiv": 0.755627651803938
+  },
+  {
+   "w": 4,
+   "rho": 0.3,
+   "profile": "edge",
+   "k_hp": 2.4254475429953524,
+   "s_b": 0.03633410086593512,
+   "boost_equiv": 0.764353737224781
+  },
+  {
+   "w": 4,
+   "rho": 0.55,
+   "profile": "gauss",
+   "k_hp": 1.9478364521747604,
+   "s_b": 0.045243252108684184,
+   "boost_equiv": 0.9517738986049264
+  },
+  {
+   "w": 4,
+   "rho": 0.55,
+   "profile": "uniform",
+   "k_hp": 2.201664451720499,
+   "s_b": 0.0400271965164178,
+   "boost_equiv": 0.8420447050786615
+  },
+  {
+   "w": 4,
+   "rho": 0.55,
+   "profile": "edge",
+   "k_hp": 2.1777471117315073,
+   "s_b": 0.040466799472487464,
+   "boost_equiv": 0.8512925508862877
+  },
+  {
+   "w": 4,
+   "rho": 0.8,
+   "profile": "gauss",
+   "k_hp": 1.562721669548109,
+   "s_b": 0.05639293124905033,
+   "boost_equiv": 1.186327629581825
+  },
+  {
+   "w": 4,
+   "rho": 0.8,
+   "profile": "uniform",
+   "k_hp": 1.7279226921132371,
+   "s_b": 0.05100138801027587,
+   "boost_equiv": 1.072906735002047
+  },
+  {
+   "w": 4,
+   "rho": 0.8,
+   "profile": "edge",
+   "k_hp": 1.712207777963489,
+   "s_b": 0.051469486826561335,
+   "boost_equiv": 1.0827540429329205
+  },
+  {
+   "w": 5,
+   "rho": 0.3,
+   "profile": "gauss",
+   "k_hp": 2.187118066542111,
+   "s_b": 0.04029341489166052,
+   "boost_equiv": 0.8476450916352326
+  },
+  {
+   "w": 5,
+   "rho": 0.3,
+   "profile": "uniform",
+   "k_hp": 2.7389438830575625,
+   "s_b": 0.032175341823305094,
+   "boost_equiv": 0.6768666950056669
+  },
+  {
+   "w": 5,
+   "rho": 0.3,
+   "profile": "edge",
+   "k_hp": 2.6845956084480127,
+   "s_b": 0.03282671527693301,
+   "boost_equiv": 0.6905695174711678
+  },
+  {
+   "w": 5,
+   "rho": 0.55,
+   "profile": "gauss",
+   "k_hp": 1.9748365052105012,
+   "s_b": 0.04462468434207626,
+   "boost_equiv": 0.9387612032893579
+  },
+  {
+   "w": 5,
+   "rho": 0.55,
+   "profile": "uniform",
+   "k_hp": 2.4461261102940206,
+   "s_b": 0.03602694697602283,
+   "boost_equiv": 0.7578921978427041
+  },
+  {
+   "w": 5,
+   "rho": 0.55,
+   "profile": "edge",
+   "k_hp": 2.399500834692202,
+   "s_b": 0.0367269952142076,
+   "boost_equiv": 0.7726189827181164
+  },
+  {
+   "w": 5,
+   "rho": 0.8,
+   "profile": "gauss",
+   "k_hp": 1.5801150178326893,
+   "s_b": 0.055772177770389966,
+   "boost_equiv": 1.1732689538474224
+  },
+  {
+   "w": 5,
+   "rho": 0.8,
+   "profile": "uniform",
+   "k_hp": 1.8900121791670605,
+   "s_b": 0.04662745385644314,
+   "boost_equiv": 0.9808930938996303
+  },
+  {
+   "w": 5,
+   "rho": 0.8,
+   "profile": "edge",
+   "k_hp": 1.8589076578344048,
+   "s_b": 0.04740765648084609,
+   "boost_equiv": 0.9973060717232837
+  },
+  {
+   "w": 6,
+   "rho": 0.3,
+   "profile": "gauss",
+   "k_hp": 2.195029414011773,
+   "s_b": 0.04014818895349663,
+   "boost_equiv": 0.8445900005243469
+  },
+  {
+   "w": 6,
+   "rho": 0.3,
+   "profile": "uniform",
+   "k_hp": 2.99736155867892,
+   "s_b": 0.029401343130279277,
+   "boost_equiv": 0.6185105992846129
+  },
+  {
+   "w": 6,
+   "rho": 0.3,
+   "profile": "edge",
+   "k_hp": 2.9169925177093394,
+   "s_b": 0.03021140957242898,
+   "boost_equiv": 0.635551816700234
+  },
+  {
+   "w": 6,
+   "rho": 0.55,
+   "profile": "gauss",
+   "k_hp": 1.9815529775391718,
+   "s_b": 0.04447342900802436,
+   "boost_equiv": 0.9355792728960797
+  },
+  {
+   "w": 6,
+   "rho": 0.55,
+   "profile": "uniform",
+   "k_hp": 2.668284006052314,
+   "s_b": 0.033027389690278665,
+   "boost_equiv": 0.6947910678646151
+  },
+  {
+   "w": 6,
+   "rho": 0.55,
+   "profile": "edge",
+   "k_hp": 2.5991164243548757,
+   "s_b": 0.03390631325570629,
+   "boost_equiv": 0.71328081980449
+  },
+  {
+   "w": 6,
+   "rho": 0.8,
+   "profile": "gauss",
+   "k_hp": 1.5844489756003373,
+   "s_b": 0.05561962362267748,
+   "boost_equiv": 1.1700597005521933
+  },
+  {
+   "w": 6,
+   "rho": 0.8,
+   "profile": "uniform",
+   "k_hp": 2.039258503691914,
+   "s_b": 0.04321495068559565,
+   "boost_equiv": 0.9091048979689543
+  },
+  {
+   "w": 6,
+   "rho": 0.8,
+   "profile": "edge",
+   "k_hp": 1.9926194382595208,
+   "s_b": 0.04422643580612806,
+   "boost_equiv": 0.9303833227434904
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "ONE_PAGE": [
+  "**BUILD PATH C -- the $335 SiN rig, sold as a designed-barcode reader and coarse-task instrument, not as a sequencer.**",
+  "",
+  "**Buy:** nothing new for the decision. $120 of oligos for the first measurement (one poly-dA 40-mer, one defined mixed 40-mer). The rig, the chips, the salt and the electrodes are already counted in the $335. Do NOT buy the $2500 front end, the MoS2 film or the ionic liquid until the first measurement is back.",
+  "",
+  "**Measure first, in this order, one session:**",
+  "1. Open-pore conductance and its linearity in V (25-200 mV). Rejects a bad chip in ten minutes. PASS: G within 10% of the L_eff = 2.4 nm prediction, linear in V, stable between records.",
+  "2. Noise PSD vs bias, 8 points x 2 polarities x 60 s, plus a sealed-chip control at every bias. Fit S_I ~ V^n. n = 2 confirms the ledger; n = 0 means every accuracy curve needs re-measuring.",
+  "3. **Blocked-level histogram**, poly-dA control FIRST, then the mixed template. 100 single-file events. This is the measurement -- it settles s_b and the blockade together.",
+  "4. **Dwell histogram from the same events.** Free. It settles the translocation speed, which spans five decades and is the wall with the largest uncertainty.",
+  "",
+  "**What means STOP:** a dwell histogram at 1e5 bases/s or faster with no accessible brake -- the card sees 0.16 samples per base and the measured accuracy there is 0.171, its own control. Also stop if the open-pore current drifts upward between records (pore growth): nothing measured that day is trustworthy.",
+  "",
+  "**What means REOPEN everything:** s_b >= 0.10 on a pore you made. 3.8x the highest bench-measured solid-state endpoint. It overturns the de-novo kill in one afternoon and it is the only result on any of these lists that can.",
+  "",
+  "**What the device is good for, by tier:**",
+  "- Tier 1 (works now, measured): presence/absence and coarse discrimination; designed-barcode reading at 4 distinguishable tags, vote accuracy 1.0000 at coverage 20.",
+  "- Tier 2 (works with a reference): reference-guided consensus 0.9882 at coverage 20. You must already know what you are looking at.",
+  "- Tier 3 (does NOT work): de-novo base resolution. Best solid-state point measured anywhere this session is 0.7148 +- 0.0085 against a 0.90 gate, at the bench-measured s_b bracket. Do not sell this tier."
+ ],
+ "where_it_lives": "HANDOFF.md section 6, rendered by handoff13._next_decision() directly from this record -- so it is REGENERATED with the file after every queue item rather than transcribed into it once and left to go stale.",
+ "recommendation_it_serves": "PATH C -- SiN coarse tasks and designed barcodes",
+ "marks": {
+  "tiers": "MEASURED (Q56B/Q56C/Q56D/Q54C)",
+  "thresholds": "PRE-DECLARED (Q68C/Q68D)",
+  "oligo_cost": "ASSUMED, NEEDS VERIFICATION"
+ },
+ "reading": "ONE-PAGE HANDOFF for PATH C written into HANDOFF.md section 6: buy $120 of oligos and nothing else; measure conductance, then noise PSD vs bias, then the blocked-level histogram, then the dwell histogram from the same events; STOP at a dwell histogram of 1e5 bases/s or faster with no brake, or at a drifting open-pore current; REOPEN everything at s_b >= 0.10; sell tiers 1 and 2 (designed barcodes, reference-guided consensus) and never tier 3 (de novo)."
+}

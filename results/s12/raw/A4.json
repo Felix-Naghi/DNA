@@ -1,0 +1,46 @@
+{
+ "id": "A4",
+ "block": "audit",
+ "gate": [
+  "le",
+  0.05
+ ],
+ "gate_value_used": 0.05,
+ "metric": 0.0,
+ "control": 0.05,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 4,
+ "verdict": "PASS",
+ "note": "0 stage-2 rows above 0.98; worst truth-shuffled excess over control +0.0000 (gate 0.05)",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Nothing measured above 0.98 in this session's stage 2 survives a truth-shuffle: decoding a trace built from a DIFFERENT sequence than the one scored against collapses to chance.",
+ "prediction": "for every configuration in stage 2 whose accuracy exceeded 0.98, re-run it with shuffle_truth = True (the simulator gets a shuffled copy, the scorer keeps the original). metric = max over configurations of (shuffled-truth accuracy - that configuration's own shuffled control). Gate 0.05: at or below it the high score is not leakage. Control 0.05.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0080108642578125,
+ "t": "2026-07-27 01:46:52",
+ "detail": {
+  "n_configs_above_098": 0,
+  "hits": [],
+  "rows": [],
+  "worst_excess": 0.0,
+  "test": "the simulator receives a SHUFFLED copy of the read; the scorer keeps the original. Any path by which the true sequence reaches the decoder shows up as accuracy above the shuffled control.",
+  "verdict": "no leakage: every configuration above 0.98 collapses to its own shuffled control",
+  "note_if_empty": "nothing in stage 2 exceeded 0.98, so the audit had nothing to test"
+ },
+ "rows": []
+}

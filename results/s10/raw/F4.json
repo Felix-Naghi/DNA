@@ -1,0 +1,89 @@
+{
+ "id": "F4",
+ "block": "F",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 295.0,
+ "control": 565.0,
+ "verdict": "MEASURED",
+ "note": "cheapest fastest kill: sigma_delta does NOT fall as 1/sqrt(C) between 1 M and 4 M KCl at $295 in 3 h",
+ "hypothesis": "THE KILL CRITERION: the measurement result that should end this project, and the cheapest fastest route to it.",
+ "prediction": "state the number, the instrument, and the cost.",
+ "param_marks": {
+  "alpha_hooge": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4); range in A4 is EXTERNAL EVIDENCE (UNVERIFIED)",
+  "N_c": "DERIVED from geometry and concentration; geometry ASSUMED",
+  "pore_geometry": "ASSUMED (1-2 nm sequencing pore vs 10-20 nm published)",
+  "conductivity": "EXTERNAL EVIDENCE (KCl molar conductivity, standard tables)",
+  "tia_noise": "ASSUMED (cheap-part datasheet-class values, A6)",
+  "mult_frac": "DERIVED in A6 from the modelled additive/multiplicative split",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-26 10:37:06",
+ "detail": {
+  "cheapest_kill_route": {
+   "criterion": "sigma_delta does NOT fall as 1/sqrt(C) between 1 M and 4 M KCl",
+   "why": "Part C's entire lever is Hooge's 1/N_c. If the fractional noise is flat in concentration the noise is not carrier-number fluctuation, C is worth nothing, and A3's alternatives are back in play.",
+   "measurement": "noise PSD at 1 M and 4 M on one pore",
+   "usd": 295,
+   "hours": 3,
+   "kills": "Part C, and re-opens Part A"
+  },
+  "rows": [
+   {
+    "criterion": "s_b < 0.02 on the actual pore",
+    "why": "F1 ranks the fractional modulation of the residual current first. Below 0.02 no front end in this project reaches 0.90 at any corner frequency, and money cannot buy level spread.",
+    "measurement": "blocked-level histogram on a known template",
+    "usd": 295,
+    "hours": 6,
+    "kills": "the whole project"
+   },
+   {
+    "criterion": "f_c > 2 kHz after the full garage stack AND rho < 0.9 between two pores",
+    "why": "D1 shows the pore ranking flips at a high corner and B2b shows the only working reference route needs rho >= 0.96. Both failing together leaves no route to 0.90.",
+    "measurement": "open-pore PSD after treatment, then a two-pore cross-spectrum",
+    "usd": 480,
+    "hours": 11,
+    "kills": "the solid-state branch"
+   },
+   {
+    "criterion": "sigma_delta does NOT fall as 1/sqrt(C) between 1 M and 4 M KCl",
+    "why": "Part C's entire lever is Hooge's 1/N_c. If the fractional noise is flat in concentration the noise is not carrier-number fluctuation, C is worth nothing, and A3's alternatives are back in play.",
+    "measurement": "noise PSD at 1 M and 4 M on one pore",
+    "usd": 295,
+    "hours": 3,
+    "kills": "Part C, and re-opens Part A"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "criterion": "s_b < 0.02 on the actual pore",
+   "why": "F1 ranks the fractional modulation of the residual current first. Below 0.02 no front end in this project reaches 0.90 at any corner frequency, and money cannot buy level spread.",
+   "measurement": "blocked-level histogram on a known template",
+   "usd": 295,
+   "hours": 6,
+   "kills": "the whole project"
+  },
+  {
+   "criterion": "f_c > 2 kHz after the full garage stack AND rho < 0.9 between two pores",
+   "why": "D1 shows the pore ranking flips at a high corner and B2b shows the only working reference route needs rho >= 0.96. Both failing together leaves no route to 0.90.",
+   "measurement": "open-pore PSD after treatment, then a two-pore cross-spectrum",
+   "usd": 480,
+   "hours": 11,
+   "kills": "the solid-state branch"
+  },
+  {
+   "criterion": "sigma_delta does NOT fall as 1/sqrt(C) between 1 M and 4 M KCl",
+   "why": "Part C's entire lever is Hooge's 1/N_c. If the fractional noise is flat in concentration the noise is not carrier-number fluctuation, C is worth nothing, and A3's alternatives are back in play.",
+   "measurement": "noise PSD at 1 M and 4 M on one pore",
+   "usd": 295,
+   "hours": 3,
+   "kills": "Part C, and re-opens Part A"
+  }
+ ]
+}

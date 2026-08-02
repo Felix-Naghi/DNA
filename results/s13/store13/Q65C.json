@@ -1,0 +1,108 @@
+{
+ "recommended_path": "PATH B",
+ "one_sentence": "BUILD PATH B: a single-layer MoS2 pore with an ionic-liquid brake and a quiet front end is the only configuration this project has ever measured with a non-empty region above 0.90 de novo -- and the first bench act is not to buy a chip but to verify that a pore can be formed in a monolayer with the rig already owned, because that single unverified step carries the whole path.",
+ "BUY": [
+  {
+   "item": "nothing, for the first two days",
+   "usd": 0.0,
+   "why": "the two acts that decide the path cost nothing: check whether a finished MoS2 nanopore chip is a catalogue product, and read one procedure for electrochemical pore formation in a monolayer."
+  },
+  {
+   "item": "CVD monolayer MoS2 film + transfer consumables",
+   "usd": 380.0,
+   "why": "five chips' worth of material and the solvents to transfer it (Q64A route 2)"
+  },
+  {
+   "item": "EMIM-BF4 ionic liquid, 25 g",
+   "usd": 60.0,
+   "why": "the brake (Q61E). The low-viscosity BF4- liquid, not the PF6- one -- PF6 plus water makes HF."
+  },
+  {
+   "item": "quiet front end",
+   "usd": 2500,
+   "why": "W3. The brake's conductivity cost is what makes this bind."
+  }
+ ],
+ "buy_total_usd": 2940.0,
+ "MEASURE_IN_THIS_ORDER": [
+  {
+   "order": 1,
+   "measurement": "can a finished MoS2 nanopore chip be bought? (three vendor sites)",
+   "cost_usd": 0.0,
+   "days": 0.1,
+   "decides": "whether the fabrication risk exists at all",
+   "STOP_IF": "nothing like it exists AND no electrochemical procedure can be found -- then the blocking item is unresolvable from the armchair and the path reverts to C"
+  },
+  {
+   "order": 2,
+   "measurement": "electrical screen of as-grown monolayer chips for a single sub-2 nm aperture",
+   "cost_usd": 380.0,
+   "days": 2.0,
+   "decides": "whether a usable pore exists without any fabrication step at all (Q64B route 4)",
+   "STOP_IF": "every chip is either insulating or multi-pore after 20 attempts"
+  },
+  {
+   "order": 3,
+   "measurement": "the BLOCKED-LEVEL HISTOGRAM through whatever pore is obtained: sd divided by the blocked current IS s_b",
+   "cost_usd": 0.0,
+   "days": 1.0,
+   "decides": "W1 for real, and it replaces the molecular-dynamics-inverted bracket that the entire 2D physics case currently rests on",
+   "STOP_IF": "s_b is at or below the SiN bracket (~0.027) -- the 2D membrane then buys nothing on the axis it was chosen for"
+  },
+  {
+   "order": 4,
+   "measurement": "the DWELL-TIME HISTOGRAM with and without the ionic-liquid gradient",
+   "cost_usd": 60.0,
+   "days": 1.0,
+   "decides": "W2: the real translocation speed and the real dwell CV, which is the parameter Q59A found describes a motor the BOM does not contain",
+   "STOP_IF": "the braked speed is still above ~1e4 bases/s, or the dwell CV is at or above 1.0 with no improvement from the gradient"
+  }
+ ],
+ "WHAT_RESULT_MEANS_STOP": [
+  {
+   "order": 1,
+   "measurement": "can a finished MoS2 nanopore chip be bought? (three vendor sites)",
+   "stop_if": "nothing like it exists AND no electrochemical procedure can be found -- then the blocking item is unresolvable from the armchair and the path reverts to C"
+  },
+  {
+   "order": 2,
+   "measurement": "electrical screen of as-grown monolayer chips for a single sub-2 nm aperture",
+   "stop_if": "every chip is either insulating or multi-pore after 20 attempts"
+  },
+  {
+   "order": 3,
+   "measurement": "the BLOCKED-LEVEL HISTOGRAM through whatever pore is obtained: sd divided by the blocked current IS s_b",
+   "stop_if": "s_b is at or below the SiN bracket (~0.027) -- the 2D membrane then buys nothing on the axis it was chosen for"
+  },
+  {
+   "order": 4,
+   "measurement": "the DWELL-TIME HISTOGRAM with and without the ionic-liquid gradient",
+   "stop_if": "the braked speed is still above ~1e4 bases/s, or the dwell CV is at or above 1.0 with no improvement from the gradient"
+  }
+ ],
+ "WHAT_THE_DEVICE_IS_GOOD_FOR_AT_EACH_TIER": [
+  {
+   "tier": "what works with NO brake and NO base resolution",
+   "tasks": "presence/absence of DNA, gross contamination triage, open-pore conductance as a molecule counter",
+   "requires": "nothing beyond the existing rig"
+  },
+  {
+   "tier": "what works with a partial brake",
+   "tasks": "composition-level discrimination and designed barcodes with a small codebook",
+   "requires": "a measured dwell histogram showing the transit is slow enough to sample"
+  },
+  {
+   "tier": "what works with a brake AND a 2D membrane AND a quiet front end",
+   "tasks": "de-novo base calling at depth, i.e. the original goal",
+   "requires": "all three walls down at once (Q62), and the tolerance stack in Q62D holds"
+  }
+ ],
+ "rung_ladder_source": "Q56A, measured on the SOLID-STATE device. It has NOT been re-run at the 2D configuration and the tiers above are therefore qualitative for path B.",
+ "n_rungs_measured": 0,
+ "sourcing_note": "this table is a MAP OF WHAT TO CHECK, not a purchase order. No vendor was queried and no catalogue was read during this run. Every price is an order-of-magnitude guess and the third row -- whether a finished MoS2 nanopore chip can simply be bought -- is both the most valuable entry and the one with no evidence behind it at all.",
+ "feasibility_verdict": "GARAGE (conditional)",
+ "blocking_item": "ELECTROCHEMICAL PORE FORMATION IN MONOLAYER MoS2 IS UNVERIFIED. CBD -- the process this entire project was built around -- does not transfer to a monolayer (Q64B). Its replacement needs no new equipment, which is why the verdict is GARAGE rather than WET LAB, but this report has REASONED it from the mechanism and has not read a procedure. If electrochemical pore formation in MoS2 turns out to need something the rig does not have, the 2D path is NOT FEASIBLE and every physics result in Q60-Q63 becomes irrelevant to this builder.",
+ "chemistry_note": "the reference electrode. Every other line on this list is a nuisance; a polarising electrode is a drifting baseline, and a drifting baseline is exactly the failure mode a 1-base reading head cannot tolerate, because it has no k-mer context to re-reference against. The gradient geometry is the presumed answer and it is ASSUMED, not verified.",
+ "how_to_read_this_page": "the buy list is deliberately back-loaded: on every path the first one or two acts cost nothing and can end the path. Spending money before them is the failure mode this project has been at risk of for six sessions.",
+ "reading": "HANDOFF for PATH B: buy $2940 (and nothing at all for the first 0.1 days), 4 measurements in order, each with an explicit stop condition. Blocking item: ELECTROCHEMICAL PORE FORMATION IN MONOLAYER MoS2 IS UNVERIFIED. CBD -- the process this entire project was built around -- does not transfer to a monolayer (Q64"
+}

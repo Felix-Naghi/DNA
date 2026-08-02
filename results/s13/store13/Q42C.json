@@ -1,0 +1,23 @@
+{
+ "stop_rule": "DO NOT run further estimator families for the live spec unless the oracle retention ratio at 5x coverage rises above 0.5. The oracle bounds every estimator -- Q35C's arm reproduces Q24G's oracle to 1.3e-15 with s_hat = truth, and no estimator beats a perfect s_hat -- so a retention below 0.5 is a statement about the whole programme's value for the spec, not about one construction.",
+ "binds_now": true,
+ "retention_measured": 0.4363499024318595,
+ "gate": 0.5,
+ "reversal_condition": "re-measure the oracle retention ratio at the coverage the spec actually runs at, at full budget and with the draw/pool spreads separate. If it clears 0.5 by more than 2 sem, the stop rule is void and the estimator search is back on the critical path. Any change to the spec's coverage ALSO voids it, because the retention is measured AT a coverage and does not transfer.",
+ "second_reversal_condition": "if a future spec cannot afford coverage -- a sample-limited application, per Q41D -- the whole calculation changes: at N = 1 the oracle headroom is +0.155 and the estimation programme is the largest single lever available. The stop rule is conditional on the 5x-coverage spec, and that condition must be restated whenever it is cited.",
+ "q30_items_already_scored": [
+  "Q30A",
+  "Q30B",
+  "Q30C",
+  "Q30D",
+  "Q30E",
+  "Q30F"
+ ],
+ "queue_position": "TAIL -- after every fifth-brief item and after the Q27 hardening. Not cancelled.",
+ "what_is_NOT_stopped": [
+  "Q30E's gate as an emission-model result -- it stands on its own and has already been scored",
+  "the OPEN PROBLEM entry for the oracle headroom (Q42A)",
+  "any work that changes the EMISSION MODEL rather than the estimator, because that could raise the whole ladder instead of its bottom rung"
+ ],
+ "reading": "stop rule BINDS at a measured retention of 0.4363499024318595 against 0.5. Q30's queue position: TAIL -- after every fifth-brief item and after the Q27 hardening. Not cancelled.. The rule is void the moment either the retention clears 0.5 or the spec stops running at 5x coverage."
+}

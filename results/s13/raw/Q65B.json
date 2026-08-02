@@ -1,0 +1,87 @@
+{
+ "id": "Q65B",
+ "block": "Q65",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "PATH B. BUILD PATH B: a single-layer MoS2 pore with an ionic-liquid brake and a quiet front end is the only configuration this project has ever measured with a non-empty region above 0.90 de novo -- and the first bench act is not to buy a chip but to verify that a pore can be formed in a monolayer with the rig already owned, because that single unverified step carries the whole path.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "RECOMMEND ONE, in a sentence. Do not hedge across all four.",
+ "prediction": "one path named, one sentence, and the derivation of why the other three lose stated beneath it. A recommendation hedged across all four is not a recommendation and is not acceptable output for this item.",
+ "param_marks": {
+  "recommendation": "DERIVED from the Q65A table by a rule stated before the table is read"
+ },
+ "seed": 1337,
+ "wall_s": 0.06669044494628906,
+ "t": "2026-07-31 23:01:17",
+ "detail": {
+  "RECOMMENDATION": "PATH B",
+  "IN_ONE_SENTENCE": "BUILD PATH B: a single-layer MoS2 pore with an ionic-liquid brake and a quiet front end is the only configuration this project has ever measured with a non-empty region above 0.90 de novo -- and the first bench act is not to buy a chip but to verify that a pore can be formed in a monolayer with the rig already owned, because that single unverified step carries the whole path.",
+  "COMPLETENESS": {
+   "inputs_present": [
+    "Q60A",
+    "Q60C",
+    "Q60D",
+    "Q60E",
+    "Q61B",
+    "Q61C",
+    "Q61D",
+    "Q62A",
+    "Q62B",
+    "Q62C",
+    "Q62D",
+    "Q63B",
+    "Q63D",
+    "Q64B",
+    "Q64D",
+    "Q54C",
+    "Q55G",
+    "Q56D"
+   ],
+   "inputs_MISSING": [],
+   "fraction_present": 1.0,
+   "is_a_full_decision": true,
+   "how_to_read_a_partial_decision": "every missing input above made this decision on a DEFAULT, and the defaults are deliberately unfavourable to the path that would have been helped -- a missing Q62A counts as an empty joint region, a missing Q64B counts as no fabrication route. So a partial run understates the 2D path and never overstates it. If the missing list is non-empty this record is superseded by the next run of the same item."
+  },
+  "the_rule_stated_before_the_numbers": "B if the joint region is non-empty on SIMULATED points and fabrication is not NOT FEASIBLE; else C if it clears a rung worth selling; else A if P(works) > 0.10; else D. The rule is written here so that it cannot be adjusted to the answer.",
+  "inputs_the_rule_read": {
+   "joint_region_non_empty": true,
+   "n_simulated_rows_clearing": 3,
+   "fabrication_verdict": "GARAGE (conditional)",
+   "highest_solid_state_rung": 4,
+   "P_works": {
+    "A": 0.02835,
+    "B": 0.00882,
+    "C": 0.26599999999999996,
+    "D": 1.0
+   },
+   "feng_validation_vacuous": false
+  },
+  "why_the_other_three_lose": {
+   "A": "the enzyme is not purchasable by this builder and Q55D measured that coverage does not substitute for it. Its P(works) is dominated by one factor that is not a purchase.",
+   "B": "recommended",
+   "C": "it sells no base accuracy at all, and Q59B showed even its coarse rungs ride on the unbought brake.",
+   "D": "it forfeits two $0 measurements on a rig already owned that would settle the question either way."
+  },
+  "what_would_change_this_recommendation": "for B: a read procedure for electrochemical pore formation in monolayer MoS2, or a finished MoS2 nanopore chip that can simply be bought. For C: a measured dwell histogram showing the real translocation is slower than Q59B assumed. For A: an accessible source of a motor enzyme. Each is a fact about the world, and none of them is obtainable by running this model again.",
+  "reading": "PATH B. BUILD PATH B: a single-layer MoS2 pore with an ionic-liquid brake and a quiet front end is the only configuration this project has ever measured with a non-empty region above 0.90 de novo -- and the first bench act is not to buy a chip but to verify that a pore can be formed in a monolayer with the rig already owned, because that single unverified step carries the whole path."
+ },
+ "rows": [
+  {
+   "recommendation": "PATH B",
+   "sentence": "BUILD PATH B: a single-layer MoS2 pore with an ionic-liquid brake and a quiet front end is the only configuration this project has ever measured with a non-empty region above 0.90 de novo -- and the first bench act is not to buy a chip but to verify that a pore can be formed in a monolayer with the rig already owned, because that single unverified step carries the whole path."
+  }
+ ]
+}

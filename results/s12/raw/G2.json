@@ -1,0 +1,113 @@
+{
+ "id": "G2",
+ "block": "3",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "dominant factor: sensing length 3.4 -> 1.4 nm at +0.3403+-0.0018 (hard), 67.9 sem clear of the second; salt +0.1881, geometry (d and L_eff together) +0.0617; '$20 fix' framing holds: True",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "THE BUY-STORY QUESTION. Is the dominant factor the cheap one (salt, ~$0.15) or the hard one (a sub-2 nm pore with a short constriction)?",
+ "prediction": "compare |main effect of C| against |main effect of d| and |main effect of L_eff|, each with its paired 8-pool sem, and against the combined geometry effect (d and L_eff moved together). State which is larger and by how many sem. If geometry dominates, say plainly that the '$20 fix' framing is wrong. No gate -- the deliverable is the comparison and the number.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-26 18:09:26",
+ "detail": {
+  "ranking": [
+   {
+    "factor": "sensing length 3.4 -> 1.4 nm",
+    "effect": 0.34032470703125,
+    "sem_pool": 0.0017642171396022206,
+    "class": "hard"
+   },
+   {
+    "factor": "s_b boost 1 -> 3 (ASSUMED)",
+    "effect": 0.20200927734375002,
+    "sem_pool": 0.0010175607327233954,
+    "class": "assumption"
+   },
+   {
+    "factor": "salt 1 -> 4 M ($0.15)",
+    "effect": 0.18808349609375002,
+    "sem_pool": 0.0008939469437942032,
+    "class": "cheap"
+   },
+   {
+    "factor": "pore diameter 5.0 -> 1.5 nm",
+    "effect": 0.03442789713541665,
+    "sem_pool": 0.0009190856570064888,
+    "class": "hard"
+   },
+   {
+    "factor": "sensing length 2.0 -> 1.4 nm",
+    "effect": 0.02728922526041666,
+    "sem_pool": 0.001360025517144609,
+    "class": "hard"
+   }
+  ],
+  "dominant": "sensing length 3.4 -> 1.4 nm",
+  "dominant_class": "hard",
+  "dominant_effect": 0.34032470703125,
+  "dominant_sem": 0.0017642171396022206,
+  "separation_from_second_in_sem": 67.91362500969083,
+  "salt_effect": 0.18808349609375002,
+  "salt_sem": 0.0008939469437942032,
+  "geometry_effect_d_and_L_together": 0.06171712239583331,
+  "geometry_sem": 0.001641459061993174,
+  "geometry_over_salt": 0.328136831128822,
+  "twenty_dollar_framing_holds": true
+ },
+ "rows": [
+  {
+   "factor": "sensing length 3.4 -> 1.4 nm",
+   "effect": 0.34032470703125,
+   "sem_pool": 0.0017642171396022206,
+   "class": "hard"
+  },
+  {
+   "factor": "s_b boost 1 -> 3 (ASSUMED)",
+   "effect": 0.20200927734375002,
+   "sem_pool": 0.0010175607327233954,
+   "class": "assumption"
+  },
+  {
+   "factor": "salt 1 -> 4 M ($0.15)",
+   "effect": 0.18808349609375002,
+   "sem_pool": 0.0008939469437942032,
+   "class": "cheap"
+  },
+  {
+   "factor": "pore diameter 5.0 -> 1.5 nm",
+   "effect": 0.03442789713541665,
+   "sem_pool": 0.0009190856570064888,
+   "class": "hard"
+  },
+  {
+   "factor": "sensing length 2.0 -> 1.4 nm",
+   "effect": 0.02728922526041666,
+   "sem_pool": 0.001360025517144609,
+   "class": "hard"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "tiers": [
+  {
+   "tier": "~0.77 single read, ~0.90 at modest depth",
+   "accuracy": 0.9,
+   "highest_rung_supported": 5,
+   "highest_task_supported": "AMR gene presence / absence",
+   "first_rung_it_fails": 6,
+   "first_task_it_fails": "strain ID / sub-species typing",
+   "pitch": "At ~0.77 single read, ~0.90 at modest depth this device can AMR gene presence / absence, and it cannot strain ID / sub-species typing."
+  },
+  {
+   "tier": "~0.95 consensus at depth",
+   "accuracy": 0.95,
+   "highest_rung_supported": 5,
+   "highest_task_supported": "AMR gene presence / absence",
+   "first_rung_it_fails": 6,
+   "first_task_it_fails": "strain ID / sub-species typing",
+   "pitch": "At ~0.95 consensus at depth this device can AMR gene presence / absence, and it cannot strain ID / sub-species typing."
+  },
+  {
+   "tier": "~0.99 consensus at depth",
+   "accuracy": 0.99,
+   "highest_rung_supported": 7,
+   "highest_task_supported": "de-novo draft assembly",
+   "first_rung_it_fails": 8,
+   "first_task_it_fails": "single point-variant calling, de novo",
+   "pitch": "At ~0.99 consensus at depth this device can de-novo draft assembly, and it cannot single point-variant calling, de novo."
+  },
+  {
+   "tier": "reference-guided, known reference",
+   "accuracy": 0.996,
+   "highest_rung_supported": 7,
+   "highest_task_supported": "de-novo draft assembly",
+   "first_rung_it_fails": 8,
+   "first_task_it_fails": "single point-variant calling, de novo",
+   "pitch": "At reference-guided, known reference this device can de-novo draft assembly, and it cannot single point-variant calling, de novo."
+  }
+ ],
+ "anchor_boost_used": 0.9518,
+ "highest_rung_that_clears_on_the_measured_curve": 1,
+ "the_rule_used": "each pitch names the highest rung it supports AND the first rung it fails, in the same sentence. A pitch without the second half is marketing.",
+ "what_no_tier_can_do": "methylation calling -- the model has no modified-base state, so no accuracy tier addresses it (Q46A rung 9).",
+ "the_measured_verdicts": {
+  "1": "CLEARS",
+  "2": "FAILS",
+  "3": "FAILS",
+  "4": "FAILS",
+  "5": "FAILS",
+  "6": "FAILS",
+  "7": "FAILS",
+  "8": "FAILS",
+  "9": "OUT OF SCOPE"
+ },
+ "reading": "At ~0.77 single read, ~0.90 at modest depth this device can AMR gene presence / absence, and it cannot strain ID / sub-species typing. | At ~0.95 consensus at depth this device can AMR gene presence / absence, and it cannot strain ID / sub-species typing. | At ~0.99 consensus at depth this device can de-novo draft assembly, and it cannot single point-variant calling, de novo. | At reference-guided, known reference this device can de-novo draft assembly, and it cannot single point-variant calling, de novo."
+}

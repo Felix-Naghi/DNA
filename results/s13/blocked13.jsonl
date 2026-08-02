@@ -1,0 +1,7 @@
+{"item": "Q38D", "why": "3 failed attempts", "last_msg": "Can't pickle <function _init34 at 0x000002BA8CD65A80>: it's not the same object as src.s13.part_q34._init34", "t": "2026-07-30 04:56:21"}
+{"item": "Q39C", "why": "3 failed attempts", "last_msg": "Can't pickle <function _init34 at 0x000002BA8CD65A80>: it's not the same object as src.s13.part_q34._init34", "t": "2026-07-30 04:57:03"}
+{"item": "Q39D", "why": "3 failed attempts", "last_msg": "Can't pickle <function _init34 at 0x000002BA8CD65A80>: it's not the same object as src.s13.part_q34._init34", "t": "2026-07-30 04:57:07"}
+{"item": "Q54A", "why": "3 failed attempts", "last_msg": "too many values to unpack (expected 3)", "t": "2026-07-30 15:34:33"}
+{"item": "Q54A", "why": "3 failed attempts", "last_msg": "Unable to allocate 372. MiB for an array with shape (2979, 16384) and data type float64", "t": "2026-07-30 17:46:02"}
+{"item": "Q71C", "why": "3 failed attempts", "last_msg": "unsupported operand type(s) for +: 'float' and 'NoneType'", "t": "2026-08-01 09:33:42"}
+{"item": "Q73C", "why": "3 failed attempts", "last_msg": "unsupported operand type(s) for +: 'float' and 'NoneType'", "t": "2026-08-01 09:38:38"}

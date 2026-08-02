@@ -1,0 +1,69 @@
+{
+ "p_spec_works": {
+  "s_b boost 0.2962": {
+   "n_draws": 8,
+   "n_clearing": 0,
+   "point": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.3244156195108769
+  },
+  "s_b boost 0.9518": {
+   "n_draws": 8,
+   "n_clearing": 0,
+   "point": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.3244156195108769
+  },
+  "s_b boost 1": {
+   "n_draws": 8,
+   "n_clearing": 0,
+   "point": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.3244156195108769
+  },
+  "s_b boost 1.5378": {
+   "n_draws": 8,
+   "n_clearing": 0,
+   "point": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.3244156195108769
+  },
+  "s_b boost 3 (HISTORIC CHOSEN x3)": {
+   "n_draws": 8,
+   "n_clearing": 8,
+   "point": 1.0,
+   "wilson_lo": 0.6755843804891231,
+   "wilson_hi": 1.0
+  },
+  "corner model @5x": {
+   "n_draws": 8,
+   "n_clearing": 8,
+   "point": 1.0,
+   "wilson_lo": 0.6755843804891231,
+   "wilson_hi": 1.0
+  },
+  "corner re-anchored @5x": {
+   "n_draws": 8,
+   "n_clearing": 8,
+   "point": 1.0,
+   "wilson_lo": 0.6755843804891231,
+   "wilson_hi": 1.0
+  }
+ },
+ "p_spec_definition": "the fraction of independent DRAWS whose draw-averaged accuracy clears 0.90, with a Wilson interval. It is a statement about level-map and channel draws, NOT about whether the physics is right -- Q40C is that statement, and it FAILS.",
+ "cheapest_configuration": {
+  "arm": "cross_span_denovo ($20 pore-and-salt arm, de novo)",
+  "coverage": 2,
+  "hardware_usd": 20,
+  "sample_ng": 3.25,
+  "sample_row": "5 kb insert at 0.1 nM in 10 uL",
+  "wall_clock_h_5kb": [
+   0.003968253968253968,
+   1.984126984126984
+  ],
+  "caveat": "the 0.90 coverage threshold is measured at the CHOSEN x3 boost in Q34E. At the derived s_b it will be larger, and Q38D's rows are the place to read how much larger. Quoting this configuration without that sentence would be quoting a cheapness that the derived parameter does not support."
+ },
+ "why_no_single_headline": "three different parameter settings give three different probabilities and there is no basis for collapsing them: the chosen x3 has no derivation, the derived s_b is an interval, and the re-anchored corner is a requirement rather than a measurement. A single number here would be a choice disguised as a result.",
+ "degraded": null,
+ "reading": "s_b boost 0.2962: P=0.00 [0.00, 0.32] on 8 draws; s_b boost 0.9518: P=0.00 [0.00, 0.32] on 8 draws; s_b boost 1: P=0.00 [0.00, 0.32] on 8 draws; s_b boost 1.5378: P=0.00 [0.00, 0.32] on 8 draws; s_b boost 3 (HISTORIC CHOSEN x3): P=1.00 [0.68, 1.00] on 8 draws; corner model @5x: P=1.00 [0.68, 1.00] on 8 draws; corner re-anchored @5x: P=1.00 [0.68, 1.00] on 8 draws | cheapest config clearing 0.90: cross_span_denovo ($20 pore-and-salt arm, de novo) at coverage 2, 3.2 ng, [0.003968253968253968, 1.984126984126984] h for 5 kb."
+}

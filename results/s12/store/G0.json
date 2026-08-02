@@ -1,0 +1,32 @@
+{
+ "spanning": {
+  "acc": 0.844921875,
+  "sd_pool": 0.004177812473471257,
+  "sem_pool": 0.0014770797652586345,
+  "ctrl": 0.3322981770833333,
+  "beats_control": true,
+  "physical": true,
+  "decoder_matched": true,
+  "w_phys": 4,
+  "w_dec": 4,
+  "n_pools": 8
+ },
+ "session10": {
+  "acc": 0.90966796875,
+  "sd_pool": 0.0033612273985667894,
+  "sem_pool": 0.0011883733433182976,
+  "ctrl": 0.38409505208333333,
+  "beats_control": true,
+  "physical": true,
+  "decoder_matched": true,
+  "w_phys": 4,
+  "w_dec": 4,
+  "n_pools": 8
+ },
+ "abs_delta": 0.06474609374999996,
+ "delta_in_sem": 34.15267984436497,
+ "pore_kwargs_identical": false,
+ "profile_sd_bases_at_w4": 1.0,
+ "session10_profile_sd_bases": 0.9,
+ "report11_P1f_headline": 0.9097
+}

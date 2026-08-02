@@ -1,0 +1,70 @@
+{
+ "rows": [
+  {
+   "measurement": "DWELL-TIME HISTOGRAM of the same events as M3",
+   "settles": "translocation speed v_bases -- the W2 wall",
+   "current_mark": "EXTERNAL EVIDENCE, RANGE ONLY: 1e4-1e9 bases/s, five decades, never measured on this rig (Q59B)",
+   "marginal_cost_usd": 0.0,
+   "free_byproduct_of": "M3. Same events, different column.",
+   "why_it_matters": "Q58B ranked it FIRST of five measurements. A dwell histogram at or below 2e3 bases/s makes the whole kinetics assumption real; at 1e5 bases/s or faster with no accessible brake, no path this project can afford produces a readable trace and the correct action is to stop.",
+   "rank": 1
+  },
+  {
+   "measurement": "CAPTURE RATE versus DNA concentration",
+   "settles": "events per second per nM -- the term Q41B found binding at every concentration tested",
+   "current_mark": "ASSUMED, 0.1-10 events/s/nM (two decades)",
+   "marginal_cost_usd": 0.0,
+   "free_byproduct_of": "M3, from the event timestamps and the known concentration",
+   "why_it_matters": "it sets the wall-clock time per genome and therefore whether coverage -- which Q34D made FREE in accuracy terms -- is free in TIME terms too. Q41B's 5 kb estimate spans minutes to 2 hours on this parameter alone.",
+   "rank": 2
+  },
+  {
+   "measurement": "PORE STABILITY: open-pore current logged for 6 h under continuous bias",
+   "settles": "pore growth under bias, which Q64C named as the failure mode specific to the 2D route and which nothing in the tree has ever bounded for SiN either",
+   "current_mark": "ASSUMED stable for SiN; ASSUMED unstable for 2D",
+   "marginal_cost_usd": 0.0,
+   "free_byproduct_of": "leaving the rig running overnight after M1-M3",
+   "why_it_matters": "a drifting pore means a drifting blockade and a drifting s_b. It is invisible until the device half-works, and it is the cheapest possible thing to check: one long recording and a linear fit.",
+   "rank": 3
+  },
+  {
+   "measurement": "1/f CORNER FREQUENCY at the operating bias",
+   "settles": "alpha_H / N_c -- carried as EXTERNAL EVIDENCE from Smeets PNAS 2008 (1.1e-4) and never checked on this hardware. A7 found the model's 1/f term at the rig configuration is 10.8 pA against a published sub-10 pA total.",
+   "current_mark": "EXTERNAL EVIDENCE, other people's pores",
+   "marginal_cost_usd": 0.0,
+   "free_byproduct_of": "M1 -- it is the fitted corner in the same PSD",
+   "why_it_matters": "Q26/A7 measured an exchange rate of 70.8 between pink and white noise. The project has been optimising white noise with money while the pink term dominates, and the pink term is the one quantity here anchored entirely to someone else's chip.",
+   "rank": 4
+  },
+  {
+   "measurement": "CONDUCTANCE versus SALT CONCENTRATION (dilution series)",
+   "settles": "surface-charge dominance, and jointly with M2 it breaks the (d, L) degeneracy without a TEM",
+   "current_mark": "ASSUMED ohmic and bulk-dominated at 4 M",
+   "marginal_cost_usd": 0.0,
+   "free_byproduct_of": "salt already bought; one evening",
+   "why_it_matters": "it is the second handle Q68B needs, and if the pore turns out to be surface-charge dominated the ohmic model used everywhere in this tree does not apply at this geometry.",
+   "rank": 5
+  },
+  {
+   "measurement": "CBD ATTEMPTS TO A USABLE PORE, logged",
+   "settles": "the fabrication yield factor, JUDGED at 0.65 in Q57B and priced as a lottery in Y4",
+   "current_mark": "JUDGED",
+   "marginal_cost_usd": 0.0,
+   "free_byproduct_of": "making the chips for M1-M3 and writing down how many failed",
+   "why_it_matters": "it costs nothing but a notebook and it is the only factor in the Q68E model that no designed measurement settles. It is settled by keeping records while doing the work.",
+   "rank": 6
+  }
+ ],
+ "n_free": 6,
+ "THE_POINT": "six additional parameters, all currently ASSUMED or EXTERNAL-EVIDENCE-RANGE-ONLY, and every one of them costs $0 given that M1-M3 are being taken anyway. Four are different COLUMNS of recordings already being made. The bench session's value is dominated by what it writes down, not by what it buys.",
+ "the_one_that_should_be_promoted": "the dwell histogram. It is free, it is a by-product of M3, Q58B ranked it first of five, and it is the only measurement anywhere on any of these lists that can settle W2 -- the wall with a five-decade uncertainty and a three-fold tolerance.",
+ "what_still_cannot_be_measured_on_this_rig": [
+  "a per-base level table. It needs a translocation slow enough to resolve bases, which is the thing in question.",
+  "s_b on a MoS2 pore, without a MoS2 pore -- which needs the fabrication route Q64B found unvalidated.",
+  "anything about the protein path: no bilayer, no motor, no wet lab."
+ ],
+ "marks": {
+  "all_costs": "MARGINAL, given M1-M3 are taken. The chips, the rig and the salt are already counted."
+ },
+ "reading": "6 further parameters the rig settles for $0 marginal cost, all currently ASSUMED or range-only: the dwell histogram (v_bases, five decades, Q58B's #1, free from M3's own events), the capture rate (two decades, sets wall-clock per genome), pore stability over 6 h (pore growth, invisible until the device half-works), the 1/f corner (alpha_H/N_c, anchored to someone else's chip, and A7 measured a 70.8 pink:white exchange rate), conductance vs salt (breaks Q68B's (d,L) degeneracy without a TEM), and the CBD attempt count (the one Q68E factor no designed measurement settles). Four are different columns of recordings already being taken."
+}

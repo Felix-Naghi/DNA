@@ -1,0 +1,2764 @@
+{
+ "n_rows_scanned": 111,
+ "n_at_risk": 15,
+ "moved_out_vs_V2": [
+  "A1",
+  "A3",
+  "B2f",
+  "B4b2",
+  "C3",
+  "C5b",
+  "F3",
+  "Q4.4"
+ ],
+ "moved_in_vs_V2": [],
+ "criterion": "margin < 3 x pool sd at that row's read count and accuracy; structural controls (placeholder 0.0, or control == metric on a self-check) excluded from the control test",
+ "at_risk": [
+  {
+   "session": "session10",
+   "id": "B0",
+   "verdict": "PASS",
+   "metric": 1.0,
+   "control": 1.0,
+   "gate": [
+    "ge",
+    1.0
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.003765854999397619,
+   "floor_n_reads_used": 48,
+   "gate_margin": 0.0,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": 0.0,
+   "control_margin_in_sd": 0.0,
+   "structural_control": true,
+   "note": "multiplicative-channel invariants",
+   "at_risk": [
+    "gate"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B4b",
+   "verdict": "FAIL",
+   "metric": 0.8822916666666666,
+   "control": 0.8822916666666666,
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.011719717221989294,
+   "floor_n_reads_used": 32,
+   "gate_margin": -0.017708333333333437,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": -1.5109863999199495,
+   "control_margin_in_sd": 0.0,
+   "structural_control": false,
+   "note": "worst-case accuracy over mult_frac at N=1 re-reads; span 0.0075",
+   "at_risk": [
+    "gate",
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "E2a",
+   "verdict": "FAIL",
+   "metric": 0.5939062500000001,
+   "control": 0.5939062500000001,
+   "gate": [
+    "gt_control",
+    0.02
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.011841797777498747,
+   "floor_n_reads_used": 48,
+   "gate_margin": -0.020000000000000018,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": -1.6889327427971386,
+   "control_margin_in_sd": 0.0,
+   "structural_control": false,
+   "note": "best heteroscedastic gain +0.0000 at kappa=0.0",
+   "at_risk": [
+    "gate",
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "E2b",
+   "verdict": "MEASURED",
+   "metric": 0.5939062500000001,
+   "control": 0.5939062500000001,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.011841797777498747,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.0,
+   "structural_control": false,
+   "note": "best accuracy when the k-mer coupling also SHIFTS the level, decoded by the existing decoder with no change",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1c-BT4",
+   "verdict": "MEASURED",
+   "metric": 0.5704166666666667,
+   "control": 0.5708333333333333,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 24,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.011719717221989294,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.0004166666666666208,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.035552621174582924,
+   "structural_control": false,
+   "note": "lock-in x braking. Tests whether AC bias restores the value of slowing the molecule down",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "P2.9-BT4",
+   "verdict": "MEASURED",
+   "metric": 0.5736458333333333,
+   "control": 0.57859375,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.010477722848561584,
+   "floor_n_reads_used": 96,
+   "gate_margin": null,
+   "control_margin": 0.0049479166666667185,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.47223206207883084,
+   "structural_control": false,
+   "note": "accuracy at f_c = 5 kHz with an AC bias. `control` is the SAME channel with a DC bias. mult_frac = 1 rows are the paired physics control",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B5b",
+   "verdict": "ARTEFACT",
+   "metric": 0.9580208333333333,
+   "control": 0.9605208333333333,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.004571459694408244,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.0024999999999999467,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.5468712768173188,
+   "structural_control": false,
+   "note": "log-space refinement around rho=0.98",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "P2.6",
+   "verdict": "ARTEFACT",
+   "metric": 0.011824779329176234,
+   "control": 0.008188944465588236,
+   "gate": [
+    "le",
+    0.001
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.0057067336783657345,
+   "floor_n_reads_used": 48,
+   "gate_margin": -0.010824779329176235,
+   "control_margin": 0.0036358348635879972,
+   "gate_margin_in_sd": -1.8968432625852236,
+   "control_margin_in_sd": 0.6371131138240201,
+   "structural_control": false,
+   "note": "64 barcodes of 200 bases at f_c = 5000 Hz; DC-free line code vs unconstrained control",
+   "at_risk": [
+    "gate",
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B2a",
+   "verdict": "MEASURED",
+   "metric": 0.5854166666666667,
+   "control": 0.5759374999999999,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.011841797777498747,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.009479166666666816,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.8004837478882391,
+   "structural_control": false,
+   "note": "best interpolated-baseline accuracy at m=1",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B4c",
+   "verdict": "ARTEFACT",
+   "metric": 0.8897916666666666,
+   "control": 0.9,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.010208333333333375,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 1.3067517120058474,
+   "structural_control": false,
+   "note": "rho required for the combined plateau to clear 0.90: None; additive-floor-limited: False",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "E3",
+   "verdict": "PASS",
+   "metric": 0.011249999999999982,
+   "control": 0.3754166666666668,
+   "gate": [
+    "le",
+    0.02
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.0057067336783657345,
+   "floor_n_reads_used": 48,
+   "gate_margin": 0.008750000000000018,
+   "control_margin": 0.3641666666666668,
+   "gate_margin_in_sd": 1.5332763877121736,
+   "control_margin_in_sd": 63.81350299335416,
+   "structural_control": false,
+   "note": "accuracy span across a 8x bias sweep: 0.0112 at mult_frac=1 vs 0.3754 at mult_frac=0",
+   "at_risk": [
+    "gate"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1b-BT4",
+   "verdict": "MEASURED",
+   "metric": 0.5866666666666666,
+   "control": 0.5664583333333334,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.011719717221989294,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.02020833333333316,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 1.7243021269674472,
+   "structural_control": false,
+   "note": "accuracy at f_c = 5 kHz with an AC bias. `control` is the SAME channel with a DC bias. mult_frac = 1 rows are the paired physics control",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "P3.2",
+   "verdict": "PASS",
+   "metric": 0.605,
+   "control": 0.6196875,
+   "gate": [
+    "lt_control",
+    0.05
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": 0.06468750000000001,
+   "control_margin": 0.014687499999999964,
+   "gate_margin_in_sd": 8.280538909751307,
+   "control_margin_in_sd": 1.880122361151258,
+   "structural_control": false,
+   "note": "P2.5 ablation, redone with the other mechanisms removed",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B4",
+   "verdict": "FAIL",
+   "metric": 0.8814062500000001,
+   "control": 0.57859375,
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": -0.018593749999999964,
+   "control_margin": 0.30281250000000004,
+   "gate_margin_in_sd": -2.3801549040106367,
+   "control_margin_in_sd": 38.76252272245902,
+   "structural_control": false,
+   "note": "worst accuracy anywhere on mult_frac in [0,1] for the combined arm; >=0.90 would mean mult_frac stops mattering",
+   "at_risk": [
+    "gate"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "Q3.3",
+   "verdict": "PASS",
+   "metric": 0.9560416666666667,
+   "control": 0.9741666666666666,
+   "gate": [
+    "lt_control",
+    -0.0
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.007192078074219561,
+   "floor_n_reads_used": 32,
+   "gate_margin": 0.018124999999999947,
+   "control_margin": 0.018124999999999947,
+   "gate_margin_in_sd": 2.5201339324958254,
+   "control_margin_in_sd": 2.5201339324958254,
+   "structural_control": false,
+   "note": "RO2 on the session-8 channel: enzyme ratchet vs braked motor",
+   "at_risk": [
+    "gate",
+    "control"
+   ]
+  }
+ ],
+ "all_rows": [
+  {
+   "session": "session10",
+   "id": "B0",
+   "verdict": "PASS",
+   "metric": 1.0,
+   "control": 1.0,
+   "gate": [
+    "ge",
+    1.0
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.003765854999397619,
+   "floor_n_reads_used": 48,
+   "gate_margin": 0.0,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": 0.0,
+   "control_margin_in_sd": 0.0,
+   "structural_control": true,
+   "note": "multiplicative-channel invariants",
+   "at_risk": [
+    "gate"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B1a",
+   "verdict": "PASS",
+   "metric": 1.0728241504717038,
+   "control": 1.1741677909598465,
+   "gate": [
+    "le",
+    1.1
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": 0.027175849528296325,
+   "control_margin": null,
+   "gate_margin_in_sd": 3.4787351408634497,
+   "control_margin_in_sd": null,
+   "structural_control": false,
+   "note": "worst-case oracle residual / analytic additive floor"
+  },
+  {
+   "session": "session10",
+   "id": "B1b",
+   "verdict": "ARTEFACT",
+   "metric": 0.028587468798675575,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.0057067336783657345,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.028587468798675575,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 5.009427530682019,
+   "structural_control": true,
+   "note": "max fractional error of the first-order residual model"
+  },
+  {
+   "session": "session10",
+   "id": "B2a",
+   "verdict": "MEASURED",
+   "metric": 0.5854166666666667,
+   "control": 0.5759374999999999,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.011841797777498747,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.009479166666666816,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.8004837478882391,
+   "structural_control": false,
+   "note": "best interpolated-baseline accuracy at m=1",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B2b",
+   "verdict": "MEASURED",
+   "metric": 0.9557291666666666,
+   "control": 0.5759374999999999,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.004571459694408244,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.37979166666666675,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 83.0788614698328,
+   "structural_control": false,
+   "note": "best refpore accuracy; rho required for 0.90 = 0.9602545454545455"
+  },
+  {
+   "session": "session10",
+   "id": "B2c",
+   "verdict": "MEASURED",
+   "metric": 0.96375,
+   "control": 0.5759374999999999,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.004571459694408244,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.3878125000000001,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 84.83340681628842,
+   "structural_control": false,
+   "note": "ohmic (kappa=1, s_share=1) accuracy 0.0205 vs none 0.5759"
+  },
+  {
+   "session": "session10",
+   "id": "B2d",
+   "verdict": "ARTEFACT",
+   "metric": 0.42833333333333323,
+   "control": 0.5759374999999999,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.0057067336783657345,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.14760416666666665,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 25.86491239747792,
+   "structural_control": false,
+   "note": "best internal-reference accuracy; DESIGNED TEMPLATES ONLY, not available for de novo sequencing"
+  },
+  {
+   "session": "session10",
+   "id": "B2e",
+   "verdict": "ARTEFACT",
+   "metric": 0.44802083333333337,
+   "control": 0.5759374999999999,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.011841797777498747,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.1279166666666665,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 10.802132334140008,
+   "structural_control": false,
+   "note": "best self-normalisation accuracy at m=1"
+  },
+  {
+   "session": "session10",
+   "id": "B2f",
+   "verdict": "MEASURED",
+   "metric": 0.009687500000000071,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.006436631735395301,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.009687500000000071,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 1.5050573651321564,
+   "structural_control": true,
+   "note": "max |divide - subtract| accuracy difference at equal rho"
+  },
+  {
+   "session": "session10",
+   "id": "B3",
+   "verdict": "PASS",
+   "metric": 0.9605208333333333,
+   "control": 0.5819791666666667,
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.0033612273985667894,
+   "floor_n_reads_used": 96,
+   "gate_margin": 0.060520833333333246,
+   "control_margin": 0.37854166666666655,
+   "gate_margin_in_sd": 18.005575391637898,
+   "control_margin_in_sd": 112.62007052187984,
+   "structural_control": false,
+   "note": "best BUILDABLE route refpore|rho0.999 at f_c=5kHz, mult_frac=1; unbuildable oracle bound 0.9781"
+  },
+  {
+   "session": "session10",
+   "id": "B4",
+   "verdict": "FAIL",
+   "metric": 0.8814062500000001,
+   "control": 0.57859375,
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": -0.018593749999999964,
+   "control_margin": 0.30281250000000004,
+   "gate_margin_in_sd": -2.3801549040106367,
+   "control_margin_in_sd": 38.76252272245902,
+   "structural_control": false,
+   "note": "worst accuracy anywhere on mult_frac in [0,1] for the combined arm; >=0.90 would mean mult_frac stops mattering",
+   "at_risk": [
+    "gate"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B5a",
+   "verdict": "PASS",
+   "metric": 0.9392013888888888,
+   "control": 0.5905208333333333,
+   "gate": [
+    "gt_control",
+    0.0
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.0033612273985667894,
+   "floor_n_reads_used": 96,
+   "gate_margin": 0.34868055555555555,
+   "control_margin": 0.34868055555555555,
+   "gate_margin_in_sd": 103.73608036880552,
+   "control_margin_in_sd": 103.73608036880552,
+   "structural_control": false,
+   "note": "metrics ['0.9396', '0.9406', '0.9374']; identical=False"
+  },
+  {
+   "session": "session10",
+   "id": "B5b",
+   "verdict": "ARTEFACT",
+   "metric": 0.9580208333333333,
+   "control": 0.9605208333333333,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.004571459694408244,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.0024999999999999467,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.5468712768173188,
+   "structural_control": false,
+   "note": "log-space refinement around rho=0.98",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B5c",
+   "verdict": "ARTEFACT",
+   "metric": 0.7156250000000001,
+   "control": 0.9377083333333333,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.2220833333333332,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 28.428516836698506,
+   "structural_control": false,
+   "note": "worst accuracy anywhere in the +-50% OAT sweep"
+  },
+  {
+   "session": "session10",
+   "id": "B5d",
+   "verdict": "PASS",
+   "metric": 0.5819791666666667,
+   "control": 0.9406770833333334,
+   "gate": [
+    "lt_control",
+    0.05
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.010477722848561584,
+   "floor_n_reads_used": 96,
+   "gate_margin": 0.40869791666666677,
+   "control_margin": 0.3586979166666667,
+   "gate_margin_in_sd": 39.00636832771103,
+   "control_margin_in_sd": 34.234339068809206,
+   "structural_control": false,
+   "note": "live 0.9407 -> ablated 0.5820"
+  },
+  {
+   "session": "session10",
+   "id": "B1b2",
+   "verdict": "PASS",
+   "metric": 0.028587468798675575,
+   "control": 0.1,
+   "gate": [
+    "le",
+    0.1
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.0057067336783657345,
+   "floor_n_reads_used": 48,
+   "gate_margin": 0.07141253120132443,
+   "control_margin": 0.07141253120132443,
+   "gate_margin_in_sd": 12.513731186028501,
+   "control_margin_in_sd": 12.513731186028501,
+   "structural_control": false,
+   "note": "max |measured/predicted - 1| of the first-order residual model across rho"
+  },
+  {
+   "session": "session10",
+   "id": "B4b",
+   "verdict": "FAIL",
+   "metric": 0.8822916666666666,
+   "control": 0.8822916666666666,
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.011719717221989294,
+   "floor_n_reads_used": 32,
+   "gate_margin": -0.017708333333333437,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": -1.5109863999199495,
+   "control_margin_in_sd": 0.0,
+   "structural_control": false,
+   "note": "worst-case accuracy over mult_frac at N=1 re-reads; span 0.0075",
+   "at_risk": [
+    "gate",
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B4c",
+   "verdict": "ARTEFACT",
+   "metric": 0.8897916666666666,
+   "control": 0.9,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.010208333333333375,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 1.3067517120058474,
+   "structural_control": false,
+   "note": "rho required for the combined plateau to clear 0.90: None; additive-floor-limited: False",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "B4b2",
+   "verdict": "PASS",
+   "metric": 0.94640625,
+   "control": 0.88140625,
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.007192078074219561,
+   "floor_n_reads_used": 32,
+   "gate_margin": 0.04640624999999998,
+   "control_margin": 0.06500000000000006,
+   "gate_margin_in_sd": 6.4524118788901905,
+   "control_margin_in_sd": 9.037721688950581,
+   "structural_control": false,
+   "note": "worst-case accuracy over mult_frac at N=10; span 0.0020; rises with N: True"
+  },
+  {
+   "session": "session10",
+   "id": "E1a",
+   "verdict": "MEASURED",
+   "metric": 0.8883333333333333,
+   "control": 0.5976041666666667,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.2907291666666666,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 37.215755389880655,
+   "structural_control": false,
+   "note": "best accuracy with a finite-bandwidth delta 0.8883 vs 0.5976 when delta follows the carrier perfectly; escape needs f_mod/f_delta >= None"
+  },
+  {
+   "session": "session10",
+   "id": "E1b",
+   "verdict": "MEASURED",
+   "metric": 2.0,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": null,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": null,
+   "structural_control": true,
+   "note": "2 of 8 (mechanism, membrane) combinations give an escape carrier the front end can actually pass"
+  },
+  {
+   "session": "session10",
+   "id": "E2a",
+   "verdict": "FAIL",
+   "metric": 0.5939062500000001,
+   "control": 0.5939062500000001,
+   "gate": [
+    "gt_control",
+    0.02
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.011841797777498747,
+   "floor_n_reads_used": 48,
+   "gate_margin": -0.020000000000000018,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": -1.6889327427971386,
+   "control_margin_in_sd": 0.0,
+   "structural_control": false,
+   "note": "best heteroscedastic gain +0.0000 at kappa=0.0",
+   "at_risk": [
+    "gate",
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "E2b",
+   "verdict": "MEASURED",
+   "metric": 0.5939062500000001,
+   "control": 0.5939062500000001,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.011841797777498747,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.0,
+   "structural_control": false,
+   "note": "best accuracy when the k-mer coupling also SHIFTS the level, decoded by the existing decoder with no change",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "E3",
+   "verdict": "PASS",
+   "metric": 0.011249999999999982,
+   "control": 0.3754166666666668,
+   "gate": [
+    "le",
+    0.02
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.0057067336783657345,
+   "floor_n_reads_used": 48,
+   "gate_margin": 0.008750000000000018,
+   "control_margin": 0.3641666666666668,
+   "gate_margin_in_sd": 1.5332763877121736,
+   "control_margin_in_sd": 63.81350299335416,
+   "structural_control": false,
+   "note": "accuracy span across a 8x bias sweep: 0.0112 at mult_frac=1 vs 0.3754 at mult_frac=0",
+   "at_risk": [
+    "gate"
+   ]
+  },
+  {
+   "session": "session10",
+   "id": "E4",
+   "verdict": "MEASURED",
+   "metric": 0.9735416666666667,
+   "control": 0.5613541666666667,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.003765854999397619,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.41218750000000004,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 109.45389561359453,
+   "structural_control": false,
+   "note": "optimal blockade depth 0.95 at mult_frac=1 vs 0.02 at mult_frac=0"
+  },
+  {
+   "session": "session10",
+   "id": "E2a2",
+   "verdict": "MEASURED",
+   "metric": 2.590432188333643,
+   "control": 1.7828171563613444,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": null,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": null,
+   "structural_control": false,
+   "note": "noise-amplitude channel carries at most 2.590 bits/base at kappa=1.0 against 1.783 bits/base from the level; ORACLE dwell segmentation, so this is an upper boun"
+  },
+  {
+   "session": "session10",
+   "id": "E4b",
+   "verdict": "MEASURED",
+   "metric": 0.4201041666666667,
+   "control": 0.4803125,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.0057067336783657345,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.06020833333333325,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 10.550401810686111,
+   "structural_control": false,
+   "note": "accuracy span across blockade depth: 0.4201 at mult_frac=1 vs 0.4803 at mult_frac=0"
+  },
+  {
+   "session": "session10",
+   "id": "E4c",
+   "verdict": "MEASURED",
+   "metric": 0.9043749999999999,
+   "control": 0.5471875,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.3571874999999999,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 45.722975719061544,
+   "structural_control": false,
+   "note": "at mult_frac=1, fractional modulation 0.125 (protein-pore class) gives 0.9044 against 0.5472 at 0.033 (SiN class)"
+  },
+  {
+   "session": "session10",
+   "id": "A1",
+   "verdict": "MEASURED",
+   "metric": 1.0,
+   "control": 1.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.003765854999397619,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.0,
+   "structural_control": true,
+   "note": "multiplicative current noise on the blocked level relative to the open pore; equals (1-b)^(1-p), so an open-pore measurement over-states it unless p = 1"
+  },
+  {
+   "session": "session10",
+   "id": "A2",
+   "verdict": "MEASURED",
+   "metric": 1197.7926812525068,
+   "control": 535.4792770860968,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": null,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": null,
+   "structural_control": false,
+   "note": "median predicted corner for a 1.5-2 nm pore vs a 10-20 nm one"
+  },
+  {
+   "session": "session10",
+   "id": "A3",
+   "verdict": "MEASURED",
+   "metric": 0.0,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.0057067336783657345,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.0,
+   "structural_control": true,
+   "note": "1 alternative mechanisms fit the published salt sweep as well as Hooge; 0 of those behave differently under an AC bias or a reference channel"
+  },
+  {
+   "session": "session10",
+   "id": "A4",
+   "verdict": "MEASURED",
+   "metric": 6.0,
+   "control": 1.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": null,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": null,
+   "structural_control": false,
+   "note": "published alpha_H spans 6.0 decades -- it is a FITTED parameter, not a constant, and the spread is itself information"
+  },
+  {
+   "session": "session10",
+   "id": "A5",
+   "verdict": "MEASURED",
+   "metric": 1007.9641153033945,
+   "control": 1.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": null,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": null,
+   "structural_control": false,
+   "note": "if 30 pores are made per pore published and log10(alpha) has sd 1.5, the published alpha understates the typical pore by 1008x"
+  },
+  {
+   "session": "session10",
+   "id": "A6",
+   "verdict": "ARTEFACT",
+   "metric": 0.44541666666666674,
+   "control": 0.599375,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.011841797777498747,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.15395833333333325,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 13.001263509657122,
+   "structural_control": false,
+   "note": "cheapest front end: mult_frac 0.286, accuracy 0.4454; best front end: mult_frac 0.999, accuracy 0.5994"
+  },
+  {
+   "session": "session10",
+   "id": "C1",
+   "verdict": "ARTEFACT",
+   "metric": 0.4594842836434181,
+   "control": 0.5,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.011841797777498747,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.04051571635658191,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 3.4214159976256355,
+   "structural_control": false,
+   "note": "log-log slope of simulated SNR vs N_c = 0.459 against the pure-Hooge 0.5"
+  },
+  {
+   "session": "session10",
+   "id": "C2",
+   "verdict": "MEASURED",
+   "metric": 0.8582291666666665,
+   "control": 0.6638541666666666,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.19437499999999985,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 24.88161933268265,
+   "structural_control": false,
+   "note": "best KCl at 4.0 M -> 0.8582; interior optimum in KCl: False"
+  },
+  {
+   "session": "session10",
+   "id": "C3",
+   "verdict": "MEASURED",
+   "metric": 1.0,
+   "control": 1.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.003765854999397619,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.0,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.0,
+   "structural_control": true,
+   "note": "monotone with all terms on: True; with none of them: True"
+  },
+  {
+   "session": "session10",
+   "id": "C4",
+   "verdict": "MEASURED",
+   "metric": 0.9826041666666668,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.003765854999397619,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.9826041666666668,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 260.92458865884186,
+   "structural_control": true,
+   "note": "joint optimum d=3.0 nm, L=20.0 nm, 4.0 M KCl -> 0.9826"
+  },
+  {
+   "session": "session10",
+   "id": "C5",
+   "verdict": "PASS",
+   "metric": 0.9834895833333333,
+   "control": 0.5980729166666666,
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.002973763193601986,
+   "floor_n_reads_used": 96,
+   "gate_margin": 0.08348958333333323,
+   "control_margin": 0.38541666666666663,
+   "gate_margin_in_sd": 28.075397366192444,
+   "control_margin_in_sd": 129.6057021271518,
+   "structural_control": false,
+   "note": "best (salt, geometry) point at 96 reads, mult_frac = 1, with NO front-end changes"
+  },
+  {
+   "session": "session10",
+   "id": "C4b",
+   "verdict": "MEASURED",
+   "metric": 0.92046875,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.007192078074219561,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.92046875,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 127.98369824424958,
+   "structural_control": true,
+   "note": "repaired joint optimum d=2.0 nm, L=2.0 nm (w=6), 4.0 M KCl -> 0.9205"
+  },
+  {
+   "session": "session10",
+   "id": "C5b",
+   "verdict": "PASS",
+   "metric": 0.9123958333333334,
+   "control": 0.5938541666666667,
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.0033612273985667894,
+   "floor_n_reads_used": 96,
+   "gate_margin": 0.012395833333333384,
+   "control_margin": 0.3185416666666667,
+   "gate_margin_in_sd": 3.687888935636698,
+   "control_margin_in_sd": 94.76944844686537,
+   "structural_control": false,
+   "note": "best base-resolving (salt, geometry) point at 96 reads, mult_frac = 1, no front-end changes: d=1.5 nm, L=1.4 nm, w=4, 4.0 M"
+  },
+  {
+   "session": "session10",
+   "id": "C6",
+   "verdict": "MEASURED",
+   "metric": 0.07697916666666671,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.0037445189772562044,
+   "floor_n_reads_used": 96,
+   "gate_margin": null,
+   "control_margin": 0.07697916666666671,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 20.557825219802513,
+   "structural_control": true,
+   "note": "1 M -> 4.0 M buys +0.0770 accuracy for $0.15 of KCl"
+  },
+  {
+   "session": "session10",
+   "id": "D1",
+   "verdict": "ARTEFACT",
+   "metric": 0.72640625,
+   "control": 0.96828125,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.010477722848561584,
+   "floor_n_reads_used": 96,
+   "gate_margin": null,
+   "control_margin": 0.24187499999999995,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 23.08469153993755,
+   "structural_control": false,
+   "note": "CASE L: protein pore 0.7264 vs session-8 SiN spec 0.9683"
+  },
+  {
+   "session": "session10",
+   "id": "D2",
+   "verdict": "MEASURED",
+   "metric": 3.0,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.010477722848561584,
+   "floor_n_reads_used": 96,
+   "gate_margin": null,
+   "control_margin": null,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": null,
+   "structural_control": true,
+   "note": "top under CASE L: SiN + garage stack (session 8 S1, THE SPEC); under CASE N: SiN + garage stack (session 8 S1, THE SPEC); 3 class(es) in the top 3 of both"
+  },
+  {
+   "session": "session10",
+   "id": "F1",
+   "verdict": "MEASURED",
+   "metric": 0.4457214718430903,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 8,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.02832173256907641,
+   "floor_n_reads_used": 8,
+   "gate_margin": null,
+   "control_margin": 0.4457214718430903,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 15.737789725822045,
+   "structural_control": true,
+   "note": "top parameter i_open S_T=0.446; mult_frac ranks 8 of 10"
+  },
+  {
+   "session": "session10",
+   "id": "F2",
+   "verdict": "MEASURED",
+   "metric": 295.0,
+   "control": 565.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": null,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": null,
+   "structural_control": false,
+   "note": "cheapest BOM subset that resolves a top parameter"
+  },
+  {
+   "session": "session10",
+   "id": "F3",
+   "verdict": "MEASURED",
+   "metric": 3.3306690738754696e-16,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 8,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.016073691556946608,
+   "floor_n_reads_used": 8,
+   "gate_margin": null,
+   "control_margin": 3.3306690738754696e-16,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 2.0721245409465667e-14,
+   "structural_control": true,
+   "note": "best action with no measurement at all: A4 salt + thin membrane (+$20) (0.7284); highest-EVI parameter v_bases (+0.0000)"
+  },
+  {
+   "session": "session10",
+   "id": "F4",
+   "verdict": "MEASURED",
+   "metric": 295.0,
+   "control": 565.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": null,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": null,
+   "structural_control": false,
+   "note": "cheapest fastest kill: sigma_delta does NOT fall as 1/sqrt(C) between 1 M and 4 M KCl at $295 in 3 h"
+  },
+  {
+   "session": "session10",
+   "id": "F5",
+   "verdict": "ARTEFACT",
+   "metric": 0.235,
+   "control": 0.3275,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 1,
+   "n_reads_mark": "MEASURED (session-10 source constant)",
+   "floor_sd_pool": 0.016073691556946608,
+   "floor_n_reads_used": 8,
+   "gate_margin": null,
+   "control_margin": 0.09250000000000003,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 5.7547452414578695,
+   "structural_control": false,
+   "note": "P(acc >= 0.90): 0.235 under CASE L, 0.328 under CASE N"
+  },
+  {
+   "session": "session9",
+   "id": "Q0.1",
+   "verdict": "MEASURED",
+   "metric": 0.7850000000000001,
+   "control": 0.37967261904761906,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.011719717221989294,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.4053273809523811,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 34.585081984049886,
+   "structural_control": false,
+   "note": "best-known accuracy at f_c >= 1 kHz, tuned HMM; this is the number the breakthrough rule is measured against"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1a",
+   "verdict": "MEASURED",
+   "metric": 1.5000040558669838,
+   "control": 1.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": null,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": null,
+   "structural_control": false,
+   "note": "analytic ceiling on the lock-in SNR gain. The mult_frac=1 column is the paired control: it must never exceed 1.0"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1b",
+   "verdict": "PASS",
+   "metric": 0.945,
+   "control": 0.5664583333333334,
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.007192078074219561,
+   "floor_n_reads_used": 32,
+   "gate_margin": 0.04499999999999993,
+   "control_margin": 0.37854166666666655,
+   "gate_margin_in_sd": 6.256884246196541,
+   "control_margin_in_sd": 52.63314201545893,
+   "structural_control": false,
+   "note": "accuracy at f_c = 5 kHz with an AC bias. `control` is the SAME channel with a DC bias. mult_frac = 1 rows are the paired physics control"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1b-BT1",
+   "verdict": "MEASURED",
+   "metric": 0.945,
+   "control": 0.5664583333333334,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.0033612273985667894,
+   "floor_n_reads_used": 96,
+   "gate_margin": null,
+   "control_margin": 0.37854166666666655,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 112.62007052187984,
+   "structural_control": false,
+   "note": "accuracy at f_c = 5 kHz with an AC bias. `control` is the SAME channel with a DC bias. mult_frac = 1 rows are the paired physics control"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1b-BT2",
+   "verdict": "MEASURED",
+   "metric": 0.9422916666666667,
+   "control": 0.5664583333333334,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.007192078074219561,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.37583333333333335,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 52.256570278419346,
+   "structural_control": false,
+   "note": "accuracy at f_c = 5 kHz with an AC bias. `control` is the SAME channel with a DC bias. mult_frac = 1 rows are the paired physics control"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1b-BT3",
+   "verdict": "MEASURED",
+   "metric": 0.12374999999999992,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.006436631735395301,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.12374999999999992,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 19.225894083623523,
+   "structural_control": true,
+   "note": "spec fragility: which parameter moves 0.966 the most at +/-50%"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1b-BT4",
+   "verdict": "MEASURED",
+   "metric": 0.5866666666666666,
+   "control": 0.5664583333333334,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.011719717221989294,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.02020833333333316,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 1.7243021269674472,
+   "structural_control": false,
+   "note": "accuracy at f_c = 5 kHz with an AC bias. `control` is the SAME channel with a DC bias. mult_frac = 1 rows are the paired physics control",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1b-BT5",
+   "verdict": "MEASURED",
+   "metric": 0.9616666666666666,
+   "control": 0.64,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.004571459694408244,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.32166666666666655,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 70.36410428382983,
+   "structural_control": false,
+   "note": "lock-in x differential x re-reads at f_c = 5 kHz"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1b-BT6",
+   "verdict": "MEASURED",
+   "metric": 0.04874999999999996,
+   "control": 0.5183333333333333,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 12,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.016073691556946608,
+   "floor_n_reads_used": 8,
+   "gate_margin": null,
+   "control_margin": 0.46958333333333335,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 29.21440489695053,
+   "structural_control": false,
+   "note": "f_c dependence under lock-in; lower metric = flatter = better"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1c",
+   "verdict": "PASS",
+   "metric": 0.9777083333333333,
+   "control": 0.5708333333333333,
+   "gate": [
+    "gt_control",
+    0.1
+   ],
+   "n_reads": 24,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.003493606644771665,
+   "floor_n_reads_used": 32,
+   "gate_margin": 0.306875,
+   "control_margin": 0.406875,
+   "gate_margin_in_sd": 87.83902459632993,
+   "control_margin_in_sd": 116.46273933240487,
+   "structural_control": false,
+   "note": "lock-in x braking. Tests whether AC bias restores the value of slowing the molecule down"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1c-BT1",
+   "verdict": "MEASURED",
+   "metric": 0.9777083333333333,
+   "control": 0.5708333333333333,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 72,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.002973763193601986,
+   "floor_n_reads_used": 96,
+   "gate_margin": null,
+   "control_margin": 0.406875,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 136.82158716450135,
+   "structural_control": false,
+   "note": "lock-in x braking. Tests whether AC bias restores the value of slowing the molecule down"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1c-BT2",
+   "verdict": "MEASURED",
+   "metric": 0.978125,
+   "control": 0.5906250000000001,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 24,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.003493606644771665,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.38749999999999996,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 110.91689460229034,
+   "structural_control": false,
+   "note": "lock-in x braking. Tests whether AC bias restores the value of slowing the molecule down"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1c-BT3",
+   "verdict": "MEASURED",
+   "metric": 0.12374999999999992,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 24,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.006436631735395301,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.12374999999999992,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 19.225894083623523,
+   "structural_control": true,
+   "note": "spec fragility: which parameter moves 0.966 the most at +/-50%"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1c-BT4",
+   "verdict": "MEASURED",
+   "metric": 0.5704166666666667,
+   "control": 0.5708333333333333,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 24,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.011719717221989294,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.0004166666666666208,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.035552621174582924,
+   "structural_control": false,
+   "note": "lock-in x braking. Tests whether AC bias restores the value of slowing the molecule down",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1c-BT5",
+   "verdict": "MEASURED",
+   "metric": 0.9616666666666666,
+   "control": 0.64,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.004571459694408244,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.32166666666666655,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 70.36410428382983,
+   "structural_control": false,
+   "note": "lock-in x differential x re-reads at f_c = 5 kHz"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1c-BT6",
+   "verdict": "MEASURED",
+   "metric": 0.04874999999999996,
+   "control": 0.5183333333333333,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 12,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.016073691556946608,
+   "floor_n_reads_used": 8,
+   "gate_margin": null,
+   "control_margin": 0.46958333333333335,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 29.21440489695053,
+   "structural_control": false,
+   "note": "f_c dependence under lock-in; lower metric = flatter = better"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.1d",
+   "verdict": "PASS",
+   "metric": 0.04312499999999986,
+   "control": 0.5191666666666667,
+   "gate": [
+    "le",
+    0.1
+   ],
+   "n_reads": 24,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.006436631735395301,
+   "floor_n_reads_used": 32,
+   "gate_margin": 0.05687500000000015,
+   "control_margin": 0.4760416666666668,
+   "gate_margin_in_sd": 8.836143240453264,
+   "control_margin_in_sd": 73.95819525434308,
+   "structural_control": false,
+   "note": "f_c dependence under lock-in; lower metric = flatter = better"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.2",
+   "verdict": "FAIL",
+   "metric": 0.8047916666666667,
+   "control": 0.5664583333333334,
+   "gate": [
+    "ge",
+    0.85
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.011719717221989294,
+   "floor_n_reads_used": 32,
+   "gate_margin": -0.045208333333333295,
+   "control_margin": 0.23833333333333329,
+   "gate_margin_in_sd": -3.857459397442669,
+   "control_margin_in_sd": 20.33609931186367,
+   "structural_control": false,
+   "note": "differential rejection of common-mode 1/f at f_c = 5 kHz"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.3",
+   "verdict": "ARTEFACT",
+   "metric": 0.05533543559163455,
+   "control": 0.03385476188137836,
+   "gate": [
+    "le",
+    0.001
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.0057067336783657345,
+   "floor_n_reads_used": 48,
+   "gate_margin": -0.05433543559163455,
+   "control_margin": 0.021480673710256186,
+   "gate_margin_in_sd": -9.52128461813814,
+   "control_margin_in_sd": 3.7640925476669014,
+   "structural_control": false,
+   "note": "64 barcodes of 120 bases at f_c = 5000 Hz; DC-free line code vs unconstrained control"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.4",
+   "verdict": "ARTEFACT",
+   "metric": -0.014791666666666758,
+   "control": 0.0,
+   "gate": [
+    "ge",
+    0.05
+   ],
+   "n_reads": 24,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.011719717221989294,
+   "floor_n_reads_used": 32,
+   "gate_margin": -0.06479166666666676,
+   "control_margin": null,
+   "gate_margin_in_sd": -5.528432592648262,
+   "control_margin_in_sd": null,
+   "structural_control": true,
+   "note": "baseline-tracking joint Viterbi minus tuned HMM, same reads. Metric is the WORST f_c >= 1 kHz at the best single setting"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.5",
+   "verdict": "PASS",
+   "metric": 0.9605,
+   "control": 0.6565,
+   "gate": [
+    "gt_control",
+    0.1
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.004571459694408244,
+   "floor_n_reads_used": 48,
+   "gate_margin": 0.20400000000000007,
+   "control_margin": 0.30400000000000005,
+   "gate_margin_in_sd": 44.62469618829418,
+   "control_margin_in_sd": 66.4995472609874,
+   "structural_control": false,
+   "note": "lock-in x differential x re-reads at f_c = 5 kHz"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.5-BT1",
+   "verdict": "MEASURED",
+   "metric": 0.9605,
+   "control": 0.6565,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 36,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.007192078074219561,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.30400000000000005,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 42.26872912986115,
+   "structural_control": false,
+   "note": "lock-in x differential x re-reads at f_c = 5 kHz"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.5-BT2",
+   "verdict": "MEASURED",
+   "metric": 0.9605,
+   "control": 0.6565,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.004571459694408244,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.30400000000000005,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 66.4995472609874,
+   "structural_control": false,
+   "note": "lock-in x differential x re-reads at f_c = 5 kHz"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.5-BT3",
+   "verdict": "MEASURED",
+   "metric": 0.14333333333333342,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 12,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.016073691556946608,
+   "floor_n_reads_used": 8,
+   "gate_margin": null,
+   "control_margin": 0.14333333333333342,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 8.917262896673458,
+   "structural_control": true,
+   "note": "spec fragility: which parameter moves 0.966 the most at +/-50%"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.5-BT4",
+   "verdict": "MEASURED",
+   "metric": 0.9019999999999999,
+   "control": 0.6565,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.24549999999999994,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 31.426045253626203,
+   "structural_control": false,
+   "note": "lock-in x differential x re-reads at f_c = 5 kHz"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.5-BT5",
+   "verdict": "MEASURED",
+   "metric": 0.9616666666666666,
+   "control": 0.64,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.004571459694408244,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.32166666666666655,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 70.36410428382983,
+   "structural_control": false,
+   "note": "lock-in x differential x re-reads at f_c = 5 kHz"
+  },
+  {
+   "session": "session9",
+   "id": "Q2.5-BT6",
+   "verdict": "MEASURED",
+   "metric": 0.04874999999999996,
+   "control": 0.5183333333333333,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 12,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.016073691556946608,
+   "floor_n_reads_used": 8,
+   "gate_margin": null,
+   "control_margin": 0.46958333333333335,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 29.21440489695053,
+   "structural_control": false,
+   "note": "f_c dependence under lock-in; lower metric = flatter = better"
+  },
+  {
+   "session": "session9",
+   "id": "Q1.1",
+   "verdict": "MEASURED",
+   "metric": 138.67504905630727,
+   "control": 5000.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": null,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": null,
+   "structural_control": false,
+   "note": "A5 re-run and extended with the two front-end routes"
+  },
+  {
+   "session": "session9",
+   "id": "Q1.4",
+   "verdict": "MEASURED",
+   "metric": 0.2094444444444444,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 24,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.006436631735395301,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.2094444444444444,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 32.539448123573834,
+   "structural_control": true,
+   "note": "where a marginal $100 goes, on tonight's measured gradients"
+  },
+  {
+   "session": "session9",
+   "id": "Q3.4",
+   "verdict": "MEASURED",
+   "metric": 0.2565,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 8,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.016073691556946608,
+   "floor_n_reads_used": 8,
+   "gate_margin": null,
+   "control_margin": 0.2565,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 15.957753020907493,
+   "structural_control": true,
+   "note": "P(accuracy >= threshold) over the full assumption ledger, direct Monte Carlo, no surrogate"
+  },
+  {
+   "session": "session9",
+   "id": "Q3.1",
+   "verdict": "MEASURED",
+   "metric": 0.12374999999999992,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.006436631735395301,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.12374999999999992,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 19.225894083623523,
+   "structural_control": true,
+   "note": "spec fragility: which parameter moves 0.966 the most at +/-50%"
+  },
+  {
+   "session": "session9",
+   "id": "Q3.2",
+   "verdict": "MEASURED",
+   "metric": 0.9735416666666666,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.003493606644771665,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.9735416666666666,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 278.6637895034961,
+   "structural_control": true,
+   "note": "v optimum on a fine log grid, at fixed dwell CV per curve"
+  },
+  {
+   "session": "session9",
+   "id": "Q3.3",
+   "verdict": "PASS",
+   "metric": 0.9560416666666667,
+   "control": 0.9741666666666666,
+   "gate": [
+    "lt_control",
+    -0.0
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.007192078074219561,
+   "floor_n_reads_used": 32,
+   "gate_margin": 0.018124999999999947,
+   "control_margin": 0.018124999999999947,
+   "gate_margin_in_sd": 2.5201339324958254,
+   "control_margin_in_sd": 2.5201339324958254,
+   "structural_control": false,
+   "note": "RO2 on the session-8 channel: enzyme ratchet vs braked motor",
+   "at_risk": [
+    "gate",
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "Q4.5",
+   "verdict": "PASS",
+   "metric": 455.0,
+   "control": 565.0,
+   "gate": [
+    "le",
+    565.0
+   ],
+   "n_reads": 24,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.011719717221989294,
+   "floor_n_reads_used": 32,
+   "gate_margin": 110.0,
+   "control_margin": null,
+   "gate_margin_in_sd": 9385.891990090926,
+   "control_margin_in_sd": null,
+   "structural_control": false,
+   "note": "minimum viable BOM for 0.90 instead of 0.966"
+  },
+  {
+   "session": "session9",
+   "id": "Q4.1",
+   "verdict": "MISSING",
+   "metric": 0.9159968513580704,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.004571459694408244,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.9159968513580704,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 200.37294706513697,
+   "structural_control": true,
+   "note": "dwell-time information bound; not a measurement"
+  },
+  {
+   "session": "session9",
+   "id": "Q4.3",
+   "verdict": "PASS",
+   "metric": 0.8384353741496599,
+   "control": 0.5249433106575964,
+   "gate": [
+    "gt_control",
+    0.05
+   ],
+   "n_reads": 24,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.011719717221989294,
+   "floor_n_reads_used": 32,
+   "gate_margin": 0.26349206349206344,
+   "control_margin": 0.3134920634920635,
+   "gate_margin_in_sd": 22.482800438024437,
+   "control_margin_in_sd": 26.749114978974863,
+   "structural_control": false,
+   "note": "homopolymer-rich reads, DC vs AC front end"
+  },
+  {
+   "session": "session9",
+   "id": "Q4.4",
+   "verdict": "MEASURED",
+   "metric": 0.0024999999999998357,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 32,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.006436631735395301,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.0024999999999998357,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.3884019006792378,
+   "structural_control": true,
+   "note": "order-3 Markov sequence prior vs uniform, at three corners"
+  },
+  {
+   "session": "session9",
+   "id": "P2.1",
+   "verdict": "MEASURED",
+   "metric": 0.6488738957698439,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.010477722848561584,
+   "floor_n_reads_used": 96,
+   "gate_margin": null,
+   "control_margin": 0.6488738957698439,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 61.928904319026095,
+   "structural_control": true,
+   "note": "critical mult_frac: the bench number the branch reduces to"
+  },
+  {
+   "session": "session9",
+   "id": "P2.2",
+   "verdict": "ARTEFACT",
+   "metric": 0.47046875,
+   "control": 0.578359375,
+   "gate": [
+    "ge",
+    0.85
+   ],
+   "n_reads": 64,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.011841797777498747,
+   "floor_n_reads_used": 48,
+   "gate_margin": -0.37953125,
+   "control_margin": 0.10789062500000002,
+   "gate_margin_in_sd": -32.05013775198629,
+   "control_margin_in_sd": 9.11100046016737,
+   "structural_control": false,
+   "note": "front-end assumption robustness -- the sweep pass 1 skipped"
+  },
+  {
+   "session": "session9",
+   "id": "P2.3",
+   "verdict": "MEASURED",
+   "metric": 0.3626666666666667,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 8,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.016073691556946608,
+   "floor_n_reads_used": 8,
+   "gate_margin": null,
+   "control_margin": 0.3626666666666667,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 22.562748910652832,
+   "structural_control": true,
+   "note": "P(spec works) if you build the AC front end, marginalising over the one number nobody has measured"
+  },
+  {
+   "session": "session9",
+   "id": "P2.4",
+   "verdict": "MEASURED",
+   "metric": 0.9828125,
+   "control": 0.5947916666666667,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.003765854999397619,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.38802083333333326,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 103.03658356346715,
+   "structural_control": false,
+   "note": "v/CV optimum under DC vs AC front end"
+  },
+  {
+   "session": "session9",
+   "id": "P2.5",
+   "verdict": "PASS",
+   "metric": 0.97875,
+   "control": 0.6653125,
+   "gate": [
+    "gt_control",
+    0.02
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.003765854999397619,
+   "floor_n_reads_used": 48,
+   "gate_margin": 0.2934375,
+   "control_margin": 0.31343750000000004,
+   "gate_margin_in_sd": 77.92055191900323,
+   "control_margin_in_sd": 83.23143085703965,
+   "structural_control": false,
+   "note": "re-read depth to N = 50 under each front end"
+  },
+  {
+   "session": "session9",
+   "id": "P2.5-BT1",
+   "verdict": "MEASURED",
+   "metric": 0.97875,
+   "control": 0.6653125,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 36,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.003493606644771665,
+   "floor_n_reads_used": 32,
+   "gate_margin": null,
+   "control_margin": 0.31343750000000004,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 89.71745587588487,
+   "structural_control": false,
+   "note": "re-read depth to N = 50 under each front end"
+  },
+  {
+   "session": "session9",
+   "id": "P2.5-BT2",
+   "verdict": "MEASURED",
+   "metric": 0.97875,
+   "control": 0.6653125,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.003765854999397619,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.31343750000000004,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 83.23143085703965,
+   "structural_control": false,
+   "note": "re-read depth to N = 50 under each front end"
+  },
+  {
+   "session": "session9",
+   "id": "P2.5-BT3",
+   "verdict": "MEASURED",
+   "metric": 0.12083333333333324,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 12,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.016073691556946608,
+   "floor_n_reads_used": 8,
+   "gate_margin": null,
+   "control_margin": 0.12083333333333324,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 7.517460000102615,
+   "structural_control": true,
+   "note": "spec fragility: which parameter moves 0.966 the most at +/-50%"
+  },
+  {
+   "session": "session9",
+   "id": "P2.5-BT4",
+   "verdict": "MEASURED",
+   "metric": 0.9278124999999999,
+   "control": 0.6653125,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.004571459694408244,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.26249999999999996,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 57.42148406581969,
+   "structural_control": false,
+   "note": "re-read depth to N = 50 under each front end"
+  },
+  {
+   "session": "session9",
+   "id": "P2.5-BT5",
+   "verdict": "MEASURED",
+   "metric": 0.9833333333333334,
+   "control": 0.6858333333333334,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.003765854999397619,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.2975,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 78.99932420329186,
+   "structural_control": false,
+   "note": "lock-in x differential x re-reads at f_c = 5 kHz"
+  },
+  {
+   "session": "session9",
+   "id": "P2.5-BT6",
+   "verdict": "MEASURED",
+   "metric": 0.04250000000000009,
+   "control": 0.5258333333333334,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 12,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.016073691556946608,
+   "floor_n_reads_used": 8,
+   "gate_margin": null,
+   "control_margin": 0.4833333333333333,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 30.069840000410476,
+   "structural_control": false,
+   "note": "f_c dependence under lock-in; lower metric = flatter = better"
+  },
+  {
+   "session": "session9",
+   "id": "P2.6",
+   "verdict": "ARTEFACT",
+   "metric": 0.011824779329176234,
+   "control": 0.008188944465588236,
+   "gate": [
+    "le",
+    0.001
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.0057067336783657345,
+   "floor_n_reads_used": 48,
+   "gate_margin": -0.010824779329176235,
+   "control_margin": 0.0036358348635879972,
+   "gate_margin_in_sd": -1.8968432625852236,
+   "control_margin_in_sd": 0.6371131138240201,
+   "structural_control": false,
+   "note": "64 barcodes of 200 bases at f_c = 5000 Hz; DC-free line code vs unconstrained control",
+   "at_risk": [
+    "gate",
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "P2.7",
+   "verdict": "ARTEFACT",
+   "metric": -0.006458333333333344,
+   "control": 0.0,
+   "gate": [
+    "ge",
+    0.05
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": -0.056458333333333346,
+   "control_margin": null,
+   "gate_margin_in_sd": -7.2271370194608835,
+   "control_margin_in_sd": null,
+   "structural_control": true,
+   "note": "baseline-tracking joint Viterbi minus tuned HMM, same reads. Metric is the WORST f_c >= 1 kHz at the best single setting"
+  },
+  {
+   "session": "session9",
+   "id": "P2.8",
+   "verdict": "MEASURED",
+   "metric": 0.7866145833333333,
+   "control": 0.38039434523809523,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.010477722848561584,
+   "floor_n_reads_used": 96,
+   "gate_margin": null,
+   "control_margin": 0.4062202380952381,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 38.7698972349708,
+   "structural_control": false,
+   "note": "best-known accuracy at f_c >= 1 kHz, tuned HMM; this is the number the breakthrough rule is measured against"
+  },
+  {
+   "session": "session9",
+   "id": "P2.9",
+   "verdict": "PASS",
+   "metric": 0.9469270833333333,
+   "control": 0.57859375,
+   "gate": [
+    "ge",
+    0.9
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.0033612273985667894,
+   "floor_n_reads_used": 96,
+   "gate_margin": 0.046927083333333286,
+   "control_margin": 0.3683333333333333,
+   "gate_margin_in_sd": 13.961293827767427,
+   "control_margin_in_sd": 109.58298551606141,
+   "structural_control": false,
+   "note": "accuracy at f_c = 5 kHz with an AC bias. `control` is the SAME channel with a DC bias. mult_frac = 1 rows are the paired physics control"
+  },
+  {
+   "session": "session9",
+   "id": "P2.9-BT1",
+   "verdict": "MEASURED",
+   "metric": 0.9468359375,
+   "control": 0.5708984374999999,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 288,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.0033612273985667894,
+   "floor_n_reads_used": 96,
+   "gate_margin": null,
+   "control_margin": 0.37593750000000004,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 111.84530393876294,
+   "structural_control": false,
+   "note": "accuracy at f_c = 5 kHz with an AC bias. `control` is the SAME channel with a DC bias. mult_frac = 1 rows are the paired physics control"
+  },
+  {
+   "session": "session9",
+   "id": "P2.9-BT2",
+   "verdict": "MEASURED",
+   "metric": 0.9469270833333333,
+   "control": 0.57859375,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.0033612273985667894,
+   "floor_n_reads_used": 96,
+   "gate_margin": null,
+   "control_margin": 0.3683333333333333,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 109.58298551606141,
+   "structural_control": false,
+   "note": "accuracy at f_c = 5 kHz with an AC bias. `control` is the SAME channel with a DC bias. mult_frac = 1 rows are the paired physics control"
+  },
+  {
+   "session": "session9",
+   "id": "P2.9-BT3",
+   "verdict": "MEASURED",
+   "metric": 0.11583333333333334,
+   "control": 0.0,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.0037445189772562044,
+   "floor_n_reads_used": 96,
+   "gate_margin": null,
+   "control_margin": 0.11583333333333334,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 30.93410236051473,
+   "structural_control": true,
+   "note": "spec fragility: which parameter moves 0.966 the most at +/-50%"
+  },
+  {
+   "session": "session9",
+   "id": "P2.9-BT4",
+   "verdict": "MEASURED",
+   "metric": 0.5736458333333333,
+   "control": 0.57859375,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.010477722848561584,
+   "floor_n_reads_used": 96,
+   "gate_margin": null,
+   "control_margin": 0.0049479166666667185,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 0.47223206207883084,
+   "structural_control": false,
+   "note": "accuracy at f_c = 5 kHz with an AC bias. `control` is the SAME channel with a DC bias. mult_frac = 1 rows are the paired physics control",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "P2.9-BT5",
+   "verdict": "MEASURED",
+   "metric": 0.9833333333333334,
+   "control": 0.6858333333333334,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.003765854999397619,
+   "floor_n_reads_used": 48,
+   "gate_margin": null,
+   "control_margin": 0.2975,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 78.99932420329186,
+   "structural_control": false,
+   "note": "lock-in x differential x re-reads at f_c = 5 kHz"
+  },
+  {
+   "session": "session9",
+   "id": "P2.9-BT6",
+   "verdict": "MEASURED",
+   "metric": 0.04250000000000009,
+   "control": 0.5258333333333334,
+   "gate": [
+    "none",
+    null
+   ],
+   "n_reads": 12,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.016073691556946608,
+   "floor_n_reads_used": 8,
+   "gate_margin": null,
+   "control_margin": 0.4833333333333333,
+   "gate_margin_in_sd": null,
+   "control_margin_in_sd": 30.069840000410476,
+   "structural_control": false,
+   "note": "f_c dependence under lock-in; lower metric = flatter = better"
+  },
+  {
+   "session": "session9",
+   "id": "P2.10",
+   "verdict": "FAIL",
+   "metric": 0.8005729166666667,
+   "control": 0.57859375,
+   "gate": [
+    "ge",
+    0.85
+   ],
+   "n_reads": 96,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.010477722848561584,
+   "floor_n_reads_used": 96,
+   "gate_margin": -0.04942708333333323,
+   "control_margin": 0.22197916666666673,
+   "gate_margin_in_sd": -4.717349756976893,
+   "control_margin_in_sd": 21.185821563999543,
+   "structural_control": false,
+   "note": "differential rejection of common-mode 1/f at f_c = 5 kHz"
+  },
+  {
+   "session": "session9",
+   "id": "P3.1",
+   "verdict": "PASS",
+   "metric": 0.9789583333333334,
+   "control": 0.885,
+   "gate": [
+    "gt_control",
+    0.0
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.003765854999397619,
+   "floor_n_reads_used": 48,
+   "gate_margin": 0.09395833333333337,
+   "control_margin": 0.09395833333333337,
+   "gate_margin_in_sd": 24.950066677650312,
+   "control_margin_in_sd": 24.950066677650312,
+   "structural_control": false,
+   "note": "P2.5 breakthrough verification, redone with real fresh seeds"
+  },
+  {
+   "session": "session9",
+   "id": "P3.2",
+   "verdict": "PASS",
+   "metric": 0.605,
+   "control": 0.6196875,
+   "gate": [
+    "lt_control",
+    0.05
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "ASSUMED (not recorded; session default 48)",
+   "floor_sd_pool": 0.007811991550914987,
+   "floor_n_reads_used": 48,
+   "gate_margin": 0.06468750000000001,
+   "control_margin": 0.014687499999999964,
+   "gate_margin_in_sd": 8.280538909751307,
+   "control_margin_in_sd": 1.880122361151258,
+   "structural_control": false,
+   "note": "P2.5 ablation, redone with the other mechanisms removed",
+   "at_risk": [
+    "control"
+   ]
+  },
+  {
+   "session": "session9",
+   "id": "P3.3",
+   "verdict": "PASS",
+   "metric": 0.49074074074074076,
+   "control": 0.0,
+   "gate": [
+    "ge",
+    0.25
+   ],
+   "n_reads": 48,
+   "n_reads_mark": "MEASURED (n_reads in the experiment's raw row)",
+   "floor_sd_pool": 0.011841797777498747,
+   "floor_n_reads_used": 48,
+   "gate_margin": 0.24074074074074076,
+   "control_margin": 0.49074074074074076,
+   "gate_margin_in_sd": 20.32974597811369,
+   "control_margin_in_sd": 41.4414052630779,
+   "structural_control": true,
+   "note": "the buildable envelope for the AC front end"
+  }
+ ]
+}

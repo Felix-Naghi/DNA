@@ -1,0 +1,304 @@
+{
+ "rows": [
+  {
+   "case": "N",
+   "pore": "graphene / 2D",
+   "mult_frac": 0.3,
+   "i_open_pA": 2000.0,
+   "blockade": 0.3,
+   "s_b": 0.1,
+   "sigma_level_pA": 140.0,
+   "f_c_Hz": 50000.0,
+   "i_white": 0.12,
+   "usd": 400,
+   "garage": false,
+   "acc": 0.4613020833333333,
+   "sem": 0.00442998972714007,
+   "ctrl": 0.3924479166666666,
+   "physical": true
+  },
+  {
+   "case": "N",
+   "pore": "glass nanopipette",
+   "mult_frac": 0.3,
+   "i_open_pA": 500.0,
+   "blockade": 0.05,
+   "s_b": 0.02,
+   "sigma_level_pA": 9.5,
+   "f_c_Hz": 200.0,
+   "i_white": 0.05,
+   "usd": 30,
+   "garage": true,
+   "acc": 0.5175520833333334,
+   "sem": 0.004961874387509993,
+   "ctrl": 0.39593750000000005,
+   "physical": true
+  },
+  {
+   "case": "N",
+   "pore": "protein pore in lipid (session 8 S3)",
+   "mult_frac": 0.3,
+   "i_open_pA": 250.0,
+   "blockade": 0.68,
+   "s_b": 0.125,
+   "sigma_level_pA": 9.999999999999998,
+   "f_c_Hz": 50.0,
+   "i_white": 0.04,
+   "usd": 120,
+   "garage": true,
+   "acc": 0.7137500000000001,
+   "sem": 0.006013764593275441,
+   "ctrl": 0.3977083333333333,
+   "physical": true
+  },
+  {
+   "case": "N",
+   "pore": "SiN untreated (session 8 S4)",
+   "mult_frac": 0.3,
+   "i_open_pA": 1500.0,
+   "blockade": 0.1,
+   "s_b": 0.033,
+   "sigma_level_pA": 44.550000000000004,
+   "f_c_Hz": 5000.0,
+   "i_white": 0.1,
+   "usd": 45,
+   "garage": true,
+   "acc": 0.4679166666666667,
+   "sem": 0.004554637123712899,
+   "ctrl": 0.3894270833333333,
+   "physical": true
+  },
+  {
+   "case": "L",
+   "pore": "glass nanopipette",
+   "mult_frac": 0.9,
+   "i_open_pA": 500.0,
+   "blockade": 0.05,
+   "s_b": 0.02,
+   "sigma_level_pA": 9.5,
+   "f_c_Hz": 200.0,
+   "i_white": 0.05,
+   "usd": 30,
+   "garage": true,
+   "acc": 0.5186458333333334,
+   "sem": 0.005113447751706561,
+   "ctrl": 0.3992708333333333,
+   "physical": true
+  },
+  {
+   "case": "N",
+   "pore": "protein pore in triblock copolymer",
+   "mult_frac": 0.3,
+   "i_open_pA": 250.0,
+   "blockade": 0.68,
+   "s_b": 0.125,
+   "sigma_level_pA": 9.999999999999998,
+   "f_c_Hz": 30.0,
+   "i_white": 0.035,
+   "usd": 160,
+   "garage": false,
+   "acc": 0.7922916666666667,
+   "sem": 0.005838407701159083,
+   "ctrl": 0.3965625,
+   "physical": true
+  },
+  {
+   "case": "L",
+   "pore": "SiN untreated (session 8 S4)",
+   "mult_frac": 0.98,
+   "i_open_pA": 1500.0,
+   "blockade": 0.1,
+   "s_b": 0.033,
+   "sigma_level_pA": 44.550000000000004,
+   "f_c_Hz": 5000.0,
+   "i_white": 0.1,
+   "usd": 45,
+   "garage": true,
+   "acc": 0.4852604166666666,
+   "sem": 0.005052550339061167,
+   "ctrl": 0.3934895833333334,
+   "physical": true
+  },
+  {
+   "case": "L",
+   "pore": "graphene / 2D",
+   "mult_frac": 0.99,
+   "i_open_pA": 2000.0,
+   "blockade": 0.3,
+   "s_b": 0.1,
+   "sigma_level_pA": 140.0,
+   "f_c_Hz": 50000.0,
+   "i_white": 0.12,
+   "usd": 400,
+   "garage": false,
+   "acc": 0.5056770833333334,
+   "sem": 0.004963855791731688,
+   "ctrl": 0.38286458333333334,
+   "physical": true
+  },
+  {
+   "case": "N",
+   "pore": "SiN + garage stack (session 8 S1, THE SPEC)",
+   "mult_frac": 0.3,
+   "i_open_pA": 1500.0,
+   "blockade": 0.1,
+   "s_b": 0.033,
+   "sigma_level_pA": 44.550000000000004,
+   "f_c_Hz": 100.0,
+   "i_white": 0.06,
+   "usd": 225,
+   "garage": true,
+   "acc": 0.9647916666666667,
+   "sem": 0.002054377771156116,
+   "ctrl": 0.37770833333333337,
+   "physical": true
+  },
+  {
+   "case": "L",
+   "pore": "protein pore in lipid (session 8 S3)",
+   "mult_frac": 0.6,
+   "i_open_pA": 250.0,
+   "blockade": 0.68,
+   "s_b": 0.125,
+   "sigma_level_pA": 9.999999999999998,
+   "f_c_Hz": 50.0,
+   "i_white": 0.04,
+   "usd": 120,
+   "garage": true,
+   "acc": 0.72640625,
+   "sem": 0.006100958665792621,
+   "ctrl": 0.39968750000000003,
+   "physical": true
+  },
+  {
+   "case": "N",
+   "pore": "SiN thin membrane, 1.5 nm pore, 4 M KCl (Part C)",
+   "mult_frac": 0.3,
+   "i_open_pA": 3768.0,
+   "blockade": 0.5,
+   "s_b": 0.143,
+   "sigma_level_pA": 269.412,
+   "f_c_Hz": 19500.0,
+   "i_white": 0.063,
+   "usd": 245,
+   "garage": true,
+   "acc": 0.7751041666666666,
+   "sem": 0.006272519830776817,
+   "ctrl": 0.32151041666666663,
+   "physical": true
+  },
+  {
+   "case": "L",
+   "pore": "protein pore in triblock copolymer",
+   "mult_frac": 0.6,
+   "i_open_pA": 250.0,
+   "blockade": 0.68,
+   "s_b": 0.125,
+   "sigma_level_pA": 9.999999999999998,
+   "f_c_Hz": 30.0,
+   "i_white": 0.035,
+   "usd": 160,
+   "garage": false,
+   "acc": 0.7965104166666667,
+   "sem": 0.005840360254085112,
+   "ctrl": 0.39734375000000005,
+   "physical": true
+  },
+  {
+   "case": "L",
+   "pore": "SiN + garage stack (session 8 S1, THE SPEC)",
+   "mult_frac": 0.95,
+   "i_open_pA": 1500.0,
+   "blockade": 0.1,
+   "s_b": 0.033,
+   "sigma_level_pA": 44.550000000000004,
+   "f_c_Hz": 100.0,
+   "i_white": 0.06,
+   "usd": 225,
+   "garage": true,
+   "acc": 0.96828125,
+   "sem": 0.002038353131983858,
+   "ctrl": 0.3759895833333333,
+   "physical": true
+  },
+  {
+   "case": "L",
+   "pore": "SiN thin membrane, 1.5 nm pore, 4 M KCl (Part C)",
+   "mult_frac": 0.98,
+   "i_open_pA": 3768.0,
+   "blockade": 0.5,
+   "s_b": 0.143,
+   "sigma_level_pA": 269.412,
+   "f_c_Hz": 19500.0,
+   "i_white": 0.063,
+   "usd": 245,
+   "garage": true,
+   "acc": 0.84828125,
+   "sem": 0.005399526228352669,
+   "ctrl": 0.3332291666666667,
+   "physical": true
+  }
+ ],
+ "rank": {
+  "L": [
+   [
+    "SiN + garage stack (session 8 S1, THE SPEC)",
+    0.9683
+   ],
+   [
+    "SiN thin membrane, 1.5 nm pore, 4 M KCl (Part C)",
+    0.8483
+   ],
+   [
+    "protein pore in triblock copolymer",
+    0.7965
+   ],
+   [
+    "protein pore in lipid (session 8 S3)",
+    0.7264
+   ],
+   [
+    "glass nanopipette",
+    0.5186
+   ],
+   [
+    "graphene / 2D",
+    0.5057
+   ],
+   [
+    "SiN untreated (session 8 S4)",
+    0.4853
+   ]
+  ],
+  "N": [
+   [
+    "SiN + garage stack (session 8 S1, THE SPEC)",
+    0.9648
+   ],
+   [
+    "protein pore in triblock copolymer",
+    0.7923
+   ],
+   [
+    "SiN thin membrane, 1.5 nm pore, 4 M KCl (Part C)",
+    0.7751
+   ],
+   [
+    "protein pore in lipid (session 8 S3)",
+    0.7138
+   ],
+   [
+    "glass nanopipette",
+    0.5176
+   ],
+   [
+    "SiN untreated (session 8 S4)",
+    0.4679
+   ],
+   [
+    "graphene / 2D",
+    0.4613
+   ]
+  ]
+ }
+}

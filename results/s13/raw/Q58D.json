@@ -1,0 +1,89 @@
+{
+ "id": "Q58D",
+ "block": "Q58",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.0,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "NOTHING WAS CANCELLED: the manifest had fully drained (171/171 `done`) before the brief arrived, so no queued item existed to cancel. The 4 items that WOULD have been cancelled under the rule are listed with their status, and the standing rule -- no further item may take a solid-state de-novo accuracy number as its deliverable -- is recorded here and in Q54C.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The cancellation record. The brief asks that any queued item whose only purpose is refining a solid-state de-novo accuracy number be cancelled, and that what was cancelled be listed with the reason.",
+ "prediction": "the state of the queue when the brief arrived, what was cancelled, what would have been cancelled had it been pending, and the standing rule going forward. An empty cancellation list with the reason stated is the honest answer if nothing was pending.",
+ "param_marks": {
+  "queue_state": "read from state13.json and queue13.json"
+ },
+ "seed": 1337,
+ "wall_s": 0.0010020732879638672,
+ "t": "2026-07-30 23:21:30",
+ "detail": {
+  "queue_state_when_the_brief_arrived": "171 of 171 manifest items `done` at 15:22 on 2026-07-30, with the driver idling and watching the manifest. NOTHING WAS PENDING.",
+  "n_pending_now": 1,
+  "pending_now": [
+   "Q58D"
+  ],
+  "WHAT_WAS_CANCELLED": [],
+  "why_nothing_was_cancelled": "the brief asks to cancel any QUEUED item whose only purpose is refining a solid-state de-novo accuracy number. There were no queued items: the whole manifest had drained before the brief arrived. Cancelling something already `done` would delete a measurement rather than save time, and this session does not delete measurements.",
+  "what_WOULD_have_been_cancelled": [
+   {
+    "item": "Q52A",
+    "why": "the consensus curve to depth 100 at the solid-state bracket -- a pure refinement of a solid-state de-novo accuracy number",
+    "status": "done"
+   },
+   {
+    "item": "Q52C",
+    "why": "multi-pore averaging at the bracket; it prices a purchase against a number that is dead",
+    "status": "done"
+   },
+   {
+    "item": "Q50A",
+    "why": "the pore-class accuracy comparison; superseded as a headline by Q49/Q54/Q55",
+    "status": "done"
+   },
+   {
+    "item": "Q45A/Q45T",
+    "why": "the consensus curve at the DERIVED s_b, which Q49 placed outside the solid-state bracket",
+    "status": "done"
+   }
+  ],
+  "what_was_done_instead": [
+   "no new item was queued whose only purpose is refining a solid-state de-novo accuracy number.",
+   "Q54A is NOT such an item: it corrects a parameter (the sensing length) to its measured value and asks how much WORSE the case gets, which is a kill confirmation rather than a refinement, and the brief asks for it explicitly.",
+   "Q54C records the kill and states STOP_REFINING, so the rule the brief asks for is written into the findings rather than only into the queue."
+  ],
+  "the_standing_rule_going_forward": "no further item may take a solid-state de-novo accuracy number as its DELIVERABLE. Items that read one as an INPUT (the task ladder, the barcode work, the decision) are unaffected -- what is retired is the refinement, not the number.",
+  "reading": "NOTHING WAS CANCELLED: the manifest had fully drained (171/171 `done`) before the brief arrived, so no queued item existed to cancel. The 4 items that WOULD have been cancelled under the rule are listed with their status, and the standing rule -- no further item may take a solid-state de-novo accuracy number as its deliverable -- is recorded here and in Q54C."
+ },
+ "rows": [
+  {
+   "item": "Q52A",
+   "why": "the consensus curve to depth 100 at the solid-state bracket -- a pure refinement of a solid-state de-novo accuracy number",
+   "status": "done"
+  },
+  {
+   "item": "Q52C",
+   "why": "multi-pore averaging at the bracket; it prices a purchase against a number that is dead",
+   "status": "done"
+  },
+  {
+   "item": "Q50A",
+   "why": "the pore-class accuracy comparison; superseded as a headline by Q49/Q54/Q55",
+   "status": "done"
+  },
+  {
+   "item": "Q45A/Q45T",
+   "why": "the consensus curve at the DERIVED s_b, which Q49 placed outside the solid-state bracket",
+   "status": "done"
+  }
+ ]
+}

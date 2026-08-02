@@ -1,0 +1,104 @@
+{
+ "id": "P2",
+ "block": "Q6",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "staged plan rebuilt around the dominant factor (sensing length 3.4 -> 1.4 nm, class hard); first decision costs $335 and is a pass/fail on the first pore's effective sensing length",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "The staged plan, rebuilt around whichever factor G2 names as dominant rather than around reagent cost.",
+ "prediction": "stages, each with its cost, its measurement and its decision rule; the Q2c fabrication tolerance as a pass/fail on the first pore.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-26 21:10:34",
+ "detail": {
+  "dominant_factor": "sensing length 3.4 -> 1.4 nm",
+  "dominant_class": "hard",
+  "fabrication_tolerance_L_eff_nm": null,
+  "boost_threshold": null,
+  "stages": [
+   {
+    "stage": 0,
+    "usd": 335,
+    "what": "core rig plus the HV path for CBD",
+    "measure": "fabricate ONE pore by controlled dielectric breakdown, then open-pore conductance and blocked-level depth on a known template",
+    "decision": "the PAIR (G, blockade depth) gives d and L_eff (H6). PASS if the inferred effective sensing length is <= None nm (H3's fabrication tolerance). FAIL -> the pore is unusable for base resolution however good the electronics."
+   },
+   {
+    "stage": 1,
+    "usd": 20,
+    "what": "salt, and the same pore",
+    "measure": "blocked-level histogram; s_b is its sd over its mean",
+    "decision": "PASS if s_b implies a boost >= None (G3's threshold). Below it the spec does not reach 0.90 at any N -- KILL."
+   },
+   {
+    "stage": 2,
+    "usd": 0,
+    "what": "same rig, two buffers",
+    "measure": "open-pore noise PSD at 1 M and 4 M",
+    "decision": "sigma_delta must fall as 1/sqrt(C). If it is flat, the noise is not carrier-number fluctuation and Part C's lever is worth nothing -- KILL."
+   },
+   {
+    "stage": 3,
+    "usd": 0,
+    "what": "re-reads on the same molecule",
+    "measure": "accuracy against N on the ladder N1 measured",
+    "decision": "the cheapest configuration clearing 0.90 at its lower 2-sem bound is cheap (salt+geometry) at N=3, $355."
+   }
+  ],
+  "framing": "the plan is built around FABRICATION RISK",
+  "total_to_first_decision": 335
+ },
+ "rows": [
+  {
+   "stage": 0,
+   "usd": 335,
+   "what": "core rig plus the HV path for CBD",
+   "measure": "fabricate ONE pore by controlled dielectric breakdown, then open-pore conductance and blocked-level depth on a known template",
+   "decision": "the PAIR (G, blockade depth) gives d and L_eff (H6). PASS if the inferred effective sensing length is <= None nm (H3's fabrication tolerance). FAIL -> the pore is unusable for base resolution however good the electronics."
+  },
+  {
+   "stage": 1,
+   "usd": 20,
+   "what": "salt, and the same pore",
+   "measure": "blocked-level histogram; s_b is its sd over its mean",
+   "decision": "PASS if s_b implies a boost >= None (G3's threshold). Below it the spec does not reach 0.90 at any N -- KILL."
+  },
+  {
+   "stage": 2,
+   "usd": 0,
+   "what": "same rig, two buffers",
+   "measure": "open-pore noise PSD at 1 M and 4 M",
+   "decision": "sigma_delta must fall as 1/sqrt(C). If it is flat, the noise is not carrier-number fluctuation and Part C's lever is worth nothing -- KILL."
+  },
+  {
+   "stage": 3,
+   "usd": 0,
+   "what": "re-reads on the same molecule",
+   "measure": "accuracy against N on the ladder N1 measured",
+   "decision": "the cheapest configuration clearing 0.90 at its lower 2-sem bound is cheap (salt+geometry) at N=3, $355."
+  }
+ ]
+}

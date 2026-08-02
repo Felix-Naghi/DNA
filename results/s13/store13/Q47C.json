@@ -1,0 +1,49 @@
+{
+ "leg_1_noise": {
+  "model_in_band_rms_pA_at_the_rig_configuration": 12.116140279791889,
+  "model_in_band_rms_pA_at_the_live_spec": 19.08,
+  "live_spec_source": "read from Q39A's reading text (1.59 + 5.36 + 18.24 pA)",
+  "published_ceiling_pA": 10.0,
+  "fold_at_the_rig_configuration": 1.211614027979189,
+  "fold_at_the_live_spec": 1.908,
+  "sign": "PESSIMISTIC -- the model is noisier, so a real device at the published noise does BETTER than every number here.",
+  "but": "Q39B: zero of six terms with a published value moved when re-anchored. The excess is entirely the Hooge 1/f term at a 4 M operating point the published rig never ran, so this is a CONFIGURATION MISMATCH as much as headroom -- the published device was not measured at the live spec's salt."
+ },
+ "leg_2_discrimination": {
+  "model_vs_reported_pairwise_dprime": {
+   "A/C": 11.59880355353873,
+   "A/T": 12.37448888603112,
+   "C/T": 2.1795815070293343
+  },
+  "reported": {
+   "A/C": 3.086974532565157,
+   "A/T": 0.9486832980505132,
+   "C/T": 3.794733192202053
+  },
+  "worst_fold_error": 13.043856586766044,
+  "residual_after_optimal_scaling": 4.765484632887909,
+  "sign": "NO SIGN. The model is MORE discriminating than the published rig on two of the three measured pairs and less on one, and the residual is a scale-free shape error. A term with no sign cannot be counted as pessimism, and counting it would be exactly the fault this session has made nine times."
+ },
+ "leg_3_accuracy": {
+  "headroom_at_coverage_5_by_anchor": {
+   "0.9518": 0.16321614583333333,
+   "1.371": 0.09973958333333333
+  },
+  "mean_headroom": 0.13147786458333333,
+  "max_headroom": 0.16321614583333333,
+  "leakage_audit_metric": 0.0,
+  "sign": "PESSIMISTIC IF PURCHASABLE. This is leg 1 expressed in accuracy, and it inherits leg 1's condition exactly: it requires the 4.8x corner reduction."
+ },
+ "the_bound": {
+  "what_it_bounds": "how much better a real device could be than every accuracy number in this project, at matched s_b and matched coverage.",
+  "lower_end": 0.0,
+  "upper_end": 0.16321614583333333,
+  "why_the_lower_end_is_zero": "because the noise excess is at least partly a configuration mismatch rather than headroom (Q39B), and because the corner reduction is unpurchased (Q39E). A real device built at the live spec's 4 M might have exactly the model's noise.",
+  "terms_with_no_sign_excluded": [
+   "the pairwise d' shape error (Q44E, 63% of the validation failure)",
+   "the absent capacitive term -- the model cannot represent the published substrate trick in either direction"
+  ]
+ },
+ "how_to_quote_this": "the model's numbers are a floor ONLY to the extent of leg 3's headroom, and only if the corner reduction is purchasable. Everything else in the pessimism story is unsigned. Quote the interval, never the upper end alone.",
+ "reading": "NOISE: the model runs at 12.12 pA in band at the rig configuration and 19.08 pA at the live spec against a published ceiling of 10 pA -- 1.21x and 1.91x. DISCRIMINATION: the model is MORE discriminating than the published rig on two of three measured pairs, so that leg has no sign. ACCURACY: re-anchoring every movable term at once buys +0.1315 at coverage 5 (max +0.1632), with a leakage-audit metric of 0.0. TOTAL MODEL PESSIMISM: [0, 0.1632] of accuracy, and the upper end requires a 4.8x corner reduction that nothing in Q39E can buy. Zero is inside the interval because Q39B showed the excess is partly a configuration mismatch rather than headroom."
+}

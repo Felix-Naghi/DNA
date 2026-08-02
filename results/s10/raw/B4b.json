@@ -1,0 +1,101 @@
+{
+ "id": "B4b",
+ "block": "B",
+ "gate": [
+  "ge",
+  0.9
+ ],
+ "gate_value_used": 0.9,
+ "metric": 0.8822916666666666,
+ "control": 0.8822916666666666,
+ "verdict": "FAIL",
+ "note": "worst-case accuracy over mult_frac at N=1 re-reads; span 0.0075",
+ "hypothesis": "The combined lock-in + ratiometric arm is mult_frac-IMMUNE but sits at 0.88. Re-reads (a $0, already-priced mechanism) should lift the whole plateau without reintroducing mult_frac dependence.",
+ "prediction": "metric = WORST accuracy over mult_frac in [0,1] for the combined arm at N re-reads. Control = the same arm at N=1 (0.8814). If the SPAN across mult_frac grows, immunity has been lost and the result does not count.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 54.59920263290405,
+ "t": "2026-07-26 09:45:28",
+ "detail": {
+  "rho": 0.98,
+  "rows": [
+   {
+    "N": 1,
+    "m0.0": 0.8897916666666666,
+    "m0.25": 0.8896875,
+    "m0.5": 0.8857291666666667,
+    "m0.75": 0.8839583333333333,
+    "m1.0": 0.8822916666666666,
+    "worst": 0.8822916666666666,
+    "span": 0.007500000000000062
+   },
+   {
+    "N": 3,
+    "m0.0": 0.6933333333333334,
+    "m0.25": 0.7072916666666668,
+    "m0.5": 0.71,
+    "m0.75": 0.6946875,
+    "m1.0": 0.6979166666666666,
+    "worst": 0.6933333333333334,
+    "span": 0.016666666666666607
+   },
+   {
+    "N": 5,
+    "m0.0": 0.7083333333333334,
+    "m0.25": 0.7169791666666666,
+    "m0.5": 0.7082291666666668,
+    "m0.75": 0.7027083333333333,
+    "m1.0": 0.7022916666666666,
+    "worst": 0.7022916666666666,
+    "span": 0.014687499999999964
+   }
+  ],
+  "best_N": 1,
+  "span_at_best_N": 0.007500000000000062,
+  "span_at_N1": 0.007500000000000062,
+  "immunity_preserved": true
+ },
+ "rows": [
+  {
+   "N": 1,
+   "m0.0": 0.8897916666666666,
+   "m0.25": 0.8896875,
+   "m0.5": 0.8857291666666667,
+   "m0.75": 0.8839583333333333,
+   "m1.0": 0.8822916666666666,
+   "worst": 0.8822916666666666,
+   "span": 0.007500000000000062
+  },
+  {
+   "N": 3,
+   "m0.0": 0.6933333333333334,
+   "m0.25": 0.7072916666666668,
+   "m0.5": 0.71,
+   "m0.75": 0.6946875,
+   "m1.0": 0.6979166666666666,
+   "worst": 0.6933333333333334,
+   "span": 0.016666666666666607
+  },
+  {
+   "N": 5,
+   "m0.0": 0.7083333333333334,
+   "m0.25": 0.7169791666666666,
+   "m0.5": 0.7082291666666668,
+   "m0.75": 0.7027083333333333,
+   "m1.0": 0.7022916666666666,
+   "worst": 0.7022916666666666,
+   "span": 0.014687499999999964
+  }
+ ]
+}

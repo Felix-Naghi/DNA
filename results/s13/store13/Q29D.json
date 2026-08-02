@@ -1,0 +1,48 @@
+{
+ "candidates_considered": 385,
+ "boms": {
+  "0.9": {
+   "source": "A4",
+   "arm": "N=5",
+   "N": 5,
+   "acc": 0.9229166666666666,
+   "total_usd": 355,
+   "expected_errors_in_a_200_base_read": 15.416666666666679,
+   "P_read_end_to_end_correct": 1.0776997186960486e-07
+  },
+  "0.85": {
+   "source": "Q26E",
+   "arm": "KCl4.0|d2.5|L1.7|s1.0|standard",
+   "N": null,
+   "acc": 0.8972916666666668,
+   "total_usd": 350,
+   "expected_errors_in_a_200_base_read": 20.541666666666636,
+   "P_read_end_to_end_correct": 3.861240718784353e-10
+  },
+  "0.8": {
+   "source": "Q26E",
+   "arm": "KCl4.0|d2.5|L1.7|s1.0|standard",
+   "N": null,
+   "acc": 0.8972916666666668,
+   "total_usd": 350,
+   "expected_errors_in_a_200_base_read": 20.541666666666636,
+   "P_read_end_to_end_correct": 3.861240718784353e-10
+  }
+ },
+ "capability_statement": {
+  "0.90": "the project's goal. 20 expected errors in a 200-base read and essentially zero chance the read is correct end to end -- 0.90 PER BASE is not a correct read, it is the threshold at which consensus over many MOLECULES starts to converge on a usable sequence.",
+  "0.85": "USEFUL FOR species or strain identification against a reference, presence/absence of a known target, coarse structural-variant detection. NOT for de-novo assembly, SNP calling, or anything where one base matters.",
+  "0.80": "USEFUL FOR barcode and tag reading with error-correcting codes, and yes/no detection of a known sequence given enough molecules. NOT for reading anything without a reference."
+ },
+ "the_honest_framing": "a machine that reaches 0.80-0.85 is not a cheap sequencer, it is a cheap DETECTOR, and it should be specified, gated and sold as one against a reference. That is a real product, it is a different product, and it is reachable for much less money.",
+ "at_the_final_anchor": "measured blockade 0.25, snr()-ordering void, alpha_H / N_c binding",
+ "inputs_present": {
+  "Q26E": true,
+  "Q27A": true,
+  "A4": true,
+  "N1": true,
+  "N2": true,
+  "Y2": true,
+  "Q24E": true
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "id": "Q48D",
+ "block": "Q48",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.0077473958333333336,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "The BOM's top line is not hardware: verifying the published rig's SALT is free and moves the derived s_b by up to 3.5x. Coverage is free and buys the stochastic term (0.48825104872199654 of the per-read error). A SECOND PORE buys 0.0077473958333333336 at 2 pores and 0.013134765625 at 5, and it is the only purchase that attacks the SYSTEMATIC map term -- FAVOURED -- it buys down a systematic term. The 4.8x corner reduction is worth 0.13147786458333333 but has no known price. Five parameters remain CHOSEN, ranked by influence with BASE_C and C* at the top -- both now with a specific, cheap way to settle them.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The BOM ranked by expected value of information, including the second pore if Q45E favours it, plus every remaining CHOSEN-not-derived parameter ranked by influence.",
+ "prediction": "read the prior BOM and influence rankings off disk, insert the second pore with the EVI Q45E measured, and rank. A purchase that buys down a SYSTEMATIC term outranks one that buys down a stochastic term at equal accuracy, because coverage already buys the stochastic one for free.",
+ "param_marks": {
+  "evi": "DERIVED from measured gains",
+  "second_pore": "MEASURED (Q45E)",
+  "chosen_parameters": "MEASURED inventory (the audit block)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0010027885437011719,
+ "t": "2026-07-30 10:46:06",
+ "detail": {
+  "bom": [
+   {
+    "item": "a SECOND PORE (a second device, or a second level-map draw over the same region)",
+    "buys": "averages over the level-map draw, which is SYSTEMATIC within one pore and which no amount of coverage or re-reading removes",
+    "measured_gain": 0.0077473958333333336,
+    "gain_at_5_pores": 0.013134765625,
+    "term_it_attacks": "SYSTEMATIC (the map draw)",
+    "cost_usd": null,
+    "cost_note": "a second pore is a second device or a second run on another pore of the same chip; this project has no measured price for it and Q41's BOM did not carry one",
+    "evi_rank_basis": "attacks a systematic term, so it outranks any purchase of equal gain that attacks a stochastic one -- coverage already buys the stochastic term for free (Q34D)"
+   },
+   {
+    "item": "COVERAGE (more molecules, same pore)",
+    "buys": "the stochastic part of the per-read error",
+    "measured_gain": 0.48825104872199654,
+    "term_it_attacks": "STOCHASTIC",
+    "cost_usd": 0.0,
+    "cost_note": "FREE. Q34D: cross-molecule coverage substitutes for per-molecule re-reads at -0.0017 +- 0.0018, and Q41 measured sample utilisation at 8.3e-9 of 3.25 ng.",
+    "evi_rank_basis": "free, so it is always first to spend and never the binding constraint"
+   },
+   {
+    "item": "a LOWER 1/f CORNER (4.8x) -- better dielectric, thinner membrane stack, or the published substrate trick",
+    "buys": 0.13147786458333333,
+    "measured_gain": 0.13147786458333333,
+    "term_it_attacks": "the model's only movable pessimistic term",
+    "cost_usd": null,
+    "cost_note": "Q39E swept seven mechanisms: the two that attack the Hooge term are free and the two that attack parasitic capacitance do not help at a 91%-pink operating point. So this is a REQUIREMENT with no known purchase, not a line item.",
+    "evi_rank_basis": "large gain, unknown price, and the gain is conditional -- it cannot be ranked above a purchase whose price is known"
+   },
+   {
+    "item": "VERIFY THE PUBLISHED RIG'S SALT (one line in a methods section)",
+    "buys": "collapses the Q44F transfer factor from [1.0, 3.49] to a point, which moves the derived boost over [0.95, 3.32] and the live-spec accuracy across most of the range this project has ever quoted",
+    "measured_gain": null,
+    "term_it_attacks": "the derivation's largest remaining assumption",
+    "cost_usd": 0.0,
+    "cost_note": "FREE and takes minutes. It is the highest-EVI action in this table by a wide margin and it is not hardware.",
+    "evi_rank_basis": "zero cost, largest parameter movement"
+   }
+  ],
+  "second_pore_verdict": "FAVOURED -- it buys down a systematic term",
+  "second_pore_gain_2": 0.0077473958333333336,
+  "second_pore_gain_5": 0.013134765625,
+  "map_component_it_attacks": 0.015087890625000044,
+  "remaining_chosen_parameters_ranked": [
+   {
+    "parameter": "BASE_C, the per-base contrast vector",
+    "influence": "HIGH -- Q44E attributes 63% of the external validation failure to it, and Q44A finds its SIGN disagrees with the published blockade order on 2 of 3 pairs",
+    "why_still_chosen": "no derivation anywhere; the order-free s_b route avoids its ORDER but still uses its variance through k_hp",
+    "cheapest_way_to_settle": "any published table of per-base or per-kmer blockade levels for a comparable pore; a sign flip alone is free and testable in an afternoon"
+   },
+   {
+    "parameter": "C*, the blockade/enhancement crossover (0.37 M)",
+    "influence": "HIGH -- it sets the Q44F salt transfer, which is worth a factor of up to 3.5 on s_b",
+    "why_still_chosen": "ASSUMED in report10 and never derived",
+    "cheapest_way_to_settle": "a conductance-vs-salt curve on the actual pore, which the bench measures anyway"
+   },
+   {
+    "parameter": "rho, the idiosyncratic fraction (0.55)",
+    "influence": "MEDIUM -- swept in Q38C; it changes k_hp and therefore s_b by tens of percent",
+    "why_still_chosen": "ASSUMED",
+    "cheapest_way_to_settle": "it is the fraction of the level table that is NOT predictable from base composition; any real k-mer table pins it directly"
+   },
+   {
+    "parameter": "the constriction profile shape",
+    "influence": "MEDIUM -- enters s_b only through sum_j g_j^2",
+    "why_still_chosen": "ASSUMED gaussian, sd 0.9 bases",
+    "cheapest_way_to_settle": "swept already (Q38C); a homopolymer length series would pin it"
+   },
+   {
+    "parameter": "mult_frac (1.0)",
+    "influence": "LOW-MEDIUM",
+    "why_still_chosen": "ASSUMED; the literature argues for 1.0",
+    "cheapest_way_to_settle": "open-pore noise scaling with current"
+   }
+  ],
+  "prior_bom": {
+   "source": "Q37E",
+   "what_to_buy": [
+    {
+     "item": "solid-state nanopore chip, 1.5 nm pore in 5 nm SiN",
+     "usd": 150,
+     "why": "B1/B2: the configuration the published discrimination was achieved at and the one the model reproduces (B2 PASS 1.0000 vs gate 0.75)",
+     "mark": "ASSUMED price"
+    },
+    {
+     "item": "low-noise transimpedance amplifier / headstage",
+     "usd": 180,
+     "why": "B1: the model sits at 12.1 pA in-band against the published sub-10 pA, so the front end is the term that decides whether the rig matches the paper",
+     "mark": "ASSUMED price"
+    },
+    {
+     "item": "salts, ssDNA homopolymer oligos (A40, T40), consumables",
+     "usd": 70,
+     "why": "B2/B4: the 2-way and 4-way homopolymer discrimination ladder is the cheapest real test",
+     "mark": "ASSUMED price"
+    }
+   ],
+   "total_usd": 400
+  },
+  "the_ranking_rule": "EVI per dollar, with one amendment this brief forces: at equal accuracy gain, a purchase that attacks a SYSTEMATIC term outranks one that attacks a stochastic term, because Q34D made the stochastic term free. That rule did not exist before Q45B measured the split.",
+  "reading": "The BOM's top line is not hardware: verifying the published rig's SALT is free and moves the derived s_b by up to 3.5x. Coverage is free and buys the stochastic term (0.48825104872199654 of the per-read error). A SECOND PORE buys 0.0077473958333333336 at 2 pores and 0.013134765625 at 5, and it is the only purchase that attacks the SYSTEMATIC map term -- FAVOURED -- it buys down a systematic term. The 4.8x corner reduction is worth 0.13147786458333333 but has no known price. Five parameters remain CHOSEN, ranked by influence with BASE_C and C* at the top -- both now with a specific, cheap way to settle them."
+ },
+ "rows": [
+  {
+   "item": "a SECOND PORE (a second device, or a second level-map draw over the same region)",
+   "buys": "averages over the level-map draw, which is SYSTEMATIC within one pore and which no amount of coverage or re-reading removes",
+   "measured_gain": 0.0077473958333333336,
+   "gain_at_5_pores": 0.013134765625,
+   "term_it_attacks": "SYSTEMATIC (the map draw)",
+   "cost_usd": null,
+   "cost_note": "a second pore is a second device or a second run on another pore of the same chip; this project has no measured price for it and Q41's BOM did not carry one",
+   "evi_rank_basis": "attacks a systematic term, so it outranks any purchase of equal gain that attacks a stochastic one -- coverage already buys the stochastic term for free (Q34D)"
+  },
+  {
+   "item": "COVERAGE (more molecules, same pore)",
+   "buys": "the stochastic part of the per-read error",
+   "measured_gain": 0.48825104872199654,
+   "term_it_attacks": "STOCHASTIC",
+   "cost_usd": 0.0,
+   "cost_note": "FREE. Q34D: cross-molecule coverage substitutes for per-molecule re-reads at -0.0017 +- 0.0018, and Q41 measured sample utilisation at 8.3e-9 of 3.25 ng.",
+   "evi_rank_basis": "free, so it is always first to spend and never the binding constraint"
+  },
+  {
+   "item": "a LOWER 1/f CORNER (4.8x) -- better dielectric, thinner membrane stack, or the published substrate trick",
+   "buys": 0.13147786458333333,
+   "measured_gain": 0.13147786458333333,
+   "term_it_attacks": "the model's only movable pessimistic term",
+   "cost_usd": null,
+   "cost_note": "Q39E swept seven mechanisms: the two that attack the Hooge term are free and the two that attack parasitic capacitance do not help at a 91%-pink operating point. So this is a REQUIREMENT with no known purchase, not a line item.",
+   "evi_rank_basis": "large gain, unknown price, and the gain is conditional -- it cannot be ranked above a purchase whose price is known"
+  },
+  {
+   "item": "VERIFY THE PUBLISHED RIG'S SALT (one line in a methods section)",
+   "buys": "collapses the Q44F transfer factor from [1.0, 3.49] to a point, which moves the derived boost over [0.95, 3.32] and the live-spec accuracy across most of the range this project has ever quoted",
+   "measured_gain": null,
+   "term_it_attacks": "the derivation's largest remaining assumption",
+   "cost_usd": 0.0,
+   "cost_note": "FREE and takes minutes. It is the highest-EVI action in this table by a wide margin and it is not hardware.",
+   "evi_rank_basis": "zero cost, largest parameter movement"
+  }
+ ]
+}

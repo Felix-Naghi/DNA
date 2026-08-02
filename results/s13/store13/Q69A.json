@@ -1,0 +1,96 @@
+{
+ "THE_BLOCKER_RESTATED": "controlled dielectric breakdown is the process that turned this project from a focused-ion-beam job into a voltage ramp on a $335 rig. It DOES NOT TRANSFER to MoS2, for two independent reasons either of which is sufficient: a monolayer has no bulk in which a breakdown path can form, and MoS2 is a ~1.8 eV semiconductor rather than a wide-gap insulator, so it leaks before it breaks down and the current signature CBD triggers on is not clean. Q64D's GARAGE verdict rested on a replacement that this project has REASONED and never read.",
+ "rows": [
+  {
+   "route": "BUY A FINISHED MoS2 NANOPORE CHIP",
+   "supplier_category": "no supplier is known to sell one",
+   "named_candidates": "none. The nearest products are SiN nanopore chips for CBD (Northern Nanopore Instruments, Goeppert) and blank SiN windows (Norcada, Ted Pella, EMS) -- all SiN, none 2D.",
+   "usd_per_chip": null,
+   "min_order_usd": null,
+   "equipment_beyond_the_BOM": "none, if it existed",
+   "verdict": "ASSUMED NOT TO EXIST as a catalogue product",
+   "if_it_does_exist": "it collapses this entire block. It is the first thing a bench session should check and it costs thirty minutes.",
+   "mark": "ASSUMED, order-of-magnitude. NO VENDOR WAS QUERIED AND NO CATALOGUE WAS READ IN THIS RUN. Supplier names are from general knowledge and may be wrong, discontinued or mis-specified. NEEDS VERIFICATION before any money is spent."
+  },
+  {
+   "route": "ELECTROCHEMICAL REACTION (ECR) on a bought monolayer film",
+   "supplier_category": "CVD monolayer MoS2 on SiO2/Si or on a transferable support",
+   "named_candidates": "2D Semiconductors, Graphenea, HQ Graphene, Ossila, ACS Material, Six Carbon Technology. NAMED FROM GENERAL KNOWLEDGE, NOT QUERIED.",
+   "usd_per_chip": 60.0,
+   "min_order_usd": 300.0,
+   "equipment_beyond_the_BOM": "PMMA, solvents, an etch bath, tweezers, and a spin coater or a drop-cast substitute. ~$80 of consumables; no instrument.",
+   "verdict": "THE ONLY GARAGE ROUTE. Same hardware as CBD -- voltage source, electrolyte cell, feedback amplifier -- with a different ramp program.",
+   "if_it_does_exist": null,
+   "mark": "ASSUMED at the mechanism level. This run did NOT read a procedure for electrochemical pore formation in monolayer MoS2. The whole 2D path's feasibility rests on this one unverified inference."
+  },
+  {
+   "route": "TEM DRILLING as a paid service",
+   "supplier_category": "university nanofabrication user facilities and commercial electron-microscopy services",
+   "named_candidates": "US national nanotechnology infrastructure sites (e.g. Cornell CNF, Harvard CNS) and equivalent European facilities, typically billed per instrument-hour to external users. NAMED FROM GENERAL KNOWLEDGE, NOT QUERIED.",
+   "usd_per_chip": 400.0,
+   "min_order_usd": 1200.0,
+   "equipment_beyond_the_BOM": "a $500k instrument and its operator -- rented, not bought. Also user training or staff time, often billed separately.",
+   "verdict": "NOT GARAGE. Feasible as a service; each chip then costs more than the entire rest of the rig, and the transfer and handling yield still applies afterwards.",
+   "if_it_does_exist": null,
+   "mark": "ASSUMED, order-of-magnitude. NO VENDOR WAS QUERIED AND NO CATALOGUE WAS READ IN THIS RUN. Supplier names are from general knowledge and may be wrong, discontinued or mis-specified. NEEDS VERIFICATION before any money is spent."
+  },
+  {
+   "route": "SCREEN THE DEFECTS ALREADY IN THE FILM",
+   "supplier_category": "same CVD film suppliers as the ECR row",
+   "named_candidates": "as above",
+   "usd_per_chip": 60.0,
+   "min_order_usd": 300.0,
+   "equipment_beyond_the_BOM": "none -- the existing rig measures conductance",
+   "verdict": "GARAGE, no size control at all. CVD monolayers carry sulfur vacancies and grain-boundary defects; some are already pores. Screen electrically, keep whatever conductance implies a single sub-2 nm aperture, discard the rest.",
+   "if_it_does_exist": null,
+   "mark": "ASSUMED. Worth trying FIRST because it costs one evening and rules the material in or out with no new process."
+  }
+ ],
+ "n_garage_routes": 2,
+ "BOM_lines": [
+  {
+   "line": "existing $335 rig",
+   "usd": 335.0,
+   "mark": "session-9 BOM"
+  },
+  {
+   "line": "CVD monolayer MoS2, 5 chips' worth",
+   "usd": 300.0,
+   "mark": "ASSUMED, order-of-magnitude. NO VENDOR WAS QUERIED AND NO CATALOGUE WAS READ IN THIS RUN. Supplier names are from general knowledge and may be wrong, discontinued or mis-specified. NEEDS VERIFICATION before any money is spent."
+  },
+  {
+   "line": "transfer consumables",
+   "usd": 80.0,
+   "mark": "ASSUMED"
+  },
+  {
+   "line": "ionic liquid (EMIM-BF4, 25 g)",
+   "usd": 60.0,
+   "mark": "ASSUMED (Q61E)"
+  },
+  {
+   "line": "quiet front end (0.020 pA/rtHz, used patch-clamp class)",
+   "usd": 2500.0,
+   "mark": "ASSUMED (Q62 amplifier ladder). Q67C's surviving point needs it."
+  }
+ ],
+ "total_usd": 3275.0,
+ "compound_yield_used": 0.0504,
+ "material_cost_per_WORKING_device_usd": 1190.4761904761904,
+ "VERDICT": "GARAGE (conditional on ONE unverified process)",
+ "why_not_NOT_FEASIBLE": "two routes need no instrument the rig does not have: electrochemical pore formation, and simply screening the defects the CVD growth already left. Neither is validated, and the second has no size control at all, but neither needs a clean room. A NOT FEASIBLE verdict would be wrong.",
+ "why_not_plain_GARAGE": "because the one route with size control is an inference. If electrochemical pore formation in monolayer MoS2 turns out to need something the rig does not have, every physics result in Q60-Q63 and Q67 becomes irrelevant to this builder.",
+ "the_order_to_try_things_in": [
+  "1. thirty minutes checking whether a finished MoS2 nanopore chip can be bought. It collapses the block if it can.",
+  "2. one evening reading the electrochemical pore-formation literature for 2D membranes, with voltages and electrolyte.",
+  "3. one evening screening as-grown defects electrically on a bought film. No new process, and it rules the material in or out.",
+  "4. TEM drilling as a paid service, only if 1-3 fail AND the physics case has survived Q67 -- which, per Q67B, it has not in the form the path was proposed."
+ ],
+ "the_cost_that_is_not_money": "at Q64C's 5.0% compound handling yield the material cost per WORKING device is about $1190. The chip price is not the cost; the yield is. And the yield is ASSUMED.",
+ "marks": {
+  "suppliers": "ASSUMED, order-of-magnitude. NO VENDOR WAS QUERIED AND NO CATALOGUE WAS READ IN THIS RUN. Supplier names are from general knowledge and may be wrong, discontinued or mis-specified. NEEDS VERIFICATION before any money is spent.",
+  "prices": "ASSUMED, order-of-magnitude. NO VENDOR WAS QUERIED AND NO CATALOGUE WAS READ IN THIS RUN. Supplier names are from general knowledge and may be wrong, discontinued or mis-specified. NEEDS VERIFICATION before any money is spent.",
+  "yield": "ASSUMED (Q64C)"
+ },
+ "reading": "CBD does not transfer to MoS2 (no bulk; a semiconductor, not a wide-gap insulator). 2 garage routes remain, both unvalidated: electrochemical pore formation on a bought CVD film (~$60/chip, ~$300 minimum, suppliers NOT QUERIED) and screening as-grown defects (same film, no size control). TEM drilling as a service is ~$400/chip and is not garage. No finished MoS2 nanopore chip is believed to be a catalogue product, and checking that costs thirty minutes. BOM $3275; material cost per WORKING device ~$1190 at 5.0% yield. VERDICT: GARAGE (conditional on ONE unverified process)."
+}

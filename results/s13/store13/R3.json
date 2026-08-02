@@ -1,0 +1,37 @@
+{
+ "candidates_considered": 37,
+ "boms": {
+  "0.9": {
+   "source": "A4",
+   "arm": "cheap (salt+geometry)",
+   "N": 5,
+   "acc": 0.9229166666666666,
+   "extra_usd": 20,
+   "total_usd": 355
+  },
+  "0.85": {
+   "source": "A4",
+   "arm": "cheap (salt+geometry)",
+   "N": 3,
+   "acc": 0.89737548828125,
+   "extra_usd": 20,
+   "total_usd": 355
+  },
+  "0.8": {
+   "source": "A4",
+   "arm": "cheap (salt+geometry)",
+   "N": 1,
+   "acc": 0.83041259765625,
+   "extra_usd": 20,
+   "total_usd": 355
+  }
+ },
+ "base_rig_usd": 335,
+ "what_these_accuracies_are_for": {
+  "0.90": "the project's stated goal. Per-base 0.90 with N = 3 is still far below any production basecaller, but it is the threshold at which consensus over many molecules starts to converge on a usable sequence.",
+  "0.85": "USEFUL FOR: species or strain identification against a reference database, presence/absence of a known target, coarse structural-variant detection. NOT useful for: de-novo assembly, SNP calling, anything where a single base matters.",
+  "0.80": "USEFUL FOR: barcode/tag reading with error-correcting codes, and yes/no detection of a known sequence with enough molecules. NOT useful for: reading anything you do not already have a reference for. At 0.80 per base a 200-base read has an expected 40 errors and essentially no chance of being correct end to end."
+ },
+ "the_honest_framing": "if 0.90 is out of reach, the machine that reaches 0.80-0.85 is not a cheap sequencer. It is a cheap DETECTOR, and it should be specified and sold as one, against a reference. That is a real product and a different one.",
+ "homopolymer_ceiling_reference": "B4 measures 4-way homopolymer discrimination at the published rig; the run-length ceiling within a read is set by the same window-averaging that Y2 sweeps."
+}

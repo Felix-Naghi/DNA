@@ -1,0 +1,139 @@
+{
+ "id": "Q69C",
+ "block": "Q69",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "A: $9165, rung 11, P(works) 0.025, clears 0.90: at PART of the bracket only, at coverage 20; B: $3275, rung 11, P(works) 0.010, clears 0.90: NON-EMPTY (conditionally, and not for a monolayer); C: $335, rung 4, P(works) 0.091, clears 0.90: YES for reference-guided and designed-barcode tasks; NO for de-novo base resolution (Q54C: best 0.7148); D: $0, rung 0, P(works) 0.950, clears 0.90: n/a",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Four paths side by side: A protein + low-noise front end, B MoS2 + ionic liquid, C SiN coarse tasks and designed barcodes, D stop.",
+ "prediction": "one table, one row per path, with cost, difficulty, accuracy interval, highest task rung and P(works). Every number traced to the item that measured it, and every JUDGED probability marked as such.",
+ "param_marks": {
+  "accuracy": "MEASURED per path, from the item named on the row",
+  "P_works": "JUDGED, factorised, carried from Q57B where a factor already exists"
+ },
+ "seed": 1337,
+ "wall_s": 0.003000020980834961,
+ "t": "2026-07-31 22:58:33",
+ "detail": {
+  "rows": [
+   {
+    "path": "A -- protein pore + low-noise front end",
+    "cost_usd": 9165.0,
+    "difficulty": "WET LAB. Bilayer or triblock membrane made reproducibly, pore insertion, and an ENZYME MOTOR obtained and loaded -- the single blocking item (Q55E). Q55D measured that free coverage does not substitute for it.",
+    "accuracy_interval": "[0.6218, 0.9117] at a 0.020 pA/rtHz front end (Q55G); [0.4226, 0.4747] behind the solid-state front end (Q55B, superseded)",
+    "clears_090": "at PART of the bracket only, at coverage 20",
+    "highest_task_rung": 11,
+    "P_works": 0.024989999999999995,
+    "the_binding_item": "the enzyme motor",
+    "evidence_class": "the s_b bracket is EXTERNAL EVIDENCE, RANGE ONLY, never re-read from a primary source in this run"
+   },
+   {
+    "path": "B -- MoS2 + ionic liquid",
+    "cost_usd": 3275.0,
+    "difficulty": "GARAGE (conditional). CBD does not transfer (Q64B/Q69A); the replacement is an unvalidated electrochemical process. ~20 chips per working pore at Q64C's assumed yield. Two handling steps outside the BOM.",
+    "accuracy_interval": "region NON-EMPTY (conditionally, and not for a monolayer); best surviving simulated point 0.9100",
+    "clears_090": "NON-EMPTY (conditionally, and not for a monolayer)",
+    "highest_task_rung": 11,
+    "P_works": 0.01,
+    "P_works_factorisation": "0.20 the MD-derived s_b survives a bench measurement x 0.35 electrochemical pore formation in a 2D membrane works on this rig (unvalidated, CBD does not transfer) x 0.30 the brake reaches the required speed under the series cap x 0.50 the membrane survives transfer and bias at Q64C's yield = 0.0105. Every factor JUDGED; the first is the same 0.20 Q68E uses for s_b and the third the same 0.30 Q57B used for the brake.",
+    "the_binding_item": "s_b, which exists only in a molecular-dynamics simulation, AND an unvalidated pore-formation process",
+    "evidence_class": "the s_b axis is SIMULATED-SOURCE (Q60D MD SNR inversion). Q69B bounds the gap between the experiment beside it and the task at 10x-100x, as a lower bound."
+   },
+   {
+    "path": "C -- SiN coarse tasks and designed barcodes",
+    "cost_usd": 335.0,
+    "difficulty": "GARAGE. The rig is already priced and the fabrication is CBD, which needs no clean room and is the one process this project has evidence for.",
+    "accuracy_interval": "ref-guided 0.9882 at coverage 20 (Q56C); de-novo 0.5425 at the same point; designed-barcode vote 1.0000 at d>=4, n=4, coverage 20 (Q56B)",
+    "clears_090": "YES for reference-guided and designed-barcode tasks; NO for de-novo base resolution (Q54C: best 0.7148)",
+    "highest_task_rung": 4,
+    "P_works": 0.09116250000000001,
+    "the_binding_item": "the brake -- every accuracy number assumes kinetics the BOM does not buy (Q59A/Q59B)",
+    "evidence_class": "s_b is EXTERNAL EVIDENCE, bench-measured (Q49B); the blockade is MEASURED (Lee 2014); the task rungs are SIMULATED end-to-end"
+   },
+   {
+    "path": "D -- stop",
+    "cost_usd": 0.0,
+    "difficulty": "none",
+    "accuracy_interval": "n/a",
+    "clears_090": "n/a",
+    "highest_task_rung": 0,
+    "P_works": 0.95,
+    "the_binding_item": "nothing",
+    "evidence_class": "the value is entirely in whether the negative result is written down well enough to be worth something to the next person"
+   }
+  ],
+  "how_to_read_P_works": "'works' means something different on every row and the column is not comparable on its own. D has the highest P(works) and the lowest value. The decision needs P(works) x value x cost, which is Q69D.",
+  "the_column_that_actually_decides": "EVIDENCE CLASS. A is a range never re-read; B is a molecular-dynamics simulation with an easier experiment beside it; C is a bench measurement of the same class of pore, with the blockade anchored to a published measurement this project reproduced (Q19, d' = 141). Three paths and only one of them rests on a number someone measured on the thing being built.",
+  "what_changed_since_Q57": [
+   "Q55G moved path A from 'does not clear anywhere' to 'clears at part of the bracket' -- but only behind a $2500 front end and still behind the enzyme motor.",
+   "Q64B/Q69A removed CBD from path B, which was the reason path B was ever cheap.",
+   "Q67B found path B's clearing region survives only for a NON-monolayer at an unverified s_b under four simultaneous assumed conditions -- so the monolayer argument that motivated the path does not hold.",
+   "Q69B bounded the experimental support under path B's s_b at 10x-100x away from the task."
+  ],
+  "marks": {
+   "P_works": "JUDGED; A/C/D carried from Q57B's factor decomposition, B re-judged downward here because Q64B and Q67B both landed after Q57B was written",
+   "accuracy": "MEASURED, per the item named on each row"
+  },
+  "reading": "A: $9165, rung 11, P(works) 0.025, clears 0.90: at PART of the bracket only, at coverage 20; B: $3275, rung 11, P(works) 0.010, clears 0.90: NON-EMPTY (conditionally, and not for a monolayer); C: $335, rung 4, P(works) 0.091, clears 0.90: YES for reference-guided and designed-barcode tasks; NO for de-novo base resolution (Q54C: best 0.7148); D: $0, rung 0, P(works) 0.950, clears 0.90: n/a"
+ },
+ "rows": [
+  {
+   "path": "A -- protein pore + low-noise front end",
+   "cost_usd": 9165.0,
+   "difficulty": "WET LAB. Bilayer or triblock membrane made reproducibly, pore insertion, and an ENZYME MOTOR obtained and loaded -- the single blocking item (Q55E). Q55D measured that free coverage does not substitute for it.",
+   "accuracy_interval": "[0.6218, 0.9117] at a 0.020 pA/rtHz front end (Q55G); [0.4226, 0.4747] behind the solid-state front end (Q55B, superseded)",
+   "clears_090": "at PART of the bracket only, at coverage 20",
+   "highest_task_rung": 11,
+   "P_works": 0.024989999999999995,
+   "the_binding_item": "the enzyme motor",
+   "evidence_class": "the s_b bracket is EXTERNAL EVIDENCE, RANGE ONLY, never re-read from a primary source in this run"
+  },
+  {
+   "path": "B -- MoS2 + ionic liquid",
+   "cost_usd": 3275.0,
+   "difficulty": "GARAGE (conditional). CBD does not transfer (Q64B/Q69A); the replacement is an unvalidated electrochemical process. ~20 chips per working pore at Q64C's assumed yield. Two handling steps outside the BOM.",
+   "accuracy_interval": "region NON-EMPTY (conditionally, and not for a monolayer); best surviving simulated point 0.9100",
+   "clears_090": "NON-EMPTY (conditionally, and not for a monolayer)",
+   "highest_task_rung": 11,
+   "P_works": 0.01,
+   "P_works_factorisation": "0.20 the MD-derived s_b survives a bench measurement x 0.35 electrochemical pore formation in a 2D membrane works on this rig (unvalidated, CBD does not transfer) x 0.30 the brake reaches the required speed under the series cap x 0.50 the membrane survives transfer and bias at Q64C's yield = 0.0105. Every factor JUDGED; the first is the same 0.20 Q68E uses for s_b and the third the same 0.30 Q57B used for the brake.",
+   "the_binding_item": "s_b, which exists only in a molecular-dynamics simulation, AND an unvalidated pore-formation process",
+   "evidence_class": "the s_b axis is SIMULATED-SOURCE (Q60D MD SNR inversion). Q69B bounds the gap between the experiment beside it and the task at 10x-100x, as a lower bound."
+  },
+  {
+   "path": "C -- SiN coarse tasks and designed barcodes",
+   "cost_usd": 335.0,
+   "difficulty": "GARAGE. The rig is already priced and the fabrication is CBD, which needs no clean room and is the one process this project has evidence for.",
+   "accuracy_interval": "ref-guided 0.9882 at coverage 20 (Q56C); de-novo 0.5425 at the same point; designed-barcode vote 1.0000 at d>=4, n=4, coverage 20 (Q56B)",
+   "clears_090": "YES for reference-guided and designed-barcode tasks; NO for de-novo base resolution (Q54C: best 0.7148)",
+   "highest_task_rung": 4,
+   "P_works": 0.09116250000000001,
+   "the_binding_item": "the brake -- every accuracy number assumes kinetics the BOM does not buy (Q59A/Q59B)",
+   "evidence_class": "s_b is EXTERNAL EVIDENCE, bench-measured (Q49B); the blockade is MEASURED (Lee 2014); the task rungs are SIMULATED end-to-end"
+  },
+  {
+   "path": "D -- stop",
+   "cost_usd": 0.0,
+   "difficulty": "none",
+   "accuracy_interval": "n/a",
+   "clears_090": "n/a",
+   "highest_task_rung": 0,
+   "P_works": 0.95,
+   "the_binding_item": "nothing",
+   "evidence_class": "the value is entirely in whether the negative result is written down well enough to be worth something to the next person"
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "id": "K4",
+ "block": "Q4",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "KCl winner: CV 0.4->1.4 costs +0.0475; best joint point: CV 0.4->1.4 costs +0.0522 -- brake-to-CV coupling UNMEASURED",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "LiCl's translocation brake also serves session 8's dwell-CV requirement, so one reagent buys SNR and dwell control together.",
+ "prediction": "sweep dwell_cv over 0.4-1.4 at the best LiCl point and at the KCl winner, 96 reads x 8 pools, and report the accuracy cost of high CV at each. STATE EXPLICITLY: this model does NOT couple the brake to the CV -- v_bases and dwell_cv are independent inputs -- so what is measured is the VALUE of a CV improvement, and whether LiCl delivers one is UNMEASURED. Do not report it as if it were measured.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 496.71432995796204,
+ "t": "2026-07-26 20:05:06",
+ "detail": {
+  "rows": [
+   {
+    "point": "KCl winner",
+    "dwell_cv": 0.4,
+    "acc": 0.8497005208333335,
+    "sem_pool": 0.0015342419319460585,
+    "ctrl": 0.3323893229166667
+   },
+   {
+    "point": "KCl winner",
+    "dwell_cv": 0.6,
+    "acc": 0.8451041666666667,
+    "sem_pool": 0.001512691995143966,
+    "ctrl": 0.32888020833333337
+   },
+   {
+    "point": "KCl winner",
+    "dwell_cv": 0.75,
+    "acc": 0.844921875,
+    "sem_pool": 0.0014770797652586345,
+    "ctrl": 0.3322981770833333
+   },
+   {
+    "point": "KCl winner",
+    "dwell_cv": 1.0,
+    "acc": 0.8346744791666667,
+    "sem_pool": 0.0020183251705276684,
+    "ctrl": 0.33461588541666665
+   },
+   {
+    "point": "KCl winner",
+    "dwell_cv": 1.2,
+    "acc": 0.8266080729166667,
+    "sem_pool": 0.001087685029579259,
+    "ctrl": 0.3418424479166666
+   },
+   {
+    "point": "KCl winner",
+    "dwell_cv": 1.4,
+    "acc": 0.8021809895833334,
+    "sem_pool": 0.0014724628243883509,
+    "ctrl": 0.34442057291666667
+   },
+   {
+    "point": "best joint point",
+    "dwell_cv": 0.4,
+    "acc": 0.88591796875,
+    "sem_pool": 0.0014904304709793628,
+    "ctrl": 0.3311848958333333
+   },
+   {
+    "point": "best joint point",
+    "dwell_cv": 0.6,
+    "acc": 0.8912434895833332,
+    "sem_pool": 0.0010233905226329106,
+    "ctrl": 0.33423177083333333
+   },
+   {
+    "point": "best joint point",
+    "dwell_cv": 0.75,
+    "acc": 0.8900585937500001,
+    "sem_pool": 0.0010218747297991865,
+    "ctrl": 0.33343098958333334
+   },
+   {
+    "point": "best joint point",
+    "dwell_cv": 1.0,
+    "acc": 0.8806510416666666,
+    "sem_pool": 0.0018510268861456711,
+    "ctrl": 0.33120442708333336
+   },
+   {
+    "point": "best joint point",
+    "dwell_cv": 1.2,
+    "acc": 0.8666731770833334,
+    "sem_pool": 0.0012431389355397778,
+    "ctrl": 0.33323567708333335
+   },
+   {
+    "point": "best joint point",
+    "dwell_cv": 1.4,
+    "acc": 0.8336783854166667,
+    "sem_pool": 0.0020032491177490305,
+    "ctrl": 0.3289713541666667
+   }
+  ],
+  "cost_of_cv": {
+   "KCl winner": {
+    "acc_at_cv0.4": 0.8497005208333335,
+    "acc_at_cv1.4": 0.8021809895833334,
+    "cost_of_high_cv": 0.04751953125000008,
+    "value_of_halving_cv_1.4_to_0.7": 0.04280164930555552
+   },
+   "best joint point": {
+    "acc_at_cv0.4": 0.88591796875,
+    "acc_at_cv1.4": 0.8336783854166667,
+    "cost_of_high_cv": 0.05223958333333323,
+    "value_of_halving_cv_1.4_to_0.7": 0.05677517361111106
+   }
+  },
+  "points": {
+   "KCl winner": [
+    1.5,
+    1.4,
+    4.0,
+    "KCl"
+   ],
+   "best joint point": [
+    2.0,
+    2.0,
+    4.6,
+    "KCl"
+   ]
+  },
+  "HONEST_LIMITATION": "This model does NOT couple the LiCl brake to dwell_cv: v_bases and dwell_cv are independent inputs and the brake changes only v_bases. What is measured here is the VALUE of a dwell-CV improvement at each operating point. Whether LiCl delivers one is UNMEASURED and must not be reported as if it were.",
+  "pricing": "IF LiCl halved the CV from 1.4 to 0.7, the accuracy that buys is `value_of_halving_cv_1.4_to_0.7`, for the same $0.15 of reagent that buys the SNR."
+ },
+ "rows": [
+  {
+   "point": "KCl winner",
+   "dwell_cv": 0.4,
+   "acc": 0.8497005208333335,
+   "sem_pool": 0.0015342419319460585,
+   "ctrl": 0.3323893229166667
+  },
+  {
+   "point": "KCl winner",
+   "dwell_cv": 0.6,
+   "acc": 0.8451041666666667,
+   "sem_pool": 0.001512691995143966,
+   "ctrl": 0.32888020833333337
+  },
+  {
+   "point": "KCl winner",
+   "dwell_cv": 0.75,
+   "acc": 0.844921875,
+   "sem_pool": 0.0014770797652586345,
+   "ctrl": 0.3322981770833333
+  },
+  {
+   "point": "KCl winner",
+   "dwell_cv": 1.0,
+   "acc": 0.8346744791666667,
+   "sem_pool": 0.0020183251705276684,
+   "ctrl": 0.33461588541666665
+  },
+  {
+   "point": "KCl winner",
+   "dwell_cv": 1.2,
+   "acc": 0.8266080729166667,
+   "sem_pool": 0.001087685029579259,
+   "ctrl": 0.3418424479166666
+  },
+  {
+   "point": "KCl winner",
+   "dwell_cv": 1.4,
+   "acc": 0.8021809895833334,
+   "sem_pool": 0.0014724628243883509,
+   "ctrl": 0.34442057291666667
+  },
+  {
+   "point": "best joint point",
+   "dwell_cv": 0.4,
+   "acc": 0.88591796875,
+   "sem_pool": 0.0014904304709793628,
+   "ctrl": 0.3311848958333333
+  },
+  {
+   "point": "best joint point",
+   "dwell_cv": 0.6,
+   "acc": 0.8912434895833332,
+   "sem_pool": 0.0010233905226329106,
+   "ctrl": 0.33423177083333333
+  },
+  {
+   "point": "best joint point",
+   "dwell_cv": 0.75,
+   "acc": 0.8900585937500001,
+   "sem_pool": 0.0010218747297991865,
+   "ctrl": 0.33343098958333334
+  },
+  {
+   "point": "best joint point",
+   "dwell_cv": 1.0,
+   "acc": 0.8806510416666666,
+   "sem_pool": 0.0018510268861456711,
+   "ctrl": 0.33120442708333336
+  },
+  {
+   "point": "best joint point",
+   "dwell_cv": 1.2,
+   "acc": 0.8666731770833334,
+   "sem_pool": 0.0012431389355397778,
+   "ctrl": 0.33323567708333335
+  },
+  {
+   "point": "best joint point",
+   "dwell_cv": 1.4,
+   "acc": 0.8336783854166667,
+   "sem_pool": 0.0020032491177490305,
+   "ctrl": 0.3289713541666667
+  }
+ ]
+}

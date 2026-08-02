@@ -1,0 +1,202 @@
+{
+ "id": "X4",
+ "block": "audit",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 1.0,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "1 sweeps monotone where a turning point was expected: ['salt KCl']",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "MONOTONE-SWEEP FLAG. A clean monotone win with no countervailing term is a missing-physics bug until proven otherwise.",
+ "prediction": "test every sweep run this session (L_eff, boost, salt for both species, N ladder, dwell_cv) for strict monotonicity over its whole range, and report which are monotone with no interior turning point.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.001508951187133789,
+ "t": "2026-07-26 21:10:34",
+ "detail": {
+  "rows": [
+   {
+    "sweep": "L_eff (expect fall)",
+    "n_points": 12,
+    "monotone_increasing": false,
+    "monotone_decreasing": false,
+    "has_interior_turning_point": true,
+    "range": [
+     0.15656901041666665,
+     0.8703125
+    ],
+    "expected": "expect monotone fall",
+    "FLAG_missing_physics": false
+   },
+   {
+    "sweep": "s_b boost",
+    "n_points": 9,
+    "monotone_increasing": true,
+    "monotone_decreasing": false,
+    "has_interior_turning_point": false,
+    "range": [
+     0.70849609375,
+     0.8640950520833333
+    ],
+    "expected": "expect monotone rise",
+    "FLAG_missing_physics": false
+   },
+   {
+    "sweep": "salt KCl",
+    "n_points": 5,
+    "monotone_increasing": true,
+    "monotone_decreasing": false,
+    "has_interior_turning_point": false,
+    "range": [
+     0.43854817708333327,
+     0.8504752604166665
+    ],
+    "expected": "expect a turning point",
+    "FLAG_missing_physics": true
+   },
+   {
+    "sweep": "salt LiCl",
+    "n_points": 9,
+    "monotone_increasing": false,
+    "monotone_decreasing": false,
+    "has_interior_turning_point": true,
+    "range": [
+     0.23958984375,
+     0.5804427083333333
+    ],
+    "expected": "expect a turning point",
+    "FLAG_missing_physics": false
+   },
+   {
+    "sweep": "re-read ladder (cheap)",
+    "n_points": 6,
+    "monotone_increasing": false,
+    "monotone_decreasing": false,
+    "has_interior_turning_point": true,
+    "range": [
+     0.844921875,
+     0.9601171875
+    ],
+    "expected": "expect saturation",
+    "FLAG_missing_physics": false
+   },
+   {
+    "sweep": "dwell_cv",
+    "n_points": 6,
+    "monotone_increasing": false,
+    "monotone_decreasing": true,
+    "has_interior_turning_point": false,
+    "range": [
+     0.8021809895833334,
+     0.8497005208333335
+    ],
+    "expected": "expect monotone fall",
+    "FLAG_missing_physics": false
+   }
+  ],
+  "flagged": [
+   "salt KCl"
+  ],
+  "rule": "a clean monotone win with no countervailing term is a missing-physics bug until proven otherwise"
+ },
+ "rows": [
+  {
+   "sweep": "L_eff (expect fall)",
+   "n_points": 12,
+   "monotone_increasing": false,
+   "monotone_decreasing": false,
+   "has_interior_turning_point": true,
+   "range": [
+    0.15656901041666665,
+    0.8703125
+   ],
+   "expected": "expect monotone fall",
+   "FLAG_missing_physics": false
+  },
+  {
+   "sweep": "s_b boost",
+   "n_points": 9,
+   "monotone_increasing": true,
+   "monotone_decreasing": false,
+   "has_interior_turning_point": false,
+   "range": [
+    0.70849609375,
+    0.8640950520833333
+   ],
+   "expected": "expect monotone rise",
+   "FLAG_missing_physics": false
+  },
+  {
+   "sweep": "salt KCl",
+   "n_points": 5,
+   "monotone_increasing": true,
+   "monotone_decreasing": false,
+   "has_interior_turning_point": false,
+   "range": [
+    0.43854817708333327,
+    0.8504752604166665
+   ],
+   "expected": "expect a turning point",
+   "FLAG_missing_physics": true
+  },
+  {
+   "sweep": "salt LiCl",
+   "n_points": 9,
+   "monotone_increasing": false,
+   "monotone_decreasing": false,
+   "has_interior_turning_point": true,
+   "range": [
+    0.23958984375,
+    0.5804427083333333
+   ],
+   "expected": "expect a turning point",
+   "FLAG_missing_physics": false
+  },
+  {
+   "sweep": "re-read ladder (cheap)",
+   "n_points": 6,
+   "monotone_increasing": false,
+   "monotone_decreasing": false,
+   "has_interior_turning_point": true,
+   "range": [
+    0.844921875,
+    0.9601171875
+   ],
+   "expected": "expect saturation",
+   "FLAG_missing_physics": false
+  },
+  {
+   "sweep": "dwell_cv",
+   "n_points": 6,
+   "monotone_increasing": false,
+   "monotone_decreasing": true,
+   "has_interior_turning_point": false,
+   "range": [
+    0.8021809895833334,
+    0.8497005208333335
+   ],
+   "expected": "expect monotone fall",
+   "FLAG_missing_physics": false
+  }
+ ]
+}

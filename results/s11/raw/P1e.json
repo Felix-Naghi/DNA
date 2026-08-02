@@ -1,0 +1,57 @@
+{
+ "id": "P1e",
+ "block": "1",
+ "gate": [
+  "ge",
+  1.0
+ ],
+ "gate_value_used": 1.0,
+ "metric": 1.0,
+ "control": 0.0,
+ "verdict": "PASS",
+ "note": "s10 pool digests across two processes: 11362330 vs bb622875 (differ=True); pinned PYTHONHASHSEED=0: 5be88a2f twice (same=True); s11 integer-seeded pool: c5177bfc twice (same=True)",
+ "artefact_check": true,
+ "hypothesis": "The failure of P1b is a molecule-pool fault in src/reg, not a session-10 error: build_reads8 seeds its RNG with hash(str), which CPython randomises per process, so sessions 8-10 fixed the channel realisation but never fixed the sequences.",
+ "prediction": "metric = 1.0 only if ALL of: (i) two independent PROCESSES calling build_reads8(128, 200, 's10') return pools with DIFFERENT md5 digests; (ii) the same call with PYTHONHASHSEED pinned returns the SAME digest in two processes, identifying the mechanism; (iii) src/s11/reads11.pool(0), which seeds from an INTEGER, returns the same digest in two processes with hashing left random. Control = 0.0. Any sub-check failing means the diagnosis is wrong and P1b's failure is unexplained.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "mult_frac": "ASSUMED (held at 1.0 -- the literature's own case)",
+  "s_b_x3_enhancement": "ASSUMED (report10's single most load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (this session's new axis)"
+ },
+ "seed": 1337,
+ "wall_s": 1.672029733657837,
+ "t": "2026-07-26 13:29:10",
+ "detail": {
+  "s10_path_two_processes": [
+   "11362330ba2b95623da99a547a50f3e3",
+   "bb622875310fb3eea20194e0c34476ff"
+  ],
+  "differ": true,
+  "s10_path_PYTHONHASHSEED_0": [
+   "5be88a2f9e2606cc965955f07f414383",
+   "5be88a2f9e2606cc965955f07f414383"
+  ],
+  "same_when_pinned": true,
+  "s11_integer_seeded_pool": [
+   "c5177bfc0d682d094d548d267a867ce1",
+   "c5177bfc0d682d094d548d267a867ce1",
+   "c5177bfc0d682d094d548d267a867ce1"
+  ],
+  "s11_reproducible": true,
+  "offending_line": "src/reg/s8_grid.py:134  np.random.default_rng(SEED + abs(hash(seed_tag)) % 10**6)   # seed_tag is a str",
+  "also_affected": "src/reg/s8_grid.py:56 (_run_job's per-job rng, session-8 grid only; session 10's runner has its own _one and is not affected by that second site)",
+  "scope": "every accuracy number in sessions 8, 9 and 10 that came through build_reads8 -- i.e. all of them. The estimates stay UNBIASED (each pool is a valid draw of 128 real 200-base reads) but they carry an unreported pool-to-pool variance component and cannot be reproduced exactly.",
+  "checks": {
+   "i_s10_pool_varies_per_process": true,
+   "ii_mechanism_is_hash_randomisation": true,
+   "iii_s11_pool_is_deterministic": true
+  }
+ },
+ "rows": []
+}

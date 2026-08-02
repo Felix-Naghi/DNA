@@ -1,0 +1,117 @@
+{
+ "w": 4,
+ "n_kmers": 256,
+ "rho": 0.55,
+ "sum_g2": 0.32541453167594303,
+ "n_draws": 64,
+ "geometry_in_table_sd_units": {
+  "full_range": {
+   "mean": 5.120812950820307,
+   "sd_over_draws": 0.33348855547355044
+  },
+  "typical_pairwise": {
+   "mean": 1.1411411984431679,
+   "sd_over_draws": 0.004623702645887517
+  },
+  "adjacent_sorted": {
+   "mean": 0.0200816194149816,
+   "sd_over_draws": 0.0013077982567590216
+  },
+  "one_base_shift_neighbour": {
+   "mean": 0.7903112916196193,
+   "sd_over_draws": 0.01982488608331735
+  },
+  "homopolymer_A_to_T": {
+   "mean": 3.3436044356479537,
+   "sd_over_draws": 0.8578859275106683,
+   "closed_form": 3.320300178088894,
+   "draw_sd_predicted": 0.7778174593052024
+  },
+  "homopolymer_A_to_C": {
+   "mean": 3.2690475253079425,
+   "sd_over_draws": 0.7681388200964568,
+   "closed_form": 3.1455475371368475
+  },
+  "homopolymer_span_all_four": {
+   "mean": 3.646570124653336,
+   "sd_over_draws": 0.7992374482700922
+  }
+ },
+ "homopolymer_percentiles": {
+  "pct_A": {
+   "mean": 93.994140625,
+   "sd_over_draws": 6.468428589802857
+  },
+  "pct_C": {
+   "mean": 10.272216796875,
+   "sd_over_draws": 9.885224892094405
+  },
+  "pct_G": {
+   "mean": 82.16552734375,
+   "sd_over_draws": 12.19184323008456
+  },
+  "pct_T": {
+   "mean": 9.234619140625,
+   "sd_over_draws": 10.05013801656469
+  },
+  "mean_percentile_of_the_MOST_extreme_homopolymer": 95.12939453125,
+  "mean_percentile_of_the_LEAST_extreme_homopolymer": 5.792236328125
+ },
+ "the_determination": {
+  "A/C separation as a fraction of the full range": 0.6383844824451694,
+  "A/C separation in units of a typical pairwise spacing": 2.864717819116361,
+  "A/C separation in units of an adjacent sorted spacing": 162.78804302351818,
+  "answer": "(iii) SOMETHING BETWEEN, quantified: the homopolymers sit near but not at the extremes and their separation is a large fraction of the full range and several typical pairwise spacings. It is NOT a typical spacing, so the naive reading would have INFLATED s_b, not deflated it -- the opposite of the direction the brief suspected."
+ },
+ "s_b_under_each_interpretation": {
+  "full range of the level table": {
+   "reference_in_sd_units": 5.120812950820307,
+   "implied_s_b": 0.03379871999605018,
+   "implied_boost": 0.7110174003676972,
+   "fold_vs_adopted": 0.747044441342507,
+   "why": "the brief's hypothesis (i): a pure homopolymer sits at one extreme and its partner at the other"
+  },
+  "typical pairwise spacing": {
+   "reference_in_sd_units": 1.1411411984431679,
+   "implied_s_b": 0.15167003286976913,
+   "implied_boost": 3.1906543353520176,
+   "fold_vs_adopted": 3.3523238450106225,
+   "why": "the brief's hypothesis (ii): two homopolymers are just two k-mers"
+  },
+  "adjacent-in-sorted-order spacing": {
+   "reference_in_sd_units": 0.0200816194149816,
+   "implied_s_b": 8.618673598992793,
+   "implied_boost": 181.30943709376274,
+   "fold_vs_adopted": 190.49633254233922,
+   "why": "the smallest spacing in the table; included to show it is unphysical, not because it is plausible"
+  },
+  "one-base-shift neighbour spacing": {
+   "reference_in_sd_units": 0.7903112916196193,
+   "implied_s_b": 0.21899841861328964,
+   "implied_boost": 4.607029091789714,
+   "fold_vs_adopted": 4.8404658906306635,
+   "why": "the ONT-style notion of adjacency: two k-mers one base apart in sequence"
+  },
+  "the model's own A/C separation (empirical)": {
+   "reference_in_sd_units": 3.2690475253079425,
+   "implied_s_b": 0.05294414404716226,
+   "implied_boost": 1.1137761332235487,
+   "fold_vs_adopted": 1.1702108398392506,
+   "why": "the empirically correct reference: where the model actually puts these two homopolymers"
+  }
+ },
+ "the_correction_factor": {
+  "k_hp_analytic": 1.9478364521747604,
+  "k_hp_empirical": 1.9352352747139425,
+  "k_hp_fold_disagreement": 1.0065114446938142,
+  "s_b_adopted": 0.045243252108684184,
+  "s_b_spread_route_with_EMPIRICAL_k_hp": 0.04553785104255817,
+  "s_b_pairwise_route_with_EMPIRICAL_separation": 0.05294414404716226,
+  "correction_to_adopted_s_b_fold": 1.0065114446938142,
+  "spread_vs_pairwise_cross_check_fold": 1.1626403713623292,
+  "boost_adopted": 0.9517738986049264,
+  "boost_corrected": 0.9579713217067083,
+  "boost_pairwise_empirical": 1.1137761332235487
+ },
+ "reading": "Over 64 level-map draws at w=4 the 256-entry table spans 5.12 sd, a typical pairwise spacing is 1.14 sd, an adjacent-in-sorted-order spacing is 0.0201 sd and a one-base-shift neighbour is 0.79 sd. The homopolymers sit at percentiles A 94, C 10, G 82, T 9 -- near but not at the extremes (most extreme 95th on average). The A/C separation is 3.27 sd = 64% of the full range and 2.9x a typical pairwise spacing, so the published separation corresponds to interpretation (iii), between range and spacing. The ADOPTED derivation divides by an analytic k_hp of 1.9478 against an empirical 1.9352, so its correction factor is 1.007x -- the derivation did NOT confuse range with spacing, and the pairwise-empirical cross-check sits 1.16x away (boost 1.11 against the adopted 0.95)."
+}

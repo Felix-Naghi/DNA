@@ -1,0 +1,63 @@
+{
+ "the_question": "a spread in single-read accuracy across map draws is a lottery a buyer can average away with coverage. A spread in the CEILING is not: no depth buys out of it, so it has to be priced as a per-device property.",
+ "rows": [
+  {
+   "boost": 0.9518,
+   "s_b": 0.04524449285714286,
+   "coverage": 100,
+   "n_draws": 8,
+   "mean": 0.7209635416666667,
+   "sd_over_draws": 0.024123155231096344,
+   "best_draw_acc": 0.7447916666666667,
+   "worst_draw_acc": 0.6734375,
+   "spread_best_minus_worst": 0.07135416666666672,
+   "frac_draws_clearing_090": 0.0,
+   "frac_draws_clearing_095": 0.0,
+   "frac_draws_clearing_099": 0.0,
+   "per_draw_acc": [
+    0.6734375,
+    0.7002604166666666,
+    0.7294270833333333,
+    0.7447916666666667,
+    0.7247395833333332,
+    0.715625,
+    0.7390625,
+    0.7403645833333332
+   ],
+   "error_floor_best_draw": 0.25520833333333326,
+   "error_floor_worst_draw": 0.3265625,
+   "worst_over_best_error_ratio": 1.2795918367346941
+  },
+  {
+   "boost": 1.371,
+   "s_b": 0.0651714642857143,
+   "coverage": 100,
+   "n_draws": 8,
+   "mean": 0.8466796875,
+   "sd_over_draws": 0.008776963398324941,
+   "best_draw_acc": 0.8598958333333333,
+   "worst_draw_acc": 0.8359375,
+   "spread_best_minus_worst": 0.023958333333333304,
+   "frac_draws_clearing_090": 0.0,
+   "frac_draws_clearing_095": 0.0,
+   "frac_draws_clearing_099": 0.0,
+   "per_draw_acc": [
+    0.8359375,
+    0.8372395833333333,
+    0.8598958333333333,
+    0.8403645833333333,
+    0.8565104166666666,
+    0.8447916666666667,
+    0.84765625,
+    0.8510416666666667
+   ],
+   "error_floor_best_draw": 0.1401041666666667,
+   "error_floor_worst_draw": 0.1640625,
+   "worst_over_best_error_ratio": 1.1710037174721186
+  }
+ ],
+ "map_component_from_Q45B": 0.015087890625000044,
+ "how_to_price_it": "if the worst draw's floor is materially worse than the best draw's, then a fabricated device's achievable accuracy is drawn from this distribution at fabrication time and is fixed thereafter -- unless Q45E's multi-pore averaging works, which converts exactly this lottery into a purchasable average.",
+ "caveat": "eight draws is a small sample for a tail statement. The fraction clearing a gate is reported as k/8, not as a probability with a confidence interval it cannot support.",
+ "reading": "boost 0.9518 at c=100: per-draw floor spans 0.6734 to 0.7448 (sd 0.0241), worst/best error ratio 1.28, 0% of draws clear 0.90 and 0% clear 0.99; boost 1.371 at c=100: per-draw floor spans 0.8359 to 0.8599 (sd 0.0088), worst/best error ratio 1.17, 0% of draws clear 0.90 and 0% clear 0.99"
+}

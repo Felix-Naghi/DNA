@@ -1,0 +1,534 @@
+{
+ "id": "Q67A",
+ "block": "Q67",
+ "gate": [
+  "ge",
+  1.0
+ ],
+ "gate_value_used": 1.0,
+ "metric": 0.28849998322244524,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "FAIL",
+ "note": "NET of the thin-membrane 1/f cost, a 1-base head buys 1.67x of a 5.77x class gap -- 29%, against the 46% Q60A reported with only the gain on the ledger. Measured cost ratio 1.559 (flat in s_b, worse at a quieter front end); the brief's 1.589 is used as the unfavourable endpoint. SEPARATELY: under the series cap the brake is bounded by 1/(1-f) whatever the liquid, so half the path in water is 2x at most; closing Q61C's worst case needs 90.0% of the path viscous and its best case needs 99.9980%, which is a neat cell and not a gradient. The head does NOT close the gap and the brake does not close its own under the conservative model.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Does a 1-base reading head, NET of the 1/f cost that a thin membrane imposes, close the measured s_b gap between the solid-state and protein classes? Q60A reported the contrast gain (2.65x against a 5.77x gap, 46% of it) WITHOUT the noise penalty on the other side of the same ledger. A gain and a cost that act on the same quantity may not be quoted separately.",
+ "prediction": "measure the in-band noise-to-level ratio at w = 7 and w = 1 from the SAME analytic screen every other item uses, at matched everything else, across both s_b brackets and both front ends. Divide the contrast gain by that ratio to get the NET multiplier and score it against the measured class gap. THE METRIC IS net_multiplier / gap; the gate is `ge 1.0`, i.e. PASS means the head closes the gap on its own. PREDICTION, stated so it can be wrong: it FAILS, at roughly 0.29 -- the noise cost eats about a third of the contrast gain and the head was never going to close a 5.77x gap with a 2.65x lever. Separately, apply the SERIES cap to the brake: slowdown = 1/((1-f) + f/R) is bounded by 1/(1-f) whatever the viscosity ratio, so a gradient with half the path in water cannot exceed 2x, and Q61C's 3.0-decade gradient requires f >= 0.999.",
+ "param_marks": {
+  "noise_ratio": "MEASURED here, from cell60.screen -- the same analytic noise model Q62A screens its grid on",
+  "contrast_gain": "MODELLED (Q49D geometric term, 1/sqrt(w)); it is NOT present in the simulator and Q60B explains why it cannot be",
+  "gap": "MEASURED (Q60A THE_GAP, geometric means of the two published brackets)",
+  "brake_cap": "DERIVED. The series form is the conservative accounting; Q61A's neat-liquid extrapolation is the optimistic one and has no ceiling. Both are reported."
+ },
+ "seed": 1337,
+ "wall_s": 0.004525899887084961,
+ "t": "2026-07-31 22:57:53",
+ "detail": {
+  "PENALTY_1_thin_membrane_1f_cost": {
+   "what_it_is": "a 1-base head is read through a membrane one base thick. The open-pore current rises (a shorter channel is a lower resistance) and the 1/f corner rises with the square of it, so the in-band noise-to-level ratio -- the SAME quantity the contrast gain improves -- gets worse. Quoting the contrast gain without this is quoting one side of a ledger.",
+   "rows": [
+    {
+     "s_b": 0.0141,
+     "i_white_amp": 0.02,
+     "noise_per_level_w7": 0.3845100937395376,
+     "noise_per_level_w1": 0.5995287377170289,
+     "cost_ratio_w1_over_w7": 1.559201559278551,
+     "pink_frac_w7": 0.9594745068458658,
+     "pink_frac_w1": 0.9954989839866869
+    },
+    {
+     "s_b": 0.0141,
+     "i_white_amp": 0.06,
+     "noise_per_level_w7": 0.42254267317036215,
+     "noise_per_level_w1": 0.6041707170795065,
+     "cost_ratio_w1_over_w7": 1.4298454462513304,
+     "pink_frac_w7": 0.7945253876541722,
+     "pink_frac_w1": 0.9802604655053748
+    },
+    {
+     "s_b": 0.0141,
+     "i_white_amp": 0.3,
+     "noise_per_level_w7": 1.0036375686142274,
+     "noise_per_level_w1": 0.7182520811851002,
+     "cost_ratio_w1_over_w7": 0.715648859355501,
+     "pink_frac_w7": 0.14082997771909497,
+     "pink_frac_w1": 0.6935967438932804
+    },
+    {
+     "s_b": 0.0266,
+     "i_white_amp": 0.02,
+     "noise_per_level_w7": 0.20381926021531882,
+     "noise_per_level_w1": 0.3177953083387258,
+     "cost_ratio_w1_over_w7": 1.5592015592785509,
+     "pink_frac_w7": 0.9594745068458658,
+     "pink_frac_w1": 0.9954989839866869
+    },
+    {
+     "s_b": 0.0266,
+     "i_white_amp": 0.06,
+     "noise_per_level_w7": 0.22397938690609423,
+     "noise_per_level_w1": 0.3202559064218437,
+     "cost_ratio_w1_over_w7": 1.4298454462513304,
+     "pink_frac_w7": 0.7945253876541722,
+     "pink_frac_w1": 0.9802604655053748
+    },
+    {
+     "s_b": 0.0266,
+     "i_white_amp": 0.3,
+     "noise_per_level_w7": 0.5320033728368648,
+     "noise_per_level_w1": 0.3807276069439817,
+     "cost_ratio_w1_over_w7": 0.7156488593555012,
+     "pink_frac_w7": 0.14082997771909497,
+     "pink_frac_w1": 0.6935967438932804
+    },
+    {
+     "s_b": 0.0552,
+     "i_white_amp": 0.02,
+     "noise_per_level_w7": 0.09821725220520798,
+     "noise_per_level_w1": 0.15314049278641498,
+     "cost_ratio_w1_over_w7": 1.5592015592785509,
+     "pink_frac_w7": 0.9594745068458658,
+     "pink_frac_w1": 0.9954989839866869
+    },
+    {
+     "s_b": 0.0552,
+     "i_white_amp": 0.06,
+     "noise_per_level_w7": 0.10793209586416859,
+     "noise_per_level_w1": 0.1543262157757435,
+     "cost_ratio_w1_over_w7": 1.4298454462513304,
+     "pink_frac_w7": 0.7945253876541722,
+     "pink_frac_w1": 0.9802604655053748
+    },
+    {
+     "s_b": 0.0552,
+     "i_white_amp": 0.3,
+     "noise_per_level_w7": 0.256363944156895,
+     "noise_per_level_w1": 0.1834665642157593,
+     "cost_ratio_w1_over_w7": 0.7156488593555012,
+     "pink_frac_w7": 0.14082997771909497,
+     "pink_frac_w1": 0.6935967438932804
+    },
+    {
+     "s_b": 0.1157,
+     "i_white_amp": 0.02,
+     "noise_per_level_w7": 0.04685905204604564,
+     "noise_per_level_w1": 0.07306270701650913,
+     "cost_ratio_w1_over_w7": 1.5592015592785509,
+     "pink_frac_w7": 0.9594745068458658,
+     "pink_frac_w1": 0.9954989839866869
+    },
+    {
+     "s_b": 0.1157,
+     "i_white_amp": 0.06,
+     "noise_per_level_w7": 0.05149396449180731,
+     "noise_per_level_w1": 0.07362841063803839,
+     "cost_ratio_w1_over_w7": 1.4298454462513304,
+     "pink_frac_w7": 0.7945253876541722,
+     "pink_frac_w1": 0.9802604655053748
+    },
+    {
+     "s_b": 0.1157,
+     "i_white_amp": 0.3,
+     "noise_per_level_w7": 0.12231019634797412,
+     "noise_per_level_w1": 0.08753115250397504,
+     "cost_ratio_w1_over_w7": 0.715648859355501,
+     "pink_frac_w7": 0.14082997771909497,
+     "pink_frac_w1": 0.6935967438932804
+    },
+    {
+     "s_b": 0.2426,
+     "i_white_amp": 0.02,
+     "noise_per_level_w7": 0.02234786612418582,
+     "noise_per_level_w1": 0.03484482770737884,
+     "cost_ratio_w1_over_w7": 1.559201559278551,
+     "pink_frac_w7": 0.9594745068458658,
+     "pink_frac_w1": 0.9954989839866869
+    },
+    {
+     "s_b": 0.2426,
+     "i_white_amp": 0.06,
+     "noise_per_level_w7": 0.024558333436529703,
+     "noise_per_level_w1": 0.03511462123174378,
+     "cost_ratio_w1_over_w7": 1.4298454462513304,
+     "pink_frac_w7": 0.7945253876541722,
+     "pink_frac_w1": 0.9802604655053748
+    },
+    {
+     "s_b": 0.2426,
+     "i_white_amp": 0.3,
+     "noise_per_level_w7": 0.05833177954435533,
+     "noise_per_level_w1": 0.041745071495094446,
+     "cost_ratio_w1_over_w7": 0.7156488593555012,
+     "pink_frac_w7": 0.14082997771909497,
+     "pink_frac_w1": 0.6935967438932804
+    }
+   ],
+   "measured_ratio_range": [
+    0.715648859355501,
+    1.559201559278551
+   ],
+   "measured_ratio_at_0.020_pA_rtHz": 1.5592015592785509,
+   "measured_ratio_at_the_BOM_0.060": 1.4298454462513304,
+   "brief_quoted": {
+    "w7": 0.0754,
+    "w1": 0.1198,
+    "ratio": 1.5888594164456236,
+    "mark": "QUOTED IN THE BRIEF. The pair (0.0754, 0.1198) is not on disk in this tree; the nearest reproducible configuration is measured below and its ratio is reported beside the brief's. The brief's ratio is the LARGER (worse) of the two and is used wherever one number is needed, so the conclusion is conservative under either."
+   },
+   "ratio_used": 1.5888594164456236,
+   "why_that_one": "the larger of the brief's and this item's, because it is the UNFAVOURABLE one and the conclusion should not depend on which configuration produced the brief's pair.",
+   "note_the_ratio_is_flat_in_s_b": "the cost ratio is independent of s_b to four figures across a 17x span of it, because s_b divides both the w=7 and the w=1 noise-to-level identically. It is NOT flat in the front end: a quieter amplifier makes the 1/f term a larger share of the total, so the thin-membrane penalty is WORST exactly where the device would have to operate."
+  },
+  "PENALTY_2_viscosity_brake_series_cap": {
+   "form": "slowdown = 1 / ((1 - f) + f/R)",
+   "limit": "1/(1-f) as R -> infinity, for ANY viscosity ratio",
+   "reading_of_the_limit": "the brake cannot be stronger than the reciprocal of the fraction of the transit path that is still in water. Half the path in water caps the brake at 2x, whatever liquid is in the other half. Q61A's numbers are neat-liquid viscosity ratios with no such ceiling, which is the optimistic accounting.",
+   "cap_table": [
+    {
+     "f_path_in_the_viscous_phase": 0.25,
+     "viscosity_ratio_R": 40.0,
+     "R_label": "R = 40",
+     "slowdown": 1.322314049586777,
+     "decades": 0.1213346123394747
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.25,
+     "viscosity_ratio_R": 120.0,
+     "R_label": "R = 120",
+     "slowdown": 1.3296398891966759,
+     "decades": 0.12373403546992928
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.25,
+     "viscosity_ratio_R": 300.0,
+     "R_label": "R = 300",
+     "slowdown": 1.3318534961154274,
+     "decades": 0.12445645506856187
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.25,
+     "viscosity_ratio_R": null,
+     "R_label": "R -> infinity (the ceiling)",
+     "slowdown": 1.3333333328888888,
+     "decades": 0.1249387364635351
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.5,
+     "viscosity_ratio_R": 40.0,
+     "R_label": "R = 40",
+     "slowdown": 1.9512195121951221,
+     "decades": 0.29030613027220814
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.5,
+     "viscosity_ratio_R": 120.0,
+     "R_label": "R = 120",
+     "slowdown": 1.9834710743801653,
+     "decades": 0.29742587139515597
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.5,
+     "viscosity_ratio_R": 300.0,
+     "R_label": "R = 300",
+     "slowdown": 1.9933554817275747,
+     "decades": 0.2995847547898003
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.5,
+     "viscosity_ratio_R": null,
+     "R_label": "R -> infinity (the ceiling)",
+     "slowdown": 1.9999999979999998,
+     "decades": 0.30102999522968665
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.75,
+     "viscosity_ratio_R": 40.0,
+     "R_label": "R = 40",
+     "slowdown": 3.7209302325581395,
+     "decades": 0.5706515270763383
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.75,
+     "viscosity_ratio_R": 120.0,
+     "R_label": "R = 120",
+     "slowdown": 3.9024390243902443,
+     "decades": 0.5913361259361893
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.75,
+     "viscosity_ratio_R": 300.0,
+     "R_label": "R = 300",
+     "slowdown": 3.9603960396039604,
+     "decades": 0.5977386175453198
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.75,
+     "viscosity_ratio_R": null,
+     "R_label": "R -> infinity (the ceiling)",
+     "slowdown": 3.999999988,
+     "decades": 0.6020599900250789
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.9,
+     "viscosity_ratio_R": 40.0,
+     "R_label": "R = 40",
+     "slowdown": 8.163265306122451,
+     "decades": 0.9118639112994489
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.9,
+     "viscosity_ratio_R": 120.0,
+     "R_label": "R = 120",
+     "slowdown": 9.30232558139535,
+     "decades": 0.9685915357483759
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.9,
+     "viscosity_ratio_R": 300.0,
+     "R_label": "R = 300",
+     "slowdown": 9.708737864077671,
+     "decades": 0.9871627752948279
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.9,
+     "viscosity_ratio_R": null,
+     "R_label": "R -> infinity (the ceiling)",
+     "slowdown": 9.999999910000003,
+     "decades": 0.9999999960913498
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.99,
+     "viscosity_ratio_R": 40.0,
+     "R_label": "R = 40",
+     "slowdown": 28.77697841726618,
+     "decades": 1.459045191073867
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.99,
+     "viscosity_ratio_R": 120.0,
+     "R_label": "R = 120",
+     "slowdown": 54.794520547945176,
+     "decades": 1.7387371312075062
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.99,
+     "viscosity_ratio_R": 300.0,
+     "R_label": "R = 300",
+     "slowdown": 75.18796992481198,
+     "decades": 1.876148359032914
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.99,
+     "viscosity_ratio_R": null,
+     "R_label": "R -> infinity (the ceiling)",
+     "slowdown": 99.99999010000089,
+     "decades": 1.9999999570048481
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.999,
+     "viscosity_ratio_R": 40.0,
+     "R_label": "R = 40",
+     "slowdown": 38.498556304138596,
+     "decades": 1.585444443770785
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.999,
+     "viscosity_ratio_R": 120.0,
+     "R_label": "R = 120",
+     "slowdown": 107.23860589812331,
+     "decades": 2.0303511595192747
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.999,
+     "viscosity_ratio_R": 300.0,
+     "R_label": "R = 300",
+     "slowdown": 230.94688221709004,
+     "decades": 2.3635121036466344
+    },
+    {
+     "f_path_in_the_viscous_phase": 0.999,
+     "viscosity_ratio_R": null,
+     "R_label": "R -> infinity (the ceiling)",
+     "slowdown": 999.9990010009972,
+     "decades": 2.999999566140029
+    }
+   ],
+   "ceiling_by_f": {
+    "f=0.25": 1.3333333328888888,
+    "f=0.5": 1.9999999979999998,
+    "f=0.75": 3.999999988,
+    "f=0.9": 9.999999910000003,
+    "f=0.99": 99.99999010000089,
+    "f=0.999": 999.9990010009972
+   },
+   "decades_required": {
+    "worst_case_slow_start": 1.0,
+    "best_case_Feng_fast_end": 4.698970004336019
+   },
+   "f_required_to_close_the_worst_case": 0.9,
+   "f_required_to_close_the_best_case": 0.99998,
+   "what_that_means_physically": "closing even the 1.0-decade gap from Q59B's SLOW unbraked end needs f >= 0.900, i.e. 90.0% of the transit path in the viscous phase. Closing the 4.7-decade gap from Feng's fast end needs f >= 0.999980. At that point it is not a GRADIENT, it is a neat viscous cell -- and a neat cell pays the full conductivity penalty everywhere, which is the cost Q61C prices at a combined signal factor of 2.18e-4.",
+   "mark": "DERIVED. The series form is a conservative model of a gradient and is not itself measured; it is used here because Q61A's alternative has no ceiling at all and an unbounded brake is the least believable object in this ledger."
+  },
+  "THE_NETTING": {
+   "contrast_gain_at_w1": 2.6457513110645907,
+   "noise_cost_at_w1": 1.5888594164456236,
+   "net_multiplier": 1.6651890555448257,
+   "measured_class_gap": 5.771886143441807,
+   "fraction_of_the_gap_closed": 0.28849998322244524,
+   "what_Q60A_reported_without_the_cost": 0.45838591498738657,
+   "the_cost_of_the_omission": 0.16988593176494132,
+   "arithmetic": "a 7-base head to a 1-base head is a contrast multiplier of sqrt(7) = 2.65x. The same change raises the in-band noise-to-level ratio by 1.59x. NET: 1.67x, against a measured class gap of 5.77x. The head therefore buys 29% of the gap, not the 46% Q60A reported before the cost was on the ledger."
+  },
+  "marks": {
+   "noise_ratio": "MEASURED (cell60.screen)",
+   "contrast_gain": "MODELLED (Q49D)",
+   "gap": "MEASURED (Q60A)",
+   "brake_cap": "DERIVED"
+  },
+  "reading": "NET of the thin-membrane 1/f cost, a 1-base head buys 1.67x of a 5.77x class gap -- 29%, against the 46% Q60A reported with only the gain on the ledger. Measured cost ratio 1.559 (flat in s_b, worse at a quieter front end); the brief's 1.589 is used as the unfavourable endpoint. SEPARATELY: under the series cap the brake is bounded by 1/(1-f) whatever the liquid, so half the path in water is 2x at most; closing Q61C's worst case needs 90.0% of the path viscous and its best case needs 99.9980%, which is a neat cell and not a gradient. The head does NOT close the gap and the brake does not close its own under the conservative model."
+ },
+ "rows": [
+  {
+   "s_b": 0.0141,
+   "i_white_amp": 0.02,
+   "noise_per_level_w7": 0.3845100937395376,
+   "noise_per_level_w1": 0.5995287377170289,
+   "cost_ratio_w1_over_w7": 1.559201559278551,
+   "pink_frac_w7": 0.9594745068458658,
+   "pink_frac_w1": 0.9954989839866869
+  },
+  {
+   "s_b": 0.0141,
+   "i_white_amp": 0.06,
+   "noise_per_level_w7": 0.42254267317036215,
+   "noise_per_level_w1": 0.6041707170795065,
+   "cost_ratio_w1_over_w7": 1.4298454462513304,
+   "pink_frac_w7": 0.7945253876541722,
+   "pink_frac_w1": 0.9802604655053748
+  },
+  {
+   "s_b": 0.0141,
+   "i_white_amp": 0.3,
+   "noise_per_level_w7": 1.0036375686142274,
+   "noise_per_level_w1": 0.7182520811851002,
+   "cost_ratio_w1_over_w7": 0.715648859355501,
+   "pink_frac_w7": 0.14082997771909497,
+   "pink_frac_w1": 0.6935967438932804
+  },
+  {
+   "s_b": 0.0266,
+   "i_white_amp": 0.02,
+   "noise_per_level_w7": 0.20381926021531882,
+   "noise_per_level_w1": 0.3177953083387258,
+   "cost_ratio_w1_over_w7": 1.5592015592785509,
+   "pink_frac_w7": 0.9594745068458658,
+   "pink_frac_w1": 0.9954989839866869
+  },
+  {
+   "s_b": 0.0266,
+   "i_white_amp": 0.06,
+   "noise_per_level_w7": 0.22397938690609423,
+   "noise_per_level_w1": 0.3202559064218437,
+   "cost_ratio_w1_over_w7": 1.4298454462513304,
+   "pink_frac_w7": 0.7945253876541722,
+   "pink_frac_w1": 0.9802604655053748
+  },
+  {
+   "s_b": 0.0266,
+   "i_white_amp": 0.3,
+   "noise_per_level_w7": 0.5320033728368648,
+   "noise_per_level_w1": 0.3807276069439817,
+   "cost_ratio_w1_over_w7": 0.7156488593555012,
+   "pink_frac_w7": 0.14082997771909497,
+   "pink_frac_w1": 0.6935967438932804
+  },
+  {
+   "s_b": 0.0552,
+   "i_white_amp": 0.02,
+   "noise_per_level_w7": 0.09821725220520798,
+   "noise_per_level_w1": 0.15314049278641498,
+   "cost_ratio_w1_over_w7": 1.5592015592785509,
+   "pink_frac_w7": 0.9594745068458658,
+   "pink_frac_w1": 0.9954989839866869
+  },
+  {
+   "s_b": 0.0552,
+   "i_white_amp": 0.06,
+   "noise_per_level_w7": 0.10793209586416859,
+   "noise_per_level_w1": 0.1543262157757435,
+   "cost_ratio_w1_over_w7": 1.4298454462513304,
+   "pink_frac_w7": 0.7945253876541722,
+   "pink_frac_w1": 0.9802604655053748
+  },
+  {
+   "s_b": 0.0552,
+   "i_white_amp": 0.3,
+   "noise_per_level_w7": 0.256363944156895,
+   "noise_per_level_w1": 0.1834665642157593,
+   "cost_ratio_w1_over_w7": 0.7156488593555012,
+   "pink_frac_w7": 0.14082997771909497,
+   "pink_frac_w1": 0.6935967438932804
+  },
+  {
+   "s_b": 0.1157,
+   "i_white_amp": 0.02,
+   "noise_per_level_w7": 0.04685905204604564,
+   "noise_per_level_w1": 0.07306270701650913,
+   "cost_ratio_w1_over_w7": 1.5592015592785509,
+   "pink_frac_w7": 0.9594745068458658,
+   "pink_frac_w1": 0.9954989839866869
+  },
+  {
+   "s_b": 0.1157,
+   "i_white_amp": 0.06,
+   "noise_per_level_w7": 0.05149396449180731,
+   "noise_per_level_w1": 0.07362841063803839,
+   "cost_ratio_w1_over_w7": 1.4298454462513304,
+   "pink_frac_w7": 0.7945253876541722,
+   "pink_frac_w1": 0.9802604655053748
+  },
+  {
+   "s_b": 0.1157,
+   "i_white_amp": 0.3,
+   "noise_per_level_w7": 0.12231019634797412,
+   "noise_per_level_w1": 0.08753115250397504,
+   "cost_ratio_w1_over_w7": 0.715648859355501,
+   "pink_frac_w7": 0.14082997771909497,
+   "pink_frac_w1": 0.6935967438932804
+  },
+  {
+   "s_b": 0.2426,
+   "i_white_amp": 0.02,
+   "noise_per_level_w7": 0.02234786612418582,
+   "noise_per_level_w1": 0.03484482770737884,
+   "cost_ratio_w1_over_w7": 1.559201559278551,
+   "pink_frac_w7": 0.9594745068458658,
+   "pink_frac_w1": 0.9954989839866869
+  },
+  {
+   "s_b": 0.2426,
+   "i_white_amp": 0.06,
+   "noise_per_level_w7": 0.024558333436529703,
+   "noise_per_level_w1": 0.03511462123174378,
+   "cost_ratio_w1_over_w7": 1.4298454462513304,
+   "pink_frac_w7": 0.7945253876541722,
+   "pink_frac_w1": 0.9802604655053748
+  },
+  {
+   "s_b": 0.2426,
+   "i_white_amp": 0.3,
+   "noise_per_level_w7": 0.05833177954435533,
+   "noise_per_level_w1": 0.041745071495094446,
+   "cost_ratio_w1_over_w7": 0.7156488593555012,
+   "pink_frac_w7": 0.14082997771909497,
+   "pink_frac_w1": 0.6935967438932804
+  }
+ ]
+}

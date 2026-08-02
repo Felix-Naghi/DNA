@@ -1,0 +1,285 @@
+{
+ "id": "Q49B",
+ "block": "Q49",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "SOLID-STATE bracket: boost [0.296151179168909, 0.5597910632161168] = s_b [0.0141, 0.0266], from 2 endpoints of which 2 are NOT range-only. PROTEIN bracket: boost [1.753067868770348, 3.1555221637866264] = s_b [0.0833, 0.15], from 2 endpoints of which 0 are NOT range-only -- so the protein bracket rests entirely on RANGE-ONLY, NEEDS-VERIFICATION evidence. An independent in-tree third opinion (mchannel, session 10) agrees with the protein bracket (True) and with the solid-state bracket (False).",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "If s_b stratifies, report the SOLID-STATE bracket and the PROTEIN bracket separately, each with per-endpoint provenance, and verify or downgrade the two RANGE-ONLY endpoints.",
+ "prediction": "a THIRD opinion is available in-tree and predates this brief by three sessions: `src/s10/mchannel.py` records sigma_level/I_blocked ~ 0.10-0.15 for ONT-class protein pores and ~0.03 for solid-state SiN, in exactly the s_b definition, written for a different purpose. Test it against both brackets. Report what each bracket becomes WITHOUT the range-only endpoints. No gate: this is a provenance ledger, and a ledger that passes a gate is a ledger that was designed to.",
+ "param_marks": {
+  "third_opinion": "EXTERNAL EVIDENCE, in-tree, RANGE ONLY. Same definition as s_b (spread as a fraction of the BLOCKED current), so it is directly comparable with no conversion. NEEDS VERIFICATION against a primary source; it is a third opinion, not an arbiter.",
+  "solid_state_endpoints": "EXTERNAL EVIDENCE (Venta 2013, Lee 2014), both with named unverified steps",
+  "protein_endpoints": "RANGE ONLY, NEEDS VERIFICATION"
+ },
+ "seed": 1337,
+ "wall_s": 0.0009989738464355469,
+ "t": "2026-07-30 13:56:26",
+ "detail": {
+  "per_endpoint_provenance": [
+   {
+    "endpoint": "Venta et al. 2013 -- solid-state homopolymer levels",
+    "pore_class": "solid_state",
+    "citation": "Venta, Shemer, Puster, Rodriguez-Manzo, Balan, Rosenstein, Shepard, Drndic, 'Differentiation of Short, Single-Stranded DNA Homopolymers in Solid-State Nanopores', ACS Nano 7(5): 4629-4636 (2013), doi 10.1021/nn4014388",
+    "mark": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+    "kind": "PIN (an interval, not a point)",
+    "route": "order-free spread route through k_hp, swept over w in {3,4,5,6}, rho in {0.30,0.55,0.80} and three constriction profiles, plus the surviving pairwise routes",
+    "boost": [
+     0.296151179168909,
+     1.5377543015358777
+    ],
+    "s_b": [
+     0.014077757838350637,
+     0.07309824911943762
+    ],
+    "range_only": false,
+    "needs_verification": [
+     "that the three amplitudes and the 9.9 nS / 1 V example belong to the SAME pore and the SAME voltage (the ASSUMED-PAIRING; if they do not, the absolute s_b moves but the RATIO test in Q38C does not)",
+     "whether the +- figures are event-to-event sd, sem, or pore-to-pore spread -- this sets how much of the observed level spread is measurement rather than sequence",
+     "the number of events behind each mean",
+     "whether poly(dG) was measured anywhere in the paper or its SI"
+    ]
+   },
+   {
+    "endpoint": "Lee et al. 2014 -- solid-state blockade envelope and the fact of the p",
+    "pore_class": "solid_state",
+    "citation": "Lee et al., Sci Rep 4:7448 (2014)",
+    "mark": "EXTERNAL EVIDENCE (MEASURED in the cited work)",
+    "kind": "BOUND (the levels themselves were not published)",
+    "route": "UPPER from the mixture reading of the single quoted blockade mean +- sd; LOWER from the discrimination having succeeded against the model's own event-mean noise",
+    "boost": [
+     0.042003365943800136,
+     0.5597910632161168
+    ],
+    "s_b": [
+     0.0019966600025427854,
+     0.026610068040737556
+    ],
+    "range_only": false,
+    "needs_verification": [
+     "the two blockade LEVELS for poly-A40 and poly-T40 separately -- equivalently, the peak separation of the two event histograms in pA, or the d' / resolution figure quoted for the discrimination. Any ONE of those three published numbers pins s_b outright; without one, Lee bounds it and no more.",
+     "whether the quoted 5 nm SiN row is a MIXTURE of species or a single species -- if single, Lee gives no upper bound at all"
+    ]
+   },
+   {
+    "endpoint": "protein-pore k-mer level tables (ONT R9 generation, 6-mer models as di",
+    "pore_class": "protein",
+    "citation": "not cited -- see honesty note",
+    "mark": "EXTERNAL EVIDENCE, RANGE ONLY -- NEEDS VERIFICATION",
+    "kind": "ANCHOR from a different pore class",
+    "route": "s_b = (level-table sd) / (blocked current), which is the model's own definition of s_b, so no conversion factor is needed: a protein-pore table IS a level table.",
+    "boost": [
+     1.753067868770348,
+     8.76533934385174
+    ],
+    "s_b": [
+     0.08333333333333333,
+     0.4166666666666667
+    ],
+    "range_only": true,
+    "needs_verification": [
+     "These figures are quoted as WIDE RANGES from general familiarity with the shape of those tables and were NOT re-read from a primary source during this run. They are deliberately wide for that reason. A bench session should replace them with the table's own numbers, which are a download away.",
+     "a protein pore has an engineered reading head and a 1.5 nm solid-state constriction does not, so this endpoint is expected to be an UPPER anchor for s_b rather than a like-for-like one."
+    ]
+   },
+   {
+    "endpoint": "methylation (5mC vs C) discrimination in a nanopore",
+    "pore_class": "protein",
+    "citation": "not cited -- see honesty note",
+    "mark": "EXTERNAL EVIDENCE, RANGE ONLY -- NEEDS VERIFICATION",
+    "kind": "LOWER bound only",
+    "route": "a resolvable methyl shift times an ASSUMED 3x for a full base contrast, over the blocked current",
+    "boost": [
+     0.5259203606311045,
+     3.1555221637866264
+    ],
+    "s_b": [
+     0.025000000000000005,
+     0.15
+    ],
+    "range_only": true,
+    "needs_verification": [
+     "The per-modification current shift is quoted as a wide range from general familiarity, not re-read from a primary source in this run. The 3x factor between a methyl shift and a full base contrast is ASSUMED and is the load-bearing step here.",
+     "the 3x factor is the load-bearing assumption and is not measured anywhere"
+    ]
+   }
+  ],
+  "brackets": [
+   {
+    "pore_class": "protein",
+    "n_endpoints": 2,
+    "bracket_boost": [
+     1.753067868770348,
+     3.1555221637866264
+    ],
+    "bracket_s_b": [
+     0.08333333333333333,
+     0.15
+    ],
+    "third_opinion_s_b": [
+     0.1,
+     0.15
+    ],
+    "third_opinion_boost": [
+     2.103681442524418,
+     3.1555221637866264
+    ],
+    "third_opinion_agrees": true,
+    "n_endpoints_not_range_only": 0,
+    "bracket_without_range_only_endpoints": null,
+    "bracket_intersected_with_third_opinion": [
+     2.103681442524418,
+     3.1555221637866264
+    ]
+   },
+   {
+    "pore_class": "solid_state",
+    "n_endpoints": 2,
+    "bracket_boost": [
+     0.296151179168909,
+     0.5597910632161168
+    ],
+    "bracket_s_b": [
+     0.014077757838350637,
+     0.026610068040737556
+    ],
+    "third_opinion_s_b": [
+     0.03,
+     0.03
+    ],
+    "third_opinion_boost": [
+     0.6311044327573253,
+     0.6311044327573253
+    ],
+    "third_opinion_agrees": false,
+    "n_endpoints_not_range_only": 2,
+    "bracket_without_range_only_endpoints": [
+     0.296151179168909,
+     0.5597910632161168
+    ],
+    "bracket_intersected_with_third_opinion": null
+   }
+  ],
+  "the_third_opinion": {
+   "protein": [
+    0.1,
+    0.15
+   ],
+   "solid_state": [
+    0.03,
+    0.03
+   ],
+   "quote": "ONT-class protein pores run sigma_level/I_blocked ~ 0.10-0.15, solid-state SiN ~ 0.03",
+   "where": "src/s10/mchannel.py, MPore.spread_ref docstring (session 10)",
+   "mark": "EXTERNAL EVIDENCE, in-tree, RANGE ONLY. Same definition as s_b (spread as a fraction of the BLOCKED current), so it is directly comparable with no conversion. NEEDS VERIFICATION against a primary source; it is a third opinion, not an arbiter.",
+   "on_the_boost_axis": {
+    "protein": {
+     "s_b": [
+      0.1,
+      0.15
+     ],
+     "boost": [
+      2.103681442524418,
+      3.1555221637866264
+     ]
+    },
+    "solid_state": {
+     "s_b": [
+      0.03,
+      0.03
+     ],
+     "boost": [
+      0.6311044327573253,
+      0.6311044327573253
+     ]
+    }
+   }
+  },
+  "verification_of_the_two_range_only_endpoints": {
+   "what_was_asked": "verify the two RANGE-ONLY endpoints (the protein-pore level table and the methylation shift) or downgrade them, and say what the bracket becomes without them.",
+   "what_was_done": "no primary source was read during this run -- this process has no network access and reading one is a bench task. What IS available is a THIRD, INDEPENDENT, IN-TREE figure written three sessions ago for a different purpose (mchannel's spread_ref docstring), which quotes both classes in exactly the s_b definition. It is used as a CHECK, not as an arbiter.",
+   "outcome_protein": "the third opinion puts protein s_b at (0.1, 0.15), i.e. boost [2.10, 3.16], which INTERSECTS the protein bracket [1.753067868770348, 3.1555221637866264]. The protein endpoints are therefore CORROBORATED at range level -- still RANGE ONLY, still NEEDS VERIFICATION, but no longer resting on one recollection.",
+   "outcome_solid_state": "the third opinion puts solid-state s_b at 0.03, i.e. boost 0.63, which does NOT intersect the solid-state bracket [0.296151179168909, 0.5597910632161168]. This is reported exactly as it comes out: a third source that lands just OUTSIDE the two-source bracket is evidence the bracket is too narrow at the top, not evidence to be discarded.",
+   "the_bracket_without_range_only_endpoints": {
+    "protein": null,
+    "solid_state": [
+     0.296151179168909,
+     0.5597910632161168
+    ]
+   },
+   "consequence": "the SOLID-STATE bracket loses nothing when the range-only endpoints are removed, because both of its endpoints are primary-source-derived. The PROTEIN bracket loses everything: both of its endpoints are range-only, so without them there is no protein bracket at all -- only the in-tree third opinion. Every protein number downstream inherits that and it is stated on each of them."
+  },
+  "which_bracket_the_live_spec_belongs_to": "SOLID-STATE. The live spec is a 1.5 nm CBD pore in SiN at 4 M KCl. Q49C runs it across the solid-state bracket and nowhere else.",
+  "how_this_changes_Q48B": "Q48B ran endpoints from the four-way UNION, which mixed both classes and therefore quoted a solid-state device partly at protein-pore evidence. Its upper endpoints are superseded. Its measured rows are still valid measurements -- at boosts that are now known to be protein-class -- and Q50 reuses them as exactly that.",
+  "reading": "SOLID-STATE bracket: boost [0.296151179168909, 0.5597910632161168] = s_b [0.0141, 0.0266], from 2 endpoints of which 2 are NOT range-only. PROTEIN bracket: boost [1.753067868770348, 3.1555221637866264] = s_b [0.0833, 0.15], from 2 endpoints of which 0 are NOT range-only -- so the protein bracket rests entirely on RANGE-ONLY, NEEDS-VERIFICATION evidence. An independent in-tree third opinion (mchannel, session 10) agrees with the protein bracket (True) and with the solid-state bracket (False)."
+ },
+ "rows": [
+  {
+   "pore_class": "protein",
+   "n_endpoints": 2,
+   "bracket_boost": [
+    1.753067868770348,
+    3.1555221637866264
+   ],
+   "bracket_s_b": [
+    0.08333333333333333,
+    0.15
+   ],
+   "third_opinion_s_b": [
+    0.1,
+    0.15
+   ],
+   "third_opinion_boost": [
+    2.103681442524418,
+    3.1555221637866264
+   ],
+   "third_opinion_agrees": true,
+   "n_endpoints_not_range_only": 0,
+   "bracket_without_range_only_endpoints": null,
+   "bracket_intersected_with_third_opinion": [
+    2.103681442524418,
+    3.1555221637866264
+   ]
+  },
+  {
+   "pore_class": "solid_state",
+   "n_endpoints": 2,
+   "bracket_boost": [
+    0.296151179168909,
+    0.5597910632161168
+   ],
+   "bracket_s_b": [
+    0.014077757838350637,
+    0.026610068040737556
+   ],
+   "third_opinion_s_b": [
+    0.03,
+    0.03
+   ],
+   "third_opinion_boost": [
+    0.6311044327573253,
+    0.6311044327573253
+   ],
+   "third_opinion_agrees": false,
+   "n_endpoints_not_range_only": 2,
+   "bracket_without_range_only_endpoints": [
+    0.296151179168909,
+    0.5597910632161168
+   ],
+   "bracket_intersected_with_third_opinion": null
+  }
+ ]
+}

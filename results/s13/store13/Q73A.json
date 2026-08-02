@@ -1,0 +1,167 @@
+{
+ "configurations": [
+  {
+   "name": "Q70A optimum solid_state_c1",
+   "source": "Q70A",
+   "w": 3,
+   "s_b": 0.0266,
+   "bracket": "solid_state",
+   "acc": 0.6145833333333334
+  },
+  {
+   "name": "Q70A optimum protein_2D_c1",
+   "source": "Q70A",
+   "w": 7,
+   "s_b": 0.15,
+   "bracket": "protein_2D",
+   "acc": 0.9048177083333333
+  },
+  {
+   "name": "Q70A optimum protein_2D_c50",
+   "source": "Q70A",
+   "w": 5,
+   "s_b": 0.15,
+   "bracket": "protein_2D",
+   "acc": 0.9601562499999999
+  },
+  {
+   "name": "Q70F corrected 2D w=3",
+   "source": "Q70F",
+   "w": 3,
+   "s_b": 0.14678,
+   "bracket": "two_d",
+   "acc": 0.9247395833333334
+  }
+ ],
+ "decomposition": [
+  {
+   "name": "Q70A optimum solid_state_c1",
+   "source": "Q70A",
+   "w": 3,
+   "s_b": 0.0266,
+   "bracket": "solid_state",
+   "acc": 0.6145833333333334,
+   "n_ladder_points": 8,
+   "ok": true,
+   "err_inf": 0.4122673938832871,
+   "b": -0.03217830750641613,
+   "err_at_c1": 0.38541666666666663,
+   "systematic_fraction": 1.0696667516971774,
+   "rms_residual": 0.03701341739518218,
+   "coverages": [
+    1,
+    1,
+    5,
+    5,
+    20,
+    20,
+    50,
+    50
+   ],
+   "errs": [
+    0.38541666666666663,
+    0.38541666666666674,
+    0.38359374999999996,
+    0.38359374999999996,
+    0.3700520833333334,
+    0.3700520833333334,
+    0.469140625,
+    0.469140625
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  {
+   "name": "Q70A optimum protein_2D_c1",
+   "source": "Q70A",
+   "w": 7,
+   "s_b": 0.15,
+   "bracket": "protein_2D",
+   "acc": 0.9048177083333333,
+   "n_ladder_points": 3,
+   "ok": true,
+   "err_inf": 0.008302549254526063,
+   "b": 0.08663638178913748,
+   "err_at_c1": 0.0951822916666667,
+   "systematic_fraction": 0.08722787725685383,
+   "rms_residual": 0.0011718056644380204,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.0951822916666667,
+    0.02408854166666663,
+    0.013932291666666652
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  {
+   "name": "Q70A optimum protein_2D_c50",
+   "source": "Q70A",
+   "w": 5,
+   "s_b": 0.15,
+   "bracket": "protein_2D",
+   "acc": 0.9601562499999999,
+   "n_ladder_points": 4,
+   "ok": true,
+   "err_inf": 0.0311577849998698,
+   "b": 0.08302912204765434,
+   "err_at_c1": 0.1147135416666667,
+   "systematic_fraction": 0.2716138351861521,
+   "rms_residual": 0.004608776488273823,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.1147135416666667,
+    0.04583333333333339,
+    0.02968750000000009,
+    0.03984375000000007
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  {
+   "name": "Q70F corrected 2D w=3",
+   "source": "Q70F",
+   "w": 3,
+   "s_b": 0.14678,
+   "bracket": "two_d",
+   "acc": 0.9247395833333334,
+   "n_ladder_points": 4,
+   "ok": true,
+   "err_inf": 0.07719009225876423,
+   "b": 0.080556960077383,
+   "err_at_c1": 0.15794270833333335,
+   "systematic_fraction": 0.4887221010282846,
+   "rms_residual": 0.004170531007082636,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.15794270833333335,
+    0.0932291666666667,
+    0.07526041666666661,
+    0.08463541666666674
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  }
+ ],
+ "mean_systematic_fraction": 0.479307641292117,
+ "range": [
+  0.08722787725685383,
+  1.0696667516971774
+ ],
+ "barcode_task_for_comparison": {
+  "shallowest_coverage_reaching_0999": 50,
+  "why_it_is_different": "the barcode task's errors are almost entirely stochastic in the vote, because a wrong base call only matters if it moves the read closer to a DIFFERENT codeword, and the codebook was designed so that it does not. That is why depth works there and does not work for de novo."
+ },
+ "what_a_high_systematic_fraction_means": "free coverage is worth nothing. Every dollar of run time buys 1/sqrt(c) against the stochastic part and zero against the systematic part, so a configuration at 0.9 systematic has a ceiling 0.9 of the way from perfect to its single-read error and no amount of depth moves it. The ONLY levers are the channel (Q70/Q71) and averaging over PORES (Q73C).",
+ "reading": "Systematic fraction over 4 surviving configurations: mean 0.479, range [0.087, 1.070]. Depth buys nothing against that fraction."
+}

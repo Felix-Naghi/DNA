@@ -1,0 +1,104 @@
+{
+ "probes": [
+  {
+   "w": 3,
+   "L_eff_nm": 1.02,
+   "secs_per_read": 0.17581355571746826,
+   "wall_s": 0.703254222869873,
+   "n_reads": 4,
+   "n_consensus": 1,
+   "contention_damaged": false,
+   "attempts_used": 1,
+   "attempts_allowed": 8
+  },
+  {
+   "w": 4,
+   "L_eff_nm": 1.36,
+   "secs_per_read": 0.19482457637786865,
+   "wall_s": 0.7792983055114746,
+   "n_reads": 4,
+   "n_consensus": 1,
+   "contention_damaged": false,
+   "attempts_used": 1,
+   "attempts_allowed": 8
+  },
+  {
+   "w": 5,
+   "L_eff_nm": 1.7,
+   "secs_per_read": 0.3123874068260193,
+   "wall_s": 1.2495496273040771,
+   "n_reads": 4,
+   "n_consensus": 1,
+   "contention_damaged": false,
+   "attempts_used": 1,
+   "attempts_allowed": 8
+  },
+  {
+   "w": 6,
+   "L_eff_nm": 2.04,
+   "secs_per_read": 0.6214929223060608,
+   "wall_s": 2.485971689224243,
+   "n_reads": 4,
+   "n_consensus": 1,
+   "contention_damaged": false,
+   "attempts_used": 1,
+   "attempts_allowed": 8
+  },
+  {
+   "w": 7,
+   "L_eff_nm": 2.38,
+   "secs_per_read": 2.2918991446495056,
+   "wall_s": 9.167596578598022,
+   "n_reads": 4,
+   "n_consensus": 1,
+   "contention_damaged": false,
+   "attempts_used": 1,
+   "attempts_allowed": 8
+  },
+  {
+   "w": 8,
+   "L_eff_nm": 2.72,
+   "secs_per_read": 10.049201726913452,
+   "wall_s": 40.19680690765381,
+   "n_reads": 4,
+   "n_consensus": 1,
+   "contention_damaged": false,
+   "attempts_used": 1,
+   "attempts_allowed": 8
+  }
+ ],
+ "secs_per_read_by_w": {
+  "3": 0.17581355571746826,
+  "4": 0.19482457637786865,
+  "5": 0.3123874068260193,
+  "6": 0.6214929223060608,
+  "7": 2.2918991446495056,
+  "8": 10.049201726913452
+ },
+ "budget_s_per_read": 4.0,
+ "w_start": 3,
+ "w_exact_max_tried": 8,
+ "attempts_allowed": 8,
+ "backoff_note": "cost_probe sleeps 20 s between discarded attempts, so 8 attempts is up to ~3 minutes of waiting for a quiet machine rather than Y2's ~1 minute",
+ "any_quiet_probe_obtained": true,
+ "largest_affordable_w": 7,
+ "y2_assumed_w_exact_max_affordable": 3,
+ "y2_truncated_by_cost": true,
+ "y2_cost_probe_on_disk": [
+  {
+   "w": 3,
+   "contention_damaged": true,
+   "attempts_used": 3,
+   "note": "no quiet probe obtainable; the sweep top is set from the conservative default instead"
+  }
+ ],
+ "y2_truncation_justified": false,
+ "extra_w_values_y2_never_measured": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "what_this_does_not_do": "it does not re-run Y2's ACCURACY rows at the newly affordable windows. It establishes the cost numbers the brief asked for and states how many window rows are missing; measuring them is part_q20's sweep, re-run with this ceiling.",
+ "reading": "quiet probe obtained: w=3 0.176 s/read, w=4 0.195 s/read, w=5 0.312 s/read, w=6 0.621 s/read, w=7 2.292 s/read, w=8 10.049 s/read against a 4.0 s/read budget. Largest affordable w = 7; Y2 assumed 3. Y2's truncation was NOT justified -- it never measured w in [4, 5, 6, 7]"
+}

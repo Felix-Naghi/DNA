@@ -1,0 +1,183 @@
+{
+ "id": "W4",
+ "block": "Q8",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.8418531177662038,
+ "control": 0.9097,
+ "sd_pool": 0.0007095727627731873,
+ "sd_seed": 0.0007502205112279393,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "draw 0 (the map sessions 6-12 used) sits at the 92th percentile of 12 draws; re-anchored headline 0.8419 +-0.0010 (sem over all three components), single-measurement sd 0.0050 against the +-0.0034 twelve sessions quoted",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "8b/8c. Draw 0 -- the map every session from 6 to 12 used -- is FAVOURABLE rather than typical, as pool draw 0 was (87.5th percentile, session 11).",
+ "prediction": "report the percentile of draw 0 within the measured draw distribution for both map families, the re-anchored headline (pool-averaged AND draw-averaged AND seed-averaged) with all three variance components stated separately, and what the error bar on 0.9097 should have been. No gate: the deliverable is the corrected headline.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.00099945068359375,
+ "t": "2026-07-26 22:19:24",
+ "detail": {
+  "s10_family": {
+   "draw_means": [
+    0.8489388020833334,
+    0.8421115451388889,
+    0.8444314236111111,
+    0.8432530381944444,
+    0.8412499999999999,
+    0.8401475694444445,
+    0.8386783854166667,
+    0.8402256944444444,
+    0.8393771701388889,
+    0.8390646701388889,
+    0.8390993923611111,
+    0.8456597222222223
+   ],
+   "draw0": 0.8489388020833334,
+   "percentile_of_draw0": 91.66666666666667,
+   "mean": 0.8418531177662039,
+   "sd": 0.003174618393332649,
+   "min": 0.8386783854166667,
+   "max": 0.8489388020833334,
+   "draw0_minus_mean": 0.007085684317129526,
+   "draw0_favourable": true
+  },
+  "s10_family_X5": {
+   "draw_means": [
+    0.8498567708333333,
+    0.8434895833333333,
+    0.8458268229166667,
+    0.8434505208333334,
+    0.8418294270833333,
+    0.8409375,
+    0.8386067708333332,
+    0.8427799479166667,
+    0.8416080729166666,
+    0.8401757812499999,
+    0.8398893229166666,
+    0.84548828125
+   ],
+   "draw0": 0.8498567708333333,
+   "percentile_of_draw0": 91.66666666666667,
+   "mean": 0.8428282335069445,
+   "sd": 0.003102043474132065,
+   "min": 0.8386067708333332,
+   "max": 0.8498567708333333
+  },
+  "span_family_X5": {
+   "draw_means": [
+    0.8452278645833333,
+    0.83865234375,
+    0.8437890625,
+    0.83521484375,
+    0.84119140625,
+    0.8430924479166666,
+    0.8403255208333333,
+    0.84259765625,
+    0.8349544270833333,
+    0.8429622395833333,
+    0.83927734375,
+    0.8418229166666666
+   ],
+   "draw0": 0.8452278645833333,
+   "percentile_of_draw0": 91.66666666666667,
+   "mean": 0.8407590060763889,
+   "sd": 0.0032390061489091923,
+   "min": 0.8349544270833333,
+   "max": 0.8452278645833333
+  },
+  "re_anchored_headline": 0.8418531177662038,
+  "re_anchored_sem": 0.0010442208205028113,
+  "components": {
+   "sd_draw_level_map": 0.0030778046885852578,
+   "sd_seed_channel": 0.0007502205112279393,
+   "sd_pool_molecules": 0.0007095727627731873,
+   "sd_residual_interaction": 0.0038115201446412093
+  },
+  "total_sd_of_a_single_measurement": 0.005006684714980545,
+  "old_headline": 0.9097,
+  "old_error_bar_as_quoted": "+-0.0034 (pool sd only)",
+  "what_it_should_have_been": "0.9097 +-0.0050 for ONE pore's single measurement, of which +-0.0031 is the level-map draw that no session before this one measured; the number quoted was +-0.0034",
+  "understatement_factor": 1.4725543279354545,
+  "single_pore_statement": "the honest statement about ONE fabricated pore is 0.8419 +-0.0031 (map) with a measurement error of +-0.0003; the map term does not shrink with more reads, more pools or more seeds",
+  "lottery_from_W1": 0.0
+ },
+ "rows": [
+  {
+   "draw": 0,
+   "acc": 0.8489388020833334,
+   "historical": true
+  },
+  {
+   "draw": 1,
+   "acc": 0.8421115451388889,
+   "historical": false
+  },
+  {
+   "draw": 2,
+   "acc": 0.8444314236111111,
+   "historical": false
+  },
+  {
+   "draw": 3,
+   "acc": 0.8432530381944444,
+   "historical": false
+  },
+  {
+   "draw": 4,
+   "acc": 0.8412499999999999,
+   "historical": false
+  },
+  {
+   "draw": 5,
+   "acc": 0.8401475694444445,
+   "historical": false
+  },
+  {
+   "draw": 6,
+   "acc": 0.8386783854166667,
+   "historical": false
+  },
+  {
+   "draw": 7,
+   "acc": 0.8402256944444444,
+   "historical": false
+  },
+  {
+   "draw": 8,
+   "acc": 0.8393771701388889,
+   "historical": false
+  },
+  {
+   "draw": 9,
+   "acc": 0.8390646701388889,
+   "historical": false
+  },
+  {
+   "draw": 10,
+   "acc": 0.8390993923611111,
+   "historical": false
+  },
+  {
+   "draw": 11,
+   "acc": 0.8456597222222223,
+   "historical": false
+  }
+ ]
+}

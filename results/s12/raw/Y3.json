@@ -1,0 +1,300 @@
+{
+ "id": "Y3",
+ "block": "Q9",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.557250739774062,
+ "control": 0.005636912589794157,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "at d = 1.5 nm, G falls 55.7% from L_eff 2 to 6 nm; 3-sigma separation needs 18.6% and the pore's 1/f floor is 0.56% -> separable",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "9e. Open-pore conductance can separate a 2 nm from a 6 nm effective sensing length, but only if the pore's own 1/f floor is below the required precision -- and the required precision must be stated as a number before the rig is bought.",
+ "prediction": "compute G(d, L_eff) over d in [1.2, 3.0] nm and L_eff in [1, 8] nm from the same conductance model the accuracy runs use; report the fractional difference between L_eff = 2 and 6 nm at fixed d, the precision needed to separate them at 3 sigma, the pore's own fractional 1/f noise floor (Hooge, alpha = 1.1e-4, EXTERNAL EVIDENCE) as the achievable precision, and whether the pair (G, blockade depth) breaks the d/L_eff degeneracy that G alone carries. Analytic -- no simulation, no gate.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0055277347564697266,
+ "t": "2026-07-26 23:06:39",
+ "detail": {
+  "rows": [
+   {
+    "d_nm": 1.2,
+    "G_L2_nS": 10.564029096456252,
+    "G_L6_nS": 4.477424626550257,
+    "fractional_difference": 0.5761631678909113,
+    "required_precision_pct_3sigma": 19.205438929697042,
+    "sigma_delta_at_L2": 0.0072934485735754945,
+    "sigma_delta_at_L6": 0.0046801253418844455,
+    "achievable_precision_pct": 0.7293448573575495,
+    "separable_at_3sigma": true,
+    "N_carriers_L2": 15.25637286069092,
+    "blockade": 0.5
+   },
+   {
+    "d_nm": 1.5,
+    "G_L2_nS": 15.28254302820104,
+    "G_L6_nS": 6.7663346201070755,
+    "fractional_difference": 0.557250739774062,
+    "required_precision_pct_3sigma": 18.5750246591354,
+    "sigma_delta_at_L2": 0.005636912589794157,
+    "sigma_delta_at_L6": 0.0036902255183687543,
+    "achievable_precision_pct": 0.5636912589794157,
+    "separable_at_3sigma": true,
+    "N_carriers_L2": 25.54080278017454,
+    "blockade": 0.5
+   },
+   {
+    "d_nm": 1.8,
+    "G_L2_nS": 20.487917902146908,
+    "G_L6_nS": 9.433857571835626,
+    "fractional_difference": 0.5395404444271489,
+    "required_precision_pct_3sigma": 17.984681480904964,
+    "sigma_delta_at_L2": 0.004548264288395769,
+    "sigma_delta_at_L6": 0.0030321761922638456,
+    "achievable_precision_pct": 0.4548264288395769,
+    "separable_at_3sigma": true,
+    "N_carriers_L2": 39.23067307034809,
+    "blockade": 0.5
+   },
+   {
+    "d_nm": 2.2,
+    "G_L2_nS": 28.026198865233056,
+    "G_L6_nS": 13.519651911216332,
+    "fractional_difference": 0.5176066516823415,
+    "required_precision_pct_3sigma": 17.253555056078053,
+    "sigma_delta_at_L2": 0.0035753162572722576,
+    "sigma_delta_at_L6": 0.002436167382339514,
+    "achievable_precision_pct": 0.35753162572722574,
+    "separable_at_3sigma": true,
+    "N_carriers_L2": 63.487498703351385,
+    "blockade": 0.5
+   },
+   {
+    "d_nm": 3.0,
+    "G_L2_nS": 44.598016002582014,
+    "G_L6_nS": 23.24953443962814,
+    "fractional_difference": 0.47868679991768914,
+    "required_precision_pct_3sigma": 15.95622666392297,
+    "sigma_delta_at_L2": 0.002440854750837035,
+    "sigma_delta_at_L6": 0.0017259449462082683,
+    "achievable_precision_pct": 0.2440854750837035,
+    "separable_at_3sigma": true,
+    "N_carriers_L2": 136.21761482759754,
+    "blockade": 0.26888888888888896
+   }
+  ],
+  "degeneracy": [
+   {
+    "d_nm": 1.2,
+    "L_eff_giving_same_G_nm": 1.0916063355813816,
+    "blockade_at_this_d": 0.5,
+    "area_ratio": 1.0
+   },
+   {
+    "d_nm": 1.5,
+    "L_eff_giving_same_G_nm": 2.000010870504904,
+    "blockade_at_this_d": 0.5,
+    "area_ratio": 1.0
+   },
+   {
+    "d_nm": 1.8,
+    "L_eff_giving_same_G_nm": 3.1627863434769563,
+    "blockade_at_this_d": 0.5,
+    "area_ratio": 1.0
+   },
+   {
+    "d_nm": 2.2,
+    "L_eff_giving_same_G_nm": 5.10857554926083,
+    "blockade_at_this_d": 0.5,
+    "area_ratio": 1.0
+   },
+   {
+    "d_nm": 3.0,
+    "L_eff_giving_same_G_nm": 10.356196569619332,
+    "blockade_at_this_d": 0.26888888888888896,
+    "area_ratio": 0.5377777777777779
+   }
+  ],
+  "G_grid_nS": {
+   "d_nm": [
+    1.2,
+    1.5,
+    1.8,
+    2.2,
+    3.0
+   ],
+   "L_eff_nm": [
+    1.0,
+    1.36,
+    2.0,
+    3.0,
+    4.0,
+    6.0,
+    8.0
+   ],
+   "G": [
+    [
+     16.002458878146193,
+     13.500421635507726,
+     10.564029096456252,
+     7.884488552951287,
+     6.289238381223748,
+     4.477424626550257,
+     3.4760411781027813
+    ],
+    [
+     22.299008001291007,
+     19.136149329908392,
+     15.28254302820104,
+     11.62476721981407,
+     9.37977901863204,
+     6.7663346201070755,
+     5.291882031642226
+    ],
+    [
+     28.976038298420445,
+     25.215245493026114,
+     20.487917902146908,
+     15.846043644684382,
+     12.919026118645629,
+     9.433857571835626,
+     7.429578522789502
+    ],
+    [
+     38.3001993262486,
+     33.83497082017982,
+     28.026198865233056,
+     22.09833631015265,
+     18.240302989162146,
+     13.519651911216332,
+     10.740082770421733
+    ],
+    [
+     57.8862852411225,
+     52.278650134348126,
+     44.598016002582014,
+     36.27157899880166,
+     30.56508605640208,
+     23.24953443962814,
+     18.75955803726408
+    ]
+   ]
+  },
+  "at_the_winner": {
+   "d_nm": 1.5,
+   "G_L2_nS": 15.28254302820104,
+   "G_L6_nS": 6.7663346201070755,
+   "fractional_difference": 0.557250739774062,
+   "required_precision_pct_3sigma": 18.5750246591354,
+   "sigma_delta_at_L2": 0.005636912589794157,
+   "sigma_delta_at_L6": 0.0036902255183687543,
+   "achievable_precision_pct": 0.5636912589794157,
+   "separable_at_3sigma": true,
+   "N_carriers_L2": 25.54080278017454,
+   "blockade": 0.5
+  },
+  "verdict_separability": "open-pore conductance separates 2 nm from 6 nm at 3 sigma: the fractional difference is 55.7% and the pore's own 1/f floor is 0.56%",
+  "degeneracy_verdict": "G is degenerate in (d, L_eff): a wider pore with a longer constriction has the same conductance. The blockade depth depends on d and NOT on L_eff (area_ratio saturates below 2.2 nm), so the PAIR (G, blockade) is the proxy -- but note the saturation cuts both ways: below 2.2 nm the blockade is flat, so the pair breaks the degeneracy only for pores WIDER than the dsDNA cross section.",
+  "blockade_flat_below_nm": 2.2,
+  "blockade_by_d": {
+   "1.2": 0.5,
+   "1.5": 0.5,
+   "1.8": 0.5,
+   "2.2": 0.5,
+   "3.0": 0.26888888888888896
+  },
+  "precision_needed_pct": 18.5750246591354,
+  "precision_achievable_pct": 0.5636912589794157,
+  "noise_model": "fractional precision floor = sigma_delta = sqrt(alpha_H / N_c x ln(f_hi/f_lo)), Hooge with alpha_H = 1.1e-4 (EXTERNAL EVIDENCE, Smeets PNAS 2008); this is a FLOOR that averaging does not beat, which is why it is the right number to compare against",
+  "h6_prior": {
+   "fractional_difference_2_vs_6_nm": 0.5573,
+   "required_precision_pct": 18.575,
+   "note": "H6 measured the same quantity at d = 1.5 nm; this extends it across diameters and adds the achievable floor"
+  }
+ },
+ "rows": [
+  {
+   "d_nm": 1.2,
+   "G_L2_nS": 10.564029096456252,
+   "G_L6_nS": 4.477424626550257,
+   "fractional_difference": 0.5761631678909113,
+   "required_precision_pct_3sigma": 19.205438929697042,
+   "sigma_delta_at_L2": 0.0072934485735754945,
+   "sigma_delta_at_L6": 0.0046801253418844455,
+   "achievable_precision_pct": 0.7293448573575495,
+   "separable_at_3sigma": true,
+   "N_carriers_L2": 15.25637286069092,
+   "blockade": 0.5
+  },
+  {
+   "d_nm": 1.5,
+   "G_L2_nS": 15.28254302820104,
+   "G_L6_nS": 6.7663346201070755,
+   "fractional_difference": 0.557250739774062,
+   "required_precision_pct_3sigma": 18.5750246591354,
+   "sigma_delta_at_L2": 0.005636912589794157,
+   "sigma_delta_at_L6": 0.0036902255183687543,
+   "achievable_precision_pct": 0.5636912589794157,
+   "separable_at_3sigma": true,
+   "N_carriers_L2": 25.54080278017454,
+   "blockade": 0.5
+  },
+  {
+   "d_nm": 1.8,
+   "G_L2_nS": 20.487917902146908,
+   "G_L6_nS": 9.433857571835626,
+   "fractional_difference": 0.5395404444271489,
+   "required_precision_pct_3sigma": 17.984681480904964,
+   "sigma_delta_at_L2": 0.004548264288395769,
+   "sigma_delta_at_L6": 0.0030321761922638456,
+   "achievable_precision_pct": 0.4548264288395769,
+   "separable_at_3sigma": true,
+   "N_carriers_L2": 39.23067307034809,
+   "blockade": 0.5
+  },
+  {
+   "d_nm": 2.2,
+   "G_L2_nS": 28.026198865233056,
+   "G_L6_nS": 13.519651911216332,
+   "fractional_difference": 0.5176066516823415,
+   "required_precision_pct_3sigma": 17.253555056078053,
+   "sigma_delta_at_L2": 0.0035753162572722576,
+   "sigma_delta_at_L6": 0.002436167382339514,
+   "achievable_precision_pct": 0.35753162572722574,
+   "separable_at_3sigma": true,
+   "N_carriers_L2": 63.487498703351385,
+   "blockade": 0.5
+  },
+  {
+   "d_nm": 3.0,
+   "G_L2_nS": 44.598016002582014,
+   "G_L6_nS": 23.24953443962814,
+   "fractional_difference": 0.47868679991768914,
+   "required_precision_pct_3sigma": 15.95622666392297,
+   "sigma_delta_at_L2": 0.002440854750837035,
+   "sigma_delta_at_L6": 0.0017259449462082683,
+   "achievable_precision_pct": 0.2440854750837035,
+   "separable_at_3sigma": true,
+   "N_carriers_L2": 136.21761482759754,
+   "blockade": 0.26888888888888896
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "BOM_lines": [
+  {
+   "line": "existing $335 rig (amplifier, cell, electrodes, DAQ)",
+   "usd": 335.0,
+   "mark": "the project's standing BOM (session 9)"
+  },
+  {
+   "line": "CVD monolayer MoS2 film, transfer route",
+   "usd": 300.0,
+   "mark": "ASSUMED, order-of-magnitude. NO VENDOR WAS QUERIED AND NO CATALOGUE WAS READ IN THIS RUN. NEEDS VERIFICATION before any money is spent.",
+   "note": "five chips' worth of material as a starting quantity"
+  },
+  {
+   "line": "transfer consumables (PMMA, solvents, etchant)",
+   "usd": 80.0,
+   "mark": "ASSUMED"
+  },
+  {
+   "line": "ionic liquid (EMIM-BF4, 25 g)",
+   "usd": 60.0,
+   "mark": "ASSUMED"
+  },
+  {
+   "line": "quiet front end, if Q62 requires it",
+   "usd": 120.0,
+   "mark": "from Q62B if it ran; ASSUMED otherwise"
+  },
+  {
+   "line": "electrochemical etch program development (time, not money)",
+   "usd": 0.0,
+   "mark": "the real cost is unvalidated-process time"
+  }
+ ],
+ "total_usd": 895.0,
+ "material_cost_per_WORKING_device": 1190.4761904761906,
+ "compound_yield_used": 0.0504,
+ "VERDICT": "GARAGE (conditional)",
+ "why": "every piece of equipment the 2D path needs is already in the rig: the electrochemical pore-formation route uses the SAME voltage source, cell and feedback amplifier that CBD used. The chips are buyable and the chemistry is cheap. What is NOT available is a validated recipe -- CBD does not transfer, and its replacement is an inference in this report rather than a read procedure.",
+ "THE_SINGLE_BLOCKING_ITEM": "ELECTROCHEMICAL PORE FORMATION IN MONOLAYER MoS2 IS UNVERIFIED. CBD -- the process this entire project was built around -- does not transfer to a monolayer (Q64B). Its replacement needs no new equipment, which is why the verdict is GARAGE rather than WET LAB, but this report has REASONED it from the mechanism and has not read a procedure. If electrochemical pore formation in MoS2 turns out to need something the rig does not have, the 2D path is NOT FEASIBLE and every physics result in Q60-Q63 becomes irrelevant to this builder.",
+ "why_ONE_blocking_item_and_not_three": "transfer yield, membrane survival and pore growth under bias are all real and all cost chips. None of them stops the attempt. Pore formation does: without it there is no device to have yield problems with. A verdict that lists every risk is a list, and this project has enough lists.",
+ "second_and_third_risks_named_but_not_blocking": [
+  "pore growth under continuous bias (Q64C) -- specific to 2D, and worst for the 1-base head the physics case depends on",
+  "transfer yield (~30% assumed) -- turns a $60 chip into a $200 chip and nothing more"
+ ],
+ "what_a_bench_session_should_do_first": "buy nothing. Spend thirty minutes checking whether a finished MoS2 nanopore chip can be bought (Q64A row 3) and one evening reading the electrochemical pore-formation literature. Both decide more than any further simulation.",
+ "external_evidence_this_rests_on": {
+  "feng": "Feng et al., 'Identification of single nucleotides in MoS2 nanopores', Nature Nanotechnology 10, 1070 (2015)",
+  "farimani": "Farimani, Min, Aluru (Farimani/Aluru et al.), ACS Nano 8, 7914 (2014)",
+  "ionic_liquids": "ASSUMED. Viscosities and conductivities are order-of-magnitude textbook values for the named liquids at ~25 C, not re-read from a primary source in this run. NEEDS VERIFICATION."
+ },
+ "reading": "2D path BOM $895 on top of nothing -- the existing rig is included in it -- with material cost per WORKING device of about $1190 at an assumed 5.0% compound yield. VERDICT: GARAGE (conditional). THE SINGLE BLOCKING ITEM: electrochemical pore formation in monolayer MoS2 is unverified, because CBD does not transfer to a membrane with no bulk. The replacement needs no new equipment, which is why this is conditional rather than negative."
+}

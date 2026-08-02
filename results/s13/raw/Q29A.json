@@ -1,0 +1,254 @@
+{
+ "id": "Q29A",
+ "block": "Q29",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.9255512152777777,
+ "control": 0.3466232638888889,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "asymmetric gradient is worth +0.0890 with the speed penalty on and +0.0556 with it off -- the difference is the assumption, not the physics",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "An asymmetric salt gradient across the membrane raises the capture rate and raises the LOCAL carrier count on the high-salt side, which is the term A7 and Q26 identify as binding. It has never been modelled in thirteen sessions.",
+ "prediction": "model the gradient as (i) an effective N_c multiplier, since the sensing region sits nearer the high-salt face, and (ii) a countervailing translocation-speed multiplier, because the electro-osmotic flow a gradient drives speeds the strand through. Sweep the gradient ratio over [1, 2, 4, 10] with the speed penalty both ON and OFF, at the measured blockade, 6 map draws x 8 pools x 24 reads. DELIVERABLE: the accuracy gain with the countervailing term on, which is the only honest number, and the gain with it off beside it so the reader can see how much of the effect is the assumption. Both mappings ASSUMED and marked. No gate.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 166.75624203681946,
+ "t": "2026-07-30 08:38:41",
+ "detail": {
+  "rows": [
+   {
+    "arm": "grad x1.0 (penalty ON)",
+    "penalty": true,
+    "gradient": 1.0,
+    "acc_draw_and_pool_averaged": 0.8365842013888889,
+    "sd_over_draws": 0.004200559311751146,
+    "sem_over_draws": 0.0017148711580144665,
+    "ctrl": 0.32536024305555555,
+    "delta_vs_symmetric": 0.0,
+    "pink_frac_of_variance": 0.9140349712560967
+   },
+   {
+    "arm": "grad x1.0 (penalty OFF)",
+    "penalty": false,
+    "gradient": 1.0,
+    "acc_draw_and_pool_averaged": 0.8365842013888889,
+    "sd_over_draws": 0.004200559311751151,
+    "sem_over_draws": 0.0017148711580144687,
+    "ctrl": 0.32536024305555555,
+    "delta_vs_symmetric": 0.0,
+    "pink_frac_of_variance": 0.9140349712560967
+   },
+   {
+    "arm": "grad x2.0 (penalty ON)",
+    "penalty": true,
+    "gradient": 2.0,
+    "acc_draw_and_pool_averaged": 0.8606032986111112,
+    "sd_over_draws": 0.0042933355582305795,
+    "sem_over_draws": 0.0017527469020353493,
+    "ctrl": 0.33719184027777777,
+    "delta_vs_symmetric": 0.024019097222222285,
+    "pink_frac_of_variance": 0.8806208984783962
+   },
+   {
+    "arm": "grad x2.0 (penalty OFF)",
+    "penalty": false,
+    "gradient": 2.0,
+    "acc_draw_and_pool_averaged": 0.8532855902777777,
+    "sd_over_draws": 0.0021446963428576795,
+    "sem_over_draws": 0.0008755686155357468,
+    "ctrl": 0.33012586805555555,
+    "delta_vs_symmetric": 0.016701388888888835,
+    "pink_frac_of_variance": 0.8826071993136697
+   },
+   {
+    "arm": "grad x4.0 (penalty ON)",
+    "penalty": true,
+    "gradient": 4.0,
+    "acc_draw_and_pool_averaged": 0.9007769097222224,
+    "sd_over_draws": 0.0037364271393471923,
+    "sem_over_draws": 0.0015253899920812735,
+    "ctrl": 0.34469618055555556,
+    "delta_vs_symmetric": 0.06419270833333346,
+    "pink_frac_of_variance": 0.8368205985190249
+   },
+   {
+    "arm": "grad x4.0 (penalty OFF)",
+    "penalty": false,
+    "gradient": 4.0,
+    "acc_draw_and_pool_averaged": 0.8708810763888889,
+    "sd_over_draws": 0.0031512532929394324,
+    "sem_over_draws": 0.0012864937696611422,
+    "ctrl": 0.3345529513888889,
+    "delta_vs_symmetric": 0.034296875000000004,
+    "pink_frac_of_variance": 0.8416799317316213
+   },
+   {
+    "arm": "grad x10.0 (penalty ON)",
+    "penalty": true,
+    "gradient": 10.0,
+    "acc_draw_and_pool_averaged": 0.9255512152777777,
+    "sd_over_draws": 0.00573984366532512,
+    "sem_over_draws": 0.002343281363898814,
+    "ctrl": 0.3466232638888889,
+    "delta_vs_symmetric": 0.08896701388888884,
+    "pink_frac_of_variance": 0.7607117095288388
+   },
+   {
+    "arm": "grad x10.0 (penalty OFF)",
+    "penalty": false,
+    "gradient": 10.0,
+    "acc_draw_and_pool_averaged": 0.8922092013888889,
+    "sd_over_draws": 0.0024991544070523727,
+    "sem_over_draws": 0.0010202755142843605,
+    "ctrl": 0.33944878472222223,
+    "delta_vs_symmetric": 0.055625000000000036,
+    "pink_frac_of_variance": 0.7707649761574515
+   }
+  ],
+  "best_with_countervailing_term": {
+   "arm": "grad x10.0 (penalty ON)",
+   "penalty": true,
+   "gradient": 10.0,
+   "acc_draw_and_pool_averaged": 0.9255512152777777,
+   "sd_over_draws": 0.00573984366532512,
+   "sem_over_draws": 0.002343281363898814,
+   "ctrl": 0.3466232638888889,
+   "delta_vs_symmetric": 0.08896701388888884,
+   "pink_frac_of_variance": 0.7607117095288388
+  },
+  "best_without": {
+   "arm": "grad x10.0 (penalty OFF)",
+   "penalty": false,
+   "gradient": 10.0,
+   "acc_draw_and_pool_averaged": 0.8922092013888889,
+   "sd_over_draws": 0.0024991544070523727,
+   "sem_over_draws": 0.0010202755142843605,
+   "ctrl": 0.33944878472222223,
+   "delta_vs_symmetric": 0.055625000000000036,
+   "pink_frac_of_variance": 0.7707649761574515
+  },
+  "the_honest_number": 0.08896701388888884,
+  "how_much_is_the_assumption": -0.0333420138888888,
+  "mappings": {
+   "N_c multiplier": "sqrt(gradient ratio) -- the sensing region sits nearer the high-salt face, so the effective carrier count is between the two bulk values. The geometric mean is ASSUMED and is the conservative choice between the two extremes.",
+   "speed penalty": "+15% translocation speed per doubling of the gradient, for the electro-osmotic flow the gradient drives. ASSUMED magnitude; the DIRECTION is external evidence.",
+   "not modelled": "the capture-rate gain, which is the effect the literature actually advertises for asymmetric salt. It raises THROUGHPUT, not per-read accuracy, so it belongs in the yield model rather than here -- and it is stated rather than silently folded into an accuracy number."
+  },
+  "reading": "grad x1.0 (penalty ON): 0.8366 (+0.0000); grad x1.0 (penalty OFF): 0.8366 (+0.0000); grad x2.0 (penalty ON): 0.8606 (+0.0240); grad x2.0 (penalty OFF): 0.8533 (+0.0167); grad x4.0 (penalty ON): 0.9008 (+0.0642); grad x4.0 (penalty OFF): 0.8709 (+0.0343); grad x10.0 (penalty ON): 0.9256 (+0.0890); grad x10.0 (penalty OFF): 0.8922 (+0.0556)"
+ },
+ "rows": [
+  {
+   "arm": "grad x1.0 (penalty ON)",
+   "penalty": true,
+   "gradient": 1.0,
+   "acc_draw_and_pool_averaged": 0.8365842013888889,
+   "sd_over_draws": 0.004200559311751146,
+   "sem_over_draws": 0.0017148711580144665,
+   "ctrl": 0.32536024305555555,
+   "delta_vs_symmetric": 0.0,
+   "pink_frac_of_variance": 0.9140349712560967
+  },
+  {
+   "arm": "grad x1.0 (penalty OFF)",
+   "penalty": false,
+   "gradient": 1.0,
+   "acc_draw_and_pool_averaged": 0.8365842013888889,
+   "sd_over_draws": 0.004200559311751151,
+   "sem_over_draws": 0.0017148711580144687,
+   "ctrl": 0.32536024305555555,
+   "delta_vs_symmetric": 0.0,
+   "pink_frac_of_variance": 0.9140349712560967
+  },
+  {
+   "arm": "grad x2.0 (penalty ON)",
+   "penalty": true,
+   "gradient": 2.0,
+   "acc_draw_and_pool_averaged": 0.8606032986111112,
+   "sd_over_draws": 0.0042933355582305795,
+   "sem_over_draws": 0.0017527469020353493,
+   "ctrl": 0.33719184027777777,
+   "delta_vs_symmetric": 0.024019097222222285,
+   "pink_frac_of_variance": 0.8806208984783962
+  },
+  {
+   "arm": "grad x2.0 (penalty OFF)",
+   "penalty": false,
+   "gradient": 2.0,
+   "acc_draw_and_pool_averaged": 0.8532855902777777,
+   "sd_over_draws": 0.0021446963428576795,
+   "sem_over_draws": 0.0008755686155357468,
+   "ctrl": 0.33012586805555555,
+   "delta_vs_symmetric": 0.016701388888888835,
+   "pink_frac_of_variance": 0.8826071993136697
+  },
+  {
+   "arm": "grad x4.0 (penalty ON)",
+   "penalty": true,
+   "gradient": 4.0,
+   "acc_draw_and_pool_averaged": 0.9007769097222224,
+   "sd_over_draws": 0.0037364271393471923,
+   "sem_over_draws": 0.0015253899920812735,
+   "ctrl": 0.34469618055555556,
+   "delta_vs_symmetric": 0.06419270833333346,
+   "pink_frac_of_variance": 0.8368205985190249
+  },
+  {
+   "arm": "grad x4.0 (penalty OFF)",
+   "penalty": false,
+   "gradient": 4.0,
+   "acc_draw_and_pool_averaged": 0.8708810763888889,
+   "sd_over_draws": 0.0031512532929394324,
+   "sem_over_draws": 0.0012864937696611422,
+   "ctrl": 0.3345529513888889,
+   "delta_vs_symmetric": 0.034296875000000004,
+   "pink_frac_of_variance": 0.8416799317316213
+  },
+  {
+   "arm": "grad x10.0 (penalty ON)",
+   "penalty": true,
+   "gradient": 10.0,
+   "acc_draw_and_pool_averaged": 0.9255512152777777,
+   "sd_over_draws": 0.00573984366532512,
+   "sem_over_draws": 0.002343281363898814,
+   "ctrl": 0.3466232638888889,
+   "delta_vs_symmetric": 0.08896701388888884,
+   "pink_frac_of_variance": 0.7607117095288388
+  },
+  {
+   "arm": "grad x10.0 (penalty OFF)",
+   "penalty": false,
+   "gradient": 10.0,
+   "acc_draw_and_pool_averaged": 0.8922092013888889,
+   "sd_over_draws": 0.0024991544070523727,
+   "sem_over_draws": 0.0010202755142843605,
+   "ctrl": 0.33944878472222223,
+   "delta_vs_symmetric": 0.055625000000000036,
+   "pink_frac_of_variance": 0.7707649761574515
+  }
+ ]
+}

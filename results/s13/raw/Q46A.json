@@ -1,0 +1,193 @@
+{
+ "id": "Q46A",
+ "block": "Q46",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 8.0,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "1. contamination triage -- is there DNA here that i -> 0.650 at depth 1; 2. species ID against a reference database -> 0.850 at depth 3; 3. foreign-insert / GMO detection -- is a known vec -> 0.800 at depth 3; 4. amplicon / primer verification -- is my PCR prod -> 0.900 at depth 5; 5. AMR gene presence / absence -> 0.900 at depth 8; 6. strain ID / sub-species typing -> 0.980 at depth 15; 7. de-novo draft assembly -> 0.990 at depth 30; 8. single point-variant calling, de novo -> 0.999 at depth 30; 9. methylation calling -> OUT OF SCOPE",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The project assumed 0.90 de-novo base accuracy is the target. At free coverage that is an arbitrary round number rather than a requirement. State a task ladder with the per-base accuracy and the depth each rung actually needs, and state the basis for every one.",
+ "prediction": "nine rungs from contamination triage to point-variant calling, each with a required accuracy, a required depth, a basis sentence and a mark. The thresholds are ASSUMED and that is stated on every row; methylation calling is marked OUT OF SCOPE because this model has no modified-base state, which is a structural answer and not a number.",
+ "param_marks": {
+  "required_accuracies": "ASSUMED (domain thresholds, not verified against primary sources in this run)",
+  "required_depths": "ASSUMED",
+  "methylation": "OUT OF SCOPE (the model has four bases and no fifth symbol)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-30 10:23:05",
+ "detail": {
+  "ladder": [
+   {
+    "rung": 1,
+    "task": "contamination triage -- is there DNA here that is not what I expect?",
+    "acc": 0.65,
+    "depth": 1,
+    "basis": "a 200-base read at 65% identity still carries enough exact k-mers (k=11-15) to hit the right clade in a k-mer classifier, and triage only needs a yes/no on the presence of an unexpected clade. The failure mode is a false negative on a low-abundance contaminant, which depth fixes.",
+    "mark": "ASSUMED (threshold not verified against a primary source in this run)"
+   },
+   {
+    "rung": 2,
+    "task": "species ID against a reference database",
+    "acc": 0.85,
+    "depth": 3,
+    "basis": "species assignment needs the read to align unambiguously to one reference rather than several; at 85% per-base a 200-base read has ~30 errors and still aligns uniquely against a database of distinct species, which typically differ by more than 5% at the nucleotide level.",
+    "mark": "ASSUMED"
+   },
+   {
+    "rung": 3,
+    "task": "foreign-insert / GMO detection -- is a known vector or insert sequence present?",
+    "acc": 0.8,
+    "depth": 3,
+    "basis": "the query sequence is KNOWN, so this is detection against a specific target rather than open classification: a read at 80% identity to a 200-base window of a known insert is a statistically unambiguous hit, and the negative control is the rest of the genome.",
+    "mark": "ASSUMED"
+   },
+   {
+    "rung": 4,
+    "task": "amplicon / primer verification -- is my PCR product the intended one?",
+    "acc": 0.9,
+    "depth": 5,
+    "basis": "the intended product is known and short, so the test is whether the consensus matches the expected amplicon better than any plausible mis-priming product. 0.90 leaves ~20 errors in 200 bases, which is comfortably below the divergence between an intended product and a mis-primed one.",
+    "mark": "ASSUMED"
+   },
+   {
+    "rung": 5,
+    "task": "AMR gene presence / absence",
+    "acc": 0.9,
+    "depth": 8,
+    "basis": "resistance genes are called by alignment to a curated reference set with an identity cut-off; presence/absence tolerates per-base error far better than the point-mutation-mediated resistance case, which is rung 8.",
+    "mark": "ASSUMED"
+   },
+   {
+    "rung": 6,
+    "task": "strain ID / sub-species typing",
+    "acc": 0.98,
+    "depth": 15,
+    "basis": "strains of one species can differ by well under 1% of their bases, so the consensus error must be below the inter-strain distance or the assignment is noise. 0.98 is the loosest defensible threshold and 0.99+ is the safe one.",
+    "mark": "ASSUMED"
+   },
+   {
+    "rung": 7,
+    "task": "de-novo draft assembly",
+    "acc": 0.99,
+    "depth": 30,
+    "basis": "an assembler needs read overlaps to be detectable and the consensus to be usable downstream; below ~99% the contigs carry more errors than most annotation tools tolerate.",
+    "mark": "ASSUMED"
+   },
+   {
+    "rung": 8,
+    "task": "single point-variant calling, de novo",
+    "acc": 0.999,
+    "depth": 30,
+    "basis": "a variant caller must separate a real single-base difference from consensus error. At 0.99 the consensus makes ~2 errors per 200 bases, which swamps a single true variant; 0.999 is the minimum where a called variant is more likely real than not, and that is still a weak claim without a matched control.",
+    "mark": "ASSUMED"
+   },
+   {
+    "rung": 9,
+    "task": "methylation calling",
+    "acc": null,
+    "depth": null,
+    "basis": "NOT ADDRESSABLE BY THIS MODEL AT ALL, and that is the honest answer rather than a hard threshold. Methylation calling needs the level table to distinguish 5mC from C, i.e. a FIFTH symbol; this model's level map has exactly four bases and no modified-base state anywhere. No accuracy number on the Q45 curve can clear this rung, because the curve does not measure the capability the rung requires. Pricing it would need a level table extended to modified bases -- a modelling task, not a coverage task.",
+    "mark": "OUT OF SCOPE (structural, not numerical)"
+   }
+  ],
+  "how_the_thresholds_were_set": "each is the loosest value at which the task's own decision remains statistically distinguishable from its null, argued in the basis field. None was read off a primary source during this run, so all are ASSUMED and Q46B tests whether its verdicts survive a +-0.02 shift in them.",
+  "why_depth_is_a_requirement_and_not_a_cost": "Q34D measured that coverage substitutes for per-molecule re-reads at -0.0017 +- 0.0018, so depth is free in sample and nearly free in time. A rung's required DEPTH is therefore not a price -- it is only a statement about how much averaging the task needs, which is why the ladder is scored at each rung's own depth rather than all at one.",
+  "the_rung_that_is_not_a_number": {
+   "rung": 9,
+   "task": "methylation calling",
+   "acc": null,
+   "depth": null,
+   "basis": "NOT ADDRESSABLE BY THIS MODEL AT ALL, and that is the honest answer rather than a hard threshold. Methylation calling needs the level table to distinguish 5mC from C, i.e. a FIFTH symbol; this model's level map has exactly four bases and no modified-base state anywhere. No accuracy number on the Q45 curve can clear this rung, because the curve does not measure the capability the rung requires. Pricing it would need a level table extended to modified bases -- a modelling task, not a coverage task.",
+   "mark": "OUT OF SCOPE (structural, not numerical)"
+  },
+  "n_rungs": 9,
+  "reading": "1. contamination triage -- is there DNA here that i -> 0.650 at depth 1; 2. species ID against a reference database -> 0.850 at depth 3; 3. foreign-insert / GMO detection -- is a known vec -> 0.800 at depth 3; 4. amplicon / primer verification -- is my PCR prod -> 0.900 at depth 5; 5. AMR gene presence / absence -> 0.900 at depth 8; 6. strain ID / sub-species typing -> 0.980 at depth 15; 7. de-novo draft assembly -> 0.990 at depth 30; 8. single point-variant calling, de novo -> 0.999 at depth 30; 9. methylation calling -> OUT OF SCOPE"
+ },
+ "rows": [
+  {
+   "rung": 1,
+   "task": "contamination triage -- is there DNA here that is not what I expect?",
+   "acc": 0.65,
+   "depth": 1,
+   "basis": "a 200-base read at 65% identity still carries enough exact k-mers (k=11-15) to hit the right clade in a k-mer classifier, and triage only needs a yes/no on the presence of an unexpected clade. The failure mode is a false negative on a low-abundance contaminant, which depth fixes.",
+   "mark": "ASSUMED (threshold not verified against a primary source in this run)"
+  },
+  {
+   "rung": 2,
+   "task": "species ID against a reference database",
+   "acc": 0.85,
+   "depth": 3,
+   "basis": "species assignment needs the read to align unambiguously to one reference rather than several; at 85% per-base a 200-base read has ~30 errors and still aligns uniquely against a database of distinct species, which typically differ by more than 5% at the nucleotide level.",
+   "mark": "ASSUMED"
+  },
+  {
+   "rung": 3,
+   "task": "foreign-insert / GMO detection -- is a known vector or insert sequence present?",
+   "acc": 0.8,
+   "depth": 3,
+   "basis": "the query sequence is KNOWN, so this is detection against a specific target rather than open classification: a read at 80% identity to a 200-base window of a known insert is a statistically unambiguous hit, and the negative control is the rest of the genome.",
+   "mark": "ASSUMED"
+  },
+  {
+   "rung": 4,
+   "task": "amplicon / primer verification -- is my PCR product the intended one?",
+   "acc": 0.9,
+   "depth": 5,
+   "basis": "the intended product is known and short, so the test is whether the consensus matches the expected amplicon better than any plausible mis-priming product. 0.90 leaves ~20 errors in 200 bases, which is comfortably below the divergence between an intended product and a mis-primed one.",
+   "mark": "ASSUMED"
+  },
+  {
+   "rung": 5,
+   "task": "AMR gene presence / absence",
+   "acc": 0.9,
+   "depth": 8,
+   "basis": "resistance genes are called by alignment to a curated reference set with an identity cut-off; presence/absence tolerates per-base error far better than the point-mutation-mediated resistance case, which is rung 8.",
+   "mark": "ASSUMED"
+  },
+  {
+   "rung": 6,
+   "task": "strain ID / sub-species typing",
+   "acc": 0.98,
+   "depth": 15,
+   "basis": "strains of one species can differ by well under 1% of their bases, so the consensus error must be below the inter-strain distance or the assignment is noise. 0.98 is the loosest defensible threshold and 0.99+ is the safe one.",
+   "mark": "ASSUMED"
+  },
+  {
+   "rung": 7,
+   "task": "de-novo draft assembly",
+   "acc": 0.99,
+   "depth": 30,
+   "basis": "an assembler needs read overlaps to be detectable and the consensus to be usable downstream; below ~99% the contigs carry more errors than most annotation tools tolerate.",
+   "mark": "ASSUMED"
+  },
+  {
+   "rung": 8,
+   "task": "single point-variant calling, de novo",
+   "acc": 0.999,
+   "depth": 30,
+   "basis": "a variant caller must separate a real single-base difference from consensus error. At 0.99 the consensus makes ~2 errors per 200 bases, which swamps a single true variant; 0.999 is the minimum where a called variant is more likely real than not, and that is still a weak claim without a matched control.",
+   "mark": "ASSUMED"
+  },
+  {
+   "rung": 9,
+   "task": "methylation calling",
+   "acc": null,
+   "depth": null,
+   "basis": "NOT ADDRESSABLE BY THIS MODEL AT ALL, and that is the honest answer rather than a hard threshold. Methylation calling needs the level table to distinguish 5mC from C, i.e. a FIFTH symbol; this model's level map has exactly four bases and no modified-base state anywhere. No accuracy number on the Q45 curve can clear this rung, because the curve does not measure the capability the rung requires. Pricing it would need a level table extended to modified bases -- a modelling task, not a coverage task.",
+   "mark": "OUT OF SCOPE (structural, not numerical)"
+  }
+ ]
+}

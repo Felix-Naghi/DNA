@@ -1,0 +1,202 @@
+{
+ "coverage": [
+  {
+   "sub_ask": "31a >=24 draws x >=16 pools; does 8/8 hold as 24/24",
+   "answered_by": "Q27A",
+   "answered": true,
+   "reading": "0.9228 +-0.0008 over 24 draws x 16 pools, 24/24 draws clear 0.90 (Wilson 95% [0.86, 1.00]), verdict CLEARS. Eight draws could not have distinguished a true clearing fraction of 1.00 from one of 0.70."
+  },
+  {
+   "sub_ask": "31b coherent OAT +-50%, draw-averaged, ranked by elasticity",
+   "answered_by": "Q27B",
+   "answered": true,
+   "reading": "v_bases 0.1446; spread_frac 0.0667; f_sample 0.0635; i_white 0.0347; f_c 0.0259; mult_frac 0.0190; dwell_cv 0.0129; blockade 0.0028; nc_block_exp 0.0000"
+  },
+  {
+   "sub_ask": "31b' the same perturbations with dependents re-derived",
+   "answered_by": "Q27C",
+   "answered": true,
+   "reading": "d +50% COHERENT: +0.0246; d -50% COHERENT: -0.0788; L +50% COHERENT: +0.0246; L -50% COHERENT: -0.0480; C +50% COHERENT: +0.0146; C -50% COHERENT: -0.0380; boost +50% COHERENT: +0.0207; boost -50% COHERENT: -0.0667"
+  },
+  {
+   "sub_ask": "31c Latin hypercube >=2000 draws; P(N=5 works)",
+   "answered_by": "Q27D",
+   "answered": true,
+   "reading": "P(N=5 config reaches 0.90) = 0.470 [0.449, 0.492] over 2000 Latin-hypercube draws across the full ledger including the measured blockade distribution. The at-the-mean headline is 0.9227782346491228."
+  },
+  {
+   "sub_ask": "31d accuracy at 0.25-2sd = 0.16, not just at the mean",
+   "answered_by": "Q27F",
+   "answered": true,
+   "reading": "blockade 0.16 (-2.0 sd): 0.9222 CLEARS; blockade 0.205 (-1.0 sd): 0.9229 CLEARS; blockade 0.25 (+0.0 sd): 0.9236 CLEARS; blockade 0.295 (+1.0 sd): 0.9248 CLEARS; blockade 0.34 (+2.0 sd): 0.9257 CLEARS"
+  },
+  {
+   "sub_ask": "31e the physical re-read mechanism and its yield cost",
+   "answered_by": "Q27E",
+   "answered": true,
+   "reading": "common-mode sd 0.0: N=1 0.8315, N=5 0.9245, gain +0.0930; common-mode sd 0.05: N=1 0.8429, N=5 0.9304, gain +0.0875; common-mode sd 0.1: N=1 0.8429, N=5 0.9304, gain +0.0875; common-mode sd 0.2: N=1 0.8429, N=5 0.9304, gain +0.0875; common-mode sd 0.4: N=1 0.8429, N=5 0.9304, gain +0.0875"
+  }
+ ],
+ "n_answered": 6,
+ "n_sub_asks": 6,
+ "not_answered": [],
+ "hardened_claim": {
+  "acc": 0.9227782346491228,
+  "sem": 0.0008006909549988753,
+  "n_draws": 24,
+  "n_pools": 16,
+  "draws_clearing": 1.0,
+  "holds_at_full_width": true,
+  "variance_components": {
+   "sd_between_pools": 0.002435928332684909,
+   "sd_within_pool_across_draws": 0.0065377369219851295,
+   "sd_over_draws": 0.003922568562818024,
+   "combined_sd_carried": 0.00723118247591637
+  }
+ },
+ "elasticity": {
+  "ranking": [
+   "v_bases",
+   "spread_frac",
+   "f_sample",
+   "i_white",
+   "f_c",
+   "mult_frac",
+   "dwell_cv",
+   "blockade",
+   "nc_block_exp"
+  ],
+  "n_killers": 4,
+  "base_acc": 0.9244901315789474,
+  "delta": 0.5,
+  "caveat": "OAT is NOT a buildable perturbation -- see Q27C, which re-derives every dependent field. An OAT ranking quoted alone has the wrong sign for at least one parameter in every session that has checked.",
+  "coherent_sign_flips_vs_OAT": 0,
+  "why_coherent_is_the_real_one": "changing the pore diameter changes the conductance, the open current, the carrier count (hence the 1/f corner), the blocked level spread and the decoder window TOGETHER. Only the coherent version corresponds to a pore anyone could build, and it is the one the BOM must be ranked on."
+ },
+ "p_works": {
+  "P_N5_works": null,
+  "n_draws": 2000,
+  "n_evaluated": 2000,
+  "reads_per_draw": 8,
+  "percentiles": {
+   "5": 0.723125,
+   "25": 0.8300000000000001,
+   "50": 0.89375,
+   "75": 0.93625,
+   "95": 0.969375
+  },
+  "ranked_by_influence": [
+   "v_bases",
+   "i_white",
+   "spread_frac",
+   "f_c",
+   "dwell_cv",
+   "mult_frac",
+   "blockade (MEASURED distribution)"
+  ],
+  "blockade_distribution": {
+   "mean": 0.25,
+   "sd": 0.045,
+   "mark": "MEASURED (Lee 2014)"
+  },
+  "read_count_caveat": "8 reads per draw adds read-level variance to every draw and therefore WIDENS this distribution relative to the 96-read headline. That is the conservative direction and it is deliberate; P(works) here is a lower bound in that one respect and an unbiased estimate in every other."
+ },
+ "blockade_tail": {
+  "at_the_mean": 0.9235690789473685,
+  "at_minus_2sd_0.16": 0.9221587171052632,
+  "survives_at_minus_2sd": true,
+  "distribution_averaged": {
+   "acc": 0.9237541118421053,
+   "sd_over_draws": 0.0038429741033724073,
+   "sem_over_draws": 0.0013586965242094607,
+   "ctrl": 0.3498684210526316,
+   "draws_clearing_0.90": 8,
+   "verdict_2sem": "CLEARS",
+   "how": "the blockade DRAWN per cell from the measured distribution rather than fixed at its mean"
+  },
+  "rows": [
+   {
+    "blockade": 0.16,
+    "sd_from_mean": -2.0,
+    "acc_draw_and_pool_averaged": 0.9221587171052632,
+    "sd_over_draws": 0.0037931960712899167,
+    "sem_over_draws": 0.0013410973321896353,
+    "ctrl": 0.3488733552631579,
+    "draws_clearing_0.90": 8,
+    "verdict_2sem": "CLEARS"
+   },
+   {
+    "blockade": 0.205,
+    "sd_from_mean": -1.0000000000000002,
+    "acc_draw_and_pool_averaged": 0.922890625,
+    "sd_over_draws": 0.0036933224081196216,
+    "sem_over_draws": 0.0013057866599448069,
+    "ctrl": 0.34943667763157893,
+    "draws_clearing_0.90": 8,
+    "verdict_2sem": "CLEARS"
+   },
+   {
+    "blockade": 0.25,
+    "sd_from_mean": 0.0,
+    "acc_draw_and_pool_averaged": 0.9235690789473685,
+    "sd_over_draws": 0.003906785430261093,
+    "sem_over_draws": 0.001381257235189211,
+    "ctrl": 0.35017269736842105,
+    "draws_clearing_0.90": 8,
+    "verdict_2sem": "CLEARS"
+   },
+   {
+    "blockade": 0.295,
+    "sd_from_mean": 0.9999999999999997,
+    "acc_draw_and_pool_averaged": 0.9247902960526315,
+    "sd_over_draws": 0.0037878129805017455,
+    "sem_over_draws": 0.001339194122189606,
+    "ctrl": 0.3505879934210526,
+    "draws_clearing_0.90": 8,
+    "verdict_2sem": "CLEARS"
+   },
+   {
+    "blockade": 0.34,
+    "sd_from_mean": 2.0000000000000004,
+    "acc_draw_and_pool_averaged": 0.9256578947368421,
+    "sd_over_draws": 0.004290570515702698,
+    "sem_over_draws": 0.00151694575340622,
+    "ctrl": 0.3500657894736842,
+    "draws_clearing_0.90": 8,
+    "verdict_2sem": "CLEARS"
+   }
+  ]
+ },
+ "mechanism": {
+  "mechanisms": [
+   "rolling-circle amplification (RCA)",
+   "electrical recapture",
+   "dual-pore shuttling"
+  ],
+  "recommendation": "electrical recapture is the only mechanism that is free, garage-feasible AND produces the independent reads the N = 5 number assumes. Its cost is that P(5 successful passes) is the fifth power of a per-pass recapture probability, so the yield cost compounds. That is the number the $335 rig should measure first, because it converts N = 5 from an assumption into a specification.",
+  "the_decisive_distinction": "electrical recapture and dual-pore shuttling produce INDEPENDENT reads -- a fresh noise realisation each pass -- which is exactly what the consensus model in this simulator assumes. Rolling-circle amplification does not: a polymerase error in copy 1 is propagated into every later copy, so consensus over RCA copies averages the CHANNEL noise but not the AMPLIFICATION error. Reporting N = 5 without naming the mechanism would silently assume the favourable case.",
+  "yield_arithmetic": {
+   "rolling-circle amplification (RCA)": {
+    "yield_cost_ASSUMED": 0.35,
+    "molecules_needed_per_delivered_read_at_N5": 1.5384615384615383,
+    "cost_usd_ASSUMED": 120,
+    "garage": true
+   },
+   "electrical recapture": {
+    "yield_cost_ASSUMED": 0.55,
+    "molecules_needed_per_delivered_read_at_N5": 2.2222222222222223,
+    "cost_usd_ASSUMED": 0,
+    "garage": true
+   },
+   "dual-pore shuttling": {
+    "yield_cost_ASSUMED": 0.2,
+    "molecules_needed_per_delivered_read_at_N5": 1.25,
+    "cost_usd_ASSUMED": 2000,
+    "garage": false
+   }
+  },
+  "common_mode_breakeven_sigma": null
+ },
+ "why_this_is_an_audit_and_not_a_rerun": "Q27 was queued earlier in this session against the same specification (24 draws x 16 pools, OAT +-50%, a 2000-draw Latin hypercube over the full ledger including the map draw, the corpus and the measured blockade distribution, the 0.16 tail, and the three re-read mechanisms). Re-implementing it would have spent the night's remaining compute on a second copy of the same numbers.",
+ "reading": "N=5 at 24 draws x 16 pools: 0.9228 +-0.0008, clearing fraction 1.0, holds at full width True; at blockade 0.16 (-2sd) it reads 0.9222 and survives=True; P(N=5 works) = None; mechanism: electrical recapture is the only mechanism that is free, garage-feasible AND produces the independent reads the N = 5 nu"
+}

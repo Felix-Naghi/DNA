@@ -1,0 +1,132 @@
+{
+ "rows": [
+  {
+   "N": 1,
+   "heldout_accuracy": 0.9575,
+   "control": 0.24625,
+   "chance": 0.25,
+   "n_test_events": 1200,
+   "centroids": [
+    -0.034105799214387784,
+    0.39609161949864713,
+    0.0721429345397902,
+    0.4052061616348477
+   ],
+   "verdict": "CLEARS"
+  },
+  {
+   "N": 3,
+   "heldout_accuracy": 0.995,
+   "control": 0.24625,
+   "chance": 0.25,
+   "n_test_events": 1200,
+   "centroids": [
+    -0.03373104908563441,
+    0.3960275293674823,
+    0.07204433043800836,
+    0.40507554271964596
+   ],
+   "verdict": "CLEARS"
+  },
+  {
+   "N": 5,
+   "heldout_accuracy": 0.9975,
+   "control": 0.245,
+   "chance": 0.25,
+   "n_test_events": 1200,
+   "centroids": [
+    -0.03397212653100203,
+    0.39578448673763134,
+    0.07208239183495768,
+    0.40487991210040314
+   ],
+   "verdict": "CLEARS"
+  },
+  {
+   "N": 10,
+   "heldout_accuracy": 1.0,
+   "control": 0.245,
+   "chance": 0.25,
+   "n_test_events": 1200,
+   "centroids": [
+    -0.03391203525086283,
+    0.39590776407275285,
+    0.07192991178935486,
+    0.40517633854509283
+   ],
+   "verdict": "CLEARS"
+  },
+  {
+   "N": 20,
+   "heldout_accuracy": 1.0,
+   "control": 0.245,
+   "chance": 0.25,
+   "n_test_events": 1200,
+   "centroids": [
+    -0.0338754325691881,
+    0.3958583549179185,
+    0.07205019575680782,
+    0.40510485875418456
+   ],
+   "verdict": "CLEARS"
+  },
+  {
+   "N": 50,
+   "heldout_accuracy": 1.0,
+   "control": 0.245,
+   "chance": 0.25,
+   "n_test_events": 1200,
+   "centroids": [
+    -0.03386440670885785,
+    0.3958347795332136,
+    0.07199900886513072,
+    0.40497281930232426
+   ],
+   "verdict": "CLEARS"
+  }
+ ],
+ "classes": [
+  "A",
+  "C",
+  "G",
+  "T"
+ ],
+ "confusion_at_N1": [
+  [
+   300,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   278,
+   0,
+   22
+  ],
+  [
+   0,
+   0,
+   300,
+   0
+  ],
+  [
+   0,
+   29,
+   0,
+   271
+  ]
+ ],
+ "confusion_axes": "rows = true class, cols = predicted, order ACGT",
+ "base_contributions": {
+  "A": 1.0,
+  "C": -0.8,
+  "G": 0.6,
+  "T": -0.9
+ },
+ "smallest_N_reaching_090": 1,
+ "acc_at_N1": 0.9575,
+ "max_acc": 1.0,
+ "reading": "4-way homopolymer discrimination reaches 0.90 at N = 1 re-reads",
+ "why_harder_than_2way": "the level axis is dominated by the per-base contributions A +1.00, G +0.60, C -0.80, T -0.90, so A/G and C/T are the confusable pairs; a 2-way A-vs-T task picks the two extremes of that axis and is the easiest pair in the alphabet"
+}

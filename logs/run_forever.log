@@ -1,0 +1,8 @@
+[2026-07-26 23:42:44] run_forever: supervisor up (pid 13612)
+[2026-07-26 23:42:44] run_forever: launch #1 of src.s12.driver4
+[2026-07-27 02:42:45] run_forever: driver4 exited rc=2 after launch #1
+[2026-07-27 02:42:46] run_forever: no work remains in the manifest (rc=2) -- supervisor exiting
+[2026-07-28 23:26:05] run_forever: supervisor up (pid 13708)
+[2026-07-28 23:26:05] run_forever: launch #1 of src.s12.driver4
+[2026-07-29 03:12:21] run_forever: driver4 exited rc=0 after launch #1
+[2026-07-29 03:12:21] run_forever: CLEAN DRAIN -- supervisor exiting after 1 launch(es)

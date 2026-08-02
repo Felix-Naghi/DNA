@@ -1,0 +1,43 @@
+{
+ "kill_criterion": {
+  "statement": "the project ends if the measured s_b on this project's own pores is at or below 0.03 of the blocked current, OR if the 1/f corner is at or above 50 kHz. Either alone puts 0.90 out of reach at every N on the affordable ladder, at every blockade in the measured envelope, at every sensing length that an exact decoder can represent.",
+  "derived_from": [
+   "A3 blockade envelope",
+   "A4 re-read ceiling",
+   "Z2 influence ranking",
+   "A7 noise colour"
+  ],
+  "measured_ceiling_at_anchor": 0.952440054122494,
+  "N_targets": {
+   "0.9": {
+    "N_required": 2.6,
+    "reachable": true,
+    "why": "fitted N = 2.6 re-reads"
+   },
+   "0.95": {
+    "N_required": 74.8,
+    "reachable": true,
+    "why": "fitted N = 74.8 re-reads"
+   },
+   "0.99": {
+    "N_required": null,
+    "reachable": false,
+    "why": "the fitted asymptote is 0.9524, below 0.99: NO N REACHES IT"
+   }
+  },
+  "p_spec_works": 0.3333333333333333,
+  "joint_yield": 0.0
+ },
+ "cheapest_fastest_route": {
+  "what": "the P2 histogram-plus-spectrum measurement",
+  "cost_usd": 335,
+  "time": "one afternoon of acquisition, one evening of analysis",
+  "why_it_is_the_cheapest": "it reads off s_b, the 1/f corner, the multiplicative share and the white floor from ONE dataset, and those are four of the five highest-EVI unsettled parameters. No cheaper measurement touches any of them.",
+  "what_it_cannot_settle": "the level map's idiosyncratic fraction rho, the per-base level contributions, and the enzyme-free ratchet's motion statistics. Those need ground-truth reads through a real pore, which is a different and much larger experiment."
+ },
+ "on_each_side": {
+  "if_killed": "stop. The measured numbers then say the spec cannot reach 0.90 by any route this project can afford, and the honest deliverable is the measurement plus the negative result.",
+  "if_confirmed": "the binding constraint is then the MEMBRANE THICKNESS (Y1/Y5), not the pore or the electronics, and the next purchase is 5 nm membranes rather than any amplifier.",
+  "if_unresolved": "re-measure on more pores before spending anything else. The unresolved band is wide because the level spread is a per-pore property and one pore does not measure a distribution."
+ }
+}

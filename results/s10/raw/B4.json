@@ -1,0 +1,156 @@
+{
+ "id": "B4",
+ "block": "B",
+ "gate": [
+  "ge",
+  0.9
+ ],
+ "gate_value_used": 0.9,
+ "metric": 0.8814062500000001,
+ "control": 0.57859375,
+ "verdict": "FAIL",
+ "note": "worst accuracy anywhere on mult_frac in [0,1] for the combined arm; >=0.90 would mean mult_frac stops mattering",
+ "hypothesis": "THE COMBINATION. Lock-in suppresses additive noise, ratiometric suppresses multiplicative noise. Together the architecture should be IMMUNE to mult_frac.",
+ "prediction": "metric = the WORST accuracy anywhere on mult_frac in [0,1] for the best combined arm. >= 0.90 everywhere means the unmeasured parameter stops mattering. Control = worst accuracy of the best single-mechanism arm over the same range.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 51.464407444000244,
+ "t": "2026-07-26 09:39:57",
+ "detail": {
+  "worst_by_arm": {
+   "none": 0.5639062499999999,
+   "lockin": 0.57859375,
+   "ratio": 0.4984374999999999,
+   "lockin+ratio": 0.8814062500000001
+  },
+  "rows": [
+   {
+    "mult_frac": 0.0,
+    "none": 0.5766145833333334,
+    "lockin": 0.9456770833333333,
+    "ratio": 0.4984374999999999,
+    "lockin+ratio": 0.8829166666666666
+   },
+   {
+    "mult_frac": 0.1,
+    "none": 0.5645833333333333,
+    "lockin": 0.8782291666666667,
+    "ratio": 0.5165625,
+    "lockin+ratio": 0.8886458333333334
+   },
+   {
+    "mult_frac": 0.25,
+    "none": 0.5639062499999999,
+    "lockin": 0.7799999999999999,
+    "ratio": 0.5333333333333333,
+    "lockin+ratio": 0.8868229166666666
+   },
+   {
+    "mult_frac": 0.5,
+    "none": 0.5730208333333333,
+    "lockin": 0.6773958333333333,
+    "ratio": 0.5713541666666666,
+    "lockin+ratio": 0.8857291666666667
+   },
+   {
+    "mult_frac": 0.75,
+    "none": 0.5870833333333333,
+    "lockin": 0.6141145833333334,
+    "ratio": 0.6655208333333333,
+    "lockin+ratio": 0.8830208333333335
+   },
+   {
+    "mult_frac": 0.9,
+    "none": 0.5827083333333333,
+    "lockin": 0.5890104166666666,
+    "ratio": 0.77765625,
+    "lockin+ratio": 0.8814062500000001
+   },
+   {
+    "mult_frac": 1.0,
+    "none": 0.5819791666666667,
+    "lockin": 0.57859375,
+    "ratio": 0.9406770833333334,
+    "lockin+ratio": 0.8814583333333333
+   }
+  ],
+  "ref_kw": {
+   "rho": 0.98
+  },
+  "lockin": {
+   "c_mem": 2e-12,
+   "ff_null_db": 26.0,
+   "v_pk": 0.2,
+   "r_series": 20000.0,
+   "c_in": 3e-11,
+   "e_n": 3e-09,
+   "phase_jitter": 0.0001,
+   "am_noise": 1e-05,
+   "adc_bits": 24.0,
+   "i_max_tia": 1e-06,
+   "f_mod": 32000.0
+  }
+ },
+ "rows": [
+  {
+   "mult_frac": 0.0,
+   "none": 0.5766145833333334,
+   "lockin": 0.9456770833333333,
+   "ratio": 0.4984374999999999,
+   "lockin+ratio": 0.8829166666666666
+  },
+  {
+   "mult_frac": 0.1,
+   "none": 0.5645833333333333,
+   "lockin": 0.8782291666666667,
+   "ratio": 0.5165625,
+   "lockin+ratio": 0.8886458333333334
+  },
+  {
+   "mult_frac": 0.25,
+   "none": 0.5639062499999999,
+   "lockin": 0.7799999999999999,
+   "ratio": 0.5333333333333333,
+   "lockin+ratio": 0.8868229166666666
+  },
+  {
+   "mult_frac": 0.5,
+   "none": 0.5730208333333333,
+   "lockin": 0.6773958333333333,
+   "ratio": 0.5713541666666666,
+   "lockin+ratio": 0.8857291666666667
+  },
+  {
+   "mult_frac": 0.75,
+   "none": 0.5870833333333333,
+   "lockin": 0.6141145833333334,
+   "ratio": 0.6655208333333333,
+   "lockin+ratio": 0.8830208333333335
+  },
+  {
+   "mult_frac": 0.9,
+   "none": 0.5827083333333333,
+   "lockin": 0.5890104166666666,
+   "ratio": 0.77765625,
+   "lockin+ratio": 0.8814062500000001
+  },
+  {
+   "mult_frac": 1.0,
+   "none": 0.5819791666666667,
+   "lockin": 0.57859375,
+   "ratio": 0.9406770833333334,
+   "lockin+ratio": 0.8814583333333333
+  }
+ ]
+}

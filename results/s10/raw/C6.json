@@ -1,0 +1,54 @@
+{
+ "id": "C6",
+ "block": "C",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.07697916666666671,
+ "control": 0.0,
+ "verdict": "MEASURED",
+ "note": "1 M -> 4.0 M buys +0.0770 accuracy for $0.15 of KCl",
+ "hypothesis": "The price of the N_c lever, stated as the brief asks: dollars.",
+ "prediction": "report the accuracy gain from 1 M to the best concentration and the reagent cost of the change.",
+ "param_marks": {
+  "alpha_hooge": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4); range in A4 is EXTERNAL EVIDENCE (UNVERIFIED)",
+  "N_c": "DERIVED from geometry and concentration; geometry ASSUMED",
+  "pore_geometry": "ASSUMED (1-2 nm sequencing pore vs 10-20 nm published)",
+  "conductivity": "EXTERNAL EVIDENCE (KCl molar conductivity, standard tables)",
+  "tia_noise": "ASSUMED (cheap-part datasheet-class values, A6)",
+  "mult_frac": "DERIVED in A6 from the modelled additive/multiplicative split",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode)"
+ },
+ "seed": 1337,
+ "wall_s": 104.44417762756348,
+ "t": "2026-07-26 10:28:50",
+ "detail": {
+  "accuracy_gain": 0.07697916666666671,
+  "grams_KCl_per_10mL": 2.9819999999999998,
+  "usd_of_salt": 0.14909999999999998,
+  "usd_per_accuracy_point": 0.019368876860622452,
+  "rows": [
+   {
+    "c_molar": 1.0,
+    "acc": 0.8311458333333333
+   },
+   {
+    "c_molar": 4.0,
+    "acc": 0.908125
+   }
+  ],
+  "caveat": "the salt is free; what is NOT free is a membrane thin enough to resolve bases and a pore that survives 4 M"
+ },
+ "rows": [
+  {
+   "c_molar": 1.0,
+   "acc": 0.8311458333333333
+  },
+  {
+   "c_molar": 4.0,
+   "acc": 0.908125
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "components": [
+  {
+   "component": "pool",
+   "source": "V1",
+   "sd": 0.0034,
+   "what": "molecule pool: which 128 real reads the run drew",
+   "handling": "AVERAGED (8 pools on every session-12 headline) and REPORTED",
+   "share_of_variance": 0.22107477529164274
+  },
+  {
+   "component": "seed",
+   "source": "V1",
+   "sd": 0.0014,
+   "what": "channel seed: thermal/1-f noise realisation",
+   "handling": "FIXED and declared (1337); measured on one pool",
+   "share_of_variance": 0.037483266398929044
+  },
+  {
+   "component": "draw",
+   "source": "X5a/W2",
+   "sd": 0.0031,
+   "what": "level-map draw: WHICH k-mer map the pore has",
+   "handling": "NOT AVERAGEABLE -- a property of the fabricated pore, priced as a lottery in B3/R3",
+   "share_of_variance": 0.18378275004781028
+  },
+  {
+   "component": "corpus",
+   "source": "A2",
+   "sd": 0.0054,
+   "what": "template corpus: which virus family is being sequenced",
+   "handling": "REPORTED this session for the first time",
+   "share_of_variance": 0.557659208261618
+  }
+ ],
+ "combined_sd": 0.00723118247591637,
+ "combined_sd_pool_seed_draw_only": 0.004809365862564419,
+ "three_sd": 0.021693547427749107,
+ "gates_restated": [
+  {
+   "claim": "report11 P1f headline 0.9097 vs the 0.90 gate",
+   "metric": 0.9097,
+   "gate": 0.9,
+   "margin": 0.009699999999999931,
+   "margin_over_combined_sd": 1.34141269872611,
+   "resolved_at_3sd": false,
+   "verdict": "UNRESOLVED"
+  },
+  {
+   "claim": "session-12 draw-averaged headline 0.8428 vs 0.90",
+   "metric": 0.8428,
+   "gate": 0.9,
+   "margin": -0.05720000000000003,
+   "margin_over_combined_sd": -7.9101862234158835,
+   "resolved_at_3sd": true,
+   "verdict": "FAILS"
+  },
+  {
+   "claim": "report10 C5b winner 0.9124 vs 0.90",
+   "metric": 0.9124,
+   "gate": 0.9,
+   "margin": 0.012399999999999967,
+   "margin_over_combined_sd": 1.714795614866375,
+   "resolved_at_3sd": false,
+   "verdict": "UNRESOLVED"
+  },
+  {
+   "claim": "R1 cheap arm at N=3, draw-averaged, vs 0.90",
+   "metric": 0.909,
+   "gate": 0.9,
+   "margin": 0.009000000000000008,
+   "margin_over_combined_sd": 1.2446097204675346,
+   "resolved_at_3sd": false,
+   "verdict": "UNRESOLVED"
+  },
+  {
+   "claim": "R1 cheap arm at N=10, draw-averaged, vs 0.90",
+   "metric": 0.9592,
+   "gate": 0.9,
+   "margin": 0.05920000000000003,
+   "margin_over_combined_sd": 8.186766161297559,
+   "resolved_at_3sd": true,
+   "verdict": "CLEARS"
+  },
+  {
+   "claim": "K3 joint optimum 0.8901 vs 0.90",
+   "metric": 0.8901,
+   "gate": 0.9,
+   "margin": -0.00990000000000002,
+   "margin_over_combined_sd": -1.3690706925142897,
+   "resolved_at_3sd": false,
+   "verdict": "UNRESOLVED"
+  },
+  {
+   "claim": "Y1 best length 2.38 nm 0.8941 vs 0.90",
+   "metric": 0.8941,
+   "gate": 0.9,
+   "margin": -0.005900000000000016,
+   "margin_over_combined_sd": -0.8159108167509409,
+   "resolved_at_3sd": false,
+   "verdict": "UNRESOLVED"
+  },
+  {
+   "claim": "Z2 boost 4.0 draw-averaged 0.8608 vs 0.90",
+   "metric": 0.8608,
+   "gate": 0.9,
+   "margin": -0.03920000000000001,
+   "margin_over_combined_sd": -5.420966782480814,
+   "resolved_at_3sd": true,
+   "verdict": "FAILS"
+  },
+  {
+   "claim": "R-B4 combined arm N=1 0.8809 vs 0.90",
+   "metric": 0.8809,
+   "gate": 0.9,
+   "margin": -0.019100000000000006,
+   "margin_over_combined_sd": -2.6413384067699885,
+   "resolved_at_3sd": false,
+   "verdict": "UNRESOLVED"
+  },
+  {
+   "claim": "V6 garage-stack pore 0.9668 vs 0.90",
+   "metric": 0.9668,
+   "gate": 0.9,
+   "margin": 0.06679999999999997,
+   "margin_over_combined_sd": 9.237769925247912,
+   "resolved_at_3sd": true,
+   "verdict": "CLEARS"
+  }
+ ],
+ "what_twelve_sessions_quoted": "a within-pool sem of roughly 0.003, which is the smallest of the four components and the only one that shrinks with more reads",
+ "unmeasured_components_named": [
+  "decoder choice -- A3 measured hmm_tuned vs hmm baseline at +0.0040 +-0.0010, which is a FIXED INPUT rather than a variance component, and is priced as an assumption not an error bar",
+  "blockade convention -- W5/B1 measure it as a FORK IN A FORMULA worth an order of magnitude more than any variance component; it belongs in the assumption ledger, not the budget"
+ ],
+ "reading": "three of the four components are properties of the measurement and average away with enough runs. The level-map draw does not: a fabricated pore has one map. That is why the buy gate is a FRACTION OF DRAWS CLEARING 0.90 and not a mean."
+}

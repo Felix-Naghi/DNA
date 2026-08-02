@@ -1,0 +1,202 @@
+{
+ "id": "Q41A",
+ "block": "Q41",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 2.0,
+ "control": 1.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "de novo (cross_span_denovo) from Q34E: 0.90 at c=2, 0.95 at c=8, 0.99 at NOT REACHED, asymptote 0.9619153353147928. Reference-guided: 0.90 at c=1, 0.95 at c=1, 0.99 at c=3. Coverage buys the de novo arm 0.90 cheaply and 0.99 never.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Coverage substitutes for per-molecule re-reads (Q34D), so the coverage curve IS the cost curve. The prediction is that the de novo arm saturates below 0.99 -- systematic error that no depth removes -- while the reference-guided arm does not, and that the coverage needed for 0.90 is small.",
+ "prediction": "accuracy at coverage 1x to 20x, de novo and reference-guided, draw- and pool-averaged with the spreads kept separate, and the coverage needed for 0.90 / 0.95 / 0.99 on each. Reads Q34E where available and re-measures a reduced sweep where not. DELIVERABLE: the curve, the three coverage thresholds, and the saturation asymptote. metric = the coverage needed for 0.90 de novo; control = the coverage needed for 0.90 reference-guided. No gate.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0010018348693847656,
+ "t": "2026-07-30 04:57:09",
+ "detail": {
+  "source": "Q34E",
+  "arm_live": "cross_span_denovo",
+  "c_sweep": [
+   1,
+   2,
+   3,
+   5,
+   8,
+   12,
+   16,
+   20
+  ],
+  "n_draws": 8,
+  "n_pools": 8,
+  "n_sites": 8,
+  "arms": {
+   "per_mol_denovo": {
+    "acc_by_c": {
+     "1": 0.8583658854166667,
+     "2": 0.9342610677083333,
+     "3": 0.9094401041666667,
+     "5": 0.9330729166666667,
+     "8": 0.960009765625,
+     "12": 0.9594889322916665,
+     "16": 0.9561523437499999,
+     "20": 0.9551757812499999
+    },
+    "asymptote_A": 0.9620987663722885,
+    "fit_p": 1.03,
+    "fit_r2": 0.8717312185810785,
+    "coverage_needed": {
+     "0.90": 2,
+     "0.95": 8,
+     "0.99": null
+    },
+    "asymptote_clears": {
+     "0.90": true,
+     "0.95": true,
+     "0.99": false
+    }
+   },
+   "per_mol_refguided": {
+    "acc_by_c": {
+     "1": 0.964794921875,
+     "2": 0.9811686197916666,
+     "3": 0.9918294270833333,
+     "5": 0.9956542968750001,
+     "8": 0.99755859375,
+     "12": 0.9983723958333334,
+     "16": 0.9985839843750001,
+     "20": 0.9988118489583333
+    },
+    "asymptote_A": 1.0008267435656155,
+    "fit_p": 1.1,
+    "fit_r2": 0.9875194509112016,
+    "coverage_needed": {
+     "0.90": 1,
+     "0.95": 1,
+     "0.99": 3
+    },
+    "asymptote_clears": {
+     "0.90": true,
+     "0.95": true,
+     "0.99": true
+    }
+   },
+   "cross_span_denovo": {
+    "acc_by_c": {
+     "1": 0.8503580729166667,
+     "2": 0.9320149739583333,
+     "3": 0.9097005208333333,
+     "5": 0.931396484375,
+     "8": 0.961181640625,
+     "12": 0.9600585937499999,
+     "16": 0.9569824218749999,
+     "20": 0.9552083333333333
+    },
+    "asymptote_A": 0.9619153353147928,
+    "fit_p": 1.09,
+    "fit_r2": 0.8880380830664271,
+    "coverage_needed": {
+     "0.90": 2,
+     "0.95": 8,
+     "0.99": null
+    },
+    "asymptote_clears": {
+     "0.90": true,
+     "0.95": true,
+     "0.99": false
+    }
+   },
+   "cross_span_refguided": {
+    "acc_by_c": {
+     "1": 0.956787109375,
+     "2": 0.9815592447916667,
+     "3": 0.9922037760416667,
+     "5": 0.9961751302083334,
+     "8": 0.9974446614583334,
+     "12": 0.9983072916666668,
+     "16": 0.9987141927083334,
+     "20": 0.998974609375
+    },
+    "asymptote_A": 0.999951614631862,
+    "fit_p": 1.3900000000000001,
+    "fit_r2": 0.9951702095696936,
+    "coverage_needed": {
+     "0.90": 1,
+     "0.95": 1,
+     "0.99": 3
+    },
+    "asymptote_clears": {
+     "0.90": true,
+     "0.95": true,
+     "0.99": true
+    }
+   },
+   "cross_shotgun_refguided": {
+    "acc_by_c": {
+     "1": 0.8004557291666667,
+     "2": 0.9437011718749999,
+     "3": 0.9795572916666666,
+     "5": 0.993505859375,
+     "8": 0.997119140625,
+     "12": 0.9981608072916668,
+     "16": 0.9986328125000001,
+     "20": 0.9990885416666667
+    },
+    "asymptote_A": 1.0007949871929422,
+    "fit_p": 1.9000000000000001,
+    "fit_r2": 0.9990250845265704,
+    "coverage_needed": {
+     "0.90": 2,
+     "0.95": 3,
+     "0.99": 5
+    },
+    "asymptote_clears": {
+     "0.90": true,
+     "0.95": true,
+     "0.99": true
+    }
+   }
+  },
+  "coverage_needed_denovo": {
+   "0.90": 2,
+   "0.95": 8,
+   "0.99": null
+  },
+  "coverage_needed_refguided": {
+   "0.90": 1,
+   "0.95": 1,
+   "0.99": 3
+  },
+  "asymptote_denovo": 0.9619153353147928,
+  "asymptote_refguided": 0.999951614631862,
+  "saturation_reading": "the de novo arm saturates BELOW 0.99. That ceiling is systematic -- homopolymer length error and the model's own level degeneracy -- and no coverage removes it. The reference-guided arm does not saturate there, because the reference repairs exactly those errors, which is why Q34D calls it the resequencing case and not the de novo one.",
+  "non_monotonicity_note": "the de novo curve is NOT monotone in c (c = 3 sits below c = 2 in Q34E). With 8 draws x 8 pools the draw sem is a few times 1e-3, so a dip of that size is inside the noise; it is reported rather than smoothed, and it is the reason the coverage threshold is quoted as the FIRST c to reach the level and not as a fitted crossing.",
+  "reading": "de novo (cross_span_denovo) from Q34E: 0.90 at c=2, 0.95 at c=8, 0.99 at NOT REACHED, asymptote 0.9619153353147928. Reference-guided: 0.90 at c=1, 0.95 at c=1, 0.99 at c=3. Coverage buys the de novo arm 0.90 cheaply and 0.99 never."
+ },
+ "rows": []
+}

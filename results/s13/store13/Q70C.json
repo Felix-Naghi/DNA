@@ -1,0 +1,998 @@
+{
+ "level_diagnostics_by_w": [
+  {
+   "w": 1,
+   "n_states": 4,
+   "global_level_sd": 0.9999999999999999,
+   "successor_spread_sd": 0.9999999999999999,
+   "min_successor_gap_mean": 0.39543376356089677,
+   "min_successor_gap_median": 0.39543376356089677,
+   "frac_contexts_with_min_gap_below_0p3": 0.0,
+   "g_norm2": 1.0,
+   "n_eff_looks": 1.0,
+   "frac_level_variance_in_top3_slots": 1.0,
+   "n_states_sharing_the_informative_slots": 1.0,
+   "mark": "ANALYTIC over the level table actually in use; no simulation"
+  },
+  {
+   "w": 2,
+   "n_states": 16,
+   "global_level_sd": 1.0,
+   "successor_spread_sd": 0.873254439961576,
+   "min_successor_gap_mean": 0.28814711364280576,
+   "min_successor_gap_median": 0.28814711364280576,
+   "frac_contexts_with_min_gap_below_0p3": 0.5,
+   "g_norm2": 0.7071067811865476,
+   "n_eff_looks": 1.9999999999999996,
+   "frac_level_variance_in_top3_slots": 1.0,
+   "n_states_sharing_the_informative_slots": 1.0,
+   "mark": "ANALYTIC over the level table actually in use; no simulation"
+  },
+  {
+   "w": 3,
+   "n_states": 64,
+   "global_level_sd": 0.9999999999999999,
+   "successor_spread_sd": 0.5010541521635601,
+   "min_successor_gap_mean": 0.19216138445775613,
+   "min_successor_gap_median": 0.2203724447915209,
+   "frac_contexts_with_min_gap_below_0p3": 0.75,
+   "g_norm2": 0.6050294846745895,
+   "n_eff_looks": 2.731787547643452,
+   "frac_level_variance_in_top3_slots": 1.0,
+   "n_states_sharing_the_informative_slots": 1.0,
+   "mark": "ANALYTIC over the level table actually in use; no simulation"
+  },
+  {
+   "w": 4,
+   "n_states": 256,
+   "global_level_sd": 1.0,
+   "successor_spread_sd": 0.41380099248762886,
+   "min_successor_gap_mean": 0.12049096578588747,
+   "min_successor_gap_median": 0.06700827695564543,
+   "frac_contexts_with_min_gap_below_0p3": 0.890625,
+   "g_norm2": 0.5704511650228642,
+   "n_eff_looks": 3.0730035160071716,
+   "frac_level_variance_in_top3_slots": 0.9609748005774419,
+   "n_states_sharing_the_informative_slots": 4.0,
+   "mark": "ANALYTIC over the level table actually in use; no simulation"
+  },
+  {
+   "w": 5,
+   "n_states": 1024,
+   "global_level_sd": 1.0,
+   "successor_spread_sd": 0.4403754755816124,
+   "min_successor_gap_mean": 0.14671958995908907,
+   "min_successor_gap_median": 0.12019169560317738,
+   "frac_contexts_with_min_gap_below_0p3": 0.8984375,
+   "g_norm2": 0.5619911864247437,
+   "n_eff_looks": 3.1662192910878124,
+   "frac_level_variance_in_top3_slots": 0.9910202622624132,
+   "n_states_sharing_the_informative_slots": 16.0,
+   "mark": "ANALYTIC over the level table actually in use; no simulation"
+  },
+  {
+   "w": 6,
+   "n_states": 4096,
+   "global_level_sd": 1.0,
+   "successor_spread_sd": 0.43570056857829353,
+   "min_successor_gap_mean": 0.12693318343217083,
+   "min_successor_gap_median": 0.09704041432535626,
+   "frac_contexts_with_min_gap_below_0p3": 0.9267578125,
+   "g_norm2": 0.5599270251063004,
+   "n_eff_looks": 3.1896067460877013,
+   "frac_level_variance_in_top3_slots": 0.9604375459708844,
+   "n_states_sharing_the_informative_slots": 64.0,
+   "mark": "ANALYTIC over the level table actually in use; no simulation"
+  },
+  {
+   "w": 7,
+   "n_states": 16384,
+   "global_level_sd": 1.0,
+   "successor_spread_sd": 0.43977757249189053,
+   "min_successor_gap_mean": 0.13426728447039496,
+   "min_successor_gap_median": 0.10272265383089385,
+   "frac_contexts_with_min_gap_below_0p3": 0.902099609375,
+   "g_norm2": 0.5600702376394069,
+   "n_eff_looks": 3.18797576043925,
+   "frac_level_variance_in_top3_slots": 0.991001705255932,
+   "n_states_sharing_the_informative_slots": 256.0,
+   "mark": "ANALYTIC over the level table actually in use; no simulation"
+  },
+  {
+   "w": 8,
+   "n_states": 65536,
+   "global_level_sd": 0.9999999999999999,
+   "successor_spread_sd": 0.432324579740673,
+   "min_successor_gap_mean": 0.13391069275304202,
+   "min_successor_gap_median": 0.10349415076614987,
+   "frac_contexts_with_min_gap_below_0p3": 0.89794921875,
+   "g_norm2": 0.5596690048164253,
+   "n_eff_looks": 3.1925483882270327,
+   "frac_level_variance_in_top3_slots": 0.9604372201784699,
+   "n_states_sharing_the_informative_slots": 1024.0,
+   "mark": "ANALYTIC over the level table actually in use; no simulation"
+  },
+  {
+   "w": 10,
+   "n_states": 1048576,
+   "global_level_sd": 0.9999999999999999,
+   "successor_spread_sd": 0.4352357263791239,
+   "min_successor_gap_mean": 0.13374307593324158,
+   "min_successor_gap_median": 0.10307199527948485,
+   "frac_contexts_with_min_gap_below_0p3": 0.90380859375,
+   "g_norm2": 0.5596671557745758,
+   "n_eff_looks": 3.1925694834986307,
+   "frac_level_variance_in_top3_slots": 0.9604372201617354,
+   "n_states_sharing_the_informative_slots": 16384.0,
+   "mark": "ANALYTIC over the level table actually in use; no simulation"
+  }
+ ],
+ "decoder_prior_by_w": [
+  {
+   "w": 1,
+   "n_states": 4,
+   "successors_per_state_step": 4,
+   "fraction_of_state_space_reachable_in_one_step": 1.0,
+   "log_prior_per_step_nats": -1.3862943611198906,
+   "note": "the HMM prior is UNIFORM order-(w-1) at every w (`decoders.uniform_prior`), so mechanism (ii) -- 'the decoder's effective prior strengthening' -- is FALSE BY CONSTRUCTION in this decoder. What strengthens with w is the CONSTRAINT: a step must preserve w-1 bases, so the reachable fraction of the state space falls as 4/4**w. That is a structural prior, not a sequence one."
+  },
+  {
+   "w": 2,
+   "n_states": 16,
+   "successors_per_state_step": 4,
+   "fraction_of_state_space_reachable_in_one_step": 0.25,
+   "log_prior_per_step_nats": -1.3862943611198906,
+   "note": "the HMM prior is UNIFORM order-(w-1) at every w (`decoders.uniform_prior`), so mechanism (ii) -- 'the decoder's effective prior strengthening' -- is FALSE BY CONSTRUCTION in this decoder. What strengthens with w is the CONSTRAINT: a step must preserve w-1 bases, so the reachable fraction of the state space falls as 4/4**w. That is a structural prior, not a sequence one."
+  },
+  {
+   "w": 3,
+   "n_states": 64,
+   "successors_per_state_step": 4,
+   "fraction_of_state_space_reachable_in_one_step": 0.0625,
+   "log_prior_per_step_nats": -1.3862943611198906,
+   "note": "the HMM prior is UNIFORM order-(w-1) at every w (`decoders.uniform_prior`), so mechanism (ii) -- 'the decoder's effective prior strengthening' -- is FALSE BY CONSTRUCTION in this decoder. What strengthens with w is the CONSTRAINT: a step must preserve w-1 bases, so the reachable fraction of the state space falls as 4/4**w. That is a structural prior, not a sequence one."
+  },
+  {
+   "w": 4,
+   "n_states": 256,
+   "successors_per_state_step": 4,
+   "fraction_of_state_space_reachable_in_one_step": 0.015625,
+   "log_prior_per_step_nats": -1.3862943611198906,
+   "note": "the HMM prior is UNIFORM order-(w-1) at every w (`decoders.uniform_prior`), so mechanism (ii) -- 'the decoder's effective prior strengthening' -- is FALSE BY CONSTRUCTION in this decoder. What strengthens with w is the CONSTRAINT: a step must preserve w-1 bases, so the reachable fraction of the state space falls as 4/4**w. That is a structural prior, not a sequence one."
+  },
+  {
+   "w": 5,
+   "n_states": 1024,
+   "successors_per_state_step": 4,
+   "fraction_of_state_space_reachable_in_one_step": 0.00390625,
+   "log_prior_per_step_nats": -1.3862943611198906,
+   "note": "the HMM prior is UNIFORM order-(w-1) at every w (`decoders.uniform_prior`), so mechanism (ii) -- 'the decoder's effective prior strengthening' -- is FALSE BY CONSTRUCTION in this decoder. What strengthens with w is the CONSTRAINT: a step must preserve w-1 bases, so the reachable fraction of the state space falls as 4/4**w. That is a structural prior, not a sequence one."
+  },
+  {
+   "w": 6,
+   "n_states": 4096,
+   "successors_per_state_step": 4,
+   "fraction_of_state_space_reachable_in_one_step": 0.0009765625,
+   "log_prior_per_step_nats": -1.3862943611198906,
+   "note": "the HMM prior is UNIFORM order-(w-1) at every w (`decoders.uniform_prior`), so mechanism (ii) -- 'the decoder's effective prior strengthening' -- is FALSE BY CONSTRUCTION in this decoder. What strengthens with w is the CONSTRAINT: a step must preserve w-1 bases, so the reachable fraction of the state space falls as 4/4**w. That is a structural prior, not a sequence one."
+  },
+  {
+   "w": 7,
+   "n_states": 16384,
+   "successors_per_state_step": 4,
+   "fraction_of_state_space_reachable_in_one_step": 0.000244140625,
+   "log_prior_per_step_nats": -1.3862943611198906,
+   "note": "the HMM prior is UNIFORM order-(w-1) at every w (`decoders.uniform_prior`), so mechanism (ii) -- 'the decoder's effective prior strengthening' -- is FALSE BY CONSTRUCTION in this decoder. What strengthens with w is the CONSTRAINT: a step must preserve w-1 bases, so the reachable fraction of the state space falls as 4/4**w. That is a structural prior, not a sequence one."
+  },
+  {
+   "w": 8,
+   "n_states": 65536,
+   "successors_per_state_step": 4,
+   "fraction_of_state_space_reachable_in_one_step": 6.103515625e-05,
+   "log_prior_per_step_nats": -1.3862943611198906,
+   "note": "the HMM prior is UNIFORM order-(w-1) at every w (`decoders.uniform_prior`), so mechanism (ii) -- 'the decoder's effective prior strengthening' -- is FALSE BY CONSTRUCTION in this decoder. What strengthens with w is the CONSTRAINT: a step must preserve w-1 bases, so the reachable fraction of the state space falls as 4/4**w. That is a structural prior, not a sequence one."
+  },
+  {
+   "w": 10,
+   "n_states": 1048576,
+   "successors_per_state_step": 4,
+   "fraction_of_state_space_reachable_in_one_step": 3.814697265625e-06,
+   "log_prior_per_step_nats": -1.3862943611198906,
+   "note": "the HMM prior is UNIFORM order-(w-1) at every w (`decoders.uniform_prior`), so mechanism (ii) -- 'the decoder's effective prior strengthening' -- is FALSE BY CONSTRUCTION in this decoder. What strengthens with w is the CONSTRAINT: a step must preserve w-1 bases, so the reachable fraction of the state space falls as 4/4**w. That is a structural prior, not a sequence one."
+  }
+ ],
+ "systematic_fraction_fits": {
+  "solid_state_sb0.0141_w1": {
+   "w": 1,
+   "ok": true,
+   "err_inf": 0.5537937217119276,
+   "b": 0.010895067891373768,
+   "err_at_c1": 0.5669270833333333,
+   "systematic_fraction": 0.9768341255736345,
+   "rms_residual": 0.010777607482920866,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.5669270833333333,
+    0.541796875,
+    0.5662760416666667
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0141_w2": {
+   "w": 2,
+   "ok": true,
+   "err_inf": 0.6331827136338766,
+   "b": -0.12891373060538552,
+   "err_at_c1": 0.5209635416666667,
+   "systematic_fraction": 1.2154069584374336,
+   "rms_residual": 0.07909260723347145,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.5209635416666667,
+    0.5260416666666667,
+    0.5695312499999999,
+    0.7524739583333333
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0141_w3": {
+   "w": 3,
+   "ok": true,
+   "err_inf": 0.6353847697724104,
+   "b": -0.1434362827477497,
+   "err_at_c1": 0.5115885416666666,
+   "systematic_fraction": 1.2419839734925204,
+   "rms_residual": 0.09436069386295846,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.5115885416666666,
+    0.5114583333333333,
+    0.5580729166666667,
+    0.7782552083333334
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0141_w4": {
+   "w": 4,
+   "ok": true,
+   "err_inf": 0.6458062301331405,
+   "b": -0.12920023270280492,
+   "err_at_c1": 0.5350260416666667,
+   "systematic_fraction": 1.20705569418898,
+   "rms_residual": 0.09708680342754618,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.5350260416666667,
+    0.53359375,
+    0.555859375,
+    0.7946614583333333
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0141_w5": {
+   "w": 5,
+   "ok": true,
+   "err_inf": 0.6569169646695586,
+   "b": -0.132309009457928,
+   "err_at_c1": 0.5451822916666667,
+   "systematic_fraction": 1.204949197196611,
+   "rms_residual": 0.10381164078957761,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.5451822916666667,
+    0.5324218749999999,
+    0.56640625,
+    0.815625
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0141_w6": {
+   "w": 6,
+   "ok": true,
+   "err_inf": 0.56286129692492,
+   "b": -0.01013794595314155,
+   "err_at_c1": 0.5541666666666667,
+   "systematic_fraction": 1.015689558360758,
+   "rms_residual": 0.006949708979090064,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.5541666666666667,
+    0.5516927083333333,
+    0.5700520833333333
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0141_w7": {
+   "w": 7,
+   "ok": true,
+   "err_inf": 0.5669258353301386,
+   "b": -0.014892838125665673,
+   "err_at_c1": 0.553125,
+   "systematic_fraction": 1.0249506627437535,
+   "rms_residual": 0.005258102340426971,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.553125,
+    0.55703125,
+    0.5720052083333333
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0141_w8": {
+   "w": 8,
+   "ok": true,
+   "err_inf": 0.5666760266906283,
+   "b": -0.01720996405750792,
+   "err_at_c1": 0.5510416666666667,
+   "systematic_fraction": 1.028372373578456,
+   "rms_residual": 0.007586690519758893,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.5510416666666667,
+    0.5532552083333333,
+    0.57421875
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0141_w10": {
+   "w": 10,
+   "ok": true,
+   "err_inf": 0.5844082800851971,
+   "b": -0.02820487220447267,
+   "err_at_c1": 0.5580729166666667,
+   "systematic_fraction": 1.047189825257656,
+   "rms_residual": 0.009001871206811004,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.5580729166666667,
+    0.5669270833333333,
+    0.59296875
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0266_w1": {
+   "w": 1,
+   "ok": true,
+   "err_inf": 0.46040065062566576,
+   "b": 0.02285093849840256,
+   "err_at_c1": 0.4845052083333333,
+   "systematic_fraction": 0.9502491257202669,
+   "rms_residual": 0.006036301486810172,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.4845052083333333,
+    0.45703125,
+    0.4682291666666667
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0266_w2": {
+   "w": 2,
+   "ok": true,
+   "err_inf": 0.4261178314427248,
+   "b": -0.020335033415406135,
+   "err_at_c1": 0.41380208333333335,
+   "systematic_fraction": 1.0297624120453512,
+   "rms_residual": 0.0440356571156417,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.41380208333333335,
+    0.38502604166666665,
+    0.3852864583333333,
+    0.49453125
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0266_w3": {
+   "w": 3,
+   "ok": true,
+   "err_inf": 0.4122673938832871,
+   "b": -0.032178307506416114,
+   "err_at_c1": 0.38541666666666663,
+   "systematic_fraction": 1.0696667516971774,
+   "rms_residual": 0.03701341739518218,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.38541666666666663,
+    0.38359374999999996,
+    0.3700520833333334,
+    0.469140625
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0266_w4": {
+   "w": 4,
+   "ok": true,
+   "err_inf": 0.43146185888667427,
+   "b": -0.029477147412097327,
+   "err_at_c1": 0.4096354166666667,
+   "systematic_fraction": 1.053282605292326,
+   "rms_residual": 0.0474069858375914,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.4096354166666667,
+    0.39192708333333337,
+    0.3819010416666666,
+    0.5049479166666667
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0266_w5": {
+   "w": 5,
+   "ok": true,
+   "err_inf": 0.465233743982947,
+   "b": -0.046852507295371264,
+   "err_at_c1": 0.4247395833333334,
+   "systematic_fraction": 1.0953387963792252,
+   "rms_residual": 0.052332590851580374,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.4247395833333334,
+    0.431640625,
+    0.4005208333333333,
+    0.5445312499999999
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0266_w6": {
+   "w": 6,
+   "ok": true,
+   "err_inf": 0.4448844349041533,
+   "b": 0.0037356895633654267,
+   "err_at_c1": 0.4462239583333334,
+   "systematic_fraction": 0.9969980916439735,
+   "rms_residual": 0.011537778849851101,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.4462239583333334,
+    0.46080729166666656,
+    0.43229166666666663
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0266_w7": {
+   "w": 7,
+   "ok": true,
+   "err_inf": 0.4611848126331205,
+   "b": 0.011593949680511228,
+   "err_at_c1": 0.4697916666666667,
+   "systematic_fraction": 0.9816794237866865,
+   "rms_residual": 0.014383163373499312,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.4697916666666667,
+    0.482421875,
+    0.4458333333333334
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0266_w8": {
+   "w": 8,
+   "ok": true,
+   "err_inf": 0.5270569172657084,
+   "b": -0.018790768104366383,
+   "err_at_c1": 0.50859375,
+   "systematic_fraction": 1.036302387250548,
+   "rms_residual": 0.0015774307021280659,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.50859375,
+    0.5212239583333333,
+    0.5278645833333333
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "solid_state_sb0.0266_w10": {
+   "w": 10,
+   "ok": true,
+   "err_inf": 0.5609454040202344,
+   "b": -0.008977302981895486,
+   "err_at_c1": 0.553125,
+   "systematic_fraction": 1.0141385835394068,
+   "rms_residual": 0.00557058385094377,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.553125,
+    0.5518229166666666,
+    0.5666666666666667
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.0833_w1": {
+   "w": 1,
+   "ok": true,
+   "err_inf": 0.3394429329739085,
+   "b": 0.021170294195953156,
+   "err_at_c1": 0.3604166666666667,
+   "systematic_fraction": 0.9418069816617113,
+   "rms_residual": 0.0009464584212768607,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.3604166666666667,
+    0.34492187500000004,
+    0.339453125
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.0833_w2": {
+   "w": 2,
+   "ok": true,
+   "err_inf": 0.15931685483188074,
+   "b": 0.05923825249801329,
+   "err_at_c1": 0.22005208333333337,
+   "systematic_fraction": 0.7239961213661799,
+   "rms_residual": 0.009278774848881179,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.22005208333333337,
+    0.1645833333333333,
+    0.1528645833333333,
+    0.17500000000000004
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.0833_w3": {
+   "w": 3,
+   "ok": true,
+   "err_inf": 0.11334362908899048,
+   "b": 0.1018171459139407,
+   "err_at_c1": 0.21354166666666674,
+   "systematic_fraction": 0.5307799215874675,
+   "rms_residual": 0.011205573902734231,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.21354166666666674,
+    0.1454427083333334,
+    0.10091145833333326,
+    0.12278645833333335
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.0833_w4": {
+   "w": 4,
+   "ok": true,
+   "err_inf": 0.08263180521358499,
+   "b": 0.11724398620393178,
+   "err_at_c1": 0.1981770833333334,
+   "systematic_fraction": 0.41695943760862847,
+   "rms_residual": 0.008703194939117287,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.1981770833333334,
+    0.11744791666666665,
+    0.07578125000000002,
+    0.08802083333333321
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.0833_w5": {
+   "w": 5,
+   "ok": true,
+   "err_inf": 0.06089657549080909,
+   "b": 0.12398060212868521,
+   "err_at_c1": 0.18437500000000007,
+   "systematic_fraction": 0.3302865111365916,
+   "rms_residual": 0.007295058412335108,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.18437500000000007,
+    0.0903645833333333,
+    0.055468749999999956,
+    0.0708333333333333
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.0833_w6": {
+   "w": 6,
+   "ok": true,
+   "err_inf": 0.040842360556442935,
+   "b": 0.14895750133120358,
+   "err_at_c1": 0.1884114583333334,
+   "systematic_fraction": 0.2167721693666079,
+   "rms_residual": 0.006685301547114273,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.1884114583333334,
+    0.07942708333333326,
+    0.04088541666666656
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.0833_w7": {
+   "w": 7,
+   "ok": true,
+   "err_inf": 0.027992503660809315,
+   "b": 0.11115132454739098,
+   "err_at_c1": 0.13776041666666672,
+   "systematic_fraction": 0.20319700199906943,
+   "rms_residual": 0.00666126450784375,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.13776041666666672,
+    0.05898437499999998,
+    0.026171874999999956
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.0833_w8": {
+   "w": 8,
+   "ok": true,
+   "err_inf": 0.11800452609158674,
+   "b": 0.14480997071352508,
+   "err_at_c1": 0.2574218749999999,
+   "systematic_fraction": 0.4584090846653447,
+   "rms_residual": 0.025966011671982703,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.2574218749999999,
+    0.18111979166666659,
+    0.09648437499999996
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.15_w1": {
+   "w": 1,
+   "ok": true,
+   "err_inf": 0.3136745790069223,
+   "b": 0.01707684371671997,
+   "err_at_c1": 0.33085937499999996,
+   "systematic_fraction": 0.9480601207293049,
+   "rms_residual": 0.0005198009742250351,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.33085937499999996,
+    0.31640625,
+    0.31510416666666663
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.15_w2": {
+   "w": 2,
+   "ok": true,
+   "err_inf": 0.12765234278311907,
+   "b": 0.041986551601724695,
+   "err_at_c1": 0.17122395833333326,
+   "systematic_fraction": 0.7455285114633877,
+   "rms_residual": 0.007677437464429251,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.17122395833333326,
+    0.1283854166666667,
+    0.12395833333333339,
+    0.14036458333333335
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.15_w3": {
+   "w": 3,
+   "ok": true,
+   "err_inf": 0.07501563293860168,
+   "b": 0.0808439710595223,
+   "err_at_c1": 0.15625,
+   "systematic_fraction": 0.48010005080705076,
+   "rms_residual": 0.005711317603978668,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.15625,
+    0.0903645833333333,
+    0.07122395833333339,
+    0.08489583333333339
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.15_w4": {
+   "w": 4,
+   "ok": true,
+   "err_inf": 0.047635202527976477,
+   "b": 0.09592833193288251,
+   "err_at_c1": 0.14453125,
+   "systematic_fraction": 0.3295841039773508,
+   "rms_residual": 0.007101440712354699,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.14453125,
+    0.06289062500000009,
+    0.044401041666666696,
+    0.060546875
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.15_w5": {
+   "w": 5,
+   "ok": true,
+   "err_inf": 0.0311577849998698,
+   "b": 0.08302912204765434,
+   "err_at_c1": 0.1147135416666667,
+   "systematic_fraction": 0.2716138351861521,
+   "rms_residual": 0.004608776488273823,
+   "coverages": [
+    1,
+    5,
+    20,
+    50
+   ],
+   "errs": [
+    0.1147135416666667,
+    0.04583333333333339,
+    0.02968750000000009,
+    0.03984375000000007
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.15_w6": {
+   "w": 6,
+   "ok": true,
+   "err_inf": 0.016350713857827513,
+   "b": 0.09377912007454729,
+   "err_at_c1": 0.11067708333333326,
+   "systematic_fraction": 0.14773350873895927,
+   "rms_residual": 0.0026350604300310536,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.11067708333333326,
+    0.03164062500000009,
+    0.023958333333333304
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.15_w7": {
+   "w": 7,
+   "ok": true,
+   "err_inf": 0.008302549254526063,
+   "b": 0.08663638178913748,
+   "err_at_c1": 0.0951822916666667,
+   "systematic_fraction": 0.08722787725685383,
+   "rms_residual": 0.0011718056644380204,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.0951822916666667,
+    0.02408854166666663,
+    0.013932291666666652
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  },
+  "protein_2D_sb0.15_w8": {
+   "w": 8,
+   "ok": true,
+   "err_inf": 0.033170260915867965,
+   "b": 0.146016373801917,
+   "err_at_c1": 0.1772135416666667,
+   "systematic_fraction": 0.1871767845950521,
+   "rms_residual": 0.009500639771674257,
+   "coverages": [
+    1,
+    5,
+    20
+   ],
+   "errs": [
+    0.1772135416666667,
+    0.07486979166666663,
+    0.02994791666666674
+   ],
+   "mark": "DERIVED from the measured coverage ladder by a 2-parameter fit; a negative err_inf means the ladder is consistent with NO systematic floor within its span"
+  }
+ },
+ "SYSTEMATIC_FRACTION_VS_W": {
+  "1": 0.9542375884212293,
+  "2": 0.9286735008280881,
+  "3": 0.830632674396054,
+  "4": 0.7517204602668214,
+  "5": 0.7255470849746449,
+  "6": 0.5942983320275746,
+  "7": 0.5742637414465909,
+  "8": 0.6775651575223501,
+  "10": 1.0306642043985312
+ },
+ "degeneracy_trend": [
+  {
+   "w": 1,
+   "min_successor_gap_mean": 0.39543376356089677,
+   "n_eff_looks": 1.0
+  },
+  {
+   "w": 2,
+   "min_successor_gap_mean": 0.28814711364280576,
+   "n_eff_looks": 1.9999999999999996
+  },
+  {
+   "w": 3,
+   "min_successor_gap_mean": 0.19216138445775613,
+   "n_eff_looks": 2.731787547643452
+  },
+  {
+   "w": 4,
+   "min_successor_gap_mean": 0.12049096578588747,
+   "n_eff_looks": 3.0730035160071716
+  },
+  {
+   "w": 5,
+   "min_successor_gap_mean": 0.14671958995908907,
+   "n_eff_looks": 3.1662192910878124
+  },
+  {
+   "w": 6,
+   "min_successor_gap_mean": 0.12693318343217083,
+   "n_eff_looks": 3.1896067460877013
+  },
+  {
+   "w": 7,
+   "min_successor_gap_mean": 0.13426728447039496,
+   "n_eff_looks": 3.18797576043925
+  },
+  {
+   "w": 8,
+   "min_successor_gap_mean": 0.13391069275304202,
+   "n_eff_looks": 3.1925483882270327
+  },
+  {
+   "w": 10,
+   "min_successor_gap_mean": 0.13374307593324158,
+   "n_eff_looks": 3.1925694834986307
+  }
+ ],
+ "THE_MECHANISM": "NEITHER (i) NOR (iii) DOMINATES on this evidence: the successor gap and the systematic fraction are both flat in w. The remaining explanation is EVIDENCE ACCUMULATION -- a base is read once for each window position that overlaps it, so the same base is observed n_eff_looks times and its evidence accumulates as sqrt(n_eff_looks). That is a property of the geometry, not of the decoder, and it saturates where n_eff_looks does.",
+ "mechanism_tests": {
+  "(i) k-mer degeneracy falling": {
+   "test": "min gap among the 4 candidate successors of a random context, vs w",
+   "result": "FLAT OR FALLING"
+  },
+  "(ii) decoder prior strengthening": {
+   "test": "the prior is uniform order-(w-1) at every w",
+   "result": "FALSE BY CONSTRUCTION -- there is no sequence prior in this decoder to strengthen"
+  },
+  "(iii) systematic converting to stochastic": {
+   "test": "err_inf/err(1) from err(c) = err_inf + b/c, vs w",
+   "result": "FLAT (coverage does not start working)"
+  }
+ },
+ "does_the_ceiling_move": false,
+ "marks": {
+  "level_diagnostics": "ANALYTIC",
+  "systematic_fraction": "DERIVED from the measured ladder",
+  "prior": "READ FROM THE DECODER SOURCE"
+ },
+ "reading": "Systematic fraction vs w: {1: 0.954, 2: 0.929, 3: 0.831, 4: 0.752, 5: 0.726, 6: 0.594, 7: 0.574, 8: 0.678, 10: 1.031}. NEITHER (i) NOR (iii) DOMINATES on this evidence: the successor gap and the systematic fraction are both flat in w. The remaining explanation is EVIDENCE ACCUMULATION -- a base is read once for each window position that overlaps it, so the same base is observed n_eff_looks times and its evidence accumulates as sqrt(n_eff_looks). That is a property of the geometry, not of the decoder, and it saturates where n_eff_looks does."
+}

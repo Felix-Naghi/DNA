@@ -1,0 +1,185 @@
+[19:47:21]   chain2: stage 1 running ['K3'], 17 items done, waited 0s
+[19:52:21]   chain2: stage 1 running ['K3'], 17 items done, waited 300s
+[19:55:21]   chain2: stage 1 running ['K3'], 17 items done, waited 480s
+[19:55:51]   chain2: stage 1 running ['K3'], 17 items done, waited 510s
+[19:56:51]   chain2: stage 1 running ['K4'], 18 items done, waited 570s
+[19:58:21]   chain2: stage 1 running ['K4'], 18 items done, waited 660s
+[19:59:21]   chain2: stage 1 running ['K4'], 18 items done, waited 720s
+[20:03:51]   chain2: stage 1 running ['K4'], 18 items done, waited 990s
+[20:05:21]   chain2: stage 1 running [], 19 items done, waited 1080s
+[20:07:51]   chain2: stage 1 running [], 19 items done, waited 1230s
+[20:09:21]   chain2: stage 1 running ['S1'], 19 items done, waited 1320s
+[20:11:52]   chain2: stage 1 running ['S1'], 19 items done, waited 1470s
+[20:13:22]   chain2: stage 1 running ['S1'], 19 items done, waited 1560s
+[20:15:22]   chain2: stage 1 running ['S1'], 19 items done, waited 1680s
+[20:16:52]   chain2: stage 1 running ['S2'], 20 items done, waited 1770s
+[20:19:52]   chain2: stage 1 running ['S2'], 20 items done, waited 1950s
+[20:22:52]   chain2: stage 1 running ['S2'], 20 items done, waited 2130s
+[20:25:52]   chain2: stage 1 running ['S2'], 20 items done, waited 2310s
+[20:28:52]   chain2: stage 1 running ['S2'], 20 items done, waited 2490s
+[20:32:22]   chain2: stage 1 running ['S2'], 20 items done, waited 2700s
+[20:34:52]   chain2: stage 1 running ['S2'], 20 items done, waited 2850s
+[20:37:52]   chain2: stage 1 running ['S2'], 20 items done, waited 3030s
+[20:40:52]   chain2: stage 1 running ['S3'], 21 items done, waited 3210s
+[20:46:52]   chain2: stage 1 running ['S3'], 21 items done, waited 3571s
+[20:52:52]   chain2: stage 1 running ['S3'], 21 items done, waited 3931s
+[20:58:22]   chain2: stage 1 running ['S3'], 21 items done, waited 4261s
+[21:04:22]   chain2: stage 1 running ['X1'], 23 items done, waited 4621s
+[21:05:22]   chain2: stage 1 running ['X1'], 23 items done, waited 4681s
+[21:05:52]   chain2: stage 1 running ['X1'], 23 items done, waited 4711s
+[21:07:22]   chain2: stage 1 running ['X1'], 23 items done, waited 4801s
+[21:07:52]   chain2: stage 1 running ['X2'], 24 items done, waited 4831s
+[21:08:22]   chain2: stage 1 running ['O1'], 26 items done, waited 4861s
+[21:09:22]   chain2: stage 1 running ['O1'], 26 items done, waited 4921s
+[21:09:52]   chain2: stage 1 running ['O1'], 26 items done, waited 4951s
+[21:10:22]   chain2: stage 1 running ['O2'], 27 items done, waited 4981s
+[21:10:52]   chain2: stage 1 finished at 2026-07-26 21:10:34
+[21:10:52]   chain2: starting stage 2 (finished)
+[21:10:52]   determinism harness: source changed, re-running ...
+[21:12:18]   PASS  D1_separate_processes_identical
+[21:12:18]     PASS  D2_declared_seed_changes_output
+[21:12:18]     PASS  D3_pool_digest_stable
+[21:12:18]     PASS  D4_pythonhashseed_has_no_effect
+[21:12:18]     PASS  D5_no_hash_seed_sites_remain
+[21:12:18]   determinism harness: PASS  -> C:\Users\adria\Downloads\DNA\results\s12\determinism.json
+[21:12:18] === W0 ===
+[21:12:27]         W0  gate le 0.0  metric 0.0  control 0.0  -> PASS
+[21:12:27]   [W0] done in 8s
+[21:12:27] === W1 ===
+[21:12:27]     [W1] 480 jobs / 22 workers / 8 pools
+[21:16:31]       [W1] 120/480 244s eta 733s
+[21:18:59]       [W1] 240/480 392s eta 392s
+[21:21:18]       [W1] 360/480 532s eta 177s
+[21:23:43]       [W1] 480/480 677s eta 0s
+[21:23:43]         W1  gate none None  metric None  control None  sd_pool 0.0051  -> MEASURED
+[21:23:43]   [W1] done in 677s
+[21:23:43] === W2 ===
+[21:23:43]     [W2] 288 jobs / 22 workers / 8 pools
+[21:27:29]       [W2] 72/288 226s eta 677s
+[21:30:23]       [W2] 144/288 400s eta 400s
+[21:33:14]       [W2] 216/288 571s eta 190s
+[21:36:24]       [W2] 288/288 761s eta 0s
+[21:36:24]         W2  gate gt_control 0.0  metric 0.0031  control 0.0034  sd_pool 0.0007  -> FAIL
+[21:36:24]   [W2] done in 761s
+[21:36:24] === W3 ===
+[21:36:24]     [W3] 1024 jobs / 22 workers / 8 pools
+[21:49:11]       [W3] 256/1024 767s eta 2301s
+[21:58:48]       [W3] 512/1024 1344s eta 1344s
+[22:08:18]       [W3] 768/1024 1914s eta 638s
+[22:19:24]       [W3] 1024/1024 2579s eta 0s
+[22:19:24]         W3  gate none None  metric None  control None  sd_pool 0.0069  -> MEASURED
+[22:19:24]   [W3] done in 2580s
+[22:19:24] === W4 ===
+[22:19:24]         W4  gate none None  metric 0.8419  control 0.9097  sd_pool 0.0007  -> MEASURED
+[22:19:24]   [W4] done in 0s
+[22:19:24] === Y1 ===
+[22:19:25]       probe w=3: 0.59 s/read
+[22:19:27]       probe w=4: 0.71 s/read
+[22:19:28]       probe w=5: 0.82 s/read
+[22:19:31]       probe w=6: 1.35 s/read
+[22:19:37]       probe w=7: 2.97 s/read
+[22:19:37]     Y1 using w = [3, 4, 5, 6, 7] (measured budget 4.0 s/read)
+[22:19:37]     [Y1] 320 jobs / 22 workers / 8 pools
+[22:22:37]       [Y1] 80/320 181s eta 542s
+[22:26:34]       [Y1] 160/320 417s eta 417s
+[22:36:36]       [Y1] 240/320 1019s eta 340s
+[23:03:38]       [Y1] 320/320 2641s eta 0s
+[23:03:38]         Y1  gate none None  metric None  control None  sd_pool 0.0038  -> MEASURED
+[23:03:38]   [Y1] done in 2654s
+[23:03:38] === Y1b ===
+[23:03:38]     [Y1b] 240 jobs / 22 workers / 8 pools
+[23:04:28]       [Y1b] 60/240 50s eta 151s
+[23:05:15]       [Y1b] 120/240 97s eta 97s
+[23:06:01]       [Y1b] 180/240 143s eta 48s
+[23:06:39]       [Y1b] 240/240 182s eta 0s
+[23:06:39]        Y1b  gate none None  metric None  control None  sd_pool 0.0049  -> MEASURED
+[23:06:39]   [Y1b] done in 182s
+[23:06:39] === Y2 ===
+[23:06:39]         Y2  gate none None  metric None  control 0.0  -> MEASURED
+[23:06:39]   [Y2] done in 0s
+[23:06:39] === Y3 ===
+[23:06:39]         Y3  gate none None  metric 0.5573  control 0.0056  -> MEASURED
+[23:06:39]   [Y3] done in 0s
+[23:06:39] === Z1 ===
+[23:06:40]         Z1  gate none None  metric None  control None  -> MEASURED
+[23:06:40]   [Z1] done in 0s
+[23:06:40] === Z2 ===
+[23:06:40]     [Z2] 448 jobs / 22 workers / 8 pools
+[23:11:04]       [Z2] 112/448 264s eta 793s
+[23:13:47]       [Z2] 224/448 427s eta 427s
+[23:16:31]       [Z2] 336/448 591s eta 197s
+[23:18:59]       [Z2] 448/448 739s eta 0s
+[23:18:59]         Z2  gate none None  metric None  control 0.0  sd_pool 0.0043  -> MEASURED
+[23:18:59]   [Z2] done in 739s
+[23:18:59] === Z3 ===
+[23:18:59]     [Z3] 512 jobs / 22 workers / 8 pools
+[23:20:16]       [Z3] 128/512 78s eta 233s
+[23:21:45]       [Z3] 256/512 166s eta 166s
+[23:24:46]       [Z3] 384/512 347s eta 116s
+[23:32:07]       [Z3] 512/512 788s eta 0s
+[23:32:07]         Z3  gate none None  metric 1.9475  control 0.5  sd_pool 0.0061  -> MEASURED
+[23:32:07]   [Z3] done in 788s
+[23:32:07] === Z4 ===
+[23:32:07]         Z4  gate none None  metric 19.0  control 0.0  -> MEASURED
+[23:32:07]   [Z4] done in 0s
+[23:32:07] === R1 ===
+[23:32:07]     [R1] 720 jobs / 22 workers / 6 pools
+[23:56:50]       [R1] 180/720 1483s eta 4448s
+[00:18:30]       [R1] 360/720 2782s eta 2782s
+[00:38:22]       [R1] 540/720 3975s eta 1325s
+[00:58:02]       [R1] 720/720 5155s eta 0s
+[00:58:02]         R1  gate none None  metric 0.1144  control 0.0666  sd_pool 0.0060  -> MEASURED
+[00:58:02]   [R1] done in 5155s
+[00:58:02] === R2 ===
+[00:58:02]     [R2] 640 jobs / 22 workers / 8 pools
+[01:01:18]       [R2] 160/640 196s eta 588s
+[01:05:31]       [R2] 320/640 449s eta 449s
+[01:08:34]       [R2] 480/640 632s eta 211s
+[01:12:56]       [R2] 640/640 894s eta 0s
+[01:12:56]         R2  gate none None  metric 1.0  control 1.0  sd_pool 0.0112  -> MEASURED
+[01:12:56]   [R2] done in 894s
+[01:12:56] === R3 ===
+[01:12:56]     [R3-OAT] 864 jobs / 22 workers / 8 pools
+[01:16:25]       [R3-OAT] 216/864 210s eta 629s
+[01:18:47]       [R3-OAT] 432/864 351s eta 351s
+[01:21:36]       [R3-OAT] 648/864 520s eta 173s
+[01:23:57]       [R3-OAT] 864/864 661s eta 0s
+[01:23:57]     [R3-LHS-b3.0] 1000 jobs / 22 workers / 8 pools
+[01:25:14]       [R3-LHS-b3.0] 250/1000 77s eta 231s
+[01:26:22]       [R3-LHS-b3.0] 500/1000 145s eta 145s
+[01:27:35]       [R3-LHS-b3.0] 750/1000 218s eta 73s
+[01:28:54]       [R3-LHS-b3.0] 1000/1000 296s eta 0s
+[01:28:54]     [R3-LHS-b1.5] 1000 jobs / 22 workers / 8 pools
+[01:30:10]       [R3-LHS-b1.5] 250/1000 76s eta 228s
+[01:31:20]       [R3-LHS-b1.5] 500/1000 146s eta 146s
+[01:32:29]       [R3-LHS-b1.5] 750/1000 215s eta 72s
+[01:33:50]       [R3-LHS-b1.5] 1000/1000 296s eta 0s
+[01:33:50]     [R3-Sobol] 1920 jobs / 22 workers / 8 pools
+[01:36:08]       [R3-Sobol] 480/1920 138s eta 413s
+[01:38:23]       [R3-Sobol] 960/1920 273s eta 273s
+[01:40:41]       [R3-Sobol] 1440/1920 410s eta 137s
+[01:43:01]       [R3-Sobol] 1920/1920 550s eta 0s
+[01:43:01]         R3  gate none None  metric 0.07  control 0.007  -> MEASURED
+[01:43:01]   [R3] done in 1805s
+[01:43:01] === A1 ===
+[01:43:01]         A1  gate none None  metric None  control None  -> MEASURED
+[01:43:01]   [A1] done in 0s
+[01:43:01] === A2 ===
+[01:43:01]     [A2] 32 jobs / family pools ['Coronaviridae', 'Flaviviridae', 'Picornaviridae', 'Retroviridae', 'Herpesviridae', 'Papillomaviridae', 'Poxviridae', 'Reoviridae']
+[01:44:29]         A2  gate none None  metric 0.0054  control 0.3372  -> MEASURED
+[01:44:29]   [A2] done in 88s
+[01:44:29] === A3 ===
+[01:44:29]     [A3] 96 jobs / 22 workers / 8 pools
+[01:45:29]       [A3] 24/96 61s eta 182s
+[01:46:00]       [A3] 48/96 91s eta 91s
+[01:46:30]       [A3] 72/96 122s eta 41s
+[01:46:52]       [A3] 96/96 143s eta 0s
+[01:46:52]         A3  gate none None  metric 0.004  control 0.0037  sd_pool 0.0037  -> MEASURED
+[01:46:52]   [A3] done in 143s
+[01:46:52] === A4 ===
+[01:46:52]         A4  gate le 0.05  metric 0.0  control 0.05  -> PASS
+[01:46:52]   [A4] done in 0s
+[01:46:52] === R4 ===
+[01:46:52]         R4  gate none None  metric None  control None  -> MEASURED
+[01:46:52]   [R4] done in 0s
+[01:46:52] STAGE 2 QUEUE DRAINED

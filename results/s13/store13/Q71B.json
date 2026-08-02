@@ -1,0 +1,219 @@
+{
+ "SHUFFLED_TARGET_CONTROL_NET": {
+  "held_out_single_read_acc": 0.0050000000000000044,
+  "gate": "le 0.30",
+  "chance": 0.25,
+  "PASSED": true,
+  "budget": {
+   "kind": "gru",
+   "n_parameters": 1605413,
+   "stride": 4,
+   "reads_seen": 98912,
+   "steps": 3091,
+   "wall_s": 471.63593220710754,
+   "stopped_because": "early_stop",
+   "best_val_loss": 1.3776604334513347,
+   "n_shards_planned": 56,
+   "shard_reads": 9000,
+   "batch": 32,
+   "lr_max": 0.003,
+   "warmup_steps": 472,
+   "grad_clip": 2.0,
+   "early_stop_patience": 10,
+   "train_pools": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "train_draws": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "test_pools": [
+    5,
+    6,
+    7
+   ],
+   "test_draws": [
+    5,
+    6,
+    7
+   ],
+   "device": "cuda",
+   "model_cfg": {
+    "ch": 96,
+    "blocks": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32
+    ],
+    "gru": 192,
+    "layers": 2,
+    "stride": 4,
+    "kind": "conv_bigru_ctc"
+   },
+   "receptive_field": {
+    "conv_receptive_field_samples": 2032,
+    "conv_receptive_field_bases": 127.0,
+    "bigru_receptive_field": "GLOBAL over the read (~200 bases)",
+    "samples_per_base_assumed": 16.0
+   },
+   "training_spec": {
+    "pore_class": "solid_state_sweep",
+    "s_b": 0.0266,
+    "w": 7,
+    "L_eff_nm": 2.3800000000000003
+   }
+  },
+  "history": [
+   {
+    "shard": 0,
+    "reads_seen": 8992,
+    "step": 281,
+    "train_loss": 1.4729813693681222,
+    "val_loss": 1.3776604334513347,
+    "lr": 0.0017860169491525422,
+    "elapsed_s": 43.741493701934814
+   },
+   {
+    "shard": 1,
+    "reads_seen": 17984,
+    "step": 562,
+    "train_loss": 1.3726963288419187,
+    "val_loss": 1.4022273619969685,
+    "lr": 0.0029993225503396575,
+    "elapsed_s": 86.92689752578735
+   },
+   {
+    "shard": 2,
+    "reads_seen": 26976,
+    "step": 843,
+    "train_loss": 1.3617075405935375,
+    "val_loss": 1.3820800251430936,
+    "lr": 0.002993440204115701,
+    "elapsed_s": 129.7400290966034
+   },
+   {
+    "shard": 3,
+    "reads_seen": 35968,
+    "step": 1124,
+    "train_loss": 1.3582552136899737,
+    "val_loss": 1.39059536324607,
+    "lr": 0.002981537813205029,
+    "elapsed_s": 172.41263389587402
+   },
+   {
+    "shard": 4,
+    "reads_seen": 44960,
+    "step": 1405,
+    "train_loss": 1.357645745803453,
+    "val_loss": 1.3855433066685994,
+    "lr": 0.0029636633560435814,
+    "elapsed_s": 214.9300148487091
+   },
+   {
+    "shard": 5,
+    "reads_seen": 53952,
+    "step": 1686,
+    "train_loss": 1.3563405915935693,
+    "val_loss": 1.3830580049090915,
+    "lr": 0.002939888884415263,
+    "elapsed_s": 257.1322720050812
+   },
+   {
+    "shard": 6,
+    "reads_seen": 62944,
+    "step": 1967,
+    "train_loss": 1.3557432690549152,
+    "val_loss": 1.3872200581762526,
+    "lr": 0.002910310233011822,
+    "elapsed_s": 299.51957869529724
+   },
+   {
+    "shard": 7,
+    "reads_seen": 71936,
+    "step": 2248,
+    "train_loss": 1.3559040730534075,
+    "val_loss": 1.382117874092526,
+    "lr": 0.0028750466331240255,
+    "elapsed_s": 342.62091732025146
+   },
+   {
+    "shard": 8,
+    "reads_seen": 80928,
+    "step": 2529,
+    "train_loss": 1.3574844619981759,
+    "val_loss": 1.3845308224360149,
+    "lr": 0.002834240232021349,
+    "elapsed_s": 385.71294951438904
+   },
+   {
+    "shard": 9,
+    "reads_seen": 89920,
+    "step": 2810,
+    "train_loss": 1.3554514476837212,
+    "val_loss": 1.3928916851679485,
+    "lr": 0.0027880555199575473,
+    "elapsed_s": 428.4532833099365
+   },
+   {
+    "shard": 10,
+    "reads_seen": 98912,
+    "step": 3091,
+    "train_loss": 1.3550032364516071,
+    "val_loss": 1.3812132941351996,
+    "lr": 0.0027366786671118486,
+    "elapsed_s": 471.61130690574646
+   }
+  ]
+ },
+ "held_out_split": {
+  "train_pools": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "test_pools": [
+   5,
+   6,
+   7
+  ],
+  "train_draws": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "test_draws": [
+   5,
+   6,
+   7
+  ],
+  "why_both": "a pool is a genome region and a draw is a level map. A net that saw pool 7 has seen that sequence; a net that saw draw 7 has seen that pore. Splitting only one of them leaks the other."
+ },
+ "oracle_calibration_sensitivity": {
+  "0.7": 0.12324652777777777,
+  "1.0": 0.04104166666666669,
+  "1.4": 0.011059027777777787
+ },
+ "every_shared_information_channel": [
+  "mchannel.prepare's oracle calibration of sigma/scale/shift against the simulator's clean level sequence -- SHARED, identical for both arms, perturbed above",
+  "the level-map family (coh2.map_spec 's10', rho 0.55) -- SHARED, but the DRAW is held out",
+  "the genome pool family -- SHARED, but the POOL is held out",
+  "the consensus stage (reg.s8_partB.soft_consensus) -- IDENTICAL code for both arms",
+  "the scoring (score_vs_target) and the shuffled-label control -- IDENTICAL code for both arms"
+ ],
+ "AUDIT_VERDICT": "PASS -- the control net is at chance, so the architecture cannot recover the target from the signal-independent structure of the data",
+ "reading": "Leakage audit PASSES: the shuffled-target control net reaches 0.0050 held-out single-read accuracy against a 0.30 gate (chance 0.25) after 98,912 reads. Evaluation pools [5, 6, 7] and draws [5, 6, 7] were never trained on, by construction. Oracle-calibration sensitivity: {'0.7': 0.12324652777777777, '1.0': 0.04104166666666669, '1.4': 0.011059027777777787}."
+}

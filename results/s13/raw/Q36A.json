@@ -1,0 +1,147 @@
+{
+ "id": "Q36A",
+ "block": "Q36",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 7.0,
+ "control": 3.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "quiet probe obtained: w=3 0.176 s/read, w=4 0.195 s/read, w=5 0.312 s/read, w=6 0.621 s/read, w=7 2.292 s/read, w=8 10.049 s/read against a 4.0 s/read budget. Largest affordable w = 7; Y2 assumed 3. Y2's truncation was NOT justified -- it never measured w in [4, 5, 6, 7]",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Y2's cost probe was CONTENTION-DAMAGED on all three attempts, so its exact window sweep stopped at w = 3 on a conservative default rather than on a measured cost. The prediction is that a quiet probe finds the machine FASTER than the default assumed, so w = 4 and possibly w = 5 are affordable inside the 4.0 s/read budget -- which would mean Y2's window conclusion (one length clearing on the mean, `truncated_by_cost: true`) was decided by a failed measurement and understates the affordable window.",
+ "prediction": "re-run `part_q20.cost_probe` at w = 3 upward to W_EXACT_MAX with 8 attempts instead of 3, discarding any probe taken with an outsider python alive exactly as Y2 does, under the driver's single-writer lock. DELIVERABLE: seconds per read at each w with the attempt count and the contention verdict on each; the largest w inside the 4.0 s/read budget; an explicit statement of whether Y2's w = 3 truncation was justified; and, if it was not, the number of window rows Y2 never measured. metric = the largest affordable w; control = the w = 3 Y2 assumed. No gate -- the numbers are the record.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 63.43863010406494,
+ "t": "2026-07-29 23:28:52",
+ "detail": {
+  "probes": [
+   {
+    "w": 3,
+    "L_eff_nm": 1.02,
+    "secs_per_read": 0.17581355571746826,
+    "wall_s": 0.703254222869873,
+    "n_reads": 4,
+    "n_consensus": 1,
+    "contention_damaged": false,
+    "attempts_used": 1,
+    "attempts_allowed": 8
+   },
+   {
+    "w": 4,
+    "L_eff_nm": 1.36,
+    "secs_per_read": 0.19482457637786865,
+    "wall_s": 0.7792983055114746,
+    "n_reads": 4,
+    "n_consensus": 1,
+    "contention_damaged": false,
+    "attempts_used": 1,
+    "attempts_allowed": 8
+   },
+   {
+    "w": 5,
+    "L_eff_nm": 1.7,
+    "secs_per_read": 0.3123874068260193,
+    "wall_s": 1.2495496273040771,
+    "n_reads": 4,
+    "n_consensus": 1,
+    "contention_damaged": false,
+    "attempts_used": 1,
+    "attempts_allowed": 8
+   },
+   {
+    "w": 6,
+    "L_eff_nm": 2.04,
+    "secs_per_read": 0.6214929223060608,
+    "wall_s": 2.485971689224243,
+    "n_reads": 4,
+    "n_consensus": 1,
+    "contention_damaged": false,
+    "attempts_used": 1,
+    "attempts_allowed": 8
+   },
+   {
+    "w": 7,
+    "L_eff_nm": 2.38,
+    "secs_per_read": 2.2918991446495056,
+    "wall_s": 9.167596578598022,
+    "n_reads": 4,
+    "n_consensus": 1,
+    "contention_damaged": false,
+    "attempts_used": 1,
+    "attempts_allowed": 8
+   },
+   {
+    "w": 8,
+    "L_eff_nm": 2.72,
+    "secs_per_read": 10.049201726913452,
+    "wall_s": 40.19680690765381,
+    "n_reads": 4,
+    "n_consensus": 1,
+    "contention_damaged": false,
+    "attempts_used": 1,
+    "attempts_allowed": 8
+   }
+  ],
+  "secs_per_read_by_w": {
+   "3": 0.17581355571746826,
+   "4": 0.19482457637786865,
+   "5": 0.3123874068260193,
+   "6": 0.6214929223060608,
+   "7": 2.2918991446495056,
+   "8": 10.049201726913452
+  },
+  "budget_s_per_read": 4.0,
+  "w_start": 3,
+  "w_exact_max_tried": 8,
+  "attempts_allowed": 8,
+  "backoff_note": "cost_probe sleeps 20 s between discarded attempts, so 8 attempts is up to ~3 minutes of waiting for a quiet machine rather than Y2's ~1 minute",
+  "any_quiet_probe_obtained": true,
+  "largest_affordable_w": 7,
+  "y2_assumed_w_exact_max_affordable": 3,
+  "y2_truncated_by_cost": true,
+  "y2_cost_probe_on_disk": [
+   {
+    "w": 3,
+    "contention_damaged": true,
+    "attempts_used": 3,
+    "note": "no quiet probe obtainable; the sweep top is set from the conservative default instead"
+   }
+  ],
+  "y2_truncation_justified": false,
+  "extra_w_values_y2_never_measured": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "what_this_does_not_do": "it does not re-run Y2's ACCURACY rows at the newly affordable windows. It establishes the cost numbers the brief asked for and states how many window rows are missing; measuring them is part_q20's sweep, re-run with this ceiling.",
+  "reading": "quiet probe obtained: w=3 0.176 s/read, w=4 0.195 s/read, w=5 0.312 s/read, w=6 0.621 s/read, w=7 2.292 s/read, w=8 10.049 s/read against a 4.0 s/read budget. Largest affordable w = 7; Y2 assumed 3. Y2's truncation was NOT justified -- it never measured w in [4, 5, 6, 7]"
+ },
+ "rows": []
+}

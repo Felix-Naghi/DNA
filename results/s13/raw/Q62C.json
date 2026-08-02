@@ -1,0 +1,128 @@
+{
+ "id": "Q62C",
+ "block": "Q62",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.2842755519256767,
+ "control": 0.09617093999388056,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "At the chosen point the walls rank W2 (-0.2843 per one decade of slowdown), W3 (+0.0962 per a factor of 3 on the noise density), W1 (+0.0607 per a factor of 2 on s_b). BINDING FIRST: W2 motion (the brake).",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Which of the three walls binds FIRST at the chosen point, so effort is not misallocated again. This project has twice optimised a non-binding axis.",
+ "prediction": "at the chosen point, compute the accuracy sensitivity to each of the three axes separately -- one-at-a-time, from the fitted response surface AND from the simulated neighbours where they exist -- and rank them. The largest |d(accuracy)| per realistic unit of movement is the binding wall. Report the ranking with the movement unit stated for each axis, because a ranking without units is meaningless: 'noise' can be moved 30x for money and s_b cannot be moved at all without a different membrane.",
+ "param_marks": {
+  "sensitivity": "OAT, from the Q62A fit and its simulated points",
+  "units": "stated per axis: a factor on s_b, a decade on the brake, a factor on the amplifier noise density"
+ },
+ "seed": 1337,
+ "wall_s": 0.004003047943115234,
+ "t": "2026-07-31 22:58:50",
+ "detail": {
+  "chosen_point": {
+   "bracket": "2D",
+   "s_b": 0.2426,
+   "w_eff": 7,
+   "slowdown": 1.0,
+   "i_white_amp": 0.02,
+   "v_bases": 1000.0,
+   "coverage": 1,
+   "acc": 0.92265625,
+   "ctrl": 0.4689453125,
+   "sem_over_draws": 0.0037467433775880687
+  },
+  "fit_used": {
+   "form": "acc = a + b ln(noise/level) + c ln(min(spb,16)) + d ln(w_eff)",
+   "coefficients": [
+    0.6429458912429783,
+    -0.08753856204400581,
+    -0.12345930354132273,
+    0.03419662266246286
+   ],
+   "rms_residual": 0.12831251423828344,
+   "r2": 0.7301884920027354,
+   "n_points": 14,
+   "feature_span": {
+    "ln_total_rel": [
+     -3.8010244379085556,
+     6.668032292902433
+    ],
+    "ln_spb": [
+     1.5686159179138452,
+     2.772588722239781
+    ],
+    "ln_w": [
+     0.0,
+     1.9459101490553132
+    ]
+   },
+   "mark": "FITTED to SIMULATED points. Every prediction from it is PREDICTED-FROM-FIT and none is used to decide the gate."
+  },
+  "walls_ranked_by_accuracy_per_realistic_unit": [
+   {
+    "wall": "W2 motion (the brake)",
+    "movement_unit": "one decade of slowdown",
+    "d_acc": -0.2842755519256767,
+    "how_it_is_moved": "ionic-liquid viscosity gradient, LiCl, glycerol, bias, temperature -- and every one of them costs signal, which feeds back into the noise-to-level feature with the opposite sign. The d_acc here is the SAMPLING half only and is therefore an OVERSTATEMENT of what a decade of brake actually buys.",
+    "cost_to_move": "$60-90 of chemistry, plus the conductivity penalty",
+    "mark": "ASSUMED slowdown, MODELLED signal cost"
+   },
+   {
+    "wall": "W3 amplifier (the front end)",
+    "movement_unit": "a factor of 3 on the noise density",
+    "d_acc": 0.09617093999388056,
+    "how_it_is_moved": "money. 0.060 -> 0.020 pA/rtHz is a patch-clamp-class instrument or a careful narrow-band TIA.",
+    "cost_to_move": "$120 to $2500",
+    "mark": "the one axis on this list that is purely purchasable"
+   },
+   {
+    "wall": "W1 s_b (the level spread / the membrane)",
+    "movement_unit": "a factor of 2 on s_b",
+    "d_acc": 0.06067710747107447,
+    "how_it_is_moved": "only by a different membrane or a different pore chemistry. It is NOT a purchasable knob: Q49E found no cheap SiN route and Q49D's residual needs chemical interaction that this model does not parameterise.",
+    "cost_to_move": "a new membrane material -- the whole 2D bet",
+    "mark": "SIMULATED-SOURCE at the 2D bracket"
+   }
+  ],
+  "THE_BINDING_WALL": "W2 motion (the brake)",
+  "why_the_units_matter": "a ranking of raw sensitivities would put the noise-to-level ratio first every time, because s_b, the brake's signal cost and the amplifier all enter the response through it. That is a property of the surrogate, not of the device. Ranking by REALISTIC MOVEMENT PER AXIS is the only version of this question with a decision attached, and it is the version this project got wrong twice.",
+  "the_honest_limitation": "the fit has three features and cannot separate s_b from amplifier noise -- both move the same feature. The separation above is made by the MOVEMENT UNIT and the COST, which come from outside the fit. Where a simulated neighbour exists on only one axis, the ranking on the other two is UNVERIFIED and is marked so.",
+  "what_this_replaces": "Q55 found the protein path binds on the amplifier; Q49-Q54 found the SiN path binds on s_b. This item asks the same question of the 2D-plus-brake configuration, which is a device neither of those answers describes.",
+  "reading": "At the chosen point the walls rank W2 (-0.2843 per one decade of slowdown), W3 (+0.0962 per a factor of 3 on the noise density), W1 (+0.0607 per a factor of 2 on s_b). BINDING FIRST: W2 motion (the brake)."
+ },
+ "rows": [
+  {
+   "wall": "W2 motion (the brake)",
+   "movement_unit": "one decade of slowdown",
+   "d_acc": -0.2842755519256767,
+   "how_it_is_moved": "ionic-liquid viscosity gradient, LiCl, glycerol, bias, temperature -- and every one of them costs signal, which feeds back into the noise-to-level feature with the opposite sign. The d_acc here is the SAMPLING half only and is therefore an OVERSTATEMENT of what a decade of brake actually buys.",
+   "cost_to_move": "$60-90 of chemistry, plus the conductivity penalty",
+   "mark": "ASSUMED slowdown, MODELLED signal cost"
+  },
+  {
+   "wall": "W3 amplifier (the front end)",
+   "movement_unit": "a factor of 3 on the noise density",
+   "d_acc": 0.09617093999388056,
+   "how_it_is_moved": "money. 0.060 -> 0.020 pA/rtHz is a patch-clamp-class instrument or a careful narrow-band TIA.",
+   "cost_to_move": "$120 to $2500",
+   "mark": "the one axis on this list that is purely purchasable"
+  },
+  {
+   "wall": "W1 s_b (the level spread / the membrane)",
+   "movement_unit": "a factor of 2 on s_b",
+   "d_acc": 0.06067710747107447,
+   "how_it_is_moved": "only by a different membrane or a different pore chemistry. It is NOT a purchasable knob: Q49E found no cheap SiN route and Q49D's residual needs chemical interaction that this model does not parameterise.",
+   "cost_to_move": "a new membrane material -- the whole 2D bet",
+   "mark": "SIMULATED-SOURCE at the 2D bracket"
+  }
+ ]
+}

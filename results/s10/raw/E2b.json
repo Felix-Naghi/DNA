@@ -1,0 +1,95 @@
+{
+ "id": "E2b",
+ "block": "E",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.5939062500000001,
+ "control": 0.5939062500000001,
+ "verdict": "MEASURED",
+ "note": "best accuracy when the k-mer coupling also SHIFTS the level, decoded by the existing decoder with no change",
+ "hypothesis": "If the k-mer-dependent noise also SHIFTS the level, it is extra signal rather than nuisance and the existing decoder gains for free.",
+ "prediction": "accuracy vs coupling strength; report whether the gain is from the shift or from the variance.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "f_delta": "ASSUMED (E1: mechanism bandwidth, 1e3-1e9 Hz, never measured)",
+  "kmer_noise_coupling": "ASSUMED (E2: swept 0-1, never measured)"
+ },
+ "seed": 1337,
+ "wall_s": 150.82902693748474,
+ "t": "2026-07-26 10:08:13",
+ "detail": {
+  "rows": [
+   {
+    "kappa": 0.0,
+    "level_shift": true,
+    "acc_pooled_variance": 0.5939062500000001,
+    "acc_heteroscedastic": 0.5939062500000001,
+    "gain": 0.0
+   },
+   {
+    "kappa": 0.25,
+    "level_shift": true,
+    "acc_pooled_variance": 0.48515624999999996,
+    "acc_heteroscedastic": 0.46249999999999997,
+    "gain": -0.02265624999999999
+   },
+   {
+    "kappa": 0.5,
+    "level_shift": true,
+    "acc_pooled_variance": 0.44625,
+    "acc_heteroscedastic": 0.43125,
+    "gain": -0.014999999999999958
+   },
+   {
+    "kappa": 1.0,
+    "level_shift": true,
+    "acc_pooled_variance": 0.41125,
+    "acc_heteroscedastic": 0.3990625,
+    "gain": -0.012187500000000018
+   }
+  ],
+  "no_coupling_baseline": 0.5939062500000001
+ },
+ "rows": [
+  {
+   "kappa": 0.0,
+   "level_shift": true,
+   "acc_pooled_variance": 0.5939062500000001,
+   "acc_heteroscedastic": 0.5939062500000001,
+   "gain": 0.0
+  },
+  {
+   "kappa": 0.25,
+   "level_shift": true,
+   "acc_pooled_variance": 0.48515624999999996,
+   "acc_heteroscedastic": 0.46249999999999997,
+   "gain": -0.02265624999999999
+  },
+  {
+   "kappa": 0.5,
+   "level_shift": true,
+   "acc_pooled_variance": 0.44625,
+   "acc_heteroscedastic": 0.43125,
+   "gain": -0.014999999999999958
+  },
+  {
+   "kappa": 1.0,
+   "level_shift": true,
+   "acc_pooled_variance": 0.41125,
+   "acc_heteroscedastic": 0.3990625,
+   "gain": -0.012187500000000018
+  }
+ ]
+}

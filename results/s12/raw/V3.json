@@ -1,0 +1,345 @@
+{
+ "id": "V3",
+ "block": "2",
+ "gate": [
+  "le",
+  0.02
+ ],
+ "gate_value_used": 0.02,
+ "metric": 0.003593750000000062,
+ "control": 0.35416015624999986,
+ "sd_pool": 0.004122474712248147,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "PASS",
+ "note": "pool-averaged mult_frac span of the combined arm at N=10: 0.0036 against a per-cell pool sd of 0.0041; single-mechanism arm spans 0.3542",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "B4b2's mult_frac IMMUNITY survives pool averaging. Its claimed span of 0.002 across mult_frac was measured on ONE pool at 32 reads, where report11 puts the pool sd near 0.006 -- i.e. the span was reported an order of magnitude below its own noise floor.",
+ "prediction": "metric = the mult_frac SPAN of the pool-averaged combined arm at the best N (max over m in {0,0.5,1} minus min, each cell averaged over 8 pools). Gate: span <= 0.02, the tolerance B4b2 itself used for 'immunity preserved'. Control = the span of the single-mechanism arm over the same range, which must be much larger for the word 'immune' to mean anything. Also report the per-cell pool sd, so the span can be read against its own floor.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 331.6195158958435,
+ "t": "2026-07-26 15:45:05",
+ "detail": {
+  "rho": 0.98,
+  "best_N": 10,
+  "spans_by_N": {
+   "1": {
+    "worst": 0.88259765625,
+    "best": 0.8934375,
+    "span": 0.010839843750000022,
+    "mean_cell_sd_pool": 0.0052812224204584835
+   },
+   "3": {
+    "worst": 0.91982421875,
+    "best": 0.9212109374999999,
+    "span": 0.00138671874999996,
+    "mean_cell_sd_pool": 0.004632597499077881
+   },
+   "5": {
+    "worst": 0.93484375,
+    "best": 0.9361523437500001,
+    "span": 0.0013085937500001421,
+    "mean_cell_sd_pool": 0.004269648090316716
+   },
+   "10": {
+    "worst": 0.940234375,
+    "best": 0.943828125,
+    "span": 0.003593750000000062,
+    "mean_cell_sd_pool": 0.004122474712248147
+   }
+  },
+  "single_arm_span": 0.35416015624999986,
+  "b4b2_reported_span_at_N10": 0.002,
+  "span_over_cell_pool_sd": 0.8717457961167819,
+  "immunity_still_supported": true,
+  "span_resolvable": false,
+  "rows": [
+   {
+    "arm": "combined",
+    "N": 1,
+    "mult_frac": 0.0,
+    "acc": 0.8934375,
+    "sd_pool": 0.005553237673710181,
+    "sem_pool": 0.0019633660083105387,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 1,
+    "mult_frac": 0.5,
+    "acc": 0.8830078125,
+    "sd_pool": 0.0045567708035679985,
+    "sem_pool": 0.0016110617677579024,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 1,
+    "mult_frac": 1.0,
+    "acc": 0.88259765625,
+    "sd_pool": 0.005733658784097272,
+    "sem_pool": 0.002027154503622498,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 3,
+    "mult_frac": 0.0,
+    "acc": 0.9212109374999999,
+    "sd_pool": 0.003791391727015092,
+    "sem_pool": 0.0013404594001534735,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 3,
+    "mult_frac": 0.5,
+    "acc": 0.9211328125,
+    "sd_pool": 0.005790442739595629,
+    "sem_pool": 0.0020472306636202396,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 3,
+    "mult_frac": 1.0,
+    "acc": 0.91982421875,
+    "sd_pool": 0.004315958030622922,
+    "sem_pool": 0.0015259215953850023,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 5,
+    "mult_frac": 0.0,
+    "acc": 0.9361523437500001,
+    "sd_pool": 0.0049593334372414295,
+    "sem_pool": 0.0017533891518193019,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 5,
+    "mult_frac": 0.5,
+    "acc": 0.93509765625,
+    "sd_pool": 0.003858129950269928,
+    "sem_pool": 0.0013640549252673915,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 5,
+    "mult_frac": 1.0,
+    "acc": 0.93484375,
+    "sd_pool": 0.003991480883438789,
+    "sem_pool": 0.0014112015998280195,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 10,
+    "mult_frac": 0.0,
+    "acc": 0.940234375,
+    "sd_pool": 0.004241423857537199,
+    "sem_pool": 0.001499569785775479,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 10,
+    "mult_frac": 0.5,
+    "acc": 0.94259765625,
+    "sd_pool": 0.0037462197277901427,
+    "sem_pool": 0.001324488686667616,
+    "n_pools": 8
+   },
+   {
+    "arm": "combined",
+    "N": 10,
+    "mult_frac": 1.0,
+    "acc": 0.943828125,
+    "sd_pool": 0.004379780551417098,
+    "sem_pool": 0.0015484862640079932,
+    "n_pools": 8
+   },
+   {
+    "arm": "single",
+    "N": 1,
+    "mult_frac": 0.0,
+    "acc": 0.94830078125,
+    "sd_pool": 0.005092912877640911,
+    "sem_pool": 0.0018006166158860907,
+    "n_pools": 8
+   },
+   {
+    "arm": "single",
+    "N": 1,
+    "mult_frac": 0.5,
+    "acc": 0.6908203125,
+    "sd_pool": 0.008203497015373989,
+    "sem_pool": 0.002900374184507275,
+    "n_pools": 8
+   },
+   {
+    "arm": "single",
+    "N": 1,
+    "mult_frac": 1.0,
+    "acc": 0.5941406250000001,
+    "sd_pool": 0.013396948779746166,
+    "sem_pool": 0.004736536664683678,
+    "n_pools": 8
+   }
+  ]
+ },
+ "rows": [
+  {
+   "arm": "combined",
+   "N": 1,
+   "mult_frac": 0.0,
+   "acc": 0.8934375,
+   "sd_pool": 0.005553237673710181,
+   "sem_pool": 0.0019633660083105387,
+   "n_pools": 8
+  },
+  {
+   "arm": "combined",
+   "N": 1,
+   "mult_frac": 0.5,
+   "acc": 0.8830078125,
+   "sd_pool": 0.0045567708035679985,
+   "sem_pool": 0.0016110617677579024,
+   "n_pools": 8
+  },
+  {
+   "arm": "combined",
+   "N": 1,
+   "mult_frac": 1.0,
+   "acc": 0.88259765625,
+   "sd_pool": 0.005733658784097272,
+   "sem_pool": 0.002027154503622498,
+   "n_pools": 8
+  },
+  {
+   "arm": "combined",
+   "N": 3,
+   "mult_frac": 0.0,
+   "acc": 0.9212109374999999,
+   "sd_pool": 0.003791391727015092,
+   "sem_pool": 0.0013404594001534735,
+   "n_pools": 8
+  },
+  {
+   "arm": "combined",
+   "N": 3,
+   "mult_frac": 0.5,
+   "acc": 0.9211328125,
+   "sd_pool": 0.005790442739595629,
+   "sem_pool": 0.0020472306636202396,
+   "n_pools": 8
+  },
+  {
+   "arm": "combined",
+   "N": 3,
+   "mult_frac": 1.0,
+   "acc": 0.91982421875,
+   "sd_pool": 0.004315958030622922,
+   "sem_pool": 0.0015259215953850023,
+   "n_pools": 8
+  },
+  {
+   "arm": "combined",
+   "N": 5,
+   "mult_frac": 0.0,
+   "acc": 0.9361523437500001,
+   "sd_pool": 0.0049593334372414295,
+   "sem_pool": 0.0017533891518193019,
+   "n_pools": 8
+  },
+  {
+   "arm": "combined",
+   "N": 5,
+   "mult_frac": 0.5,
+   "acc": 0.93509765625,
+   "sd_pool": 0.003858129950269928,
+   "sem_pool": 0.0013640549252673915,
+   "n_pools": 8
+  },
+  {
+   "arm": "combined",
+   "N": 5,
+   "mult_frac": 1.0,
+   "acc": 0.93484375,
+   "sd_pool": 0.003991480883438789,
+   "sem_pool": 0.0014112015998280195,
+   "n_pools": 8
+  },
+  {
+   "arm": "combined",
+   "N": 10,
+   "mult_frac": 0.0,
+   "acc": 0.940234375,
+   "sd_pool": 0.004241423857537199,
+   "sem_pool": 0.001499569785775479,
+   "n_pools": 8
+  },
+  {
+   "arm": "combined",
+   "N": 10,
+   "mult_frac": 0.5,
+   "acc": 0.94259765625,
+   "sd_pool": 0.0037462197277901427,
+   "sem_pool": 0.001324488686667616,
+   "n_pools": 8
+  },
+  {
+   "arm": "combined",
+   "N": 10,
+   "mult_frac": 1.0,
+   "acc": 0.943828125,
+   "sd_pool": 0.004379780551417098,
+   "sem_pool": 0.0015484862640079932,
+   "n_pools": 8
+  },
+  {
+   "arm": "single",
+   "N": 1,
+   "mult_frac": 0.0,
+   "acc": 0.94830078125,
+   "sd_pool": 0.005092912877640911,
+   "sem_pool": 0.0018006166158860907,
+   "n_pools": 8
+  },
+  {
+   "arm": "single",
+   "N": 1,
+   "mult_frac": 0.5,
+   "acc": 0.6908203125,
+   "sd_pool": 0.008203497015373989,
+   "sem_pool": 0.002900374184507275,
+   "n_pools": 8
+  },
+  {
+   "arm": "single",
+   "N": 1,
+   "mult_frac": 1.0,
+   "acc": 0.5941406250000001,
+   "sd_pool": 0.013396948779746166,
+   "sem_pool": 0.004736536664683678,
+   "n_pools": 8
+  }
+ ]
+}

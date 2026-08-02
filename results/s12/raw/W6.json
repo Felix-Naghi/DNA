@@ -1,0 +1,148 @@
+{
+ "id": "W6",
+ "block": "Q8",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.7775436727737536,
+ "control": 0.0,
+ "sd_pool": 0.004695076392715076,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "blk 0.3 0.8378+-0.0033; blk 0.5 0.8482+-0.0035; blk 0.7 0.8737+-0.0029; blk 0.85 0.9246+-0.0045; blk 0.95 0.8933+-0.0123; crosses 0.90 at 0.778",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Accuracy depends steeply on the assumed blockade, so a MEASURED blocked-level depth is a first-order input to the spec and not a detail -- it is the same $335 measurement the boost needs.",
+ "prediction": "blockade swept over [0.30, 0.50, 0.70, 0.85, 0.95] at the winner geometry with everything else held, 6 map draws x 8 pools x 48 reads, decoder-exact. Report accuracy against blockade, the local slope in accuracy per 0.1 of blockade, and the blockade at which the draw-averaged accuracy crosses 0.90. Control = the shuffled control on every row.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 223.89643359184265,
+ "t": "2026-07-28 23:36:39",
+ "detail": {
+  "rows": [
+   {
+    "blockade": 0.3,
+    "acc_draw_and_pool_averaged": 0.8377625868055558,
+    "sd_over_draws": 0.003323027042587322,
+    "sem_over_draws": 0.0013566201093014607,
+    "ctrl": 0.32964409722222227,
+    "mean_sd_pool": 0.0051764019865956174,
+    "frac_draws_clearing_090": 0.0,
+    "i_dc_pA": 2679.0609061871746
+   },
+   {
+    "blockade": 0.5,
+    "acc_draw_and_pool_averaged": 0.8481618923611111,
+    "sd_over_draws": 0.0035498662040860823,
+    "sem_over_draws": 0.001449226809193586,
+    "ctrl": 0.33432508680555556,
+    "mean_sd_pool": 0.004580383972368444,
+    "frac_draws_clearing_090": 0.0,
+    "i_dc_pA": 1913.6149329908392
+   },
+   {
+    "blockade": 0.7,
+    "acc_draw_and_pool_averaged": 0.8736697048611112,
+    "sd_over_draws": 0.0028633214155449273,
+    "sem_over_draws": 0.001168946072944785,
+    "ctrl": 0.3445030381944445,
+    "mean_sd_pool": 0.00472539509722011,
+    "frac_draws_clearing_090": 0.0,
+    "i_dc_pA": 1148.1689597945037
+   },
+   {
+    "blockade": 0.85,
+    "acc_draw_and_pool_averaged": 0.9246028645833334,
+    "sd_over_draws": 0.0044523844261146195,
+    "sem_over_draws": 0.0018176783304492215,
+    "ctrl": 0.3647960069444444,
+    "mean_sd_pool": 0.003928500314210018,
+    "frac_draws_clearing_090": 1.0,
+    "i_dc_pA": 574.0844798972519
+   },
+   {
+    "blockade": 0.95,
+    "acc_draw_and_pool_averaged": 0.8933441840277778,
+    "sd_over_draws": 0.012332367776185025,
+    "sem_over_draws": 0.005034668061999169,
+    "ctrl": 0.38700520833333335,
+    "mean_sd_pool": 0.005064700593181189,
+    "frac_draws_clearing_090": 0.3333333333333333,
+    "i_dc_pA": 191.3614932990841
+   }
+  ],
+  "blockade_at_0.90": 0.7775436727737536,
+  "accuracy_per_0.1_blockade": 0.008551014957264924,
+  "acc_at_0.50_coherent": 0.8481618923611111,
+  "acc_at_0.95_session10": 0.8933441840277778,
+  "measurement": "blocked-level depth on a known template -- the SAME $335 measurement that resolves the s_b boost, on the same afternoon, from the same histogram (its mean instead of its sd).",
+  "reading": "accuracy rises +0.0086 per 0.1 of blockade across this range; the draw-averaged sweep crosses 0.90 at a blockade of 0.778"
+ },
+ "rows": [
+  {
+   "blockade": 0.3,
+   "acc_draw_and_pool_averaged": 0.8377625868055558,
+   "sd_over_draws": 0.003323027042587322,
+   "sem_over_draws": 0.0013566201093014607,
+   "ctrl": 0.32964409722222227,
+   "mean_sd_pool": 0.0051764019865956174,
+   "frac_draws_clearing_090": 0.0,
+   "i_dc_pA": 2679.0609061871746
+  },
+  {
+   "blockade": 0.5,
+   "acc_draw_and_pool_averaged": 0.8481618923611111,
+   "sd_over_draws": 0.0035498662040860823,
+   "sem_over_draws": 0.001449226809193586,
+   "ctrl": 0.33432508680555556,
+   "mean_sd_pool": 0.004580383972368444,
+   "frac_draws_clearing_090": 0.0,
+   "i_dc_pA": 1913.6149329908392
+  },
+  {
+   "blockade": 0.7,
+   "acc_draw_and_pool_averaged": 0.8736697048611112,
+   "sd_over_draws": 0.0028633214155449273,
+   "sem_over_draws": 0.001168946072944785,
+   "ctrl": 0.3445030381944445,
+   "mean_sd_pool": 0.00472539509722011,
+   "frac_draws_clearing_090": 0.0,
+   "i_dc_pA": 1148.1689597945037
+  },
+  {
+   "blockade": 0.85,
+   "acc_draw_and_pool_averaged": 0.9246028645833334,
+   "sd_over_draws": 0.0044523844261146195,
+   "sem_over_draws": 0.0018176783304492215,
+   "ctrl": 0.3647960069444444,
+   "mean_sd_pool": 0.003928500314210018,
+   "frac_draws_clearing_090": 1.0,
+   "i_dc_pA": 574.0844798972519
+  },
+  {
+   "blockade": 0.95,
+   "acc_draw_and_pool_averaged": 0.8933441840277778,
+   "sd_over_draws": 0.012332367776185025,
+   "sem_over_draws": 0.005034668061999169,
+   "ctrl": 0.38700520833333335,
+   "mean_sd_pool": 0.005064700593181189,
+   "frac_draws_clearing_090": 0.3333333333333333,
+   "i_dc_pA": 191.3614932990841
+  }
+ ]
+}

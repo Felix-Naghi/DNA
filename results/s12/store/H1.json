@@ -1,0 +1,14 @@
+{
+ "L_nm_enters": [
+  "src/s10/partC.py:89 conductance(d,L,c) -- 4L/(pi d^2) + 1/d, the resistance of a CYLINDER of length L plus the access term",
+  "src/s10/partA.py:146 _n_carriers(d,L,c) -- pi/4 d^2 L + pi/6 d^3",
+  "src/s10/partC2.py:47 w_of_length(L) = clip(round(L/0.34), 2, 6)"
+ ],
+ "reading": "All three use L as the length of the CONDUCTING CHANNEL. Under the session-10 reading that is the physical membrane thickness, and a 1.4 nm free-standing SiN film is not a thing anyone fabricates. Under the session-12 reading -- forced by the CBD literature's 10 nm membranes -- L is the EFFECTIVE SENSING LENGTH of the constriction, and the same three formulas are the right ones evaluated at that length. The equations do not change; what changes is what has to be true of the fabricated pore.",
+ "w_of_1.4nm": 4,
+ "w_of_10nm_cylinder": 29,
+ "bases_in_a_10nm_cylinder": 29.41176470588235,
+ "membrane_thickness_external": "CBD is done in ~10 nm SiN (Kwok/Tabard-Cossa, PLoS ONE 2014 and follow-ups) -- EXTERNAL EVIDENCE",
+ "consequence": "a 10 nm CYLINDRICAL pore holds ~29 bases in the sensing volume and has no base resolution at all. The spec is buildable only if the constriction confines the sensing region to a small fraction of the membrane, which is what an hourglass profile does.",
+ "w_correct": true
+}

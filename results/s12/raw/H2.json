@@ -1,0 +1,718 @@
+{
+ "id": "H2",
+ "block": "Q2",
+ "gate": [
+  "le",
+  0.001
+ ],
+ "gate_value_used": 0.001,
+ "metric": 1.8381670344129396e-10,
+ "control": 0.001,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": null,
+ "verdict": "PASS",
+ "note": "closed form matches the numerical integral to 1.84e-10; theta 45 deg gives L_eff 1.30 nm, 15 deg gives 3.59 nm, 5 deg gives 6.32 nm at d_min = 1.5 nm",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "An hourglass/double-cone pore through a 10 nm membrane has a closed-form effective sensing length, defined as the length of a d_min cylinder carrying the same channel resistance.",
+ "prediction": "metric = max relative error between the closed form L_eff = H/(1 + H tan(theta)/d_min) and a 200 001-point numerical integral of (d_min/d(z))^2, over three (d_min, theta) points. Gate 1e-3. Control = 1e-3. Profile ASSUMED; the integral is exact given the profile.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.15533900260925293,
+ "t": "2026-07-26 18:11:15",
+ "detail": {
+  "selfcheck": {
+   "Leff_closed_form_d1.5_th15.0": 7.912018794973235e-11,
+   "Leff_closed_form_d2.0_th30.0": 1.8381670344129396e-10,
+   "Leff_closed_form_d3.0_th5.0": 3.364613776495129e-12,
+   "roundtrip_d1.5_L1.4": 0.0,
+   "roundtrip_d2.0_L3.0": 0.0,
+   "roundtrip_d1.2_L6.0": 0.0,
+   "cylinder_limit": 0.0,
+   "ondemand_mean_w4": 0.007059869761034897,
+   "ondemand_mean_bound_w4": 0.1375,
+   "ondemand_sd_w4": 0.010094211345006876,
+   "ondemand_mean_w6": 0.018486350653615265,
+   "ondemand_mean_bound_w6": 0.034375,
+   "ondemand_sd_w6": 0.0006135662941875175,
+   "ondemand_mean_w8": 0.003502827347613738,
+   "ondemand_mean_bound_w8": 0.00859375,
+   "ondemand_sd_w8": 0.0006101521755337291,
+   "ondemand_deterministic": 0.0,
+   "profile_w4_vs_s10": 0.021779242535665003,
+   "profile_w12_edge_weight_ratio": 7525707.370930744,
+   "spanning_table_mean": 1.3877787807814457e-17,
+   "spanning_table_sd": 1.0027534358414414e-12
+  },
+  "selfcheck_ok": true,
+  "table": [
+   {
+    "d_min_nm": 1.2,
+    "theta_deg": 0,
+    "L_eff_nm": 10.0,
+    "w_phys": 29,
+    "mouth_d_nm": 1.2,
+    "N_c_sensing_4M": 58.84600960552211,
+    "N_c_lumen_4M": 54.487045931039006
+   },
+   {
+    "d_min_nm": 1.2,
+    "theta_deg": 5,
+    "L_eff_nm": 5.783448500790357,
+    "w_phys": 17,
+    "mouth_d_nm": 2.07488663525924,
+    "N_c_sensing_4M": 35.871266084719394,
+    "N_c_lumen_4M": 103.86616478667366
+   },
+   {
+    "d_min_nm": 1.2,
+    "theta_deg": 10,
+    "L_eff_nm": 4.049580625871508,
+    "w_phys": 12,
+    "mouth_d_nm": 2.9632698070846497,
+    "N_c_sensing_4M": 26.423932230813772,
+    "N_c_lumen_4M": 173.76438236806356
+   },
+   {
+    "d_min_nm": 1.2,
+    "theta_deg": 15,
+    "L_eff_nm": 3.0931885499750083,
+    "w_phys": 9,
+    "mouth_d_nm": 3.8794919243112274,
+    "N_c_sensing_4M": 21.212834334068344,
+    "N_c_lumen_4M": 266.7071263371303
+   },
+   {
+    "d_min_nm": 1.2,
+    "theta_deg": 20,
+    "L_eff_nm": 2.4794913303282895,
+    "w_phys": 7,
+    "mouth_d_nm": 4.839702342662023,
+    "N_c_sensing_4M": 17.868979474604167,
+    "N_c_lumen_4M": 386.8373611006118
+   },
+   {
+    "d_min_nm": 1.2,
+    "theta_deg": 25,
+    "L_eff_nm": 2.046707020297462,
+    "w_phys": 6,
+    "mouth_d_nm": 5.863076581549986,
+    "N_c_sensing_4M": 15.510865616715899,
+    "N_c_lumen_4M": 540.4731390129982
+   },
+   {
+    "d_min_nm": 1.2,
+    "theta_deg": 30,
+    "L_eff_nm": 1.7207995078204985,
+    "w_phys": 5,
+    "mouth_d_nm": 6.9735026918962575,
+    "N_c_sensing_4M": 13.7350918565556,
+    "N_c_lumen_4M": 737.0627050168608
+   },
+   {
+    "d_min_nm": 1.2,
+    "theta_deg": 35,
+    "L_eff_nm": 1.463044344385415,
+    "w_phys": 4,
+    "mouth_d_nm": 8.202075382097096,
+    "N_c_sensing_4M": 12.330660113650614,
+    "N_c_lumen_4M": 990.8132672523609
+   },
+   {
+    "d_min_nm": 1.2,
+    "theta_deg": 45,
+    "L_eff_nm": 1.0714285714285716,
+    "w_phys": 3,
+    "mouth_d_nm": 11.199999999999998,
+    "N_c_sensing_4M": 10.19686145280873,
+    "N_c_lumen_4M": 1769.8199733896736
+   },
+   {
+    "d_min_nm": 1.5,
+    "theta_deg": 0,
+    "L_eff_nm": 10.0,
+    "w_phys": 29,
+    "mouth_d_nm": 1.5,
+    "N_c_sensing_4M": 93.64961019397332,
+    "N_c_lumen_4M": 85.13600926724844
+   },
+   {
+    "d_min_nm": 1.5,
+    "theta_deg": 5,
+    "L_eff_nm": 6.316090956637438,
+    "w_phys": 19,
+    "mouth_d_nm": 2.37488663525924,
+    "N_c_sensing_4M": 62.286278748431776,
+    "N_c_lumen_4M": 144.44637568117943
+   },
+   {
+    "d_min_nm": 1.5,
+    "theta_deg": 10,
+    "L_eff_nm": 4.596616549276613,
+    "w_phys": 14,
+    "mouth_d_nm": 3.26326980708465,
+    "N_c_sensing_4M": 47.647359840444985,
+    "N_c_lumen_4M": 224.42904632248872
+   },
+   {
+    "d_min_nm": 1.5,
+    "theta_deg": 15,
+    "L_eff_nm": 3.588952980803276,
+    "w_phys": 11,
+    "mouth_d_nm": 4.179491924311227,
+    "N_c_sensing_4M": 39.06851435006352,
+    "N_c_lumen_4M": 327.7722562466301
+   },
+   {
+    "d_min_nm": 1.5,
+    "theta_deg": 20,
+    "L_eff_nm": 2.918456945549691,
+    "w_phys": 9,
+    "mouth_d_nm": 5.139702342662023,
+    "N_c_sensing_4M": 33.360178682963266,
+    "N_c_lumen_4M": 458.8022887534746
+   },
+   {
+    "d_min_nm": 1.5,
+    "theta_deg": 25,
+    "L_eff_nm": 2.4338493610325327,
+    "w_phys": 7,
+    "mouth_d_nm": 6.163076581549986,
+    "N_c_sensing_4M": 29.234423102320097,
+    "N_c_lumen_4M": 624.0548664906381
+   },
+   {
+    "d_min_nm": 1.5,
+    "theta_deg": 30,
+    "L_eff_nm": 2.0622801194137437,
+    "w_phys": 6,
+    "mouth_d_nm": 7.273502691896257,
+    "N_c_sensing_4M": 26.071030862531924,
+    "N_c_lumen_4M": 833.249398843972
+   },
+   {
+    "d_min_nm": 1.5,
+    "theta_deg": 35,
+    "L_eff_nm": 1.764275112354996,
+    "w_phys": 5,
+    "mouth_d_nm": 8.502075382097097,
+    "N_c_sensing_4M": 23.533935158267926,
+    "N_c_lumen_4M": 1100.9460645379293
+   },
+   {
+    "d_min_nm": 1.5,
+    "theta_deg": 45,
+    "L_eff_nm": 1.3043478260869568,
+    "w_phys": 4,
+    "mouth_d_nm": 11.499999999999998,
+    "N_c_sensing_4M": 19.6182977876703,
+    "N_c_lumen_4M": 1913.9836157488812
+   },
+   {
+    "d_min_nm": 2.0,
+    "theta_deg": 0,
+    "L_eff_nm": 10.0,
+    "w_phys": 29,
+    "mouth_d_nm": 2.0,
+    "N_c_sensing_4M": 171.53329274586352,
+    "N_c_lumen_4M": 151.35290536399722
+   },
+   {
+    "d_min_nm": 2.0,
+    "theta_deg": 5,
+    "L_eff_nm": 6.956796054045631,
+    "w_phys": 20,
+    "mouth_d_nm": 2.87488663525924,
+    "N_c_sensing_4M": 125.47351686232608,
+    "N_c_lumen_4M": 227.2153510417554
+   },
+   {
+    "d_min_nm": 2.0,
+    "theta_deg": 10,
+    "L_eff_nm": 5.314527266248207,
+    "w_phys": 16,
+    "mouth_d_nm": 3.76326980708465,
+    "N_c_sensing_4M": 100.61730162015108,
+    "N_c_lumen_4M": 324.00544344959707
+   },
+   {
+    "d_min_nm": 2.0,
+    "theta_deg": 15,
+    "L_eff_nm": 4.273968269096605,
+    "w_phys": 13,
+    "mouth_d_nm": 4.679491924311227,
+    "N_c_sensing_4M": 84.86813887799687,
+    "N_c_lumen_4M": 444.68276329886294
+   },
+   {
+    "d_min_nm": 2.0,
+    "theta_deg": 20,
+    "L_eff_nm": 3.546286450032699,
+    "w_phys": 10,
+    "mouth_d_nm": 5.639702342662023,
+    "N_c_sensing_4M": 73.85446312840878,
+    "N_c_lumen_4M": 593.8791253779788
+   },
+   {
+    "d_min_nm": 2.0,
+    "theta_deg": 25,
+    "L_eff_nm": 3.0016164087592605,
+    "w_phys": 9,
+    "mouth_d_nm": 6.663076581549986,
+    "N_c_sensing_4M": 65.61072380726246,
+    "N_c_lumen_4M": 778.4930361564378
+   },
+   {
+    "d_min_nm": 2.0,
+    "theta_deg": 30,
+    "L_eff_nm": 2.572842744474721,
+    "w_phys": 8,
+    "mouth_d_nm": 7.773502691896257,
+    "N_c_sensing_4M": 59.12110982395923,
+    "N_c_lumen_4M": 1008.6958457588904
+   },
+   {
+    "d_min_nm": 2.0,
+    "theta_deg": 35,
+    "L_eff_nm": 2.221709900338655,
+    "w_phys": 7,
+    "mouth_d_nm": 9.002075382097097,
+    "N_c_sensing_4M": 53.80661221108751,
+    "N_c_lumen_4M": 1299.6360172169425
+   },
+   {
+    "d_min_nm": 2.0,
+    "theta_deg": 45,
+    "L_eff_nm": 1.666666666666667,
+    "w_phys": 5,
+    "mouth_d_nm": 11.999999999999998,
+    "N_c_sensing_4M": 45.40587160919918,
+    "N_c_lumen_4M": 2169.3916435506267
+   },
+   {
+    "d_min_nm": 3.0,
+    "theta_deg": 0,
+    "L_eff_nm": 10.0,
+    "w_phys": 29,
+    "mouth_d_nm": 3.0,
+    "N_c_sensing_4M": 408.65284448279266,
+    "N_c_lumen_4M": 340.54403706899376
+   },
+   {
+    "d_min_nm": 3.0,
+    "theta_deg": 5,
+    "L_eff_nm": 7.742161984048063,
+    "w_phys": 23,
+    "mouth_d_nm": 3.87488663525924,
+    "N_c_sensing_4M": 331.7635171827806,
+    "N_c_lumen_4M": 449.51064127440634
+   },
+   {
+    "d_min_nm": 3.0,
+    "theta_deg": 10,
+    "L_eff_nm": 6.298194562772719,
+    "w_phys": 19,
+    "mouth_d_nm": 4.76326980708465,
+    "N_c_sensing_4M": 282.5900676790596,
+    "N_c_lumen_4M": 579.915577215313
+   },
+   {
+    "d_min_nm": 3.0,
+    "theta_deg": 15,
+    "L_eff_nm": 5.282162630002896,
+    "w_phys": 16,
+    "mouth_d_nm": 5.679491924311227,
+    "N_c_sensing_4M": 247.98970606141484,
+    "N_c_lumen_4M": 735.2611169148274
+   },
+   {
+    "d_min_nm": 3.0,
+    "theta_deg": 20,
+    "L_eff_nm": 4.518274833984838,
+    "w_phys": 13,
+    "mouth_d_nm": 6.639702342662023,
+    "N_c_sensing_4M": 221.9759626690423,
+    "N_c_lumen_4M": 920.7901381384866
+   },
+   {
+    "d_min_nm": 3.0,
+    "theta_deg": 25,
+    "L_eff_nm": 3.914876705294781,
+    "w_phys": 12,
+    "mouth_d_nm": 7.663076581549986,
+    "N_c_sensing_4M": 201.4275991986434,
+    "N_c_lumen_4M": 1144.126714999536
+   },
+   {
+    "d_min_nm": 3.0,
+    "theta_deg": 30,
+    "L_eff_nm": 3.4193868804200434,
+    "w_phys": 10,
+    "mouth_d_nm": 8.773502691896258,
+    "N_c_sensing_4M": 184.5539886696982,
+    "N_c_lumen_4M": 1416.3460791002265
+   },
+   {
+    "d_min_nm": 3.0,
+    "theta_deg": 35,
+    "L_eff_nm": 2.9993775145603845,
+    "w_phys": 9,
+    "mouth_d_nm": 10.002075382097097,
+    "N_c_sensing_4M": 170.25082016403462,
+    "N_c_lumen_4M": 1753.7732620864683
+   },
+   {
+    "d_min_nm": 3.0,
+    "theta_deg": 45,
+    "L_eff_nm": 2.3076923076923084,
+    "w_phys": 7,
+    "mouth_d_nm": 12.999999999999998,
+    "N_c_sensing_4M": 146.69589289125895,
+    "N_c_lumen_4M": 2736.965038665616
+   }
+  ],
+  "closed_form": "L_eff = H / (1 + H tan(theta) / d_min)",
+  "definition": "the length of a d_min cylinder carrying the same channel resistance as the real profile, i.e. int (d_min/d(z))^2 dz over the membrane",
+  "profile": "ASSUMED: symmetric double cone through H = 10 nm, waist d_min, half-angle theta. TEM tomography of solid-state pores shows an hourglass rather than a cylinder; the specific angle is not measured here.",
+  "N_c_convention": "ASSUMED: Hooge noise taken from the SENSING region (d_min x L_eff plus access hemispheres), not the whole lumen, because that is where the resistance is. The lumen count is reported alongside as the alternative."
+ },
+ "rows": [
+  {
+   "d_min_nm": 1.2,
+   "theta_deg": 0,
+   "L_eff_nm": 10.0,
+   "w_phys": 29,
+   "mouth_d_nm": 1.2,
+   "N_c_sensing_4M": 58.84600960552211,
+   "N_c_lumen_4M": 54.487045931039006
+  },
+  {
+   "d_min_nm": 1.2,
+   "theta_deg": 5,
+   "L_eff_nm": 5.783448500790357,
+   "w_phys": 17,
+   "mouth_d_nm": 2.07488663525924,
+   "N_c_sensing_4M": 35.871266084719394,
+   "N_c_lumen_4M": 103.86616478667366
+  },
+  {
+   "d_min_nm": 1.2,
+   "theta_deg": 10,
+   "L_eff_nm": 4.049580625871508,
+   "w_phys": 12,
+   "mouth_d_nm": 2.9632698070846497,
+   "N_c_sensing_4M": 26.423932230813772,
+   "N_c_lumen_4M": 173.76438236806356
+  },
+  {
+   "d_min_nm": 1.2,
+   "theta_deg": 15,
+   "L_eff_nm": 3.0931885499750083,
+   "w_phys": 9,
+   "mouth_d_nm": 3.8794919243112274,
+   "N_c_sensing_4M": 21.212834334068344,
+   "N_c_lumen_4M": 266.7071263371303
+  },
+  {
+   "d_min_nm": 1.2,
+   "theta_deg": 20,
+   "L_eff_nm": 2.4794913303282895,
+   "w_phys": 7,
+   "mouth_d_nm": 4.839702342662023,
+   "N_c_sensing_4M": 17.868979474604167,
+   "N_c_lumen_4M": 386.8373611006118
+  },
+  {
+   "d_min_nm": 1.2,
+   "theta_deg": 25,
+   "L_eff_nm": 2.046707020297462,
+   "w_phys": 6,
+   "mouth_d_nm": 5.863076581549986,
+   "N_c_sensing_4M": 15.510865616715899,
+   "N_c_lumen_4M": 540.4731390129982
+  },
+  {
+   "d_min_nm": 1.2,
+   "theta_deg": 30,
+   "L_eff_nm": 1.7207995078204985,
+   "w_phys": 5,
+   "mouth_d_nm": 6.9735026918962575,
+   "N_c_sensing_4M": 13.7350918565556,
+   "N_c_lumen_4M": 737.0627050168608
+  },
+  {
+   "d_min_nm": 1.2,
+   "theta_deg": 35,
+   "L_eff_nm": 1.463044344385415,
+   "w_phys": 4,
+   "mouth_d_nm": 8.202075382097096,
+   "N_c_sensing_4M": 12.330660113650614,
+   "N_c_lumen_4M": 990.8132672523609
+  },
+  {
+   "d_min_nm": 1.2,
+   "theta_deg": 45,
+   "L_eff_nm": 1.0714285714285716,
+   "w_phys": 3,
+   "mouth_d_nm": 11.199999999999998,
+   "N_c_sensing_4M": 10.19686145280873,
+   "N_c_lumen_4M": 1769.8199733896736
+  },
+  {
+   "d_min_nm": 1.5,
+   "theta_deg": 0,
+   "L_eff_nm": 10.0,
+   "w_phys": 29,
+   "mouth_d_nm": 1.5,
+   "N_c_sensing_4M": 93.64961019397332,
+   "N_c_lumen_4M": 85.13600926724844
+  },
+  {
+   "d_min_nm": 1.5,
+   "theta_deg": 5,
+   "L_eff_nm": 6.316090956637438,
+   "w_phys": 19,
+   "mouth_d_nm": 2.37488663525924,
+   "N_c_sensing_4M": 62.286278748431776,
+   "N_c_lumen_4M": 144.44637568117943
+  },
+  {
+   "d_min_nm": 1.5,
+   "theta_deg": 10,
+   "L_eff_nm": 4.596616549276613,
+   "w_phys": 14,
+   "mouth_d_nm": 3.26326980708465,
+   "N_c_sensing_4M": 47.647359840444985,
+   "N_c_lumen_4M": 224.42904632248872
+  },
+  {
+   "d_min_nm": 1.5,
+   "theta_deg": 15,
+   "L_eff_nm": 3.588952980803276,
+   "w_phys": 11,
+   "mouth_d_nm": 4.179491924311227,
+   "N_c_sensing_4M": 39.06851435006352,
+   "N_c_lumen_4M": 327.7722562466301
+  },
+  {
+   "d_min_nm": 1.5,
+   "theta_deg": 20,
+   "L_eff_nm": 2.918456945549691,
+   "w_phys": 9,
+   "mouth_d_nm": 5.139702342662023,
+   "N_c_sensing_4M": 33.360178682963266,
+   "N_c_lumen_4M": 458.8022887534746
+  },
+  {
+   "d_min_nm": 1.5,
+   "theta_deg": 25,
+   "L_eff_nm": 2.4338493610325327,
+   "w_phys": 7,
+   "mouth_d_nm": 6.163076581549986,
+   "N_c_sensing_4M": 29.234423102320097,
+   "N_c_lumen_4M": 624.0548664906381
+  },
+  {
+   "d_min_nm": 1.5,
+   "theta_deg": 30,
+   "L_eff_nm": 2.0622801194137437,
+   "w_phys": 6,
+   "mouth_d_nm": 7.273502691896257,
+   "N_c_sensing_4M": 26.071030862531924,
+   "N_c_lumen_4M": 833.249398843972
+  },
+  {
+   "d_min_nm": 1.5,
+   "theta_deg": 35,
+   "L_eff_nm": 1.764275112354996,
+   "w_phys": 5,
+   "mouth_d_nm": 8.502075382097097,
+   "N_c_sensing_4M": 23.533935158267926,
+   "N_c_lumen_4M": 1100.9460645379293
+  },
+  {
+   "d_min_nm": 1.5,
+   "theta_deg": 45,
+   "L_eff_nm": 1.3043478260869568,
+   "w_phys": 4,
+   "mouth_d_nm": 11.499999999999998,
+   "N_c_sensing_4M": 19.6182977876703,
+   "N_c_lumen_4M": 1913.9836157488812
+  },
+  {
+   "d_min_nm": 2.0,
+   "theta_deg": 0,
+   "L_eff_nm": 10.0,
+   "w_phys": 29,
+   "mouth_d_nm": 2.0,
+   "N_c_sensing_4M": 171.53329274586352,
+   "N_c_lumen_4M": 151.35290536399722
+  },
+  {
+   "d_min_nm": 2.0,
+   "theta_deg": 5,
+   "L_eff_nm": 6.956796054045631,
+   "w_phys": 20,
+   "mouth_d_nm": 2.87488663525924,
+   "N_c_sensing_4M": 125.47351686232608,
+   "N_c_lumen_4M": 227.2153510417554
+  },
+  {
+   "d_min_nm": 2.0,
+   "theta_deg": 10,
+   "L_eff_nm": 5.314527266248207,
+   "w_phys": 16,
+   "mouth_d_nm": 3.76326980708465,
+   "N_c_sensing_4M": 100.61730162015108,
+   "N_c_lumen_4M": 324.00544344959707
+  },
+  {
+   "d_min_nm": 2.0,
+   "theta_deg": 15,
+   "L_eff_nm": 4.273968269096605,
+   "w_phys": 13,
+   "mouth_d_nm": 4.679491924311227,
+   "N_c_sensing_4M": 84.86813887799687,
+   "N_c_lumen_4M": 444.68276329886294
+  },
+  {
+   "d_min_nm": 2.0,
+   "theta_deg": 20,
+   "L_eff_nm": 3.546286450032699,
+   "w_phys": 10,
+   "mouth_d_nm": 5.639702342662023,
+   "N_c_sensing_4M": 73.85446312840878,
+   "N_c_lumen_4M": 593.8791253779788
+  },
+  {
+   "d_min_nm": 2.0,
+   "theta_deg": 25,
+   "L_eff_nm": 3.0016164087592605,
+   "w_phys": 9,
+   "mouth_d_nm": 6.663076581549986,
+   "N_c_sensing_4M": 65.61072380726246,
+   "N_c_lumen_4M": 778.4930361564378
+  },
+  {
+   "d_min_nm": 2.0,
+   "theta_deg": 30,
+   "L_eff_nm": 2.572842744474721,
+   "w_phys": 8,
+   "mouth_d_nm": 7.773502691896257,
+   "N_c_sensing_4M": 59.12110982395923,
+   "N_c_lumen_4M": 1008.6958457588904
+  },
+  {
+   "d_min_nm": 2.0,
+   "theta_deg": 35,
+   "L_eff_nm": 2.221709900338655,
+   "w_phys": 7,
+   "mouth_d_nm": 9.002075382097097,
+   "N_c_sensing_4M": 53.80661221108751,
+   "N_c_lumen_4M": 1299.6360172169425
+  },
+  {
+   "d_min_nm": 2.0,
+   "theta_deg": 45,
+   "L_eff_nm": 1.666666666666667,
+   "w_phys": 5,
+   "mouth_d_nm": 11.999999999999998,
+   "N_c_sensing_4M": 45.40587160919918,
+   "N_c_lumen_4M": 2169.3916435506267
+  },
+  {
+   "d_min_nm": 3.0,
+   "theta_deg": 0,
+   "L_eff_nm": 10.0,
+   "w_phys": 29,
+   "mouth_d_nm": 3.0,
+   "N_c_sensing_4M": 408.65284448279266,
+   "N_c_lumen_4M": 340.54403706899376
+  },
+  {
+   "d_min_nm": 3.0,
+   "theta_deg": 5,
+   "L_eff_nm": 7.742161984048063,
+   "w_phys": 23,
+   "mouth_d_nm": 3.87488663525924,
+   "N_c_sensing_4M": 331.7635171827806,
+   "N_c_lumen_4M": 449.51064127440634
+  },
+  {
+   "d_min_nm": 3.0,
+   "theta_deg": 10,
+   "L_eff_nm": 6.298194562772719,
+   "w_phys": 19,
+   "mouth_d_nm": 4.76326980708465,
+   "N_c_sensing_4M": 282.5900676790596,
+   "N_c_lumen_4M": 579.915577215313
+  },
+  {
+   "d_min_nm": 3.0,
+   "theta_deg": 15,
+   "L_eff_nm": 5.282162630002896,
+   "w_phys": 16,
+   "mouth_d_nm": 5.679491924311227,
+   "N_c_sensing_4M": 247.98970606141484,
+   "N_c_lumen_4M": 735.2611169148274
+  },
+  {
+   "d_min_nm": 3.0,
+   "theta_deg": 20,
+   "L_eff_nm": 4.518274833984838,
+   "w_phys": 13,
+   "mouth_d_nm": 6.639702342662023,
+   "N_c_sensing_4M": 221.9759626690423,
+   "N_c_lumen_4M": 920.7901381384866
+  },
+  {
+   "d_min_nm": 3.0,
+   "theta_deg": 25,
+   "L_eff_nm": 3.914876705294781,
+   "w_phys": 12,
+   "mouth_d_nm": 7.663076581549986,
+   "N_c_sensing_4M": 201.4275991986434,
+   "N_c_lumen_4M": 1144.126714999536
+  },
+  {
+   "d_min_nm": 3.0,
+   "theta_deg": 30,
+   "L_eff_nm": 3.4193868804200434,
+   "w_phys": 10,
+   "mouth_d_nm": 8.773502691896258,
+   "N_c_sensing_4M": 184.5539886696982,
+   "N_c_lumen_4M": 1416.3460791002265
+  },
+  {
+   "d_min_nm": 3.0,
+   "theta_deg": 35,
+   "L_eff_nm": 2.9993775145603845,
+   "w_phys": 9,
+   "mouth_d_nm": 10.002075382097097,
+   "N_c_sensing_4M": 170.25082016403462,
+   "N_c_lumen_4M": 1753.7732620864683
+  },
+  {
+   "d_min_nm": 3.0,
+   "theta_deg": 45,
+   "L_eff_nm": 2.3076923076923084,
+   "w_phys": 7,
+   "mouth_d_nm": 12.999999999999998,
+   "N_c_sensing_4M": 146.69589289125895,
+   "N_c_lumen_4M": 2736.965038665616
+  }
+ ]
+}

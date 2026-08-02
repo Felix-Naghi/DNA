@@ -1,0 +1,517 @@
+{
+ "id": "Q61C",
+ "block": "Q61",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": -0.9030899869919438,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "Target 1000 b/s (Q61B). Unbraked starts span 1e+04-5e+07 b/s, i.e. 1.0-4.7 decades above it. The best ionic-liquid gradient buys 3.0 decades; every passive route on top brings the optimistic total to 5.6. Residual gap: -4.6 decades best case, -0.9 worst case. Closes best case: True; worst case: True.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Does the viscosity gradient deliver enough slowdown to reach the Q61B optimum from the unbraked regime? Report the gap in ORDERS OF MAGNITUDE and combine it with every passive route already priced.",
+ "prediction": "start from the unbraked speed range -- 1e4-1e6 b/s from Q59B, and Feng's own reported 3e6-5e7 b/s for atomically thin membranes, which is WORSE -- apply the Q61A slowdown sweep and every passive route (LiCl, glycerol, voltage, temperature) as a product, and report the residual gap to the Q61B optimum in decades. Report the combined SIGNAL cost of the same product on the same row. No gate: the gap is the finding.",
+ "param_marks": {
+  "unbraked_speed": "EXTERNAL EVIDENCE, RANGE ONLY -- NEEDS VERIFICATION. Electrophoretic ssDNA transit through a sub-2 nm solid-state pore without an enzyme is reported at 1e4-1e9 bases/s. The sweep uses the SLOW three decades, which is the choice most favourable to the device.",
+  "feng_speed": "EXTERNAL EVIDENCE, EXPERIMENTAL",
+  "passive_routes": "each carries its own mark on its own row; two of the four are ASSUMED order-of-magnitude",
+  "combination": "MODELLED as a product of independent slowdowns, which is OPTIMISTIC -- viscosity and salt both act through the same drag term and will not multiply cleanly"
+ },
+ "seed": 1337,
+ "wall_s": 0.00299835205078125,
+ "t": "2026-07-31 03:00:05",
+ "detail": {
+  "target_v_bases": 1000.0,
+  "target_source": "Q61B",
+  "starting_points": [
+   {
+    "name": "Q59B unbraked, slow end",
+    "v_bases": 10000.0,
+    "mark": "EXTERNAL EVIDENCE, RANGE ONLY -- NEEDS VERIFICATION. Electrophoretic ssDNA transit through a sub-2 nm solid-state pore without an enzyme is reported at 1e4-1e9 bases/s. The sweep uses the SLOW three decades, which is the choice most favourable to the device."
+   },
+   {
+    "name": "Q59B unbraked, fast end",
+    "v_bases": 1000000.0,
+    "mark": "EXTERNAL EVIDENCE, RANGE ONLY -- NEEDS VERIFICATION. Electrophoretic ssDNA transit through a sub-2 nm solid-state pore without an enzyme is reported at 1e4-1e9 bases/s. The sweep uses the SLOW three decades, which is the choice most favourable to the device."
+   },
+   {
+    "name": "Feng et al. reported, slow end",
+    "v_bases": 3000000.0,
+    "mark": "EXTERNAL EVIDENCE, EXPERIMENTAL -- translocation through atomically thin membranes runs at 3,000-50,000 nt/ms, i.e. 3e6-5e7 bases/s -- one to three decades FASTER than the unbraked 1e4-1e6 b/s this project swept in Q59B."
+   },
+   {
+    "name": "Feng et al. reported, fast end",
+    "v_bases": 50000000.0,
+    "mark": "EXTERNAL EVIDENCE, EXPERIMENTAL"
+   }
+  ],
+  "gradient_sweep": [
+   {
+    "slowdown_factor": 10.0,
+    "implied_conductivity_mS_cm": 13.999999999999996,
+    "implied_i_open_scale": 0.03999999999999999,
+    "mark": "ASSUMED -- log-log interpolation over three named liquids, extrapolated at the ends. NEEDS VERIFICATION.",
+    "resulting_v_bases_from_1e5": 10000.0,
+    "resulting_v_bases_from_1e6": 100000.0,
+    "resulting_v_bases_from_Feng_5e7": 5000000.0
+   },
+   {
+    "slowdown_factor": 30.0,
+    "implied_conductivity_mS_cm": 13.999999999999996,
+    "implied_i_open_scale": 0.03999999999999999,
+    "mark": "ASSUMED -- log-log interpolation over three named liquids, extrapolated at the ends. NEEDS VERIFICATION.",
+    "resulting_v_bases_from_1e5": 3333.3333333333335,
+    "resulting_v_bases_from_1e6": 33333.333333333336,
+    "resulting_v_bases_from_Feng_5e7": 1666666.6666666667
+   },
+   {
+    "slowdown_factor": 100.0,
+    "implied_conductivity_mS_cm": 4.3132476882969675,
+    "implied_i_open_scale": 0.012323564823705621,
+    "mark": "ASSUMED -- log-log interpolation over three named liquids, extrapolated at the ends. NEEDS VERIFICATION.",
+    "resulting_v_bases_from_1e5": 1000.0,
+    "resulting_v_bases_from_1e6": 10000.0,
+    "resulting_v_bases_from_Feng_5e7": 500000.0
+   },
+   {
+    "slowdown_factor": 300.0,
+    "implied_conductivity_mS_cm": 1.462951343593427,
+    "implied_i_open_scale": 0.004179860981695506,
+    "mark": "ASSUMED -- log-log interpolation over three named liquids, extrapolated at the ends. NEEDS VERIFICATION.",
+    "resulting_v_bases_from_1e5": 333.3333333333333,
+    "resulting_v_bases_from_1e6": 3333.3333333333335,
+    "resulting_v_bases_from_Feng_5e7": 166666.66666666666
+   },
+   {
+    "slowdown_factor": 1000.0,
+    "implied_conductivity_mS_cm": 1.4,
+    "implied_i_open_scale": 0.004,
+    "mark": "ASSUMED -- log-log interpolation over three named liquids, extrapolated at the ends. NEEDS VERIFICATION.",
+    "resulting_v_bases_from_1e5": 100.0,
+    "resulting_v_bases_from_1e6": 1000.0,
+    "resulting_v_bases_from_Feng_5e7": 50000.0
+   }
+  ],
+  "rows": [
+   {
+    "start": "Q59B unbraked, slow end",
+    "v_start": 10000.0,
+    "slowdown": 10.0,
+    "v_after_the_gradient": 1000.0,
+    "i_open_scale": 0.03999999999999999,
+    "decades_remaining_to_the_optimum": 0.0,
+    "reaches_the_optimum": true
+   },
+   {
+    "start": "Q59B unbraked, slow end",
+    "v_start": 10000.0,
+    "slowdown": 30.0,
+    "v_after_the_gradient": 333.3333333333333,
+    "i_open_scale": 0.03999999999999999,
+    "decades_remaining_to_the_optimum": -0.47712125471966244,
+    "reaches_the_optimum": true
+   },
+   {
+    "start": "Q59B unbraked, slow end",
+    "v_start": 10000.0,
+    "slowdown": 100.0,
+    "v_after_the_gradient": 100.0,
+    "i_open_scale": 0.012323564823705621,
+    "decades_remaining_to_the_optimum": -1.0,
+    "reaches_the_optimum": true
+   },
+   {
+    "start": "Q59B unbraked, slow end",
+    "v_start": 10000.0,
+    "slowdown": 300.0,
+    "v_after_the_gradient": 33.333333333333336,
+    "i_open_scale": 0.004179860981695506,
+    "decades_remaining_to_the_optimum": -1.4771212547196624,
+    "reaches_the_optimum": true
+   },
+   {
+    "start": "Q59B unbraked, slow end",
+    "v_start": 10000.0,
+    "slowdown": 1000.0,
+    "v_after_the_gradient": 10.0,
+    "i_open_scale": 0.004,
+    "decades_remaining_to_the_optimum": -2.0,
+    "reaches_the_optimum": true
+   },
+   {
+    "start": "Q59B unbraked, fast end",
+    "v_start": 1000000.0,
+    "slowdown": 10.0,
+    "v_after_the_gradient": 100000.0,
+    "i_open_scale": 0.03999999999999999,
+    "decades_remaining_to_the_optimum": 2.0,
+    "reaches_the_optimum": false
+   },
+   {
+    "start": "Q59B unbraked, fast end",
+    "v_start": 1000000.0,
+    "slowdown": 30.0,
+    "v_after_the_gradient": 33333.333333333336,
+    "i_open_scale": 0.03999999999999999,
+    "decades_remaining_to_the_optimum": 1.5228787452803376,
+    "reaches_the_optimum": false
+   },
+   {
+    "start": "Q59B unbraked, fast end",
+    "v_start": 1000000.0,
+    "slowdown": 100.0,
+    "v_after_the_gradient": 10000.0,
+    "i_open_scale": 0.012323564823705621,
+    "decades_remaining_to_the_optimum": 1.0,
+    "reaches_the_optimum": false
+   },
+   {
+    "start": "Q59B unbraked, fast end",
+    "v_start": 1000000.0,
+    "slowdown": 300.0,
+    "v_after_the_gradient": 3333.3333333333335,
+    "i_open_scale": 0.004179860981695506,
+    "decades_remaining_to_the_optimum": 0.5228787452803376,
+    "reaches_the_optimum": false
+   },
+   {
+    "start": "Q59B unbraked, fast end",
+    "v_start": 1000000.0,
+    "slowdown": 1000.0,
+    "v_after_the_gradient": 1000.0,
+    "i_open_scale": 0.004,
+    "decades_remaining_to_the_optimum": 0.0,
+    "reaches_the_optimum": true
+   },
+   {
+    "start": "Feng et al. reported, slow end",
+    "v_start": 3000000.0,
+    "slowdown": 10.0,
+    "v_after_the_gradient": 300000.0,
+    "i_open_scale": 0.03999999999999999,
+    "decades_remaining_to_the_optimum": 2.4771212547196626,
+    "reaches_the_optimum": false
+   },
+   {
+    "start": "Feng et al. reported, slow end",
+    "v_start": 3000000.0,
+    "slowdown": 30.0,
+    "v_after_the_gradient": 100000.0,
+    "i_open_scale": 0.03999999999999999,
+    "decades_remaining_to_the_optimum": 2.0,
+    "reaches_the_optimum": false
+   },
+   {
+    "start": "Feng et al. reported, slow end",
+    "v_start": 3000000.0,
+    "slowdown": 100.0,
+    "v_after_the_gradient": 30000.0,
+    "i_open_scale": 0.012323564823705621,
+    "decades_remaining_to_the_optimum": 1.4771212547196624,
+    "reaches_the_optimum": false
+   },
+   {
+    "start": "Feng et al. reported, slow end",
+    "v_start": 3000000.0,
+    "slowdown": 300.0,
+    "v_after_the_gradient": 10000.0,
+    "i_open_scale": 0.004179860981695506,
+    "decades_remaining_to_the_optimum": 1.0,
+    "reaches_the_optimum": false
+   },
+   {
+    "start": "Feng et al. reported, slow end",
+    "v_start": 3000000.0,
+    "slowdown": 1000.0,
+    "v_after_the_gradient": 3000.0,
+    "i_open_scale": 0.004,
+    "decades_remaining_to_the_optimum": 0.47712125471966244,
+    "reaches_the_optimum": false
+   },
+   {
+    "start": "Feng et al. reported, fast end",
+    "v_start": 50000000.0,
+    "slowdown": 10.0,
+    "v_after_the_gradient": 5000000.0,
+    "i_open_scale": 0.03999999999999999,
+    "decades_remaining_to_the_optimum": 3.6989700043360187,
+    "reaches_the_optimum": false
+   },
+   {
+    "start": "Feng et al. reported, fast end",
+    "v_start": 50000000.0,
+    "slowdown": 30.0,
+    "v_after_the_gradient": 1666666.6666666667,
+    "i_open_scale": 0.03999999999999999,
+    "decades_remaining_to_the_optimum": 3.2218487496163566,
+    "reaches_the_optimum": false
+   },
+   {
+    "start": "Feng et al. reported, fast end",
+    "v_start": 50000000.0,
+    "slowdown": 100.0,
+    "v_after_the_gradient": 500000.0,
+    "i_open_scale": 0.012323564823705621,
+    "decades_remaining_to_the_optimum": 2.6989700043360187,
+    "reaches_the_optimum": false
+   },
+   {
+    "start": "Feng et al. reported, fast end",
+    "v_start": 50000000.0,
+    "slowdown": 300.0,
+    "v_after_the_gradient": 166666.66666666666,
+    "i_open_scale": 0.004179860981695506,
+    "decades_remaining_to_the_optimum": 2.221848749616356,
+    "reaches_the_optimum": false
+   },
+   {
+    "start": "Feng et al. reported, fast end",
+    "v_start": 50000000.0,
+    "slowdown": 1000.0,
+    "v_after_the_gradient": 50000.0,
+    "i_open_scale": 0.004,
+    "decades_remaining_to_the_optimum": 1.6989700043360187,
+    "reaches_the_optimum": false
+   }
+  ],
+  "passive_routes": [
+   {
+    "route": "LiCl instead of KCl",
+    "slowdown": 10.0,
+    "signal_cost": 0.52,
+    "mark": "EXTERNAL EVIDENCE, UNVERIFIED (session-12/13 `partC.v_bases`)",
+    "note": "x10 speed reduction, x0.52 conductivity. The only class-consistent brake already in the tree."
+   },
+   {
+    "route": "glycerol / sucrose in the buffer",
+    "slowdown": 5.0,
+    "signal_cost": 0.6,
+    "mark": "ASSUMED, order-of-magnitude",
+    "note": "50% glycerol is ~6x the viscosity of water and cuts the conductivity by roughly half. Cheap, garage-available, and far short of what is needed on its own."
+   },
+   {
+    "route": "lower bias voltage",
+    "slowdown": 4.0,
+    "signal_cost": 0.25,
+    "mark": "MODELLED (the driving force is linear in bias)",
+    "note": "200 mV -> 50 mV is 4x slower AND 4x less signal, so it moves the SNR the wrong way at exactly the rate it buys time. This is the route the project has silently relied on least and it is the worst of the four."
+   },
+   {
+    "route": "lower temperature",
+    "slowdown": 2.0,
+    "signal_cost": 0.7,
+    "mark": "ASSUMED (water viscosity roughly doubles from 25 C to 5 C)",
+    "note": "needs a cold box; the electronics drift and the membrane survives it. Small."
+   }
+  ],
+  "passive_product_slowdown": 400.0,
+  "passive_product_signal_cost": 0.054599999999999996,
+  "best_gradient_slowdown": 1000.0,
+  "combined_slowdown_everything": 400000.0,
+  "combined_signal_cost": 0.0002184,
+  "THE_GAP": {
+   "decades_from_the_slow_unbraked_start": 1.0,
+   "decades_from_Fengs_fast_end": 4.698970004336019,
+   "decades_the_best_gradient_buys": 3.0,
+   "decades_everything_together_buys": 5.6020599913279625,
+   "residual_decades_worst_case": -0.9030899869919438,
+   "residual_decades_best_case": -4.6020599913279625,
+   "closes_in_the_best_case": true,
+   "closes_in_the_worst_case": true
+  },
+  "why_the_product_is_OPTIMISTIC": "viscosity, salt choice and temperature all act through the SAME drag term, and bias acts on the driving force. Multiplying them as independent factors is the most favourable possible accounting and it is used here deliberately: if even the optimistic product does not close the gap, the pessimistic one certainly does not.",
+  "the_signal_side": "every slowdown on this list is paid for in current. The combined signal cost column is the product of the same routes' conductivity and bias penalties, and it is the reason Q62 sweeps the front-end noise jointly with the brake rather than after it: a brake that costs 100x of signal needs an amplifier that the BOM does not contain.",
+  "reading": "Target 1000 b/s (Q61B). Unbraked starts span 1e+04-5e+07 b/s, i.e. 1.0-4.7 decades above it. The best ionic-liquid gradient buys 3.0 decades; every passive route on top brings the optimistic total to 5.6. Residual gap: -4.6 decades best case, -0.9 worst case. Closes best case: True; worst case: True."
+ },
+ "rows": [
+  {
+   "start": "Q59B unbraked, slow end",
+   "v_start": 10000.0,
+   "slowdown": 10.0,
+   "v_after_the_gradient": 1000.0,
+   "i_open_scale": 0.03999999999999999,
+   "decades_remaining_to_the_optimum": 0.0,
+   "reaches_the_optimum": true
+  },
+  {
+   "start": "Q59B unbraked, slow end",
+   "v_start": 10000.0,
+   "slowdown": 30.0,
+   "v_after_the_gradient": 333.3333333333333,
+   "i_open_scale": 0.03999999999999999,
+   "decades_remaining_to_the_optimum": -0.47712125471966244,
+   "reaches_the_optimum": true
+  },
+  {
+   "start": "Q59B unbraked, slow end",
+   "v_start": 10000.0,
+   "slowdown": 100.0,
+   "v_after_the_gradient": 100.0,
+   "i_open_scale": 0.012323564823705621,
+   "decades_remaining_to_the_optimum": -1.0,
+   "reaches_the_optimum": true
+  },
+  {
+   "start": "Q59B unbraked, slow end",
+   "v_start": 10000.0,
+   "slowdown": 300.0,
+   "v_after_the_gradient": 33.333333333333336,
+   "i_open_scale": 0.004179860981695506,
+   "decades_remaining_to_the_optimum": -1.4771212547196624,
+   "reaches_the_optimum": true
+  },
+  {
+   "start": "Q59B unbraked, slow end",
+   "v_start": 10000.0,
+   "slowdown": 1000.0,
+   "v_after_the_gradient": 10.0,
+   "i_open_scale": 0.004,
+   "decades_remaining_to_the_optimum": -2.0,
+   "reaches_the_optimum": true
+  },
+  {
+   "start": "Q59B unbraked, fast end",
+   "v_start": 1000000.0,
+   "slowdown": 10.0,
+   "v_after_the_gradient": 100000.0,
+   "i_open_scale": 0.03999999999999999,
+   "decades_remaining_to_the_optimum": 2.0,
+   "reaches_the_optimum": false
+  },
+  {
+   "start": "Q59B unbraked, fast end",
+   "v_start": 1000000.0,
+   "slowdown": 30.0,
+   "v_after_the_gradient": 33333.333333333336,
+   "i_open_scale": 0.03999999999999999,
+   "decades_remaining_to_the_optimum": 1.5228787452803376,
+   "reaches_the_optimum": false
+  },
+  {
+   "start": "Q59B unbraked, fast end",
+   "v_start": 1000000.0,
+   "slowdown": 100.0,
+   "v_after_the_gradient": 10000.0,
+   "i_open_scale": 0.012323564823705621,
+   "decades_remaining_to_the_optimum": 1.0,
+   "reaches_the_optimum": false
+  },
+  {
+   "start": "Q59B unbraked, fast end",
+   "v_start": 1000000.0,
+   "slowdown": 300.0,
+   "v_after_the_gradient": 3333.3333333333335,
+   "i_open_scale": 0.004179860981695506,
+   "decades_remaining_to_the_optimum": 0.5228787452803376,
+   "reaches_the_optimum": false
+  },
+  {
+   "start": "Q59B unbraked, fast end",
+   "v_start": 1000000.0,
+   "slowdown": 1000.0,
+   "v_after_the_gradient": 1000.0,
+   "i_open_scale": 0.004,
+   "decades_remaining_to_the_optimum": 0.0,
+   "reaches_the_optimum": true
+  },
+  {
+   "start": "Feng et al. reported, slow end",
+   "v_start": 3000000.0,
+   "slowdown": 10.0,
+   "v_after_the_gradient": 300000.0,
+   "i_open_scale": 0.03999999999999999,
+   "decades_remaining_to_the_optimum": 2.4771212547196626,
+   "reaches_the_optimum": false
+  },
+  {
+   "start": "Feng et al. reported, slow end",
+   "v_start": 3000000.0,
+   "slowdown": 30.0,
+   "v_after_the_gradient": 100000.0,
+   "i_open_scale": 0.03999999999999999,
+   "decades_remaining_to_the_optimum": 2.0,
+   "reaches_the_optimum": false
+  },
+  {
+   "start": "Feng et al. reported, slow end",
+   "v_start": 3000000.0,
+   "slowdown": 100.0,
+   "v_after_the_gradient": 30000.0,
+   "i_open_scale": 0.012323564823705621,
+   "decades_remaining_to_the_optimum": 1.4771212547196624,
+   "reaches_the_optimum": false
+  },
+  {
+   "start": "Feng et al. reported, slow end",
+   "v_start": 3000000.0,
+   "slowdown": 300.0,
+   "v_after_the_gradient": 10000.0,
+   "i_open_scale": 0.004179860981695506,
+   "decades_remaining_to_the_optimum": 1.0,
+   "reaches_the_optimum": false
+  },
+  {
+   "start": "Feng et al. reported, slow end",
+   "v_start": 3000000.0,
+   "slowdown": 1000.0,
+   "v_after_the_gradient": 3000.0,
+   "i_open_scale": 0.004,
+   "decades_remaining_to_the_optimum": 0.47712125471966244,
+   "reaches_the_optimum": false
+  },
+  {
+   "start": "Feng et al. reported, fast end",
+   "v_start": 50000000.0,
+   "slowdown": 10.0,
+   "v_after_the_gradient": 5000000.0,
+   "i_open_scale": 0.03999999999999999,
+   "decades_remaining_to_the_optimum": 3.6989700043360187,
+   "reaches_the_optimum": false
+  },
+  {
+   "start": "Feng et al. reported, fast end",
+   "v_start": 50000000.0,
+   "slowdown": 30.0,
+   "v_after_the_gradient": 1666666.6666666667,
+   "i_open_scale": 0.03999999999999999,
+   "decades_remaining_to_the_optimum": 3.2218487496163566,
+   "reaches_the_optimum": false
+  },
+  {
+   "start": "Feng et al. reported, fast end",
+   "v_start": 50000000.0,
+   "slowdown": 100.0,
+   "v_after_the_gradient": 500000.0,
+   "i_open_scale": 0.012323564823705621,
+   "decades_remaining_to_the_optimum": 2.6989700043360187,
+   "reaches_the_optimum": false
+  },
+  {
+   "start": "Feng et al. reported, fast end",
+   "v_start": 50000000.0,
+   "slowdown": 300.0,
+   "v_after_the_gradient": 166666.66666666666,
+   "i_open_scale": 0.004179860981695506,
+   "decades_remaining_to_the_optimum": 2.221848749616356,
+   "reaches_the_optimum": false
+  },
+  {
+   "start": "Feng et al. reported, fast end",
+   "v_start": 50000000.0,
+   "slowdown": 1000.0,
+   "v_after_the_gradient": 50000.0,
+   "i_open_scale": 0.004,
+   "decades_remaining_to_the_optimum": 1.6989700043360187,
+   "reaches_the_optimum": false
+  }
+ ]
+}

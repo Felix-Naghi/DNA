@@ -1,0 +1,86 @@
+{
+ "id": "Q66D",
+ "block": "Q66",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "STANDING RULE recorded in 4 clauses: orient from HANDOFF.md; extract rows with grep/jq and never cat a findings file; report13.md is the audit trail and not the entry point; one file per fact on the way in (results/s13/raw/<ID>.json), which is what makes row extraction cheap.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "A rule that is not written into the tree is not a rule.",
+ "prediction": "the standing rule is recorded as a finding, in the same file every other standing rule of this session lives in, and is repeated in HANDOFF.md's own header so it is read before anything else.",
+ "param_marks": {
+  "rule": "RECORDED, not measured"
+ },
+ "seed": 1337,
+ "wall_s": 0.0,
+ "t": "2026-07-31 22:57:50",
+ "detail": {
+  "rules": [
+   {
+    "rule": "ORIENT FROM HANDOFF.md. Never from report13.md and never from findings13.jsonl.",
+    "why": "both are append-only and both grow with the project. Orientation is the one cost that rises monotonically with the length of the work, and it is paid before any work is done.",
+    "how_to_comply": "read HANDOFF.md (under 150 lines). It is regenerated after every queue item and is never more than one item stale."
+   },
+   {
+    "rule": "EXTRACT SPECIFIC ROWS. Never `cat` a findings file.",
+    "why": "findings13.jsonl is ~540 kB of JSON, one object per line. Reading it whole to answer a question about one item spends the entire context on 215 rows that were not asked about.",
+    "how_to_comply": "`grep '\"id\": \"Q54C\"' results/s13/findings13.jsonl` for one row, or `jq -c 'select(.id==\"Q54C\")'` for the same. For the full detail of one item read results/s13/raw/<ID>.json, which is one item per file and exists precisely so the whole findings file never has to be opened."
+   },
+   {
+    "rule": "THE REPORT IS THE AUDIT TRAIL, NOT THE ENTRY POINT.",
+    "why": "report13.md keeps every number and every provenance mark and must not be split or trimmed. It is read when a specific number is needed, by section, never front to back.",
+    "how_to_comply": "HANDOFF.md's footer names the four sections a decision-making session is likely to need."
+   },
+   {
+    "rule": "ONE FILE PER FACT ON THE WAY IN.",
+    "why": "every item already writes results/s13/raw/<ID>.json. That is what makes rule 2 cheap, and nothing should be recorded only inside a narrative section.",
+    "how_to_comply": "`record()` does this automatically; no item should bypass it."
+   }
+  ],
+  "where_recorded": [
+   "results/s13/findings13.jsonl (this row)",
+   "results/s13/raw/Q66D.json",
+   "HANDOFF.md header",
+   "report13.md section 51"
+  ],
+  "what_this_does_not_change": "nothing about how findings are produced or scored. This is a rule about READING, and it is deliberately separate from the integrity contract, which is about WRITING.",
+  "marks": {
+   "rule": "RECORDED, not measured"
+  },
+  "reading": "STANDING RULE recorded in 4 clauses: orient from HANDOFF.md; extract rows with grep/jq and never cat a findings file; report13.md is the audit trail and not the entry point; one file per fact on the way in (results/s13/raw/<ID>.json), which is what makes row extraction cheap."
+ },
+ "rows": [
+  {
+   "rule": "ORIENT FROM HANDOFF.md. Never from report13.md and never from findings13.jsonl.",
+   "why": "both are append-only and both grow with the project. Orientation is the one cost that rises monotonically with the length of the work, and it is paid before any work is done.",
+   "how_to_comply": "read HANDOFF.md (under 150 lines). It is regenerated after every queue item and is never more than one item stale."
+  },
+  {
+   "rule": "EXTRACT SPECIFIC ROWS. Never `cat` a findings file.",
+   "why": "findings13.jsonl is ~540 kB of JSON, one object per line. Reading it whole to answer a question about one item spends the entire context on 215 rows that were not asked about.",
+   "how_to_comply": "`grep '\"id\": \"Q54C\"' results/s13/findings13.jsonl` for one row, or `jq -c 'select(.id==\"Q54C\")'` for the same. For the full detail of one item read results/s13/raw/<ID>.json, which is one item per file and exists precisely so the whole findings file never has to be opened."
+  },
+  {
+   "rule": "THE REPORT IS THE AUDIT TRAIL, NOT THE ENTRY POINT.",
+   "why": "report13.md keeps every number and every provenance mark and must not be split or trimmed. It is read when a specific number is needed, by section, never front to back.",
+   "how_to_comply": "HANDOFF.md's footer names the four sections a decision-making session is likely to need."
+  },
+  {
+   "rule": "ONE FILE PER FACT ON THE WAY IN.",
+   "why": "every item already writes results/s13/raw/<ID>.json. That is what makes rule 2 cheap, and nothing should be recorded only inside a narrative section.",
+   "how_to_comply": "`record()` does this automatically; no item should bypass it."
+  }
+ ]
+}

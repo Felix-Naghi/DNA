@@ -1,0 +1,150 @@
+{
+ "id": "B1b",
+ "block": "B",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.028587468798675575,
+ "control": 0.0,
+ "verdict": "ARTEFACT",
+ "note": "max fractional error of the first-order residual model",
+ "hypothesis": "The first-order residual scales as sqrt(2(1-rho)) and the second-order term is negligible.",
+ "prediction": "measured residual noise vs rho must follow sqrt(add^2 + 2(1-rho) mult^2) within 10%.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 13.75533151626587,
+ "t": "2026-07-26 09:35:41",
+ "detail": {
+  "add_pA": 5.364885832895235,
+  "mult_pA": 10.371486146255144,
+  "rows": [
+   {
+    "rho": 0.0,
+    "resid_pA": 16.985696500437147,
+    "predicted_pA": 16.513614073361552,
+    "ratio": 1.0285874687986756,
+    "acc": 0.5025000000000001
+   },
+   {
+    "rho": 0.5,
+    "resid_pA": 13.119183904425336,
+    "predicted_pA": 12.850358939810295,
+    "ratio": 1.0209196463596222,
+    "acc": 0.5785416666666666
+   },
+   {
+    "rho": 0.8,
+    "resid_pA": 10.119002814440705,
+    "predicted_pA": 10.029510952822422,
+    "ratio": 1.0089228539695745,
+    "acc": 0.7167708333333334
+   },
+   {
+    "rho": 0.9,
+    "resid_pA": 8.898332044850463,
+    "predicted_pA": 8.892555593101033,
+    "ratio": 1.0006495828661348,
+    "acc": 0.8137500000000001
+   },
+   {
+    "rho": 0.95,
+    "resid_pA": 8.220781129298722,
+    "predicted_pA": 8.265638056931614,
+    "ratio": 0.9945730834904783,
+    "acc": 0.8804166666666666
+   },
+   {
+    "rho": 0.98,
+    "resid_pA": 7.786923379644249,
+    "predicted_pA": 7.865539332765331,
+    "ratio": 0.9900050143041568,
+    "acc": 0.9377083333333333
+   },
+   {
+    "rho": 0.99,
+    "resid_pA": 7.637581371990062,
+    "predicted_pA": 7.727571060665779,
+    "ratio": 0.9883547251821759,
+    "acc": 0.9509374999999999
+   },
+   {
+    "rho": 0.999,
+    "resid_pA": 7.5027360956888485,
+    "predicted_pA": 7.6012588069190175,
+    "ratio": 0.9870386321880674,
+    "acc": 0.9557291666666666
+   }
+  ]
+ },
+ "rows": [
+  {
+   "rho": 0.0,
+   "resid_pA": 16.985696500437147,
+   "predicted_pA": 16.513614073361552,
+   "ratio": 1.0285874687986756,
+   "acc": 0.5025000000000001
+  },
+  {
+   "rho": 0.5,
+   "resid_pA": 13.119183904425336,
+   "predicted_pA": 12.850358939810295,
+   "ratio": 1.0209196463596222,
+   "acc": 0.5785416666666666
+  },
+  {
+   "rho": 0.8,
+   "resid_pA": 10.119002814440705,
+   "predicted_pA": 10.029510952822422,
+   "ratio": 1.0089228539695745,
+   "acc": 0.7167708333333334
+  },
+  {
+   "rho": 0.9,
+   "resid_pA": 8.898332044850463,
+   "predicted_pA": 8.892555593101033,
+   "ratio": 1.0006495828661348,
+   "acc": 0.8137500000000001
+  },
+  {
+   "rho": 0.95,
+   "resid_pA": 8.220781129298722,
+   "predicted_pA": 8.265638056931614,
+   "ratio": 0.9945730834904783,
+   "acc": 0.8804166666666666
+  },
+  {
+   "rho": 0.98,
+   "resid_pA": 7.786923379644249,
+   "predicted_pA": 7.865539332765331,
+   "ratio": 0.9900050143041568,
+   "acc": 0.9377083333333333
+  },
+  {
+   "rho": 0.99,
+   "resid_pA": 7.637581371990062,
+   "predicted_pA": 7.727571060665779,
+   "ratio": 0.9883547251821759,
+   "acc": 0.9509374999999999
+  },
+  {
+   "rho": 0.999,
+   "resid_pA": 7.5027360956888485,
+   "predicted_pA": 7.6012588069190175,
+   "ratio": 0.9870386321880674,
+   "acc": 0.9557291666666666
+  }
+ ]
+}

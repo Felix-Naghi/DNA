@@ -1,0 +1,2387 @@
+{
+ "id": "Q67B",
+ "block": "Q67",
+ "gate": [
+  "ge",
+  1.0
+ ],
+ "gate_value_used": 1.0,
+ "metric": 1.0,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "PASS",
+ "note": "NON-EMPTY (conditionally, and not for a monolayer). 7 SIMULATED row(s) cleared 0.90 before the audits; 1 survive all four. Killed by: {'SELF-CONSISTENCY': 6}. NON-EMPTY, but not for the device the 2D path proposed: exactly 1 SIMULATED point survives all four checks -- w_eff = 3 (L_eff 1.02 nm, a 2-3 layer membrane, NOT a monolayer), s_b 0.1157 from a SIMULATED-SOURCE MD inversion that needs verification, coverage 20, 0.9100 +- 0.0028 -- while the MONOLAYER configuration the whole case rests on is EMPTY at every s_b and every coverage measured, topping out at 0.6994.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "THE DECISION BLOCKER. Is the region clearing 0.90 DE NOVO, under all three walls at once and after the three audits, NON-EMPTY or EMPTY?",
+ "prediction": "take every SIMULATED row in the 2D block (Q60E and Q62A), apply in order: channel-vs-decoder parity; the leakage checks (shuffled control present and beaten, single-read accuracy below the consensus); the s_b-vs-w self-consistency rule s_b(w) <= s_b_monolayer / sqrt(w), because the 2D s_b bracket was inverted at w = 1; and the capped-brake feasibility rule, which asks what unbraked starting speed the row's v_bases implies under 1/(1-f). The metric is the NUMBER OF SIMULATED ROWS SURVIVING ALL FOUR and clearing 0.90 on the +-2 sem rule; the gate is `ge 1`. NO PREDICTED-FROM-FIT ROW MAY BE COUNTED. PREDICTION, stated so it can be wrong: the count is 0 or 1, and if it is 1 the surviving row is NOT a monolayer -- which would mean the region is non-empty for a device other than the one the 2D path proposed.",
+ "param_marks": {
+  "rows": "SIMULATED, from Q60E and Q62A only",
+  "parity": "CHECKED per row",
+  "self_consistency": "DERIVED from the provenance of the s_b axis",
+  "brake_feasibility": "DERIVED from the Q67A series cap"
+ },
+ "seed": 1337,
+ "wall_s": 0.0055217742919921875,
+ "t": "2026-07-31 22:57:56",
+ "detail": {
+  "VERDICT": "NON-EMPTY (conditionally, and not for a monolayer)",
+  "ONE_SENTENCE": "NON-EMPTY, but not for the device the 2D path proposed: exactly 1 SIMULATED point survives all four checks -- w_eff = 3 (L_eff 1.02 nm, a 2-3 layer membrane, NOT a monolayer), s_b 0.1157 from a SIMULATED-SOURCE MD inversion that needs verification, coverage 20, 0.9100 +- 0.0028 -- while the MONOLAYER configuration the whole case rests on is EMPTY at every s_b and every coverage measured, topping out at 0.6994.",
+  "n_simulated_rows_examined": 78,
+  "n_clearing_before_the_audits": 7,
+  "n_surviving_all_four": 1,
+  "what_killed_the_others": {
+   "SELF-CONSISTENCY": 6
+  },
+  "survivors": [
+   {
+    "source": "Q60E",
+    "s_b": 0.1157,
+    "w_eff": 3,
+    "coverage": 20,
+    "acc": 0.9100260416666667,
+    "sem": 0.002848898482439145,
+    "ctrl": 0.4774088541666667,
+    "single_read_acc": 0.79889453125,
+    "v_bases": 1000.0,
+    "bracket": "2D",
+    "parity_ok": true,
+    "parity_checkable": true,
+    "self_consistent": true,
+    "self_consistency_applicable": true,
+    "s_b_ceiling_at_this_w": 0.14006517530540322,
+    "max_unbraked_start_b_per_s_under_the_cap": {
+     "f=0.5": 1999.9999979999998,
+     "f=0.9": 9999.999910000004,
+     "f=0.99": 99999.99010000088
+    },
+    "clears_090": true,
+    "audit_failures": [],
+    "SURVIVES": true
+   }
+  ],
+  "rows_clearing_before_the_audits": [
+   {
+    "source": "Q60E",
+    "s_b": 0.1157,
+    "w_eff": 3,
+    "coverage": 20,
+    "acc": 0.9100260416666667,
+    "sem": 0.002848898482439145,
+    "ctrl": 0.4774088541666667,
+    "single_read_acc": 0.79889453125,
+    "v_bases": 1000.0,
+    "bracket": "2D",
+    "parity_ok": true,
+    "parity_checkable": true,
+    "self_consistent": true,
+    "self_consistency_applicable": true,
+    "s_b_ceiling_at_this_w": 0.14006517530540322,
+    "max_unbraked_start_b_per_s_under_the_cap": {
+     "f=0.5": 1999.9999979999998,
+     "f=0.9": 9999.999910000004,
+     "f=0.99": 99999.99010000088
+    },
+    "clears_090": true,
+    "audit_failures": [],
+    "SURVIVES": true
+   },
+   {
+    "source": "Q60E",
+    "s_b": 0.2426,
+    "w_eff": 3,
+    "coverage": 5,
+    "acc": 0.9272786458333333,
+    "sem": 0.002211762896998048,
+    "ctrl": 0.4701171875,
+    "single_read_acc": 0.8556250000000001,
+    "v_bases": 1000.0,
+    "bracket": "2D",
+    "parity_ok": true,
+    "parity_checkable": true,
+    "self_consistent": false,
+    "self_consistency_applicable": true,
+    "s_b_ceiling_at_this_w": 0.14006517530540322,
+    "max_unbraked_start_b_per_s_under_the_cap": {
+     "f=0.5": 1999.9999979999998,
+     "f=0.9": 9999.999910000004,
+     "f=0.99": 99999.99010000088
+    },
+    "clears_090": true,
+    "audit_failures": [
+     "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+    ],
+    "SURVIVES": false
+   },
+   {
+    "source": "Q60E",
+    "s_b": 0.2426,
+    "w_eff": 3,
+    "coverage": 20,
+    "acc": 0.9366536458333333,
+    "sem": 0.001965948724746097,
+    "ctrl": 0.47213541666666664,
+    "single_read_acc": 0.855765625,
+    "v_bases": 1000.0,
+    "bracket": "2D",
+    "parity_ok": true,
+    "parity_checkable": true,
+    "self_consistent": false,
+    "self_consistency_applicable": true,
+    "s_b_ceiling_at_this_w": 0.14006517530540322,
+    "max_unbraked_start_b_per_s_under_the_cap": {
+     "f=0.5": 1999.9999979999998,
+     "f=0.9": 9999.999910000004,
+     "f=0.99": 99999.99010000088
+    },
+    "clears_090": true,
+    "audit_failures": [
+     "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+    ],
+    "SURVIVES": false
+   },
+   {
+    "source": "Q60E",
+    "s_b": 0.2426,
+    "w_eff": 3,
+    "coverage": 50,
+    "acc": 0.9296223958333333,
+    "sem": 0.0024615673009931874,
+    "ctrl": 0.47610677083333336,
+    "single_read_acc": 0.855796875,
+    "v_bases": 1000.0,
+    "bracket": "2D",
+    "parity_ok": true,
+    "parity_checkable": true,
+    "self_consistent": false,
+    "self_consistency_applicable": true,
+    "s_b_ceiling_at_this_w": 0.14006517530540322,
+    "max_unbraked_start_b_per_s_under_the_cap": {
+     "f=0.5": 1999.9999979999998,
+     "f=0.9": 9999.999910000004,
+     "f=0.99": 99999.99010000088
+    },
+    "clears_090": true,
+    "audit_failures": [
+     "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+    ],
+    "SURVIVES": false
+   },
+   {
+    "source": "Q62A",
+    "s_b": 0.2426,
+    "w_eff": 7,
+    "coverage": 1,
+    "acc": 0.92265625,
+    "sem": 0.0037467433775880687,
+    "ctrl": 0.4689453125,
+    "single_read_acc": 0.89078125,
+    "v_bases": 1000.0,
+    "bracket": "2D",
+    "parity_ok": true,
+    "parity_checkable": false,
+    "self_consistent": false,
+    "self_consistency_applicable": true,
+    "s_b_ceiling_at_this_w": 0.09169418115203852,
+    "max_unbraked_start_b_per_s_under_the_cap": {
+     "f=0.5": 1999.9999979999998,
+     "f=0.9": 9999.999910000004,
+     "f=0.99": 99999.99010000088
+    },
+    "clears_090": true,
+    "audit_failures": [
+     "SELF-CONSISTENCY: s_b 0.2426 at w=7 exceeds the monolayer-derived ceiling 0.0917 = 0.2426/sqrt(7). The 2D bracket was inverted at w=1; carrying it unchanged to w=7 takes the monolayer's contrast AND the 7-mer's context."
+    ],
+    "SURVIVES": false
+   },
+   {
+    "source": "Q62A",
+    "s_b": 0.2426,
+    "w_eff": 7,
+    "coverage": 20,
+    "acc": 0.9874999999999999,
+    "sem": 0.0012095065630214868,
+    "ctrl": 0.47037760416666663,
+    "single_read_acc": 0.88494140625,
+    "v_bases": 1000.0,
+    "bracket": "2D",
+    "parity_ok": true,
+    "parity_checkable": false,
+    "self_consistent": false,
+    "self_consistency_applicable": true,
+    "s_b_ceiling_at_this_w": 0.09169418115203852,
+    "max_unbraked_start_b_per_s_under_the_cap": {
+     "f=0.5": 1999.9999979999998,
+     "f=0.9": 9999.999910000004,
+     "f=0.99": 99999.99010000088
+    },
+    "clears_090": true,
+    "audit_failures": [
+     "SELF-CONSISTENCY: s_b 0.2426 at w=7 exceeds the monolayer-derived ceiling 0.0917 = 0.2426/sqrt(7). The 2D bracket was inverted at w=1; carrying it unchanged to w=7 takes the monolayer's contrast AND the 7-mer's context."
+    ],
+    "SURVIVES": false
+   },
+   {
+    "source": "Q62A",
+    "s_b": 0.2426,
+    "w_eff": 7,
+    "coverage": 50,
+    "acc": 0.9822916666666666,
+    "sem": 0.001880469041086327,
+    "ctrl": 0.4720052083333333,
+    "single_read_acc": 0.8862812499999999,
+    "v_bases": 1000.0,
+    "bracket": "2D",
+    "parity_ok": true,
+    "parity_checkable": false,
+    "self_consistent": false,
+    "self_consistency_applicable": true,
+    "s_b_ceiling_at_this_w": 0.09169418115203852,
+    "max_unbraked_start_b_per_s_under_the_cap": {
+     "f=0.5": 1999.9999979999998,
+     "f=0.9": 9999.999910000004,
+     "f=0.99": 99999.99010000088
+    },
+    "clears_090": true,
+    "audit_failures": [
+     "SELF-CONSISTENCY: s_b 0.2426 at w=7 exceeds the monolayer-derived ceiling 0.0917 = 0.2426/sqrt(7). The 2D bracket was inverted at w=1; carrying it unchanged to w=7 takes the monolayer's contrast AND the 7-mer's context."
+    ],
+    "SURVIVES": false
+   }
+  ],
+  "THE_MONOLAYER_RESULT": {
+   "best_w1_point": {
+    "source": "Q60E",
+    "s_b": 0.2426,
+    "w_eff": 1,
+    "coverage": 20,
+    "acc": 0.6994140625,
+    "sem": 0.001972099056444706,
+    "ctrl": 0.47871093750000004,
+    "single_read_acc": 0.6812636718749999,
+    "v_bases": 1000.0,
+    "bracket": "2D",
+    "parity_ok": true,
+    "parity_checkable": true,
+    "self_consistent": true,
+    "self_consistency_applicable": true,
+    "s_b_ceiling_at_this_w": 0.2426,
+    "max_unbraked_start_b_per_s_under_the_cap": {
+     "f=0.5": 1999.9999979999998,
+     "f=0.9": 9999.999910000004,
+     "f=0.99": 99999.99010000088
+    },
+    "clears_090": false,
+    "audit_failures": [],
+    "SURVIVES": false
+   },
+   "verdict": "EMPTY",
+   "why_this_is_the_headline": "the 2D case was built on ONE argument: a monolayer is one base thick, so the reading head is one base and the k-mer degeneracy that costs the SiN pore its accuracy disappears. The measured grid says the opposite. At FIXED s_b the accuracy RISES steeply with w -- at the top of the 2D bracket, coverage 20: w=1 gives 0.6994, w=2 gives 0.8853, w=3 gives 0.9367. The k-mer context the 1-base head throws away is worth more than the contrast it buys, and a 1-base head is the WORST configuration in the grid, not the best.",
+   "margin_below_the_gate_in_combined_sd": 27.739023066843682
+  },
+  "the_four_checks": [
+   "1. channel-vs-decoder parity (brief's requirement)",
+   "2. leakage: shuffled control present and beaten; single-read below the consensus (brief's requirement)",
+   "3. s_b-vs-w self-consistency: s_b(w) <= s_b_monolayer/sqrt(w), because the 2D bracket was inverted from a MONOLAYER SNR (found here; invisible to checks 1 and 2)",
+   "4. capped-brake feasibility: what unbraked start the row's v_bases implies under 1/(1-f) (Q67A)"
+  ],
+  "s_b_monolayer_ceiling_used": 0.2426,
+  "n_rows_where_parity_could_not_be_checked": 42,
+  "why_the_self_consistency_rule_is_applied_to_2D_ROWS_ONLY": "the 2D s_b axis is an inversion of a MONOLAYER SNR, so carrying it to a wider head over-states the contrast and the rule is the unfavourable direction. The SiN bracket was measured at the SiN geometry (a ~4-7 base head), so carrying IT to a narrower head UNDER-states s_b -- the pessimistic direction. Applying the rule symmetrically would therefore have made the SiN rows look better, which is why it is not applied symmetrically. The asymmetry is stated rather than left for a reader to find.",
+  "STOP_REFINING_PATH_B": false,
+  "what_would_reopen_it": "one measurement: a bench s_b on a real MoS2 pore at or above 0.10. Everything else on the 2D ledger -- the brake, the front end, the fabrication route -- is downstream of an s_b that has never been measured outside a molecular-dynamics simulation.",
+  "marks": {
+   "rows": "SIMULATED only; no PREDICTED-FROM-FIT row is counted anywhere in this item",
+   "audits": "APPLIED per row and reported per row"
+  },
+  "reading": "NON-EMPTY (conditionally, and not for a monolayer). 7 SIMULATED row(s) cleared 0.90 before the audits; 1 survive all four. Killed by: {'SELF-CONSISTENCY': 6}. NON-EMPTY, but not for the device the 2D path proposed: exactly 1 SIMULATED point survives all four checks -- w_eff = 3 (L_eff 1.02 nm, a 2-3 layer membrane, NOT a monolayer), s_b 0.1157 from a SIMULATED-SOURCE MD inversion that needs verification, coverage 20, 0.9100 +- 0.0028 -- while the MONOLAYER configuration the whole case rests on is EMPTY at every s_b and every coverage measured, topping out at 0.6994."
+ },
+ "rows": [
+  {
+   "source": "Q60E",
+   "s_b": 0.0552,
+   "w_eff": 1,
+   "coverage": 1,
+   "acc": 0.6028645833333333,
+   "sem": 0.02658437474635734,
+   "ctrl": 0.461328125,
+   "single_read_acc": 0.5939062500000001,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.0552,
+   "w_eff": 1,
+   "coverage": 5,
+   "acc": 0.6300130208333332,
+   "sem": 0.025435454834196645,
+   "ctrl": 0.4798828125,
+   "single_read_acc": 0.592140625,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.0552,
+   "w_eff": 1,
+   "coverage": 20,
+   "acc": 0.6333333333333334,
+   "sem": 0.025369487156744624,
+   "ctrl": 0.4759765625,
+   "single_read_acc": 0.5931367187500001,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.0552,
+   "w_eff": 1,
+   "coverage": 50,
+   "acc": 0.6161458333333334,
+   "sem": 0.028094498175852432,
+   "ctrl": 0.46412760416666665,
+   "single_read_acc": 0.5932359374999999,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.0552,
+   "w_eff": 2,
+   "coverage": 1,
+   "acc": 0.732421875,
+   "sem": 0.007273541194404312,
+   "ctrl": 0.47246093749999996,
+   "single_read_acc": 0.7219921874999999,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.17154410511585644,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.0552,
+   "w_eff": 2,
+   "coverage": 5,
+   "acc": 0.7783203125,
+   "sem": 0.009253269660136995,
+   "ctrl": 0.4731119791666667,
+   "single_read_acc": 0.717703125,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.17154410511585644,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.0552,
+   "w_eff": 2,
+   "coverage": 20,
+   "acc": 0.7996744791666667,
+   "sem": 0.0070731072646622655,
+   "ctrl": 0.4795572916666667,
+   "single_read_acc": 0.716537109375,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.17154410511585644,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.0552,
+   "w_eff": 2,
+   "coverage": 50,
+   "acc": 0.7615234375,
+   "sem": 0.009216814800160303,
+   "ctrl": 0.47480468749999993,
+   "single_read_acc": 0.7167609374999999,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.17154410511585644,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.0552,
+   "w_eff": 3,
+   "coverage": 1,
+   "acc": 0.7286458333333333,
+   "sem": 0.00751607796336553,
+   "ctrl": 0.46933593749999997,
+   "single_read_acc": 0.7179296875,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.0552,
+   "w_eff": 3,
+   "coverage": 5,
+   "acc": 0.7950520833333332,
+   "sem": 0.005030444269013504,
+   "ctrl": 0.47441406249999996,
+   "single_read_acc": 0.712375,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.0552,
+   "w_eff": 3,
+   "coverage": 20,
+   "acc": 0.8486328125,
+   "sem": 0.005176556241581788,
+   "ctrl": 0.47063802083333334,
+   "single_read_acc": 0.71397265625,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.0552,
+   "w_eff": 3,
+   "coverage": 50,
+   "acc": 0.8148437499999999,
+   "sem": 0.005905694890769162,
+   "ctrl": 0.47330729166666663,
+   "single_read_acc": 0.71496796875,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.1157,
+   "w_eff": 1,
+   "coverage": 1,
+   "acc": 0.657421875,
+   "sem": 0.01978156804939405,
+   "ctrl": 0.47265625,
+   "single_read_acc": 0.6512500000000001,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.1157,
+   "w_eff": 1,
+   "coverage": 5,
+   "acc": 0.6755859375,
+   "sem": 0.013670701303078545,
+   "ctrl": 0.4748046875,
+   "single_read_acc": 0.6478671874999999,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.1157,
+   "w_eff": 1,
+   "coverage": 20,
+   "acc": 0.6776692708333334,
+   "sem": 0.0127038947639513,
+   "ctrl": 0.4749348958333333,
+   "single_read_acc": 0.648787109375,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.1157,
+   "w_eff": 1,
+   "coverage": 50,
+   "acc": 0.6735677083333333,
+   "sem": 0.014514329065888206,
+   "ctrl": 0.47454427083333334,
+   "single_read_acc": 0.64856328125,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.1157,
+   "w_eff": 2,
+   "coverage": 1,
+   "acc": 0.811328125,
+   "sem": 0.006777805190337404,
+   "ctrl": 0.47968750000000004,
+   "single_read_acc": 0.8037890625,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.17154410511585644,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.1157,
+   "w_eff": 2,
+   "coverage": 5,
+   "acc": 0.859765625,
+   "sem": 0.003581151896042641,
+   "ctrl": 0.47890625000000003,
+   "single_read_acc": 0.8032265624999999,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.17154410511585644,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.1157,
+   "w_eff": 2,
+   "coverage": 20,
+   "acc": 0.8602864583333334,
+   "sem": 0.0031723074711036826,
+   "ctrl": 0.47513020833333336,
+   "single_read_acc": 0.802115234375,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.17154410511585644,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.1157,
+   "w_eff": 2,
+   "coverage": 50,
+   "acc": 0.8464192708333332,
+   "sem": 0.003943814297885723,
+   "ctrl": 0.48040364583333334,
+   "single_read_acc": 0.80187578125,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.17154410511585644,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.1157,
+   "w_eff": 3,
+   "coverage": 1,
+   "acc": 0.8126302083333334,
+   "sem": 0.007861792659639695,
+   "ctrl": 0.4788411458333333,
+   "single_read_acc": 0.80125,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.1157,
+   "w_eff": 3,
+   "coverage": 5,
+   "acc": 0.8923177083333333,
+   "sem": 0.002454300029473286,
+   "ctrl": 0.4744791666666667,
+   "single_read_acc": 0.7979921875,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.1157,
+   "w_eff": 3,
+   "coverage": 20,
+   "acc": 0.9100260416666667,
+   "sem": 0.002848898482439145,
+   "ctrl": 0.4774088541666667,
+   "single_read_acc": 0.79889453125,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": true,
+   "audit_failures": [],
+   "SURVIVES": true
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.1157,
+   "w_eff": 3,
+   "coverage": 50,
+   "acc": 0.8944010416666666,
+   "sem": 0.003500435661483944,
+   "ctrl": 0.48027343749999996,
+   "single_read_acc": 0.7989390625000001,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 1,
+   "coverage": 1,
+   "acc": 0.6873697916666666,
+   "sem": 0.006541406896476316,
+   "ctrl": 0.47675781250000004,
+   "single_read_acc": 0.6832421875,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 1,
+   "coverage": 5,
+   "acc": 0.6988932291666667,
+   "sem": 0.0023008589905042084,
+   "ctrl": 0.4793619791666667,
+   "single_read_acc": 0.68103125,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 1,
+   "coverage": 20,
+   "acc": 0.6994140625,
+   "sem": 0.001972099056444706,
+   "ctrl": 0.47871093750000004,
+   "single_read_acc": 0.6812636718749999,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 1,
+   "coverage": 50,
+   "acc": 0.6985677083333333,
+   "sem": 0.0024324924078475913,
+   "ctrl": 0.4775390625,
+   "single_read_acc": 0.68091015625,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 2,
+   "coverage": 1,
+   "acc": 0.8498046875,
+   "sem": 0.003439271588716117,
+   "ctrl": 0.47682291666666665,
+   "single_read_acc": 0.8435546875,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.17154410511585644,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=2 exceeds the monolayer-derived ceiling 0.1715 = 0.2426/sqrt(2). The 2D bracket was inverted at w=1; carrying it unchanged to w=2 takes the monolayer's contrast AND the 2-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 2,
+   "coverage": 5,
+   "acc": 0.8807291666666667,
+   "sem": 0.0025439465769760096,
+   "ctrl": 0.47884114583333337,
+   "single_read_acc": 0.8445078124999998,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.17154410511585644,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=2 exceeds the monolayer-derived ceiling 0.1715 = 0.2426/sqrt(2). The 2D bracket was inverted at w=1; carrying it unchanged to w=2 takes the monolayer's contrast AND the 2-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 2,
+   "coverage": 20,
+   "acc": 0.8852864583333333,
+   "sem": 0.0018142598445322544,
+   "ctrl": 0.47877604166666665,
+   "single_read_acc": 0.8447382812500001,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.17154410511585644,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=2 exceeds the monolayer-derived ceiling 0.1715 = 0.2426/sqrt(2). The 2D bracket was inverted at w=1; carrying it unchanged to w=2 takes the monolayer's contrast AND the 2-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 2,
+   "coverage": 50,
+   "acc": 0.8791666666666667,
+   "sem": 0.0018753099942155616,
+   "ctrl": 0.48268229166666665,
+   "single_read_acc": 0.844484375,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.17154410511585644,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=2 exceeds the monolayer-derived ceiling 0.1715 = 0.2426/sqrt(2). The 2D bracket was inverted at w=1; carrying it unchanged to w=2 takes the monolayer's contrast AND the 2-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 3,
+   "coverage": 1,
+   "acc": 0.8686197916666667,
+   "sem": 0.006760630763265526,
+   "ctrl": 0.4780598958333333,
+   "single_read_acc": 0.8558984375,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 3,
+   "coverage": 5,
+   "acc": 0.9272786458333333,
+   "sem": 0.002211762896998048,
+   "ctrl": 0.4701171875,
+   "single_read_acc": 0.8556250000000001,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": true,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 3,
+   "coverage": 20,
+   "acc": 0.9366536458333333,
+   "sem": 0.001965948724746097,
+   "ctrl": 0.47213541666666664,
+   "single_read_acc": 0.855765625,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": true,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q60E",
+   "s_b": 0.2426,
+   "w_eff": 3,
+   "coverage": 50,
+   "acc": 0.9296223958333333,
+   "sem": 0.0024615673009931874,
+   "ctrl": 0.47610677083333336,
+   "single_read_acc": 0.855796875,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": true,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": true,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.2426,
+   "w_eff": 7,
+   "coverage": 1,
+   "acc": 0.92265625,
+   "sem": 0.0037467433775880687,
+   "ctrl": 0.4689453125,
+   "single_read_acc": 0.89078125,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.09169418115203852,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": true,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=7 exceeds the monolayer-derived ceiling 0.0917 = 0.2426/sqrt(7). The 2D bracket was inverted at w=1; carrying it unchanged to w=7 takes the monolayer's contrast AND the 7-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.2426,
+   "w_eff": 7,
+   "coverage": 20,
+   "acc": 0.9874999999999999,
+   "sem": 0.0012095065630214868,
+   "ctrl": 0.47037760416666663,
+   "single_read_acc": 0.88494140625,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.09169418115203852,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": true,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=7 exceeds the monolayer-derived ceiling 0.0917 = 0.2426/sqrt(7). The 2D bracket was inverted at w=1; carrying it unchanged to w=7 takes the monolayer's contrast AND the 7-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.2426,
+   "w_eff": 7,
+   "coverage": 50,
+   "acc": 0.9822916666666666,
+   "sem": 0.001880469041086327,
+   "ctrl": 0.4720052083333333,
+   "single_read_acc": 0.8862812499999999,
+   "v_bases": 1000.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.09169418115203852,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1999.9999979999998,
+    "f=0.9": 9999.999910000004,
+    "f=0.99": 99999.99010000088
+   },
+   "clears_090": true,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=7 exceeds the monolayer-derived ceiling 0.0917 = 0.2426/sqrt(7). The 2D bracket was inverted at w=1; carrying it unchanged to w=7 takes the monolayer's contrast AND the 7-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.2426,
+   "w_eff": 3,
+   "coverage": 1,
+   "acc": 0.4572265625,
+   "sem": 0.004986376898544948,
+   "ctrl": 0.4428385416666667,
+   "single_read_acc": 0.429921875,
+   "v_bases": 100.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.2426,
+   "w_eff": 3,
+   "coverage": 20,
+   "acc": 0.431640625,
+   "sem": 0.0036772535329219437,
+   "ctrl": 0.4298177083333333,
+   "single_read_acc": 0.424333984375,
+   "v_bases": 100.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.2426,
+   "w_eff": 3,
+   "coverage": 50,
+   "acc": 0.22682291666666665,
+   "sem": 0.007173792138805926,
+   "ctrl": 0.22532552083333335,
+   "single_read_acc": 0.42492578125,
+   "v_bases": 100.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: single-read 0.4249 exceeds the consensus 0.2268",
+    "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.1157,
+   "w_eff": 1,
+   "coverage": 1,
+   "acc": 0.32779947916666663,
+   "sem": 0.005978199504774528,
+   "ctrl": 0.3339192708333333,
+   "single_read_acc": 0.2428125,
+   "v_bases": 100.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.3278 does not beat control 0.3339"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.1157,
+   "w_eff": 1,
+   "coverage": 20,
+   "acc": 0.3165364583333333,
+   "sem": 0.009935282233249115,
+   "ctrl": 0.31770833333333337,
+   "single_read_acc": 0.245263671875,
+   "v_bases": 100.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.3165 does not beat control 0.3177"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.1157,
+   "w_eff": 1,
+   "coverage": 50,
+   "acc": 0.24309895833333334,
+   "sem": 0.011122283162943497,
+   "ctrl": 0.248828125,
+   "single_read_acc": 0.24465468749999997,
+   "v_bases": 100.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.2426,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.2431 does not beat control 0.2488",
+    "LEAKAGE: single-read 0.2447 exceeds the consensus 0.2431"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.1157,
+   "w_eff": 7,
+   "coverage": 1,
+   "acc": 0.26777343750000004,
+   "sem": 0.006956055637406298,
+   "ctrl": 0.2711588541666667,
+   "single_read_acc": 0.19527343749999998,
+   "v_bases": 100.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.09169418115203852,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.2678 does not beat control 0.2712",
+    "SELF-CONSISTENCY: s_b 0.1157 at w=7 exceeds the monolayer-derived ceiling 0.0917 = 0.2426/sqrt(7). The 2D bracket was inverted at w=1; carrying it unchanged to w=7 takes the monolayer's contrast AND the 7-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.1157,
+   "w_eff": 7,
+   "coverage": 20,
+   "acc": 0.151953125,
+   "sem": 0.009922109342939335,
+   "ctrl": 0.15319010416666667,
+   "single_read_acc": 0.197296875,
+   "v_bases": 100.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.09169418115203852,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.1520 does not beat control 0.1532",
+    "LEAKAGE: single-read 0.1973 exceeds the consensus 0.1520",
+    "SELF-CONSISTENCY: s_b 0.1157 at w=7 exceeds the monolayer-derived ceiling 0.0917 = 0.2426/sqrt(7). The 2D bracket was inverted at w=1; carrying it unchanged to w=7 takes the monolayer's contrast AND the 7-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.1157,
+   "w_eff": 7,
+   "coverage": 50,
+   "acc": 0.08984374999999999,
+   "sem": 0.00906555692148182,
+   "ctrl": 0.09023437499999999,
+   "single_read_acc": 0.19601328125,
+   "v_bases": 100.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.09169418115203852,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0898 does not beat control 0.0902",
+    "LEAKAGE: single-read 0.1960 exceeds the consensus 0.0898",
+    "SELF-CONSISTENCY: s_b 0.1157 at w=7 exceeds the monolayer-derived ceiling 0.0917 = 0.2426/sqrt(7). The 2D bracket was inverted at w=1; carrying it unchanged to w=7 takes the monolayer's contrast AND the 7-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.2426,
+   "w_eff": 3,
+   "coverage": 1,
+   "acc": 0.15006510416666669,
+   "sem": 0.013101105799722906,
+   "ctrl": 0.1486328125,
+   "single_read_acc": 0.1005859375,
+   "v_bases": 333.3333333333333,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 666.666666,
+    "f=0.9": 3333.3333033333342,
+    "f=0.99": 33333.33003333363
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.2426,
+   "w_eff": 3,
+   "coverage": 20,
+   "acc": 0.0724609375,
+   "sem": 0.008954502777984383,
+   "ctrl": 0.07343749999999999,
+   "single_read_acc": 0.10057226562499999,
+   "v_bases": 333.3333333333333,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 666.666666,
+    "f=0.9": 3333.3333033333342,
+    "f=0.99": 33333.33003333363
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0725 does not beat control 0.0734",
+    "LEAKAGE: single-read 0.1006 exceeds the consensus 0.0725",
+    "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.2426,
+   "w_eff": 3,
+   "coverage": 50,
+   "acc": 0.045572916666666664,
+   "sem": 0.008284946015584578,
+   "ctrl": 0.045768229166666674,
+   "single_read_acc": 0.09952343749999999,
+   "v_bases": 333.3333333333333,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.14006517530540322,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 666.666666,
+    "f=0.9": 3333.3333033333342,
+    "f=0.99": 33333.33003333363
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0456 does not beat control 0.0458",
+    "LEAKAGE: single-read 0.0995 exceeds the consensus 0.0456",
+    "SELF-CONSISTENCY: s_b 0.2426 at w=3 exceeds the monolayer-derived ceiling 0.1401 = 0.2426/sqrt(3). The 2D bracket was inverted at w=1; carrying it unchanged to w=3 takes the monolayer's contrast AND the 3-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.014077757838350637,
+   "w_eff": 7,
+   "coverage": 1,
+   "acc": 0.15384114583333333,
+   "sem": 0.0073102027763521284,
+   "ctrl": 0.15403645833333335,
+   "single_read_acc": 0.10355468749999999,
+   "v_bases": 333.3333333333333,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 666.666666,
+    "f=0.9": 3333.3333033333342,
+    "f=0.99": 33333.33003333363
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.1538 does not beat control 0.1540"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.014077757838350637,
+   "w_eff": 7,
+   "coverage": 20,
+   "acc": 0.08535156249999999,
+   "sem": 0.007576058451965422,
+   "ctrl": 0.0853515625,
+   "single_read_acc": 0.10671484375,
+   "v_bases": 333.3333333333333,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 666.666666,
+    "f=0.9": 3333.3333033333342,
+    "f=0.99": 33333.33003333363
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0854 does not beat control 0.0854",
+    "LEAKAGE: single-read 0.1067 exceeds the consensus 0.0854"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.014077757838350637,
+   "w_eff": 7,
+   "coverage": 50,
+   "acc": 0.051953125,
+   "sem": 0.009790889937214534,
+   "ctrl": 0.05299479166666667,
+   "single_read_acc": 0.10642890624999998,
+   "v_bases": 333.3333333333333,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 666.666666,
+    "f=0.9": 3333.3333033333342,
+    "f=0.99": 33333.33003333363
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0520 does not beat control 0.0530",
+    "LEAKAGE: single-read 0.1064 exceeds the consensus 0.0520"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.1157,
+   "w_eff": 7,
+   "coverage": 1,
+   "acc": 0.15514322916666667,
+   "sem": 0.008335912396199982,
+   "ctrl": 0.158984375,
+   "single_read_acc": 0.107109375,
+   "v_bases": 100.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.09169418115203852,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.1551 does not beat control 0.1590",
+    "SELF-CONSISTENCY: s_b 0.1157 at w=7 exceeds the monolayer-derived ceiling 0.0917 = 0.2426/sqrt(7). The 2D bracket was inverted at w=1; carrying it unchanged to w=7 takes the monolayer's contrast AND the 7-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.1157,
+   "w_eff": 7,
+   "coverage": 20,
+   "acc": 0.07220052083333334,
+   "sem": 0.008204416647648495,
+   "ctrl": 0.07161458333333334,
+   "single_read_acc": 0.106138671875,
+   "v_bases": 100.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.09169418115203852,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: single-read 0.1061 exceeds the consensus 0.0722",
+    "SELF-CONSISTENCY: s_b 0.1157 at w=7 exceeds the monolayer-derived ceiling 0.0917 = 0.2426/sqrt(7). The 2D bracket was inverted at w=1; carrying it unchanged to w=7 takes the monolayer's contrast AND the 7-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.1157,
+   "w_eff": 7,
+   "coverage": 50,
+   "acc": 0.04290364583333334,
+   "sem": 0.0065924427180305,
+   "ctrl": 0.04401041666666668,
+   "single_read_acc": 0.10491171875000001,
+   "v_bases": 100.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.09169418115203852,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0429 does not beat control 0.0440",
+    "LEAKAGE: single-read 0.1049 exceeds the consensus 0.0429",
+    "SELF-CONSISTENCY: s_b 0.1157 at w=7 exceeds the monolayer-derived ceiling 0.0917 = 0.2426/sqrt(7). The 2D bracket was inverted at w=1; carrying it unchanged to w=7 takes the monolayer's contrast AND the 7-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.026610068040737556,
+   "w_eff": 7,
+   "coverage": 1,
+   "acc": 0.14173177083333333,
+   "sem": 0.008426652379406112,
+   "ctrl": 0.14583333333333334,
+   "single_read_acc": 0.09894531250000001,
+   "v_bases": 100.0,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.1417 does not beat control 0.1458"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.026610068040737556,
+   "w_eff": 7,
+   "coverage": 20,
+   "acc": 0.05677083333333334,
+   "sem": 0.006701800094300652,
+   "ctrl": 0.0578125,
+   "single_read_acc": 0.09381640625000001,
+   "v_bases": 100.0,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0568 does not beat control 0.0578",
+    "LEAKAGE: single-read 0.0938 exceeds the consensus 0.0568"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.026610068040737556,
+   "w_eff": 7,
+   "coverage": 50,
+   "acc": 0.0337890625,
+   "sem": 0.006254987391894205,
+   "ctrl": 0.034960937500000004,
+   "single_read_acc": 0.09281640625000001,
+   "v_bases": 100.0,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0338 does not beat control 0.0350",
+    "LEAKAGE: single-read 0.0928 exceeds the consensus 0.0338"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.1157,
+   "w_eff": 5,
+   "coverage": 1,
+   "acc": 0.13053385416666663,
+   "sem": 0.006634923658401427,
+   "ctrl": 0.1314453125,
+   "single_read_acc": 0.089453125,
+   "v_bases": 1.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.10849401826828979,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1.9999999979999998,
+    "f=0.9": 9.999999910000003,
+    "f=0.99": 99.99999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.1305 does not beat control 0.1314",
+    "SELF-CONSISTENCY: s_b 0.1157 at w=5 exceeds the monolayer-derived ceiling 0.1085 = 0.2426/sqrt(5). The 2D bracket was inverted at w=1; carrying it unchanged to w=5 takes the monolayer's contrast AND the 5-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.1157,
+   "w_eff": 5,
+   "coverage": 20,
+   "acc": 0.05598958333333333,
+   "sem": 0.00506786012289195,
+   "ctrl": 0.05670572916666666,
+   "single_read_acc": 0.097033203125,
+   "v_bases": 1.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.10849401826828979,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1.9999999979999998,
+    "f=0.9": 9.999999910000003,
+    "f=0.99": 99.99999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0560 does not beat control 0.0567",
+    "LEAKAGE: single-read 0.0970 exceeds the consensus 0.0560",
+    "SELF-CONSISTENCY: s_b 0.1157 at w=5 exceeds the monolayer-derived ceiling 0.1085 = 0.2426/sqrt(5). The 2D bracket was inverted at w=1; carrying it unchanged to w=5 takes the monolayer's contrast AND the 5-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.1157,
+   "w_eff": 5,
+   "coverage": 50,
+   "acc": 0.034375,
+   "sem": 0.0053668222327533975,
+   "ctrl": 0.03502604166666667,
+   "single_read_acc": 0.09871015625000001,
+   "v_bases": 1.0,
+   "bracket": "2D",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": false,
+   "self_consistency_applicable": true,
+   "s_b_ceiling_at_this_w": 0.10849401826828979,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1.9999999979999998,
+    "f=0.9": 9.999999910000003,
+    "f=0.99": 99.99999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0344 does not beat control 0.0350",
+    "LEAKAGE: single-read 0.0987 exceeds the consensus 0.0344",
+    "SELF-CONSISTENCY: s_b 0.1157 at w=5 exceeds the monolayer-derived ceiling 0.1085 = 0.2426/sqrt(5). The 2D bracket was inverted at w=1; carrying it unchanged to w=5 takes the monolayer's contrast AND the 5-mer's context."
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.014077757838350637,
+   "w_eff": 4,
+   "coverage": 1,
+   "acc": 0.09778645833333333,
+   "sem": 0.006487870185385242,
+   "ctrl": 0.09843749999999998,
+   "single_read_acc": 0.06660156250000002,
+   "v_bases": 100.0,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0978 does not beat control 0.0984"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.014077757838350637,
+   "w_eff": 4,
+   "coverage": 20,
+   "acc": 0.031966145833333334,
+   "sem": 0.00216080271001878,
+   "ctrl": 0.03157552083333333,
+   "single_read_acc": 0.06623046875000001,
+   "v_bases": 100.0,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: single-read 0.0662 exceeds the consensus 0.0320"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.014077757838350637,
+   "w_eff": 4,
+   "coverage": 50,
+   "acc": 0.024348958333333337,
+   "sem": 0.0017238998875145335,
+   "ctrl": 0.024674479166666676,
+   "single_read_acc": 0.06548281250000001,
+   "v_bases": 100.0,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0243 does not beat control 0.0247",
+    "LEAKAGE: single-read 0.0655 exceeds the consensus 0.0243"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.014077757838350637,
+   "w_eff": 2,
+   "coverage": 1,
+   "acc": 0.05768229166666668,
+   "sem": 0.004527431940290029,
+   "ctrl": 0.05794270833333334,
+   "single_read_acc": 0.039179687500000004,
+   "v_bases": 100.0,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0577 does not beat control 0.0579"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.014077757838350637,
+   "w_eff": 2,
+   "coverage": 20,
+   "acc": 0.01699218750000001,
+   "sem": 0.0027734025679669117,
+   "ctrl": 0.01705729166666668,
+   "single_read_acc": 0.04194726562500001,
+   "v_bases": 100.0,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0170 does not beat control 0.0171",
+    "LEAKAGE: single-read 0.0419 exceeds the consensus 0.0170"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.014077757838350637,
+   "w_eff": 2,
+   "coverage": 50,
+   "acc": 0.01191406250000001,
+   "sem": 0.0009665909560547755,
+   "ctrl": 0.012825520833333345,
+   "single_read_acc": 0.042270312500000004,
+   "v_bases": 100.0,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 199.99999979999998,
+    "f=0.9": 999.9999910000004,
+    "f=0.99": 9999.999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0119 does not beat control 0.0128",
+    "LEAKAGE: single-read 0.0423 exceeds the consensus 0.0119"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.026610068040737556,
+   "w_eff": 2,
+   "coverage": 1,
+   "acc": 0.051627604166666674,
+   "sem": 0.004619250900297395,
+   "ctrl": 0.05182291666666668,
+   "single_read_acc": 0.03535156250000001,
+   "v_bases": 1.0,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1.9999999979999998,
+    "f=0.9": 9.999999910000003,
+    "f=0.99": 99.99999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0516 does not beat control 0.0518"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.026610068040737556,
+   "w_eff": 2,
+   "coverage": 20,
+   "acc": 0.01686197916666668,
+   "sem": 0.0015054615842934145,
+   "ctrl": 0.01653645833333335,
+   "single_read_acc": 0.04120312500000001,
+   "v_bases": 1.0,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1.9999999979999998,
+    "f=0.9": 9.999999910000003,
+    "f=0.99": 99.99999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: single-read 0.0412 exceeds the consensus 0.0169"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.026610068040737556,
+   "w_eff": 2,
+   "coverage": 50,
+   "acc": 0.012044270833333343,
+   "sem": 0.0014176316167226412,
+   "ctrl": 0.012630208333333347,
+   "single_read_acc": 0.042273437500000004,
+   "v_bases": 1.0,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1.9999999979999998,
+    "f=0.9": 9.999999910000003,
+    "f=0.99": 99.99999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0120 does not beat control 0.0126",
+    "LEAKAGE: single-read 0.0423 exceeds the consensus 0.0120"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.014077757838350637,
+   "w_eff": 1,
+   "coverage": 1,
+   "acc": 0.011263020833333331,
+   "sem": 0.0015309864604563623,
+   "ctrl": 0.011848958333333333,
+   "single_read_acc": 0.009375000000000008,
+   "v_bases": 3333.3333333333335,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 6666.66666,
+    "f=0.9": 33333.33303333334,
+    "f=0.99": 333333.3003333363
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0113 does not beat control 0.0118"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.014077757838350637,
+   "w_eff": 1,
+   "coverage": 20,
+   "acc": 0.0046223958333333265,
+   "sem": 0.0006181223455473693,
+   "ctrl": 0.004361979166666657,
+   "single_read_acc": 0.01104296875000001,
+   "v_bases": 3333.3333333333335,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 6666.66666,
+    "f=0.9": 33333.33303333334,
+    "f=0.99": 333333.3003333363
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: single-read 0.0110 exceeds the consensus 0.0046"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.014077757838350637,
+   "w_eff": 1,
+   "coverage": 50,
+   "acc": 0.0039062499999999905,
+   "sem": 0.0004175956904881632,
+   "ctrl": 0.004101562499999988,
+   "single_read_acc": 0.011085156250000009,
+   "v_bases": 3333.3333333333335,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 6666.66666,
+    "f=0.9": 33333.33303333334,
+    "f=0.99": 333333.3003333363
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0039 does not beat control 0.0041",
+    "LEAKAGE: single-read 0.0111 exceeds the consensus 0.0039"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.014077757838350637,
+   "w_eff": 7,
+   "coverage": 1,
+   "acc": 0.09602864583333334,
+   "sem": 0.005885924885215765,
+   "ctrl": 0.09648437500000001,
+   "single_read_acc": 0.06425781250000001,
+   "v_bases": 1.0,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1.9999999979999998,
+    "f=0.9": 9.999999910000003,
+    "f=0.99": 99.99999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0960 does not beat control 0.0965"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.014077757838350637,
+   "w_eff": 7,
+   "coverage": 20,
+   "acc": 0.03997395833333334,
+   "sem": 0.002774821327858371,
+   "ctrl": 0.04075520833333334,
+   "single_read_acc": 0.0665234375,
+   "v_bases": 1.0,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1.9999999979999998,
+    "f=0.9": 9.999999910000003,
+    "f=0.99": 99.99999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0400 does not beat control 0.0408",
+    "LEAKAGE: single-read 0.0665 exceeds the consensus 0.0400"
+   ],
+   "SURVIVES": false
+  },
+  {
+   "source": "Q62A",
+   "s_b": 0.014077757838350637,
+   "w_eff": 7,
+   "coverage": 50,
+   "acc": 0.03001302083333334,
+   "sem": 0.00362977103223685,
+   "ctrl": 0.030208333333333344,
+   "single_read_acc": 0.06787734375000001,
+   "v_bases": 1.0,
+   "bracket": "SiN",
+   "parity_ok": true,
+   "parity_checkable": false,
+   "self_consistent": true,
+   "self_consistency_applicable": false,
+   "s_b_ceiling_at_this_w": null,
+   "max_unbraked_start_b_per_s_under_the_cap": {
+    "f=0.5": 1.9999999979999998,
+    "f=0.9": 9.999999910000003,
+    "f=0.99": 99.99999010000089
+   },
+   "clears_090": false,
+   "audit_failures": [
+    "LEAKAGE: acc 0.0300 does not beat control 0.0302",
+    "LEAKAGE: single-read 0.0679 exceeds the consensus 0.0300"
+   ],
+   "SURVIVES": false
+  }
+ ]
+}

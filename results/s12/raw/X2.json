@@ -1,0 +1,62 @@
+{
+ "id": "X2",
+ "block": "audit",
+ "gate": [
+  "le",
+  0.05
+ ],
+ "gate_value_used": 0.05,
+ "metric": -0.001673177083333366,
+ "control": 0.05,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "PASS",
+ "note": "max excess over chance with shuffled truth = -0.0017 across 1 audited configurations",
+ "artefact_check": true,
+ "determinism_harness": "PASS",
+ "hypothesis": "LEAKAGE AUDIT. No configuration reaches its accuracy through a path that sees the ground truth: decoding a trace built from a DIFFERENT sequence than the one scored against must collapse to chance.",
+ "prediction": "metric = max over audited configurations of (accuracy with shuffled truth - that configuration's own shuffled control). Gate 0.05. Control = 0.05. Run on every configuration whose measured accuracy exceeds 0.98, plus the current winner unconditionally.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 27.178260803222656,
+ "t": "2026-07-26 21:08:11",
+ "detail": {
+  "rows": [
+   {
+    "configuration": "winner",
+    "measured_acc": 0.844921875,
+    "acc_with_shuffled_truth": 0.3305859375,
+    "own_shuffled_control": 0.33225911458333335,
+    "excess_over_chance": -0.001673177083333366,
+    "sem_pool": 0.0020604385121350236
+   }
+  ],
+  "criterion": "decoding a trace built from a DIFFERENT sequence than the one scored against must collapse to chance",
+  "audited": [
+   "winner"
+  ]
+ },
+ "rows": [
+  {
+   "configuration": "winner",
+   "measured_acc": 0.844921875,
+   "acc_with_shuffled_truth": 0.3305859375,
+   "own_shuffled_control": 0.33225911458333335,
+   "excess_over_chance": -0.001673177083333366,
+   "sem_pool": 0.0020604385121350236
+  }
+ ]
+}

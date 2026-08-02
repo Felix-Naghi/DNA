@@ -1,0 +1,132 @@
+{
+ "id": "P1",
+ "block": "Q21",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "the $335 histogram rig SURVIVES as the first purchase, but its justification changes: the blockade half is settled externally and is replaced by the noise SPECTRUM, which A7 shows is first-order. Spec change: save the PSD, not only the histogram.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The $335 blocked-level histogram was justified on settling TWO quantities from one dataset -- the blockade from its mean and s_b from its sd. The blockade is now measured externally, so half the justification is gone; but A7 makes the noise SPECTRUM, which the same rig records, first-order, so the rig survives on a different argument than the one it was bought for.",
+ "prediction": "restate, as a record, exactly which quantities the rig still settles and which are settled or unsettleable, cross-referenced to the Z1 inventory and ranked by the P3 EVI. DELIVERABLE: the list, and a yes/no on whether it is still the right first purchase with the reason. No gate.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 0.0009992122650146484,
+ "t": "2026-07-29 18:58:39",
+ "detail": {
+  "settles": [
+   {
+    "quantity": "blocked-level SD -> s_b (and its assumed x3 boost)",
+    "status": "STILL ASSUMED -- the rig's remaining primary target",
+    "from": "the sd of the blocked-level histogram",
+    "evi": 0.0
+   },
+   {
+    "quantity": "blocked-level MEAN -> blockade fraction",
+    "status": "SETTLED EXTERNALLY by Lee et al. 2014 (0.25 +- 0.045). The rig would now only CONFIRM it on this project's own pores, which is worth something but is no longer discovery.",
+    "from": "the mean of the same histogram",
+    "evi": 0.0
+   },
+   {
+    "quantity": "the noise PSD's 1/f corner and the multiplicative share",
+    "status": "STILL ASSUMED, and A7 makes it FIRST-ORDER: accuracy is ordered by the pink term, not by total SNR",
+    "from": "the same trace, transformed -- an open-pore and a blocked-pore power spectrum",
+    "evi": 0.0
+   },
+   {
+    "quantity": "front-end white noise density i_white",
+    "status": "ASSUMED from the session-9 BOM; the same spectrum reads it off directly",
+    "from": "the open-circuit spectrum",
+    "evi": 0.0
+   },
+   {
+    "quantity": "translocation speed v_bases",
+    "status": "ASSUMED; the dwell-time histogram from the same events",
+    "from": "event durations",
+    "evi": 0.0
+   }
+  ],
+  "still_chosen_and_bench_checkable": [
+   "s_b boost (x3 small-pore enhancement)",
+   "s0 base fractional level spread",
+   "C*, blockade/enhancement crossover",
+   "mult_frac, multiplicative share of the flicker",
+   "i_white, front-end white noise density",
+   "v_bases, translocation speed",
+   "f_sample",
+   "gain_sigma",
+   "offset_sigma",
+   "drift_sigma",
+   "dwell_cv, per-base dwell variability",
+   "nc_block_exp, carrier-number exponent",
+   "LiCl brake x10 and conductivity x0.52",
+   "CBD diameter 1.3 +- 0.6 nm"
+  ],
+  "half_the_original_justification_is_gone": true,
+  "still_the_right_first_purchase": true,
+  "why": "the rig was bought to settle the blockade and s_b from one histogram. The blockade is now settled externally, so that half is gone -- but A7 replaced it with something larger: the SAME trace yields the noise power spectrum, and accuracy is ordered by the pink term in that spectrum rather than by total SNR. The rig now settles s_b, the 1/f corner, the multiplicative share, the white floor and the translocation speed, which is four of the five highest-EVI parameters left. It is still first, for a better reason than the one it was chosen for.",
+  "what_changed_in_the_spec": "record the POWER SPECTRUM, not just the level histogram. Same rig, same afternoon, same data -- but if only the histogram is saved, the first-order quantity is thrown away at acquisition time and cannot be recovered.",
+  "a7_reference": {
+   "spearman_snr_vs_acc": 0.65,
+   "exchange_rate_pink_over_white": 70.78069360272323
+  }
+ },
+ "rows": [
+  {
+   "quantity": "blocked-level SD -> s_b (and its assumed x3 boost)",
+   "status": "STILL ASSUMED -- the rig's remaining primary target",
+   "from": "the sd of the blocked-level histogram",
+   "evi": 0.0
+  },
+  {
+   "quantity": "blocked-level MEAN -> blockade fraction",
+   "status": "SETTLED EXTERNALLY by Lee et al. 2014 (0.25 +- 0.045). The rig would now only CONFIRM it on this project's own pores, which is worth something but is no longer discovery.",
+   "from": "the mean of the same histogram",
+   "evi": 0.0
+  },
+  {
+   "quantity": "the noise PSD's 1/f corner and the multiplicative share",
+   "status": "STILL ASSUMED, and A7 makes it FIRST-ORDER: accuracy is ordered by the pink term, not by total SNR",
+   "from": "the same trace, transformed -- an open-pore and a blocked-pore power spectrum",
+   "evi": 0.0
+  },
+  {
+   "quantity": "front-end white noise density i_white",
+   "status": "ASSUMED from the session-9 BOM; the same spectrum reads it off directly",
+   "from": "the open-circuit spectrum",
+   "evi": 0.0
+  },
+  {
+   "quantity": "translocation speed v_bases",
+   "status": "ASSUMED; the dwell-time histogram from the same events",
+   "from": "event durations",
+   "evi": 0.0
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "ladder": {
+  "rung_1_homopolymer_2way": {
+   "what": "poly-A40 vs poly-T40 at the published rig",
+   "value": null,
+   "source": "B2",
+   "external_validation": true
+  },
+  "rung_2_homopolymer_4way": {
+   "what": "4-way homopolymer discrimination at the rig",
+   "value": null,
+   "source": "B4",
+   "external_validation": false
+  },
+  "rung_3_full_read": {
+   "what": "per-base accuracy on real genome reads at the measured blockade",
+   "value_before_Q24": 0.8974,
+   "value_after_Q24": null,
+   "source": "A2 / A4 / Q24E",
+   "external_validation": false
+  }
+ },
+ "Q24_delivered": {
+  "gate_cleared": false,
+  "paired_gain": 0.0042773437500000094
+ },
+ "ladder_before_after": {
+  "before": "rung 1 reproduced (external), rung 2 measured, rung 3 at 0.8974 at N=3 and 0.9229 at N=5",
+  "after": "unchanged -- Q24 did not clear its gate, so the top rung stays where A2/A4 put it"
+ },
+ "which_rung_the_project_stands_on": "RUNG 1 is externally validated. RUNG 3 is the claim, is simulation-only, and clears its gate only at N = 5 and only at the mean of the measured blockade distribution (Q27F). The honest one-line summary of thirteen sessions is: the model reproduces a published two-class discrimination, and predicts that a $355 rig reaches 0.92 per-base accuracy on real reads given five independent re-reads of one molecule and a mechanism to deliver them.",
+ "inputs_present": {
+  "B2": true,
+  "B4": true,
+  "B5": true,
+  "A2": true,
+  "A4": true,
+  "Q24D": true,
+  "Q24E": true
+ }
+}

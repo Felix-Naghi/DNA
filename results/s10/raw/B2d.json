@@ -1,0 +1,191 @@
+{
+ "id": "B2d",
+ "block": "B",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.42833333333333323,
+ "control": 0.5759374999999999,
+ "verdict": "ARTEFACT",
+ "note": "best internal-reference accuracy; DESIGNED TEMPLATES ONLY, not available for de novo sequencing",
+ "hypothesis": "Internal reference blocks in a DESIGNED template sample delta at v/(l_pay+l_ref) Hz.",
+ "prediction": "PREDICTED MODERATE: removes ln(f_ref/f_lo)/ln(f_hi/f_lo) of the flicker power; price the read-length cost.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 13.252140760421753,
+ "t": "2026-07-26 09:36:39",
+ "detail": {
+  "none": 0.5759374999999999,
+  "rows": [
+   {
+    "l_pay": 32,
+    "l_ref": 4,
+    "f_ref_Hz": 27.77777777777778,
+    "flicker_power_removed": 0.23242809224621558,
+    "read_len_multiplier": 1.125,
+    "acc": 0.42833333333333323,
+    "sem": 0.010116866303173938,
+    "acc_per_base_of_template": 0.38074074074074066,
+    "gain_over_none": -0.14760416666666665
+   },
+   {
+    "l_pay": 16,
+    "l_ref": 4,
+    "f_ref_Hz": 50.0,
+    "flicker_power_removed": 0.31209817529089245,
+    "read_len_multiplier": 1.25,
+    "acc": 0.41864583333333333,
+    "sem": 0.00972354359200042,
+    "acc_per_base_of_template": 0.33491666666666664,
+    "gain_over_none": -0.15729166666666655
+   },
+   {
+    "l_pay": 4,
+    "l_ref": 4,
+    "f_ref_Hz": 125.0,
+    "flicker_power_removed": 0.43629452587267725,
+    "read_len_multiplier": 2.0,
+    "acc": 0.4169791666666667,
+    "sem": 0.0058160823476306875,
+    "acc_per_base_of_template": 0.20848958333333334,
+    "gain_over_none": -0.1589583333333332
+   },
+   {
+    "l_pay": 8,
+    "l_ref": 4,
+    "f_ref_Hz": 83.33333333333333,
+    "flicker_power_removed": 0.38133676523672333,
+    "read_len_multiplier": 1.5,
+    "acc": 0.410625,
+    "sem": 0.007984393686105552,
+    "acc_per_base_of_template": 0.27375,
+    "gain_over_none": -0.16531249999999986
+   },
+   {
+    "l_pay": 2,
+    "l_ref": 2,
+    "f_ref_Hz": 250.0,
+    "flicker_power_removed": 0.530245438227231,
+    "read_len_multiplier": 2.0,
+    "acc": 0.398125,
+    "sem": 0.004876123891103354,
+    "acc_per_base_of_template": 0.1990625,
+    "gain_over_none": -0.17781249999999987
+   },
+   {
+    "l_pay": 4,
+    "l_ref": 2,
+    "f_ref_Hz": 166.66666666666666,
+    "flicker_power_removed": 0.47528767759127705,
+    "read_len_multiplier": 1.5,
+    "acc": 0.3879166666666667,
+    "sem": 0.006750503667765725,
+    "acc_per_base_of_template": 0.2586111111111111,
+    "gain_over_none": -0.1880208333333332
+   },
+   {
+    "l_pay": 8,
+    "l_ref": 2,
+    "f_ref_Hz": 100.0,
+    "flicker_power_removed": 0.40604908764544617,
+    "read_len_multiplier": 1.25,
+    "acc": 0.38260416666666663,
+    "sem": 0.006640556916862319,
+    "acc_per_base_of_template": 0.3060833333333333,
+    "gain_over_none": -0.19333333333333325
+   }
+  ]
+ },
+ "rows": [
+  {
+   "l_pay": 32,
+   "l_ref": 4,
+   "f_ref_Hz": 27.77777777777778,
+   "flicker_power_removed": 0.23242809224621558,
+   "read_len_multiplier": 1.125,
+   "acc": 0.42833333333333323,
+   "sem": 0.010116866303173938,
+   "acc_per_base_of_template": 0.38074074074074066,
+   "gain_over_none": -0.14760416666666665
+  },
+  {
+   "l_pay": 16,
+   "l_ref": 4,
+   "f_ref_Hz": 50.0,
+   "flicker_power_removed": 0.31209817529089245,
+   "read_len_multiplier": 1.25,
+   "acc": 0.41864583333333333,
+   "sem": 0.00972354359200042,
+   "acc_per_base_of_template": 0.33491666666666664,
+   "gain_over_none": -0.15729166666666655
+  },
+  {
+   "l_pay": 4,
+   "l_ref": 4,
+   "f_ref_Hz": 125.0,
+   "flicker_power_removed": 0.43629452587267725,
+   "read_len_multiplier": 2.0,
+   "acc": 0.4169791666666667,
+   "sem": 0.0058160823476306875,
+   "acc_per_base_of_template": 0.20848958333333334,
+   "gain_over_none": -0.1589583333333332
+  },
+  {
+   "l_pay": 8,
+   "l_ref": 4,
+   "f_ref_Hz": 83.33333333333333,
+   "flicker_power_removed": 0.38133676523672333,
+   "read_len_multiplier": 1.5,
+   "acc": 0.410625,
+   "sem": 0.007984393686105552,
+   "acc_per_base_of_template": 0.27375,
+   "gain_over_none": -0.16531249999999986
+  },
+  {
+   "l_pay": 2,
+   "l_ref": 2,
+   "f_ref_Hz": 250.0,
+   "flicker_power_removed": 0.530245438227231,
+   "read_len_multiplier": 2.0,
+   "acc": 0.398125,
+   "sem": 0.004876123891103354,
+   "acc_per_base_of_template": 0.1990625,
+   "gain_over_none": -0.17781249999999987
+  },
+  {
+   "l_pay": 4,
+   "l_ref": 2,
+   "f_ref_Hz": 166.66666666666666,
+   "flicker_power_removed": 0.47528767759127705,
+   "read_len_multiplier": 1.5,
+   "acc": 0.3879166666666667,
+   "sem": 0.006750503667765725,
+   "acc_per_base_of_template": 0.2586111111111111,
+   "gain_over_none": -0.1880208333333332
+  },
+  {
+   "l_pay": 8,
+   "l_ref": 2,
+   "f_ref_Hz": 100.0,
+   "flicker_power_removed": 0.40604908764544617,
+   "read_len_multiplier": 1.25,
+   "acc": 0.38260416666666663,
+   "sem": 0.006640556916862319,
+   "acc_per_base_of_template": 0.3060833333333333,
+   "gain_over_none": -0.19333333333333325
+  }
+ ]
+}

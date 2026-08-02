@@ -1,0 +1,17 @@
+{
+ "artefact": {
+  "path": "build\\BENCH_PROTOCOL.md",
+  "bytes": 9202,
+  "lines": 168
+ },
+ "order": [
+  "chip screen",
+  "M2 conductance",
+  "M1 noise PSD",
+  "M3 blocked-level histogram",
+  "M4 dwell histogram"
+ ],
+ "the_measurement": "M3, with the poly-dA control first",
+ "the_free_one": "M4, from the M3 events",
+ "reading": "build/BENCH_PROTOCOL.md written (168 lines): chip screen, M2, M1, then M3 (the measurement, poly-dA control first) and M4 free from the same events. Every step carries its pass/fail threshold and what each outcome changes."
+}

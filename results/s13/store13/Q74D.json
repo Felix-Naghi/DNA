@@ -1,0 +1,11 @@
+{
+ "artefact": {
+  "path": "build\\DECISION_TREE.md",
+  "bytes": 4205,
+  "lines": 99
+ },
+ "the_decision": "M3, the blocked-level histogram",
+ "the_kill": "M4 >= 1e5 bases/s with no accessible brake",
+ "the_reopen": "M3 s_b >= 0.10",
+ "reading": "build/DECISION_TREE.md written (99 lines): four measurements, every branch ending in an action, and the four money gates. The decision is M3; the kill is M4 >= 1e5 bases/s; the reopen is s_b >= 0.10."
+}

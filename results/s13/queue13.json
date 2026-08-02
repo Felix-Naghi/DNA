@@ -1,0 +1,2921 @@
+[
+ {
+  "id": "Q70G",
+  "what": "THE AUDIT FIRST: cell70-vs-cell60 bit identity, exact-vs-beam parity, both contrast arms",
+  "max_reads": 5,
+  "est_s": 1800,
+  "gates": [
+   "Q70G"
+  ]
+ },
+ {
+  "id": "Q70A",
+  "what": "THE SURFACE: w_eff 1-12 x both s_b brackets x coverage 1/5/20/50",
+  "max_reads": 50,
+  "est_s": 10800,
+  "gates": [
+   "Q70A"
+  ],
+  "needs": [
+   "Q70G"
+  ]
+ },
+ {
+  "id": "Q70E",
+  "what": "THE STRUCTURAL FIX: contrast DERIVED from the profile, both arms, never summed",
+  "max_reads": 20,
+  "est_s": 5220,
+  "gates": [
+   "Q70E"
+  ],
+  "needs": [
+   "Q70G"
+  ]
+ },
+ {
+  "id": "Q70B",
+  "what": "THE CONSEQUENTIAL ONE: re-run the SiN kill at the MEASURED head and at the Q70A optimum",
+  "max_reads": 50,
+  "est_s": 5220,
+  "gates": [
+   "Q70B"
+  ],
+  "needs": [
+   "Q70A"
+  ]
+ },
+ {
+  "id": "Q70C",
+  "what": "WHY context pays: degeneracy, prior, and the systematic fraction vs w",
+  "max_reads": 0,
+  "est_s": 900,
+  "gates": [
+   "Q70C"
+  ],
+  "needs": [
+   "Q70A"
+  ]
+ },
+ {
+  "id": "Q70D",
+  "what": "where context stops paying and what binds there",
+  "max_reads": 0,
+  "est_s": 600,
+  "gates": [
+   "Q70D"
+  ],
+  "needs": [
+   "Q70A"
+  ]
+ },
+ {
+  "id": "Q70F",
+  "what": "re-derive the 2D bracket without the inversion fault and re-run the w=3 survivor",
+  "max_reads": 50,
+  "est_s": 3120,
+  "gates": [
+   "Q70F"
+  ],
+  "needs": [
+   "Q70G"
+  ]
+ },
+ {
+  "id": "Q74A",
+  "what": "build/BOM.md -- parts, quantities, vendors, prices, total",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q74A"
+  ]
+ },
+ {
+  "id": "Q74B",
+  "what": "build/BENCH_PROTOCOL.md -- the four measurements in EVI order with pass/fail",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q74B"
+  ]
+ },
+ {
+  "id": "Q74C",
+  "what": "build/analysis/ -- fitters, TESTED against synthetic traces with known ground truth",
+  "max_reads": 0,
+  "est_s": 1200,
+  "gates": [
+   "Q74C"
+  ]
+ },
+ {
+  "id": "Q74D",
+  "what": "build/DECISION_TREE.md -- what each outcome selects and the kill criterion",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q74D"
+  ],
+  "needs": [
+   "Q74A",
+   "Q74B"
+  ]
+ },
+ {
+  "id": "Q74E",
+  "what": "build/README.md and the HANDOFF pointer at build/ as the operational output",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q74E"
+  ],
+  "needs": [
+   "Q74C",
+   "Q74D"
+  ]
+ },
+ {
+  "id": "Q72A",
+  "what": "codebook design against the MEASURED error profile with channel-weighted edit distance",
+  "max_reads": 5,
+  "est_s": 1800,
+  "gates": [
+   "Q72A"
+  ]
+ },
+ {
+  "id": "Q72B",
+  "what": "codebook size vs read length vs error rate",
+  "max_reads": 0,
+  "est_s": 300,
+  "gates": [
+   "Q72B"
+  ],
+  "needs": [
+   "Q72A"
+  ]
+ },
+ {
+  "id": "Q72C",
+  "what": "an ECC matched to the indel-dominated profile; payload bits per read",
+  "max_reads": 0,
+  "est_s": 300,
+  "gates": [
+   "Q72C"
+  ],
+  "needs": [
+   "Q72A"
+  ]
+ },
+ {
+  "id": "Q72D",
+  "what": "coverage 1-50 for the barcode task -- the product's speed and sample requirement",
+  "max_reads": 50,
+  "est_s": 4500,
+  "gates": [
+   "Q72D"
+  ],
+  "needs": [
+   "Q72A"
+  ]
+ },
+ {
+  "id": "Q72E",
+  "what": "robustness across the s_b bracket, the blockade distribution and the map draws: the WORST case",
+  "max_reads": 50,
+  "est_s": 4500,
+  "gates": [
+   "Q72E"
+  ],
+  "needs": [
+   "Q72D"
+  ]
+ },
+ {
+  "id": "Q72F",
+  "what": "THE PRODUCT SPEC: tags, read time, sample, cost, applications",
+  "max_reads": 0,
+  "est_s": 300,
+  "gates": [
+   "Q72F"
+  ],
+  "needs": [
+   "Q72E"
+  ]
+ },
+ {
+  "id": "Q71A",
+  "what": "TRAIN the long-context CTC basecaller on GPU: >=2e6 reads, warmup+cosine, hours not minutes",
+  "max_reads": 0,
+  "est_s": 10800,
+  "gates": [
+   "Q71A"
+  ]
+ },
+ {
+  "id": "Q71B",
+  "what": "THE LEAKAGE AUDIT: shuffled-target control net, held-out pools AND draws, calibration probe",
+  "max_reads": 0,
+  "est_s": 3450,
+  "gates": [
+   "Q71B"
+  ],
+  "needs": [
+   "Q71A"
+  ]
+ },
+ {
+  "id": "Q71C",
+  "what": "HEAD-TO-HEAD vs the tuned HMM at the Q70A optimum and at SiN's w=7, both brackets",
+  "max_reads": 20,
+  "est_s": 5400,
+  "gates": [
+   "Q71C"
+  ],
+  "needs": [
+   "Q71B"
+  ]
+ },
+ {
+  "id": "Q71D",
+  "what": "THE QUESTION: does context beyond the physical head recover accuracy the HMM cannot?",
+  "max_reads": 0,
+  "est_s": 300,
+  "gates": [
+   "Q71D"
+  ],
+  "needs": [
+   "Q71C"
+  ]
+ },
+ {
+  "id": "Q71E",
+  "what": "re-run the SiN kill and the joint region with the neural decoder",
+  "max_reads": 50,
+  "est_s": 5400,
+  "gates": [
+   "Q71E"
+  ],
+  "needs": [
+   "Q71C"
+  ]
+ },
+ {
+  "id": "Q71F",
+  "what": "the transformer variant, reported beside the GRU",
+  "max_reads": 20,
+  "est_s": 6000,
+  "gates": [
+   "Q71F"
+  ],
+  "needs": [
+   "Q71C"
+  ]
+ },
+ {
+  "id": "Q73A",
+  "what": "systematic vs stochastic at every surviving configuration from Q70-Q72",
+  "max_reads": 0,
+  "est_s": 300,
+  "gates": [
+   "Q73A"
+  ]
+ },
+ {
+  "id": "Q73C",
+  "what": "MULTI-PORE averaging over the map draw at the optimum w: 1, 2, 3, 5 pores at fixed coverage",
+  "max_reads": 20,
+  "est_s": 3600,
+  "gates": [
+   "Q73C"
+  ]
+ },
+ {
+  "id": "Q73B",
+  "what": "asymptotic consensus ceiling and the depth that reaches within 0.01 of it, per configuration",
+  "max_reads": 100,
+  "est_s": 3600,
+  "gates": [
+   "Q73B"
+  ]
+ },
+ {
+  "id": "Q73D",
+  "what": "the sequence prior at the new operating point: corpus entropy x measured posterior margins",
+  "max_reads": 5,
+  "est_s": 1200,
+  "gates": [
+   "Q73D"
+  ]
+ },
+ {
+  "id": "Q73E",
+  "what": "Latin hypercube >=5000 draws over the full ledger: P(useful device) per path",
+  "max_reads": 20,
+  "est_s": 7200,
+  "gates": [
+   "Q73E"
+  ]
+ },
+ {
+  "id": "Q66A",
+  "what": "build HANDOFF.md and verify its contract (<150 lines, six sections, regenerated per item)",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q66A"
+  ]
+ },
+ {
+  "id": "Q66B",
+  "what": "the report13.md header pointer to HANDOFF.md",
+  "max_reads": 0,
+  "est_s": 30,
+  "gates": [
+   "Q66B"
+  ]
+ },
+ {
+  "id": "Q66C",
+  "what": "archive audit: does any live code path read reports 1-12, plots6-12 or metrics*.json?",
+  "max_reads": 0,
+  "est_s": 90,
+  "gates": [
+   "Q66C"
+  ]
+ },
+ {
+  "id": "Q66D",
+  "what": "record the standing orientation rule",
+  "max_reads": 0,
+  "est_s": 30,
+  "gates": [
+   "Q66D"
+  ]
+ },
+ {
+  "id": "Q67A",
+  "what": "the two penalties as MEASURED: thin-membrane 1/f cost netted against the contrast gain, and the brake under the series cap",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q67A"
+  ]
+ },
+ {
+  "id": "Q67B",
+  "what": "THE GATE: is the region clearing 0.90 de novo NON-EMPTY or EMPTY, after four audits?",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q67B"
+  ]
+ },
+ {
+  "id": "Q67C",
+  "what": "the cheapest surviving point, priced; the binding wall; the tolerance stack",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q67C"
+  ],
+  "needs": [
+   "Q67B"
+  ]
+ },
+ {
+  "id": "Q67D",
+  "what": "Q60B is a simulator limitation: both arms separately, and what would derive contrast from geometry",
+  "max_reads": 0,
+  "est_s": 90,
+  "gates": [
+   "Q67D"
+  ]
+ },
+ {
+  "id": "Q68A",
+  "what": "M1: noise PSD vs bias -- protocol, fit, and what each n changes",
+  "max_reads": 0,
+  "est_s": 90,
+  "gates": [
+   "Q68A"
+  ]
+ },
+ {
+  "id": "Q68B",
+  "what": "M2: open-pore conductance as a proxy for L_eff, and the (d,L) degeneracy",
+  "max_reads": 0,
+  "est_s": 90,
+  "gates": [
+   "Q68B"
+  ]
+ },
+ {
+  "id": "Q68C",
+  "what": "M3: blockade histogram -- the first direct test of s_b",
+  "max_reads": 0,
+  "est_s": 90,
+  "gates": [
+   "Q68C"
+  ]
+ },
+ {
+  "id": "Q68D",
+  "what": "per measurement: CONFIRMS / FALSIFIES / REOPENS SiN de novo",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q68D"
+  ]
+ },
+ {
+  "id": "Q68E",
+  "what": "EVI ranking: which single measurement resolves the most variance in P(useful device)?",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q68E"
+  ]
+ },
+ {
+  "id": "Q68F",
+  "what": "what else the rig measures cheaply that the ledger assumes",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q68F"
+  ]
+ },
+ {
+  "id": "Q69A",
+  "what": "MoS2 fabrication after the CBD blocker: routes, suppliers, prices, VERDICT",
+  "max_reads": 0,
+  "est_s": 90,
+  "gates": [
+   "Q69A"
+  ]
+ },
+ {
+  "id": "Q69B",
+  "what": "the free-nucleotide-to-threaded-polymer gap, as a LOWER BOUND",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q69B"
+  ]
+ },
+ {
+  "id": "Q69C",
+  "what": "the four paths side by side",
+  "max_reads": 0,
+  "est_s": 90,
+  "gates": [
+   "Q69C"
+  ]
+ },
+ {
+  "id": "Q69D",
+  "what": "RECOMMEND ONE, in a sentence",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q69D"
+  ],
+  "needs": [
+   "Q69C"
+  ]
+ },
+ {
+  "id": "Q69E",
+  "what": "the one-page handoff, written into HANDOFF.md",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q69E"
+  ],
+  "needs": [
+   "Q69D"
+  ]
+ },
+ {
+  "id": "Q69F",
+  "what": "can further simulation change the recommendation? Rank the bench measurements",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q69F"
+  ]
+ },
+ {
+  "id": "Q60F",
+  "what": "THE AUDIT FIRST: 2D device-class, channel-vs-decoder window parity, oracle-leakage probe",
+  "max_reads": 5,
+  "est_s": 3600,
+  "gates": [
+   "Q60F"
+  ]
+ },
+ {
+  "id": "Q60A",
+  "what": "the reading-head sweep: w_eff 7 -> 1 at the solid-state s_b bracket, two arms",
+  "max_reads": 20,
+  "est_s": 18000,
+  "gates": [
+   "Q60A"
+  ],
+  "needs": [
+   "Q60F"
+  ]
+ },
+ {
+  "id": "Q60D",
+  "what": "re-anchor s_b for a 2D membrane from the MoS2 SNR endpoint, reported separately from SiN",
+  "max_reads": 0,
+  "est_s": 300,
+  "gates": [
+   "Q60D"
+  ],
+  "needs": [
+   "Q60F"
+  ]
+ },
+ {
+  "id": "Q60C",
+  "what": "k-mer degeneracy and the systematic fraction at w_eff = 1 against w_eff = 7",
+  "max_reads": 20,
+  "est_s": 9000,
+  "gates": [
+   "Q60C"
+  ],
+  "needs": [
+   "Q60A"
+  ]
+ },
+ {
+  "id": "Q60B",
+  "what": "does the 1/sqrt(w_eff) scaling hold down to a one-base head?",
+  "max_reads": 0,
+  "est_s": 300,
+  "gates": [
+   "Q60B"
+  ],
+  "needs": [
+   "Q60A"
+  ]
+ },
+ {
+  "id": "Q60E",
+  "what": "THE GATE: does any 2D-plausible (w_eff, s_b) clear 0.90 de novo at free coverage?",
+  "max_reads": 50,
+  "est_s": 16000,
+  "gates": [
+   "Q60E"
+  ],
+  "needs": [
+   "Q60D"
+  ]
+ },
+ {
+  "id": "Q64A",
+  "what": "sourcing single-layer MoS2: routes, cost per chip, minimum order",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q64A"
+  ]
+ },
+ {
+  "id": "Q64B",
+  "what": "pore fabrication in MoS2: does CBD transfer?",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q64B"
+  ]
+ },
+ {
+  "id": "Q64C",
+  "what": "handling: transfer, wetting, survival, lifetime under bias",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q64C"
+  ]
+ },
+ {
+  "id": "Q64D",
+  "what": "the 2D BOM and the VERDICT, with one blocking item named",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q64D"
+  ],
+  "needs": [
+   "Q64B",
+   "Q64C"
+  ]
+ },
+ {
+  "id": "Q61A",
+  "what": "the ionic-liquid viscosity-gradient model, with the conductivity cost attached to every row",
+  "max_reads": 0,
+  "est_s": 300,
+  "gates": [
+   "Q61A"
+  ],
+  "needs": [
+   "Q60D"
+  ]
+ },
+ {
+  "id": "Q61B",
+  "what": "the braking optimum re-derived for a 2D membrane, band and sampling separated",
+  "max_reads": 20,
+  "est_s": 12000,
+  "gates": [
+   "Q61B"
+  ],
+  "needs": [
+   "Q60D"
+  ]
+ },
+ {
+  "id": "Q61C",
+  "what": "does the gradient reach the optimum? the gap in decades, with every passive route added",
+  "max_reads": 0,
+  "est_s": 300,
+  "gates": [
+   "Q61C"
+  ],
+  "needs": [
+   "Q61A"
+  ]
+ },
+ {
+  "id": "Q61D",
+  "what": "dwell CV under viscosity braking against an enzyme ratchet: what regularity costs",
+  "max_reads": 20,
+  "est_s": 7200,
+  "gates": [
+   "Q61D"
+  ],
+  "needs": [
+   "Q61B"
+  ]
+ },
+ {
+  "id": "Q61E",
+  "what": "cost, garage feasibility and compatibility of the ionic liquids",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q61E"
+  ]
+ },
+ {
+  "id": "Q62A",
+  "what": "THE JOINT SWEEP: head x brake x amplifier x s_b bracket at free coverage",
+  "max_reads": 50,
+  "est_s": 21000,
+  "gates": [
+   "Q62A"
+  ],
+  "needs": [
+   "Q60E",
+   "Q61B"
+  ]
+ },
+ {
+  "id": "Q62B",
+  "what": "the cheapest point in the region, fully specified and priced",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q62B"
+  ],
+  "needs": [
+   "Q62A"
+  ]
+ },
+ {
+  "id": "Q62C",
+  "what": "which of the three walls binds FIRST at that point",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q62C"
+  ],
+  "needs": [
+   "Q62A"
+  ]
+ },
+ {
+  "id": "Q62D",
+  "what": "the tolerance stack the build must hit",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q62D"
+  ],
+  "needs": [
+   "Q62A"
+  ]
+ },
+ {
+  "id": "Q63A",
+  "what": "configure the model to Feng's reported MoS2 / ionic-liquid rig",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q63A"
+  ],
+  "needs": [
+   "Q60D"
+  ]
+ },
+ {
+  "id": "Q63B",
+  "what": "GATE: four separable nucleotide levels at Feng's conditions",
+  "max_reads": 0,
+  "est_s": 600,
+  "gates": [
+   "Q63B"
+  ],
+  "needs": [
+   "Q63A"
+  ]
+ },
+ {
+  "id": "Q63C",
+  "what": "the sensitivity range: does the validation constrain anything?",
+  "max_reads": 0,
+  "est_s": 900,
+  "gates": [
+   "Q63C"
+  ],
+  "needs": [
+   "Q63A"
+  ]
+ },
+ {
+  "id": "Q63D",
+  "what": "THE GAP: free nucleotides to a threaded polymer, priced in accuracy",
+  "max_reads": 20,
+  "est_s": 9000,
+  "gates": [
+   "Q63D"
+  ],
+  "needs": [
+   "Q63B"
+  ]
+ },
+ {
+  "id": "Q65A",
+  "what": "four paths side by side: cost, difficulty, accuracy, highest rung, P(works)",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q65A"
+  ]
+ },
+ {
+  "id": "Q65B",
+  "what": "RECOMMEND ONE, in a sentence",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q65B"
+  ],
+  "needs": [
+   "Q65A"
+  ]
+ },
+ {
+  "id": "Q65C",
+  "what": "the ONE-PAGE HANDOFF for the recommendation",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q65C"
+  ],
+  "needs": [
+   "Q65B"
+  ]
+ },
+ {
+  "id": "Q65D",
+  "what": "can further simulation change this? the bench measurements now worth more than compute",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q65D"
+  ],
+  "needs": [
+   "Q65B"
+  ]
+ },
+ {
+  "id": "Q54A",
+  "what": "the solid-state bracket at the MEASURED 2.4 nm sensing length (7-base reading head)",
+  "max_reads": 20,
+  "est_s": 14400,
+  "gates": [
+   "Q54A"
+  ],
+  "needs": [
+   "Q49B"
+  ]
+ },
+ {
+  "id": "Q54B",
+  "what": "why depth makes it worse: the systematic fraction at each bracket endpoint",
+  "max_reads": 20,
+  "est_s": 9000,
+  "gates": [
+   "Q54B"
+  ],
+  "needs": [
+   "Q54A"
+  ]
+ },
+ {
+  "id": "Q54C",
+  "what": "THE VERDICT on solid-state de-novo base resolution",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q54C"
+  ],
+  "needs": [
+   "Q54A"
+  ]
+ },
+ {
+  "id": "Q54D",
+  "what": "what would have to be MEASURED to overturn the kill",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q54D"
+  ],
+  "needs": [
+   "Q54C"
+  ]
+ },
+ {
+  "id": "Q59A",
+  "what": "the parameter-to-device-class audit across the whole parameter set",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q59A"
+  ]
+ },
+ {
+  "id": "Q59B",
+  "what": "MEASURE the kinetics mismatch: unbraked translocation at the solid-state bracket",
+  "max_reads": 20,
+  "est_s": 9000,
+  "gates": [
+   "Q59B"
+  ],
+  "needs": [
+   "Q59A"
+  ]
+ },
+ {
+  "id": "Q55A",
+  "what": "the live spec at the PROTEIN bracket to depth 50, with the assumed parameters swept",
+  "max_reads": 50,
+  "est_s": 18000,
+  "gates": [
+   "Q55A"
+  ],
+  "needs": [
+   "Q49B"
+  ]
+ },
+ {
+  "id": "Q55B",
+  "what": "does the protein path clear 0.90, and at what coverage",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q55B"
+  ],
+  "needs": [
+   "Q55A"
+  ]
+ },
+ {
+  "id": "Q55C",
+  "what": "garage feasibility per requirement: ACHIEVABLE / HARD / BLOCKING",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q55C"
+  ]
+ },
+ {
+  "id": "Q55D",
+  "what": "THE MOTOR QUESTION, measured: does free coverage substitute for the enzyme?",
+  "max_reads": 50,
+  "est_s": 10800,
+  "gates": [
+   "Q55D"
+  ],
+  "needs": [
+   "Q49B"
+  ]
+ },
+ {
+  "id": "Q55E",
+  "what": "the protein BOM, the difficulty and the verdict",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q55E"
+  ],
+  "needs": [
+   "Q55C",
+   "Q55D"
+  ]
+ },
+ {
+  "id": "Q55F",
+  "what": "the protein path at a QUIET front end, to depth 100 -- the amplifier is the binding constraint",
+  "max_reads": 100,
+  "est_s": 10800,
+  "gates": [
+   "Q55F"
+  ],
+  "needs": [
+   "Q55A"
+  ]
+ },
+ {
+  "id": "Q55G",
+  "what": "the protein verdict at the quiet front end, SUPERSEDING Q55B",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q55G"
+  ],
+  "needs": [
+   "Q55F"
+  ]
+ },
+ {
+  "id": "Q56P",
+  "what": "COMPOSITION measured: GC error and 3-mer profile at the realistic endpoints",
+  "max_reads": 20,
+  "est_s": 10800,
+  "gates": [
+   "Q56P"
+  ],
+  "needs": [
+   "Q49B"
+  ]
+ },
+ {
+  "id": "Q56B",
+  "what": "DESIGNED BARCODES measured end-to-end: identification vs codebook size",
+  "max_reads": 20,
+  "est_s": 14400,
+  "gates": [
+   "Q56B"
+  ],
+  "needs": [
+   "Q49B"
+  ]
+ },
+ {
+  "id": "Q56A",
+  "what": "the twelve-rung task ladder at the realistic endpoints, each rung on its own metric",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q56A"
+  ],
+  "needs": [
+   "Q54A",
+   "Q56P",
+   "Q56B"
+  ]
+ },
+ {
+  "id": "Q56C",
+  "what": "reference-guided resequencing, separately",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q56C"
+  ],
+  "needs": [
+   "Q54A"
+  ]
+ },
+ {
+  "id": "Q56D",
+  "what": "the highest rung clearing at the WORST REALISTIC endpoint",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q56D"
+  ],
+  "needs": [
+   "Q56A"
+  ]
+ },
+ {
+  "id": "Q57A",
+  "what": "the three paths side by side",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q57A"
+  ],
+  "needs": [
+   "Q54C"
+  ]
+ },
+ {
+  "id": "Q57B",
+  "what": "P(works), cost, time to first result, blocking risk per path",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q57B"
+  ],
+  "needs": [
+   "Q57A"
+  ]
+ },
+ {
+  "id": "Q57C",
+  "what": "THE RECOMMENDATION, one path, one sentence",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q57C"
+  ],
+  "needs": [
+   "Q57B",
+   "Q56D"
+  ]
+ },
+ {
+  "id": "Q57D",
+  "what": "THE ONE-PAGE HANDOFF for the recommended path",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q57D"
+  ],
+  "needs": [
+   "Q57C"
+  ]
+ },
+ {
+  "id": "Q58A",
+  "what": "can further simulation change the recommendation?",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q58A"
+  ],
+  "needs": [
+   "Q57C"
+  ]
+ },
+ {
+  "id": "Q58B",
+  "what": "stop simulating; the bench measurements ranked by EVI",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q58B"
+  ],
+  "needs": [
+   "Q58A"
+  ]
+ },
+ {
+  "id": "Q58C",
+  "what": "the ONE remaining computation, if there is one",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q58C"
+  ],
+  "needs": [
+   "Q58A"
+  ]
+ },
+ {
+  "id": "Q58D",
+  "what": "the cancellation record",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q58D"
+  ]
+ },
+ {
+  "id": "Q49A",
+  "what": "does s_b STRATIFY by pore class -- modelling error or data conflict",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q49A"
+  ]
+ },
+ {
+  "id": "Q49B",
+  "what": "the two brackets, per-endpoint provenance, and an in-tree third opinion",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q49B"
+  ],
+  "needs": [
+   "Q49A"
+  ]
+ },
+ {
+  "id": "Q49C",
+  "what": "THE LIVE SPEC ACROSS THE SOLID-STATE BRACKET ONLY -- the project's most consequential number",
+  "max_reads": 20,
+  "est_s": 7200,
+  "gates": [
+   "Q49C"
+  ],
+  "needs": [
+   "Q49B"
+  ]
+ },
+ {
+  "id": "Q49D",
+  "what": "the PHYSICAL origin of the class gap, as competing multipliers on s_b",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q49D"
+  ],
+  "needs": [
+   "Q49B"
+  ]
+ },
+ {
+  "id": "Q49E",
+  "what": "is there a solid-state route to protein-like s_b, and what does it cost",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q49E"
+  ],
+  "needs": [
+   "Q49D"
+  ]
+ },
+ {
+  "id": "Q50A",
+  "what": "the pore-class comparison re-run with s_b stratified and the noise type per class",
+  "max_reads": 20,
+  "est_s": 10800,
+  "gates": [
+   "Q50A"
+  ],
+  "needs": [
+   "Q49B"
+  ]
+ },
+ {
+  "id": "Q50B",
+  "what": "the garage route for a protein pore, priced honestly, and the enzyme question",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q50B"
+  ]
+ },
+ {
+  "id": "Q50C",
+  "what": "the pore-class decision table",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q50C"
+  ],
+  "needs": [
+   "Q50A",
+   "Q50B"
+  ]
+ },
+ {
+  "id": "Q50D",
+  "what": "the fork: protein wins on accuracy and fails on feasibility?",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q50D"
+  ],
+  "needs": [
+   "Q50A",
+   "Q50B"
+  ]
+ },
+ {
+  "id": "Q51A",
+  "what": "RUN THE BASE_C SIGN FLIP: validation d' AND accuracy, 8 pools x 8 draws",
+  "max_reads": 5,
+  "est_s": 5400,
+  "gates": [
+   "Q51A"
+  ]
+ },
+ {
+  "id": "Q51B",
+  "what": "the remaining structural error: ordering and spacing against the published points",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q51B"
+  ]
+ },
+ {
+  "id": "Q51C",
+  "what": "does correcting the shape change ACCURACY -- direction and magnitude",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q51C"
+  ],
+  "needs": [
+   "Q51A"
+  ]
+ },
+ {
+  "id": "Q51D",
+  "what": "THE STRUCTURAL VALIDATION GATE: the corrected model against the published d' vector",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q51D"
+  ],
+  "needs": [
+   "Q51A"
+  ]
+ },
+ {
+  "id": "Q52A",
+  "what": "the consensus curve to depth 100 AT THE SOLID-STATE BRACKET endpoints",
+  "max_reads": 100,
+  "est_s": 18000,
+  "gates": [
+   "Q52A"
+  ],
+  "needs": [
+   "Q49B"
+  ]
+ },
+ {
+  "id": "Q52B",
+  "what": "the systematic fraction and the ceiling at each bracket endpoint",
+  "max_reads": 30,
+  "est_s": 10800,
+  "gates": [
+   "Q52B"
+  ],
+  "needs": [
+   "Q52A"
+  ]
+ },
+ {
+  "id": "Q52C",
+  "what": "multi-pore averaging at the bracket -- worth MORE at a low s_b?",
+  "max_reads": 20,
+  "est_s": 10800,
+  "gates": [
+   "Q52C"
+  ],
+  "needs": [
+   "Q49B"
+  ]
+ },
+ {
+  "id": "Q52D",
+  "what": "the task ladder across the bracket, and the highest rung clearing at the WORST endpoint",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q52D"
+  ],
+  "needs": [
+   "Q52A"
+  ]
+ },
+ {
+  "id": "Q52E",
+  "what": "reference-guided resequencing at the bracket, separately",
+  "max_reads": 20,
+  "est_s": 7200,
+  "gates": [
+   "Q52E"
+  ],
+  "needs": [
+   "Q52A"
+  ]
+ },
+ {
+  "id": "Q53A",
+  "what": "what is ACTUALLY still open, read off disk",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q53A"
+  ]
+ },
+ {
+  "id": "Q53B",
+  "what": "THE NUMBER TO QUOTE: an interval over the stratified pore-class bracket",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q53B"
+  ],
+  "needs": [
+   "Q49C"
+  ]
+ },
+ {
+  "id": "Q53C",
+  "what": "P(useful device) over the bracket and the fabrication lottery",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q53C"
+  ],
+  "needs": [
+   "Q52D"
+  ]
+ },
+ {
+  "id": "Q53D",
+  "what": "the final BOM ranked by EVI",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q53D"
+  ],
+  "needs": [
+   "Q49E"
+  ]
+ },
+ {
+  "id": "Q53E",
+  "what": "the kill criterion and the ONE-PAGE HANDOFF",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q53E"
+  ],
+  "needs": [
+   "Q53B",
+   "Q53D"
+  ]
+ },
+ {
+  "id": "Q44A",
+  "what": "THE ROUND TRIP: does the derived s_b reproduce the measurement it was derived from",
+  "max_reads": 0,
+  "est_s": 900,
+  "gates": [
+   "Q44A"
+  ]
+ },
+ {
+  "id": "Q44B",
+  "what": "range or spacing: where the homopolymers actually sit in the model's own level tables",
+  "max_reads": 0,
+  "est_s": 600,
+  "gates": [
+   "Q44B"
+  ]
+ },
+ {
+  "id": "Q44F",
+  "what": "the salt transfer the derivation skipped, and its sensitivity",
+  "max_reads": 0,
+  "est_s": 300,
+  "gates": [
+   "Q44F"
+  ],
+  "needs": [
+   "Q44A"
+  ]
+ },
+ {
+  "id": "Q44C",
+  "what": "the live spec at the corrected s_b, beside 0.7655 and 0.9229",
+  "max_reads": 8,
+  "est_s": 5400,
+  "gates": [
+   "Q44C"
+  ],
+  "needs": [
+   "Q44B",
+   "Q44F"
+  ]
+ },
+ {
+  "id": "Q44D",
+  "what": "s_b bounded from four independent published endpoints, as an interval",
+  "max_reads": 0,
+  "est_s": 300,
+  "gates": [
+   "Q44D"
+  ],
+  "needs": [
+   "Q44B"
+  ]
+ },
+ {
+  "id": "Q44E",
+  "what": "attribution: wrong parameter, missing physics, or a scale-free shape error",
+  "max_reads": 0,
+  "est_s": 600,
+  "gates": [
+   "Q44E"
+  ],
+  "needs": [
+   "Q44A"
+  ]
+ },
+ {
+  "id": "Q45A",
+  "what": "de-novo consensus vs coverage 1..30 at two s_b",
+  "max_reads": 30,
+  "est_s": 14400,
+  "gates": [
+   "Q45A"
+  ]
+ },
+ {
+  "id": "Q45B",
+  "what": "the systematic / stochastic split -- the project's ceiling",
+  "max_reads": 30,
+  "est_s": 7200,
+  "gates": [
+   "Q45B"
+  ]
+ },
+ {
+  "id": "Q45E",
+  "what": "multi-pore averaging over the map draw at fixed total coverage",
+  "max_reads": 20,
+  "est_s": 7200,
+  "gates": [
+   "Q45E"
+  ]
+ },
+ {
+  "id": "Q45T",
+  "what": "the deep tail: coverage 50 and 100",
+  "max_reads": 100,
+  "est_s": 14400,
+  "gates": [
+   "Q45T"
+  ]
+ },
+ {
+  "id": "Q45C",
+  "what": "the asymptote no depth can pass, and the depth that reaches it",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q45C"
+  ],
+  "needs": [
+   "Q45A"
+  ]
+ },
+ {
+  "id": "Q45D",
+  "what": "does the CEILING differ across map draws -- a lottery coverage cannot buy out of",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q45D"
+  ],
+  "needs": [
+   "Q45A"
+  ]
+ },
+ {
+  "id": "Q46A",
+  "what": "the task ladder with required accuracy and depth per rung",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q46A"
+  ]
+ },
+ {
+  "id": "Q46B",
+  "what": "each rung CLEARS / MARGINAL / FAILS at the measured consensus curve",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q46B"
+  ],
+  "needs": [
+   "Q46A",
+   "Q45A"
+  ]
+ },
+ {
+  "id": "Q46C",
+  "what": "resequencing re-measured at the current anchor, reported separately",
+  "max_reads": 20,
+  "est_s": 5400,
+  "gates": [
+   "Q46C"
+  ]
+ },
+ {
+  "id": "Q46D",
+  "what": "the honest device pitch at each accuracy tier",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q46D"
+  ],
+  "needs": [
+   "Q46B"
+  ]
+ },
+ {
+  "id": "Q47A",
+  "what": "Q39F reported, including whether its pre-registered prediction failed",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q47A"
+  ]
+ },
+ {
+  "id": "Q47B",
+  "what": "every pessimistic term re-anchored at once, with the four-arm parity audit",
+  "max_reads": 5,
+  "est_s": 7200,
+  "gates": [
+   "Q47B"
+  ]
+ },
+ {
+  "id": "Q47C",
+  "what": "the model's total pessimism, leg by leg, signs kept separate",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q47C"
+  ],
+  "needs": [
+   "Q47B"
+  ]
+ },
+ {
+  "id": "Q48A",
+  "what": "what the earlier briefs actually left open",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q48A"
+  ]
+ },
+ {
+  "id": "Q48B",
+  "what": "THE NUMBER TO QUOTE: an interval over the published s_b endpoints",
+  "max_reads": 20,
+  "est_s": 10800,
+  "gates": [
+   "Q48B"
+  ],
+  "needs": [
+   "Q44D"
+  ]
+ },
+ {
+  "id": "Q48F",
+  "what": "the standing round-trip ledger for every externally-derived parameter",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q48F"
+  ],
+  "needs": [
+   "Q44A"
+  ]
+ },
+ {
+  "id": "Q48C",
+  "what": "P(useful device) rather than P(spec works)",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q48C"
+  ],
+  "needs": [
+   "Q48B",
+   "Q46B"
+  ]
+ },
+ {
+  "id": "Q48D",
+  "what": "the BOM by EVI, with the second pore priced",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q48D"
+  ],
+  "needs": [
+   "Q45E"
+  ]
+ },
+ {
+  "id": "Q48E",
+  "what": "the kill criterion and the ONE-PAGE HANDOFF",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q48E"
+  ]
+ },
+ {
+  "id": "A1",
+  "what": "the measured blockade anchor + retirements",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "A1"
+  ]
+ },
+ {
+  "id": "A2",
+  "what": "THE LIVE CLAIM re-run at measured blockade",
+  "max_reads": 96,
+  "est_s": 1800,
+  "gates": [
+   "A2"
+  ]
+ },
+ {
+  "id": "A3",
+  "what": "blockade sweep over the measured envelope",
+  "max_reads": 48,
+  "est_s": 3600,
+  "gates": [
+   "A3"
+  ]
+ },
+ {
+  "id": "A4",
+  "what": "N ladder at measured blockade: ceiling and N*",
+  "max_reads": 96,
+  "est_s": 10800,
+  "gates": [
+   "A4"
+  ]
+ },
+ {
+  "id": "A5",
+  "what": "P(spec works) from 24 draws at measured blockade",
+  "max_reads": 96,
+  "est_s": 7200,
+  "gates": [
+   "A5"
+  ]
+ },
+ {
+  "id": "A6",
+  "what": "boost x length collapse at measured blockade",
+  "max_reads": 48,
+  "est_s": 5400,
+  "gates": [
+   "A6"
+  ]
+ },
+ {
+  "id": "A7",
+  "what": "THE INVERSION: noise colour, not SNR, orders accuracy",
+  "max_reads": 48,
+  "est_s": 5400,
+  "gates": [
+   "A7"
+  ]
+ },
+ {
+  "id": "Q24A",
+  "what": "what D2 actually implemented, measured",
+  "max_reads": 6,
+  "est_s": 900,
+  "gates": [
+   "Q24A"
+  ]
+ },
+ {
+  "id": "Q24G",
+  "what": "ORACLE headroom for correlated emissions",
+  "max_reads": 24,
+  "est_s": 7200,
+  "gates": [
+   "Q24G"
+  ]
+ },
+ {
+  "id": "Q24B",
+  "what": "construction selection on a HELD-OUT set",
+  "max_reads": 16,
+  "est_s": 14400,
+  "gates": [
+   "Q24B"
+  ]
+ },
+ {
+  "id": "Q24C",
+  "what": "pink-fraction sweep 5->91->99% (THE FALSIFIER)",
+  "max_reads": 24,
+  "est_s": 18000,
+  "gates": [
+   "Q24C"
+  ],
+  "needs": [
+   "Q24B"
+  ]
+ },
+ {
+  "id": "Q24D",
+  "what": "THE GATE: +0.03 at 91% pink, paired",
+  "max_reads": 48,
+  "est_s": 14400,
+  "gates": [
+   "Q24D"
+  ],
+  "needs": [
+   "Q24B"
+  ]
+ },
+ {
+  "id": "Q24E",
+  "what": "N ladder with the corrected decoder",
+  "max_reads": 96,
+  "est_s": 21600,
+  "gates": [
+   "Q24E"
+  ],
+  "needs": [
+   "Q24D"
+  ]
+ },
+ {
+  "id": "Q24F",
+  "what": "correlated emissions x clock recovery",
+  "max_reads": 24,
+  "est_s": 14400,
+  "gates": [
+   "Q24F"
+  ],
+  "needs": [
+   "Q24B"
+  ]
+ },
+ {
+  "id": "Q38A",
+  "what": "the s_b <- homopolymer-level algebra, checked against the code's own map",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q38A"
+  ]
+ },
+ {
+  "id": "Q38B",
+  "what": "what Lee alone bounds, and the number that would pin it",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q38B"
+  ]
+ },
+ {
+  "id": "Q38C",
+  "what": "Venta's three homopolymer levels: the pin and the falsification test",
+  "max_reads": 0,
+  "est_s": 300,
+  "gates": [
+   "Q38C"
+  ]
+ },
+ {
+  "id": "Q38D",
+  "what": "the live spec across the DERIVED s_b interval",
+  "max_reads": 8,
+  "est_s": 10800,
+  "gates": [
+   "Q38D"
+  ],
+  "needs": [
+   "Q38C"
+  ]
+ },
+ {
+  "id": "Q38E",
+  "what": "the replacement stated plainly, drop or gain",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q38E"
+  ],
+  "needs": [
+   "Q38D"
+  ]
+ },
+ {
+  "id": "Q40A",
+  "what": "the catalogue of >2-state published targets",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q40A"
+  ]
+ },
+ {
+  "id": "Q40B",
+  "what": "rank the targets by 2x parameter sensitivity",
+  "max_reads": 0,
+  "est_s": 5400,
+  "gates": [
+   "Q40B"
+  ],
+  "needs": [
+   "Q40A"
+  ]
+ },
+ {
+  "id": "Q40C",
+  "what": "the model against the top two, with a gate that can fail",
+  "max_reads": 0,
+  "est_s": 5400,
+  "gates": [
+   "Q40C"
+  ],
+  "needs": [
+   "Q40A"
+  ]
+ },
+ {
+  "id": "Q40D",
+  "what": "the parameter ranges each target actually constrains",
+  "max_reads": 0,
+  "est_s": 7200,
+  "gates": [
+   "Q40D"
+  ],
+  "needs": [
+   "Q40C"
+  ]
+ },
+ {
+  "id": "Q39A",
+  "what": "decompose the in-band RMS and name the term that exceeds the published budget",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q39A"
+  ]
+ },
+ {
+  "id": "Q39B",
+  "what": "re-anchor every term with a published value; report what has none",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q39B"
+  ]
+ },
+ {
+  "id": "Q39C",
+  "what": "the live spec at the re-anchored corner, coverage 1x-5x",
+  "max_reads": 8,
+  "est_s": 10800,
+  "gates": [
+   "Q39C"
+  ],
+  "needs": [
+   "Q39B"
+  ]
+ },
+ {
+  "id": "Q39D",
+  "what": "the favourable-direction audit: channel vs decoder noise parity",
+  "max_reads": 8,
+  "est_s": 7200,
+  "gates": [
+   "Q39D"
+  ],
+  "needs": [
+   "Q39B"
+  ]
+ },
+ {
+  "id": "Q39E",
+  "what": "what the insulating-substrate route costs, and which term each purchase attacks",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q39E"
+  ]
+ },
+ {
+  "id": "Q39F",
+  "what": "the cross-term: derived s_b x re-anchored corner, the cell neither Q38D nor Q39C contains",
+  "max_reads": 8,
+  "est_s": 7200,
+  "gates": [
+   "Q39F"
+  ]
+ },
+ {
+  "id": "Q41A",
+  "what": "the coverage curve 1x-20x and the 0.90/0.95/0.99 thresholds",
+  "max_reads": 8,
+  "est_s": 5400,
+  "gates": [
+   "Q41A"
+  ]
+ },
+ {
+  "id": "Q41B",
+  "what": "one cheap pore: capture, translocation, reads per hour, hours to coverage",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q41B"
+  ]
+ },
+ {
+  "id": "Q41C",
+  "what": "is throughput binding, and does an array break the garage constraint",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q41C"
+  ]
+ },
+ {
+  "id": "Q41D",
+  "what": "the sample requirement, and the utilisation fraction",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q41D"
+  ]
+ },
+ {
+  "id": "Q41E",
+  "what": "the device spec in sample-and-time terms",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q41E"
+  ]
+ },
+ {
+  "id": "Q42A",
+  "what": "the Q30 redundancy verdict, with the oracle headroom kept OPEN",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q42A"
+  ]
+ },
+ {
+  "id": "Q42B",
+  "what": "the 2x2 {iid, best estimator} x {N=1, 5x}, with the oracle caveat",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q42B"
+  ]
+ },
+ {
+  "id": "Q42C",
+  "what": "the stop rule and its reversal condition",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q42C"
+  ],
+  "needs": [
+   "Q42A"
+  ]
+ },
+ {
+  "id": "Q43A",
+  "what": "the Q36 / Q27 / Q25 / Q26 close-out ledger",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q43A"
+  ]
+ },
+ {
+  "id": "Q43B",
+  "what": "cheapest config clearing 0.90, and P(spec works) as intervals",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q43B"
+  ]
+ },
+ {
+  "id": "Q43C",
+  "what": "the final BOM by EVI and the external-check candidates by influence",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q43C"
+  ]
+ },
+ {
+  "id": "Q43D",
+  "what": "the kill criterion, restated against the derived s_b",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q43D"
+  ]
+ },
+ {
+  "id": "Q43E",
+  "what": "THE ONE-PAGE HANDOFF",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q43E"
+  ],
+  "needs": [
+   "Q43C",
+   "Q43D"
+  ]
+ },
+ {
+  "id": "Q43F",
+  "what": "THE FINAL RESTATEMENT -- supersedes the readers that ran before their inputs existed",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q43F"
+  ],
+  "needs": [
+   "Q39F"
+  ]
+ },
+ {
+  "id": "Q34A",
+  "what": "the 2x2: coverage vs re-reads x consensus mode",
+  "max_reads": 8,
+  "est_s": 7200,
+  "gates": [
+   "Q34A"
+  ]
+ },
+ {
+  "id": "Q34D",
+  "what": "THE GATE: is N=5 free?",
+  "max_reads": 8,
+  "est_s": 120,
+  "gates": [
+   "Q34D"
+  ],
+  "needs": [
+   "Q34A"
+  ]
+ },
+ {
+  "id": "Q34B",
+  "what": "does mapping work at 0.83 per-read accuracy?",
+  "max_reads": 8,
+  "est_s": 7200,
+  "gates": [
+   "Q34B"
+  ]
+ },
+ {
+  "id": "Q34C",
+  "what": "stochastic vs systematic, both routes",
+  "max_reads": 8,
+  "est_s": 14400,
+  "gates": [
+   "Q34C"
+  ]
+ },
+ {
+  "id": "Q34E",
+  "what": "coverage 1-20x: the real cost curve",
+  "max_reads": 8,
+  "est_s": 21600,
+  "gates": [
+   "Q34E"
+  ]
+ },
+ {
+  "id": "Q35A",
+  "what": "Q30 gain at N=1,3,5: oracle + realisable EM",
+  "max_reads": 24,
+  "est_s": 10800,
+  "gates": [
+   "Q35A"
+  ]
+ },
+ {
+  "id": "Q35B",
+  "what": "the 2x2: {iid,best} x {N=1,N=5}",
+  "max_reads": 24,
+  "est_s": 120,
+  "gates": [
+   "Q35B"
+  ],
+  "needs": [
+   "Q35A"
+  ]
+ },
+ {
+  "id": "Q35C",
+  "what": "THE VERDICT: orthogonal or redundant",
+  "max_reads": 24,
+  "est_s": 120,
+  "gates": [
+   "Q35C"
+  ],
+  "needs": [
+   "Q35A"
+  ]
+ },
+ {
+  "id": "Q35D",
+  "what": "does N=3 clear 0.90 at the ceiling?",
+  "max_reads": 24,
+  "est_s": 120,
+  "gates": [
+   "Q35D"
+  ],
+  "needs": [
+   "Q35A"
+  ]
+ },
+ {
+  "id": "Q36A",
+  "what": "Y2's w=3 cost probe, re-run under quiet",
+  "max_reads": 8,
+  "est_s": 1800,
+  "gates": [
+   "Q36A"
+  ]
+ },
+ {
+  "id": "Q36R",
+  "what": "the open-audit ledger",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q36R"
+  ]
+ },
+ {
+  "id": "Q37B",
+  "what": "P(spec works) from the draw distribution",
+  "max_reads": 48,
+  "est_s": 10800,
+  "gates": [
+   "Q37B"
+  ]
+ },
+ {
+  "id": "Q37A",
+  "what": "cheapest config clearing 0.90, mechanism priced",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q37A"
+  ]
+ },
+ {
+  "id": "Q37C",
+  "what": "final BOM by EVI + external-check candidates",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q37C"
+  ]
+ },
+ {
+  "id": "Q37D",
+  "what": "the kill criterion and the route to it",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q37D"
+  ]
+ },
+ {
+  "id": "Q37E",
+  "what": "THE ONE-PAGE HANDOFF",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q37E"
+  ]
+ },
+ {
+  "id": "Q27A",
+  "what": "N=5 at 24 map draws x 16 pools",
+  "max_reads": 19,
+  "est_s": 18000,
+  "gates": [
+   "Q27A"
+  ]
+ },
+ {
+  "id": "Q27F",
+  "what": "N=5 across the MEASURED blockade distribution",
+  "max_reads": 19,
+  "est_s": 14400,
+  "gates": [
+   "Q27F"
+  ]
+ },
+ {
+  "id": "Q27B",
+  "what": "OAT +-50% on every parameter at N=5",
+  "max_reads": 19,
+  "est_s": 21600,
+  "gates": [
+   "Q27B"
+  ]
+ },
+ {
+  "id": "Q27C",
+  "what": "coherent ablation with dependents re-derived",
+  "max_reads": 19,
+  "est_s": 14400,
+  "gates": [
+   "Q27C"
+  ],
+  "needs": [
+   "Q27B"
+  ]
+ },
+ {
+  "id": "Q27D",
+  "what": "Latin hypercube 2000 draws over the full ledger",
+  "max_reads": 8,
+  "est_s": 18000,
+  "gates": [
+   "Q27D"
+  ]
+ },
+ {
+  "id": "Q27E",
+  "what": "the physical re-read mechanism and its yield",
+  "max_reads": 96,
+  "est_s": 18000,
+  "gates": [
+   "Q27E"
+  ]
+ },
+ {
+  "id": "Q30A",
+  "what": "status + the two structural checks",
+  "max_reads": 3,
+  "est_s": 900,
+  "gates": [
+   "Q30A"
+  ]
+ },
+ {
+  "id": "Q30B",
+  "what": "EM over the complete path, gain per iteration",
+  "max_reads": 16,
+  "est_s": 14400,
+  "gates": [
+   "Q30B"
+  ],
+  "needs": [
+   "Q30A"
+  ]
+ },
+ {
+  "id": "Q30D",
+  "what": "ridge Yule-Walker, cross-validated",
+  "max_reads": 16,
+  "est_s": 14400,
+  "gates": [
+   "Q30D"
+  ],
+  "needs": [
+   "Q30A"
+  ]
+ },
+ {
+  "id": "Q30C",
+  "what": "learned estimator (conv net) + shuffled control",
+  "max_reads": 16,
+  "est_s": 14400,
+  "gates": [
+   "Q30C"
+  ],
+  "needs": [
+   "Q30A"
+  ]
+ },
+ {
+  "id": "Q30E",
+  "what": "THE GATE: +0.03 held-out from any estimator",
+  "max_reads": 48,
+  "est_s": 14400,
+  "gates": [
+   "Q30E"
+  ],
+  "needs": [
+   "Q30B"
+  ]
+ },
+ {
+  "id": "Q30F",
+  "what": "N ladder with the declared estimator",
+  "max_reads": 96,
+  "est_s": 21600,
+  "gates": [
+   "Q30F"
+  ],
+  "needs": [
+   "Q30E"
+  ]
+ },
+ {
+  "id": "B1",
+  "what": "configure and assert the published rig",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "B1"
+  ]
+ },
+ {
+  "id": "B2",
+  "what": "poly-A40 vs poly-T40 -- can the model do it?",
+  "max_reads": 0,
+  "est_s": 1800,
+  "gates": [
+   "B2"
+  ]
+ },
+ {
+  "id": "B3",
+  "what": "the pessimism factor: f_c sweep to reproduction",
+  "max_reads": 0,
+  "est_s": 5400,
+  "gates": [
+   "B3"
+  ]
+ },
+ {
+  "id": "B4",
+  "what": "4-way homopolymer + re-read ladder at the rig",
+  "max_reads": 0,
+  "est_s": 10800,
+  "gates": [
+   "B4"
+  ]
+ },
+ {
+  "id": "B5",
+  "what": "the homopolymer -> 4-way -> full-read ladder",
+  "max_reads": 48,
+  "est_s": 10800,
+  "gates": [
+   "B5"
+  ]
+ },
+ {
+  "id": "Q25A",
+  "what": "the snr()-ordering void list",
+  "max_reads": 0,
+  "est_s": 300,
+  "gates": [
+   "Q25A"
+  ]
+ },
+ {
+  "id": "Q25B",
+  "what": "RO10 price gradients re-derived in accuracy",
+  "max_reads": 24,
+  "est_s": 18000,
+  "gates": [
+   "Q25B"
+  ]
+ },
+ {
+  "id": "Q25C",
+  "what": "the SNR-requirement contours restated",
+  "max_reads": 24,
+  "est_s": 14400,
+  "gates": [
+   "Q25C"
+  ]
+ },
+ {
+  "id": "Q25D",
+  "what": "a replacement scalar, validated out of sample",
+  "max_reads": 24,
+  "est_s": 3600,
+  "gates": [
+   "Q25D"
+  ],
+  "needs": [
+   "Q25C"
+  ]
+ },
+ {
+  "id": "Q25E",
+  "what": "every BUY-dependent ranking re-run",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q25E"
+  ],
+  "needs": [
+   "Q25B",
+   "Q25D"
+  ]
+ },
+ {
+  "id": "Q26A",
+  "what": "decompose alpha_H / N_c and price each factor",
+  "max_reads": 24,
+  "est_s": 14400,
+  "gates": [
+   "Q26A"
+  ]
+ },
+ {
+  "id": "Q26B",
+  "what": "what buys f_c x0.1 and x0.01",
+  "max_reads": 24,
+  "est_s": 10800,
+  "gates": [
+   "Q26B"
+  ]
+ },
+ {
+  "id": "Q26C",
+  "what": "salt against the RIGHT objective",
+  "max_reads": 24,
+  "est_s": 18000,
+  "gates": [
+   "Q26C"
+  ]
+ },
+ {
+  "id": "Q26D",
+  "what": "the published rig's noise budget decomposed",
+  "max_reads": 24,
+  "est_s": 10800,
+  "gates": [
+   "Q26D"
+  ]
+ },
+ {
+  "id": "Q26E",
+  "what": "combined salt x geometry x surface x substrate",
+  "max_reads": 24,
+  "est_s": 21600,
+  "gates": [
+   "Q26E"
+  ]
+ },
+ {
+  "id": "Y2",
+  "what": "length sweep at measured blockade, cost-probed",
+  "max_reads": 96,
+  "est_s": 14400,
+  "gates": [
+   "Y2"
+  ]
+ },
+ {
+  "id": "Y3",
+  "what": "artefact audit of every Y2 row vs 3x combined sd",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Y3"
+  ],
+  "needs": [
+   "Y2"
+  ]
+ },
+ {
+  "id": "Y1",
+  "what": "the measured effective/physical ratio applied",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Y1"
+  ],
+  "needs": [
+   "Y2"
+  ]
+ },
+ {
+  "id": "Y4",
+  "what": "JOINT YIELD: fabrication x map draw",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Y4"
+  ],
+  "needs": [
+   "Y2"
+  ]
+ },
+ {
+  "id": "Y5",
+  "what": "5 nm membranes: the thin-membrane lever",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Y5"
+  ],
+  "needs": [
+   "Y2"
+  ]
+ },
+ {
+  "id": "Z1",
+  "what": "inventory of every CHOSEN-not-derived parameter",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Z1"
+  ]
+ },
+ {
+  "id": "Z2",
+  "what": "OAT +-50% influence ranking at the new anchor",
+  "max_reads": 48,
+  "est_s": 14400,
+  "gates": [
+   "Z2"
+  ]
+ },
+ {
+  "id": "Z3",
+  "what": "leakage audit + the price of oracle calibration",
+  "max_reads": 48,
+  "est_s": 3600,
+  "gates": [
+   "Z3"
+  ]
+ },
+ {
+  "id": "P3",
+  "what": "EVI of every remaining assumed parameter",
+  "max_reads": 48,
+  "est_s": 14400,
+  "gates": [
+   "P3"
+  ]
+ },
+ {
+  "id": "P1",
+  "what": "what the $335 rig still settles",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "P1"
+  ],
+  "needs": [
+   "Z1",
+   "P3",
+   "A7"
+  ]
+ },
+ {
+  "id": "P2",
+  "what": "the measurement design with pass/fail thresholds",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "P2"
+  ],
+  "needs": [
+   "A4",
+   "Z2"
+  ]
+ },
+ {
+  "id": "P4",
+  "what": "the kill criterion and the route to it",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "P4"
+  ],
+  "needs": [
+   "A4",
+   "A5",
+   "Y4"
+  ]
+ },
+ {
+  "id": "N1",
+  "what": "re-read ladder, cheap + spec arms",
+  "max_reads": 48,
+  "est_s": 18000,
+  "gates": [
+   "N1"
+  ]
+ },
+ {
+  "id": "K1",
+  "what": "LiCl and KCl at measured blockade",
+  "max_reads": 48,
+  "est_s": 7200,
+  "gates": [
+   "K1"
+  ]
+ },
+ {
+  "id": "S1",
+  "what": "Latin hypercube 2000 draws over the full ledger",
+  "max_reads": 24,
+  "est_s": 10800,
+  "gates": [
+   "S1"
+  ]
+ },
+ {
+  "id": "S2",
+  "what": "Sobol with explicit nuisance factors + dummy floor",
+  "max_reads": 24,
+  "est_s": 14400,
+  "gates": [
+   "S2"
+  ]
+ },
+ {
+  "id": "N2",
+  "what": "re-read ladder, instrumented arms",
+  "max_reads": 48,
+  "est_s": 21000,
+  "gates": [
+   "N2"
+  ]
+ },
+ {
+  "id": "O1",
+  "what": "OAT +-50% cross-referenced from Z2",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "O1"
+  ],
+  "needs": [
+   "Z2"
+  ]
+ },
+ {
+  "id": "G1",
+  "what": "the staged plan rebuilt",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "G1"
+  ],
+  "needs": [
+   "A2",
+   "A4",
+   "P2",
+   "P4",
+   "Y5",
+   "N1"
+  ]
+ },
+ {
+  "id": "R1",
+  "what": "amplification routes re-pointed by A7",
+  "max_reads": 48,
+  "est_s": 10800,
+  "gates": [
+   "R1"
+  ]
+ },
+ {
+  "id": "R2",
+  "what": "dwell time: the structural limitation",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "R2"
+  ]
+ },
+ {
+  "id": "R3",
+  "what": "minimum viable BOM at 0.85 and 0.80",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "R3"
+  ],
+  "needs": [
+   "A4",
+   "N1",
+   "Y2"
+  ]
+ },
+ {
+  "id": "X1",
+  "what": "every scalar that ORDERS anything, validated",
+  "max_reads": 0,
+  "est_s": 300,
+  "gates": [
+   "X1"
+  ]
+ },
+ {
+  "id": "X2",
+  "what": "every negative, with the regime it was measured in",
+  "max_reads": 0,
+  "est_s": 300,
+  "gates": [
+   "X2"
+  ]
+ },
+ {
+  "id": "Q29C",
+  "what": "sequence prior at 91% pink",
+  "max_reads": 24,
+  "est_s": 14400,
+  "gates": [
+   "Q29C"
+  ]
+ },
+ {
+  "id": "Q29A",
+  "what": "asymmetric salt gradient (never modelled)",
+  "max_reads": 24,
+  "est_s": 14400,
+  "gates": [
+   "Q29A"
+  ]
+ },
+ {
+  "id": "Q29B",
+  "what": "the dwell channel's cost-if-real",
+  "max_reads": 24,
+  "est_s": 14400,
+  "gates": [
+   "Q29B"
+  ]
+ },
+ {
+  "id": "Q29D",
+  "what": "what 0.85 and 0.80 are FOR",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q29D"
+  ],
+  "needs": [
+   "Q26E",
+   "Q27A"
+  ]
+ },
+ {
+  "id": "Q28A",
+  "what": "Q19 external validation, reported prominently",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q28A"
+  ],
+  "needs": [
+   "B2",
+   "B3"
+  ]
+ },
+ {
+  "id": "Q28B",
+  "what": "length window x fabrication yield as one surface",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q28B"
+  ],
+  "needs": [
+   "Y2",
+   "Y4"
+  ]
+ },
+ {
+  "id": "Q28C",
+  "what": "the three-rung ladder recomputed with Q24",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q28C"
+  ],
+  "needs": [
+   "Q24D",
+   "A4"
+  ]
+ },
+ {
+  "id": "Q28D",
+  "what": "EVI and the kill criterion at the final anchor",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q28D"
+  ],
+  "needs": [
+   "Q27B",
+   "Q27D"
+  ]
+ },
+ {
+  "id": "Q28E",
+  "what": "the revised BOM",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q28E"
+  ],
+  "needs": [
+   "Q25E",
+   "Q26E",
+   "Q27E"
+  ]
+ },
+ {
+  "id": "Q31R",
+  "what": "hardened N=5 roll-up over Q27A-Q27F",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q31R"
+  ],
+  "needs": [
+   "Q27A",
+   "Q27F"
+  ]
+ },
+ {
+  "id": "Q32Z",
+  "what": "blind vs probe-informed gate ledger",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q32Z"
+  ]
+ },
+ {
+  "id": "Q32A",
+  "what": "did the queued work actually land?",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q32A"
+  ]
+ },
+ {
+  "id": "Q32D",
+  "what": "revised BOM + kill criterion, gaps named",
+  "max_reads": 0,
+  "est_s": 60,
+  "gates": [
+   "Q32D"
+  ]
+ },
+ {
+  "id": "Q65E",
+  "what": "THE FINAL DECISION: the Q65B rule re-applied after every other block has drained",
+  "max_reads": 0,
+  "est_s": 180,
+  "gates": [
+   "Q65E"
+  ]
+ }
+]

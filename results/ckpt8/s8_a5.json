@@ -1,0 +1,2320 @@
+{
+ "routes": [
+  {
+   "route": "salt concentration and pH",
+   "f_c /=": 2.5,
+   "SNR x": 1.3,
+   "USD": 10.0,
+   "garage?": "yes",
+   "USD per decade of f_c": 25.129415947320602
+  },
+  {
+   "route": "membrane area / capacitance reduction",
+   "f_c /=": 5.0,
+   "SNR x": 1.0,
+   "USD": 25.0,
+   "garage?": "yes",
+   "USD per decade of f_c": 35.76691395183482
+  },
+  {
+   "route": "wetting quality / nanobubble suppression",
+   "f_c /=": 4.0,
+   "SNR x": 1.05,
+   "USD": 30.0,
+   "garage?": "yes",
+   "USD per decade of f_c": 49.82892142331043
+  },
+  {
+   "route": "post-fabrication annealing / conditioning",
+   "f_c /=": 2.0,
+   "SNR x": 1.0,
+   "USD": 15.0,
+   "garage?": "yes",
+   "USD per decade of f_c": 49.82892142331043
+  },
+  {
+   "route": "surface passivation / coating (lipid)",
+   "f_c /=": 10.0,
+   "SNR x": 1.0,
+   "USD": 60.0,
+   "garage?": "yes",
+   "USD per decade of f_c": 60.0
+  },
+  {
+   "route": "pore diameter reduction",
+   "f_c /=": 1.3,
+   "SNR x": 1.8,
+   "USD": 40.0,
+   "garage?": "yes",
+   "USD per decade of f_c": 351.051633905631
+  },
+  {
+   "route": "surface passivation / coating (ALD/silane)",
+   "f_c /=": 6.0,
+   "SNR x": 0.95,
+   "USD": 400.0,
+   "garage?": "NO",
+   "USD per decade of f_c": 514.0388835753876
+  },
+  {
+   "route": "thicker / better dielectric",
+   "f_c /=": 2.5,
+   "SNR x": 0.85,
+   "USD": 350.0,
+   "garage?": "NO",
+   "USD per decade of f_c": 879.529558156221
+  },
+  {
+   "route": "lower-noise front end (TIA, guarding, shielding)",
+   "f_c /=": 1.0,
+   "SNR x": 2.0,
+   "USD": 150.0,
+   "garage?": "yes",
+   "USD per decade of f_c": Infinity
+  }
+ ],
+ "cheapest": {
+  "garage_stack": [
+   {
+    "step": "wetting quality / nanobubble suppression",
+    "f_c naive": 1250.0,
+    "f_c de-rated": 2500.0,
+    "SNR_raw": 1.344,
+    "cum USD": 30.0,
+    "garage": "yes"
+   },
+   {
+    "step": "salt concentration and pH",
+    "f_c naive": 500.0,
+    "f_c de-rated": 1581.1388300841895,
+    "SNR_raw": 1.7472,
+    "cum USD": 40.0,
+    "garage": "yes"
+   },
+   {
+    "step": "membrane area / capacitance reduction",
+    "f_c naive": 100.0,
+    "f_c de-rated": 707.1067811865476,
+    "SNR_raw": 1.7472,
+    "cum USD": 65.0,
+    "garage": "yes"
+   },
+   {
+    "step": "post-fabrication annealing / conditioning",
+    "f_c naive": 50.0,
+    "f_c de-rated": 500.0,
+    "SNR_raw": 1.7472,
+    "cum USD": 80.0,
+    "garage": "yes"
+   },
+   {
+    "step": "surface passivation / coating (lipid)",
+    "f_c naive": 5.0,
+    "f_c de-rated": 158.11388300841898,
+    "SNR_raw": 1.7472,
+    "cum USD": 140.0,
+    "garage": "yes"
+   },
+   {
+    "step": "pore diameter reduction",
+    "f_c naive": 3.8461538461538463,
+    "f_c de-rated": 138.67504905630727,
+    "SNR_raw": 3.14496,
+    "cum USD": 180.0,
+    "garage": "yes"
+   }
+  ],
+  "fc_end": 138.67504905630727,
+  "snr_end": 3.14496,
+  "usd_end": 180.0
+ },
+ "exchange": [
+  {
+   "decoder": "iid HMM",
+   "f_c": 10.0,
+   "SNR": 2.0,
+   "acc": 0.40531249999999996,
+   "acc/$100 corner": -9.695500302097208e-17,
+   "acc/$100 SNR": 0.184840908377376,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10.0,
+   "SNR": 3.0,
+   "acc": 0.5674999999999999,
+   "acc/$100 corner": 0.006549697732154188,
+   "acc/$100 SNR": 0.17647142601346796,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10.0,
+   "SNR": 4.5,
+   "acc": 0.7150000000000001,
+   "acc/$100 corner": -0.042573035259003,
+   "acc/$100 SNR": 0.1444327083138901,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10.0,
+   "SNR": 7.0,
+   "acc": 0.8284374999999999,
+   "acc/$100 corner": -0.019103285052116867,
+   "acc/$100 SNR": 0.09174975168075905,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10.0,
+   "SNR": 10.0,
+   "acc": 0.8825,
+   "acc/$100 corner": -0.022923942062540045,
+   "acc/$100 SNR": 0.054538529791500055,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10.0,
+   "SNR": 14.0,
+   "acc": 0.9115625,
+   "acc/$100 corner": 0.008732930309539111,
+   "acc/$100 SNR": 0.03449216783166209,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10.0,
+   "SNR": 20.0,
+   "acc": 0.9337500000000001,
+   "acc/$100 corner": 0.01582843618603977,
+   "acc/$100 SNR": 0.015626207126488694,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10.0,
+   "SNR": 30.0,
+   "acc": 0.934375,
+   "acc/$100 corner": 0.02401555835123241,
+   "acc/$100 SNR": -0.012643260592286895,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10.0,
+   "SNR": 45.0,
+   "acc": 0.9115624999999999,
+   "acc/$100 corner": 0.03274848866077153,
+   "acc/$100 SNR": -0.02599881755597006,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30.0,
+   "SNR": 2.0,
+   "acc": 0.4053125,
+   "acc/$100 corner": -0.006178312896933195,
+   "acc/$100 SNR": 0.1805671301489974,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30.0,
+   "SNR": 3.0,
+   "acc": 0.56375,
+   "acc/$100 corner": 0.03384100737859413,
+   "acc/$100 SNR": 0.19036120525569847,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30.0,
+   "SNR": 4.5,
+   "acc": 0.739375,
+   "acc/$100 corner": 0.03263139855605649,
+   "acc/$100 SNR": 0.15442196435035552,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30.0,
+   "SNR": 7.0,
+   "acc": 0.839375,
+   "acc/$100 corner": 0.02375439179523579,
+   "acc/$100 SNR": 0.08704038242355963,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30.0,
+   "SNR": 10.0,
+   "acc": 0.8956249999999999,
+   "acc/$100 corner": -0.004382364650930282,
+   "acc/$100 SNR": 0.04310541101586818,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30.0,
+   "SNR": 14.0,
+   "acc": 0.9065625,
+   "acc/$100 corner": 0.005279145900210873,
+   "acc/$100 SNR": 0.01912838984821878,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30.0,
+   "SNR": 20.0,
+   "acc": 0.9246875,
+   "acc/$100 corner": 0.013266528654075349,
+   "acc/$100 SNR": 0.010325992259324327,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30.0,
+   "SNR": 30.0,
+   "acc": 0.920625,
+   "acc/$100 corner": 0.02681487016466792,
+   "acc/$100 SNR": -0.01816355747060916,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30.0,
+   "SNR": 45.0,
+   "acc": 0.8928125,
+   "acc/$100 corner": 0.011658058021176976,
+   "acc/$100 SNR": -0.03169718852714158,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100.0,
+   "SNR": 2.0,
+   "acc": 0.4134375,
+   "acc/$100 corner": 0.025785532603173948,
+   "acc/$100 SNR": 0.1257203095514715,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100.0,
+   "SNR": 3.0,
+   "acc": 0.5237499999999999,
+   "acc/$100 corner": 0.0735104227760485,
+   "acc/$100 SNR": 0.14459616339347725,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100.0,
+   "SNR": 4.5,
+   "acc": 0.6671875,
+   "acc/$100 corner": 0.09142204295803905,
+   "acc/$100 SNR": 0.14921289753286496,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100.0,
+   "SNR": 7.0,
+   "acc": 0.7949999999999999,
+   "acc/$100 corner": 0.06056989241589483,
+   "acc/$100 SNR": 0.12467579973420406,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100.0,
+   "SNR": 10.0,
+   "acc": 0.885625,
+   "acc/$100 corner": 0.046417318376025536,
+   "acc/$100 SNR": 0.07112846140801374,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100.0,
+   "SNR": 14.0,
+   "acc": 0.905625,
+   "acc/$100 corner": 0.018407153873469067,
+   "acc/$100 SNR": 0.021995221310371422,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100.0,
+   "SNR": 20.0,
+   "acc": 0.9181250000000001,
+   "acc/$100 corner": 0.03952254460059192,
+   "acc/$100 SNR": -5.13668773286143e-05,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100.0,
+   "SNR": 30.0,
+   "acc": 0.901875,
+   "acc/$100 corner": 0.01711155992356393,
+   "acc/$100 SNR": -0.010328297385248467,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100.0,
+   "SNR": 45.0,
+   "acc": 0.8999999999999999,
+   "acc/$100 corner": 0.03534555066857782,
+   "acc/$100 SNR": -0.0021368891141893996,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 300.0,
+   "SNR": 2.0,
+   "acc": 0.3784375,
+   "acc/$100 corner": 0.03125096324276863,
+   "acc/$100 SNR": 0.11183053030924105,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 300.0,
+   "SNR": 3.0,
+   "acc": 0.4765625,
+   "acc/$100 corner": 0.0649558356879873,
+   "acc/$100 SNR": 0.14174697790789148,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 300.0,
+   "SNR": 4.5,
+   "acc": 0.6271875,
+   "acc/$100 corner": 0.08595661231844447,
+   "acc/$100 SNR": 0.1588020821746766,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 300.0,
+   "SNR": 7.0,
+   "acc": 0.765625,
+   "acc/$100 corner": 0.12734319718659506,
+   "acc/$100 SNR": 0.12023050344469295,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 300.0,
+   "SNR": 10.0,
+   "acc": 0.843125,
+   "acc/$100 corner": 0.11770554410986928,
+   "acc/$100 SNR": 0.07921640229366278,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 300.0,
+   "SNR": 14.0,
+   "acc": 0.88625,
+   "acc/$100 corner": 0.07472485220320559,
+   "acc/$100 SNR": 0.026742101869380905,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 300.0,
+   "SNR": 20.0,
+   "acc": 0.8803125,
+   "acc/$100 corner": 0.06922597198969344,
+   "acc/$100 SNR": 0.005741326608698527,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 300.0,
+   "SNR": 30.0,
+   "acc": 0.8987499999999999,
+   "acc/$100 corner": 0.029468185717430224,
+   "acc/$100 SNR": -0.014245927427928887,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 300.0,
+   "SNR": 45.0,
+   "acc": 0.8553124999999999,
+   "acc/$100 corner": 0.0783561135279967,
+   "acc/$100 SNR": -0.049504597812052575,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 1000.0,
+   "SNR": 2.0,
+   "acc": 0.379375,
+   "acc/$100 corner": 0.021547653001664644,
+   "acc/$100 SNR": 0.07799645266791012,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 1000.0,
+   "SNR": 3.0,
+   "acc": 0.4478125,
+   "acc/$100 corner": 0.059533397612076315,
+   "acc/$100 SNR": 0.10417334431672931,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 1000.0,
+   "SNR": 4.5,
+   "acc": 0.5621875000000001,
+   "acc/$100 corner": 0.11363958565335851,
+   "acc/$100 SNR": 0.1036323290208339,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 1000.0,
+   "SNR": 7.0,
+   "acc": 0.6334375,
+   "acc/$100 corner": 0.13961503072681478,
+   "acc/$100 SNR": 0.10922888198704439,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 1000.0,
+   "SNR": 10.0,
+   "acc": 0.7393750000000001,
+   "acc/$100 corner": 0.12227180775274182,
+   "acc/$100 SNR": 0.11741838710040575,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 1000.0,
+   "SNR": 14.0,
+   "acc": 0.81125,
+   "acc/$100 corner": 0.13066158182839285,
+   "acc/$100 SNR": 0.06553368555729537,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 1000.0,
+   "SNR": 20.0,
+   "acc": 0.8346875,
+   "acc/$100 corner": 0.08463711178438776,
+   "acc/$100 SNR": 0.03165513487890922,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 1000.0,
+   "SNR": 30.0,
+   "acc": 0.86375,
+   "acc/$100 corner": 0.07627238805687257,
+   "acc/$100 SNR": -0.016382816542118112,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 1000.0,
+   "SNR": 45.0,
+   "acc": 0.8059375,
+   "acc/$100 corner": 0.014713814005462197,
+   "acc/$100 SNR": -0.06588741435417071,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 3000.0,
+   "SNR": 2.0,
+   "acc": 0.355,
+   "acc/$100 corner": 0.014418830428280285,
+   "acc/$100 SNR": 0.05876445064020622,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 3000.0,
+   "SNR": 3.0,
+   "acc": 0.40656249999999994,
+   "acc/$100 corner": 0.032206244414102934,
+   "acc/$100 SNR": 0.07799645266791015,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 3000.0,
+   "SNR": 4.5,
+   "acc": 0.491875,
+   "acc/$100 corner": 0.08179751149224174,
+   "acc/$100 SNR": 0.10012403343561127,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 3000.0,
+   "SNR": 7.0,
+   "acc": 0.590625,
+   "acc/$100 corner": 0.05763357113289458,
+   "acc/$100 SNR": 0.11871557641372903,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 3000.0,
+   "SNR": 10.0,
+   "acc": 0.691875,
+   "acc/$100 corner": 0.0887663416578354,
+   "acc/$100 SNR": 0.09106111602511995,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 3000.0,
+   "SNR": 14.0,
+   "acc": 0.7306250000000001,
+   "acc/$100 corner": 0.09644323347614808,
+   "acc/$100 SNR": 0.058436644600285303,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 3000.0,
+   "SNR": 20.0,
+   "acc": 0.78,
+   "acc/$100 corner": 0.11790495046018164,
+   "acc/$100 SNR": 0.04969937623353241,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 3000.0,
+   "SNR": 30.0,
+   "acc": 0.8093750000000001,
+   "acc/$100 corner": 0.07080695741727806,
+   "acc/$100 SNR": 0.029026077134404863,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 3000.0,
+   "SNR": 45.0,
+   "acc": 0.8309374999999999,
+   "acc/$100 corner": 0.01732771561570312,
+   "acc/$100 SNR": 0.02457422481317696,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10000.0,
+   "SNR": 2.0,
+   "acc": 0.36531250000000004,
+   "acc/$100 corner": -0.00413161562088903,
+   "acc/$100 SNR": 0.055202968783224025,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10000.0,
+   "SNR": 3.0,
+   "acc": 0.41375,
+   "acc/$100 corner": -0.0020407329074404366,
+   "acc/$100 SNR": 0.05894252473305535,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10000.0,
+   "SNR": 4.5,
+   "acc": 0.46875,
+   "acc/$100 corner": 0.004171029563410274,
+   "acc/$100 SNR": 0.08148383821087513,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10000.0,
+   "SNR": 7.0,
+   "acc": 0.56625,
+   "acc/$100 corner": 0.0348022529185324,
+   "acc/$100 SNR": 0.09281714931665593,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10000.0,
+   "SNR": 10.0,
+   "acc": 0.6321875,
+   "acc/$100 corner": 0.062224934233639236,
+   "acc/$100 SNR": 0.08983290361037792,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10000.0,
+   "SNR": 14.0,
+   "acc": 0.7006249999999999,
+   "acc/$100 corner": 0.0676186942305157,
+   "acc/$100 SNR": 0.04207539423546969,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10000.0,
+   "SNR": 20.0,
+   "acc": 0.690625,
+   "acc/$100 corner": 0.04712786399565886,
+   "acc/$100 SNR": 0.04160965557436029,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10000.0,
+   "SNR": 30.0,
+   "acc": 0.7815624999999999,
+   "acc/$100 corner": 0.02942519315374666,
+   "acc/$100 SNR": 0.0498607459977507,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 10000.0,
+   "SNR": 45.0,
+   "acc": 0.778125,
+   "acc/$100 corner": 0.034736595754154186,
+   "acc/$100 SNR": -0.0039176300426803975,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30000.0,
+   "SNR": 2.0,
+   "acc": 0.36125,
+   "acc/$100 corner": 0.003234834371608255,
+   "acc/$100 SNR": 0.0555591169689223,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30000.0,
+   "SNR": 3.0,
+   "acc": 0.41000000000000003,
+   "acc/$100 corner": 0.0015236783792517878,
+   "acc/$100 SNR": 0.06962697030400196,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30000.0,
+   "SNR": 4.5,
+   "acc": 0.48343749999999996,
+   "acc/$100 corner": 0.002507637629620696,
+   "acc/$100 SNR": 0.07617530307560572,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30000.0,
+   "SNR": 7.0,
+   "acc": 0.5484375,
+   "acc/$100 corner": 0.015792059389507507,
+   "acc/$100 SNR": 0.077186260793315,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30000.0,
+   "SNR": 10.0,
+   "acc": 0.61375,
+   "acc/$100 corner": 0.02658082136671745,
+   "acc/$100 SNR": 0.0677972988820131,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30000.0,
+   "SNR": 14.0,
+   "acc": 0.6515625,
+   "acc/$100 corner": 0.05169765714995722,
+   "acc/$100 SNR": 0.0656354363177168,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30000.0,
+   "SNR": 20.0,
+   "acc": 0.7134375,
+   "acc/$100 corner": -0.01037797142964166,
+   "acc/$100 SNR": 0.07414912653606372,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30000.0,
+   "SNR": 30.0,
+   "acc": 0.7725,
+   "acc/$100 corner": 0.028474683477295315,
+   "acc/$100 SNR": 0.04024474498389889,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 30000.0,
+   "SNR": 45.0,
+   "acc": 0.7840625,
+   "acc/$100 corner": 0.037350497364395205,
+   "acc/$100 SNR": 0.013177482870834168,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100000.0,
+   "SNR": 2.0,
+   "acc": 0.361875,
+   "acc/$100 corner": -0.0009960881715589366,
+   "acc/$100 SNR": 0.057696006083111644,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100000.0,
+   "SNR": 3.0,
+   "acc": 0.41250000000000003,
+   "acc/$100 corner": -0.003984352686235835,
+   "acc/$100 SNR": 0.05733985789741336,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100000.0,
+   "SNR": 4.5,
+   "acc": 0.46249999999999997,
+   "acc/$100 corner": 0.03336895374722508,
+   "acc/$100 SNR": 0.0730382726811751,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100000.0,
+   "SNR": 7.0,
+   "acc": 0.5490625,
+   "acc/$100 corner": -0.0009960881715589366,
+   "acc/$100 SNR": 0.07762655385572963,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100000.0,
+   "SNR": 10.0,
+   "acc": 0.6009375,
+   "acc/$100 corner": 0.020419807516958644,
+   "acc/$100 SNR": 0.061996488377983994,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100000.0,
+   "SNR": 14.0,
+   "acc": 0.6425000000000001,
+   "acc/$100 corner": 0.014443278487604846,
+   "acc/$100 SNR": 0.06533754870462365,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100000.0,
+   "SNR": 20.0,
+   "acc": 0.6996875,
+   "acc/$100 corner": 0.02191393977429696,
+   "acc/$100 SNR": 0.06408459599001752,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100000.0,
+   "SNR": 30.0,
+   "acc": 0.7459374999999999,
+   "acc/$100 corner": 0.04233374729125578,
+   "acc/$100 SNR": 0.01602666835641986,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "iid HMM",
+   "f_c": 100000.0,
+   "SNR": 45.0,
+   "acc": 0.7278125,
+   "acc/$100 corner": 0.08964793544030623,
+   "acc/$100 SNR": -0.020656594770496688,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10.0,
+   "SNR": 2.0,
+   "acc": 0.545,
+   "acc/$100 corner": 0.02292394206254024,
+   "acc/$100 SNR": 0.1713072773208437,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10.0,
+   "SNR": 3.0,
+   "acc": 0.6953125,
+   "acc/$100 corner": 0.025107174639924967,
+   "acc/$100 SNR": 0.15795172035716043,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10.0,
+   "SNR": 4.5,
+   "acc": 0.8221875,
+   "acc/$100 corner": 0.012553587319962483,
+   "acc/$100 SNR": 0.115596696502265,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10.0,
+   "SNR": 7.0,
+   "acc": 0.9025,
+   "acc/$100 corner": 0.009278738453885197,
+   "acc/$100 SNR": 0.05544089502713123,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10.0,
+   "SNR": 10.0,
+   "acc": 0.9275,
+   "acc/$100 corner": -0.015282628041693494,
+   "acc/$100 SNR": 0.025881379536846067,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10.0,
+   "SNR": 14.0,
+   "acc": 0.941875,
+   "acc/$100 corner": -0.002729040721730815,
+   "acc/$100 SNR": 0.014875533754974265,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10.0,
+   "SNR": 20.0,
+   "acc": 0.949375,
+   "acc/$100 corner": -0.008187122165193026,
+   "acc/$100 SNR": 0.004169371390150352,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10.0,
+   "SNR": 30.0,
+   "acc": 0.9475,
+   "acc/$100 corner": 0.012553587319962483,
+   "acc/$100 SNR": -0.015314371985023426,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10.0,
+   "SNR": 45.0,
+   "acc": 0.9225,
+   "acc/$100 corner": 0.030565256083386793,
+   "acc/$100 SNR": -0.02849185485585761,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30.0,
+   "SNR": 2.0,
+   "acc": 0.531875,
+   "acc/$100 corner": 0.010560677547863337,
+   "acc/$100 SNR": 0.1698826845780508,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30.0,
+   "SNR": 3.0,
+   "acc": 0.6809375,
+   "acc/$100 corner": 0.020732085384868315,
+   "acc/$100 SNR": 0.16133512812129353,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30.0,
+   "SNR": 4.5,
+   "acc": 0.815,
+   "acc/$100 corner": 0.030089118478797416,
+   "acc/$100 SNR": 0.12080661109965055,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30.0,
+   "SNR": 7.0,
+   "acc": 0.8971875,
+   "acc/$100 corner": 0.032178808318525286,
+   "acc/$100 SNR": 0.06639781261685895,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30.0,
+   "SNR": 10.0,
+   "acc": 0.93625,
+   "acc/$100 corner": 0.004840919257065035,
+   "acc/$100 SNR": 0.029645991401621382,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30.0,
+   "SNR": 14.0,
+   "acc": 0.9434374999999999,
+   "acc/$100 corner": 0.00617712002321219,
+   "acc/$100 SNR": 0.01176149200607964,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30.0,
+   "SNR": 20.0,
+   "acc": 0.9540625,
+   "acc/$100 corner": 0.013065929430042164,
+   "acc/$100 SNR": -1.0326992423352147e-05,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30.0,
+   "SNR": 30.0,
+   "acc": 0.9403125,
+   "acc/$100 corner": 0.017732492684931395,
+   "acc/$100 SNR": -0.02795763257731025,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30.0,
+   "SNR": 45.0,
+   "acc": 0.905,
+   "acc/$100 corner": 0.012892766301586903,
+   "acc/$100 SNR": -0.0402447449838988,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100.0,
+   "SNR": 2.0,
+   "acc": 0.53375,
+   "acc/$100 corner": 0.036245910539020695,
+   "acc/$100 SNR": 0.1563490535215185,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100.0,
+   "SNR": 3.0,
+   "acc": 0.6709375,
+   "acc/$100 corner": 0.0755272490993375,
+   "acc/$100 SNR": 0.14263734837213704,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100.0,
+   "SNR": 4.5,
+   "acc": 0.7840625,
+   "acc/$100 corner": 0.07175627422000833,
+   "acc/$100 SNR": 0.10586110705743845,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100.0,
+   "SNR": 7.0,
+   "acc": 0.8612500000000001,
+   "acc/$100 corner": 0.04673377368018123,
+   "acc/$100 SNR": 0.07772732453111637,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100.0,
+   "SNR": 10.0,
+   "acc": 0.9193749999999999,
+   "acc/$100 corner": 0.028813803382145287,
+   "acc/$100 SNR": 0.04649303110551598,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100.0,
+   "SNR": 14.0,
+   "acc": 0.9334375,
+   "acc/$100 corner": 0.015595038786636964,
+   "acc/$100 SNR": 0.008562169750136128,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100.0,
+   "SNR": 20.0,
+   "acc": 0.9312499999999999,
+   "acc/$100 corner": 0.03275794138992982,
+   "acc/$100 SNR": -0.004507883419421284,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100.0,
+   "SNR": 30.0,
+   "acc": 0.9256249999999999,
+   "acc/$100 corner": 0.017161709729572133,
+   "acc/$100 SNR": -0.012643260592286746,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100.0,
+   "SNR": 45.0,
+   "acc": 0.9090625,
+   "acc/$100 corner": 0.024593816886447534,
+   "acc/$100 SNR": -0.018875853842005564,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 300.0,
+   "SNR": 2.0,
+   "acc": 0.4925,
+   "acc/$100 corner": 0.05882051535473776,
+   "acc/$100 SNR": 0.11859734583750708,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 300.0,
+   "SNR": 3.0,
+   "acc": 0.5965624999999999,
+   "acc/$100 corner": 0.12186459582633585,
+   "acc/$100 SNR": 0.13604860693671997,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 300.0,
+   "SNR": 4.5,
+   "acc": 0.7312500000000001,
+   "acc/$100 corner": 0.12142040481458624,
+   "acc/$100 SNR": 0.13447225848128666,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 300.0,
+   "SNR": 7.0,
+   "acc": 0.8400000000000001,
+   "acc/$100 corner": 0.12515082198740943,
+   "acc/$100 SNR": 0.09516046509747438,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 300.0,
+   "SNR": 10.0,
+   "acc": 0.901875,
+   "acc/$100 corner": 0.08988405009413808,
+   "acc/$100 SNR": 0.055035009146655225,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 300.0,
+   "SNR": 14.0,
+   "acc": 0.9246874999999999,
+   "acc/$100 corner": 0.07476426614572707,
+   "acc/$100 SNR": 0.009635895296433864,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 300.0,
+   "SNR": 20.0,
+   "acc": 0.9143749999999999,
+   "acc/$100 corner": 0.06792679941862592,
+   "acc/$100 SNR": -0.004607834362381287,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 300.0,
+   "SNR": 30.0,
+   "acc": 0.9190625,
+   "acc/$100 corner": 0.04258784357464324,
+   "acc/$100 SNR": -0.02030044658479846,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 300.0,
+   "SNR": 45.0,
+   "acc": 0.87875,
+   "acc/$100 corner": 0.07283218296634854,
+   "acc/$100 SNR": -0.04594311595507033,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 1000.0,
+   "SNR": 2.0,
+   "acc": 0.46468750000000003,
+   "acc/$100 corner": 0.0474048562475568,
+   "acc/$100 SNR": 0.06944889621115284,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 1000.0,
+   "SNR": 3.0,
+   "acc": 0.525625,
+   "acc/$100 corner": 0.10417032421020507,
+   "acc/$100 SNR": 0.09705038060276486,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 1000.0,
+   "SNR": 4.5,
+   "acc": 0.635,
+   "acc/$100 corner": 0.14111241677447364,
+   "acc/$100 SNR": 0.0980020085196935,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 1000.0,
+   "SNR": 7.0,
+   "acc": 0.7009375,
+   "acc/$100 corner": 0.17195502432685175,
+   "acc/$100 SNR": 0.10517891771762573,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 1000.0,
+   "SNR": 10.0,
+   "acc": 0.8046875,
+   "acc/$100 corner": 0.153240958138993,
+   "acc/$100 SNR": 0.08799569282090507,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 1000.0,
+   "SNR": 14.0,
+   "acc": 0.836875,
+   "acc/$100 corner": 0.1640917986594189,
+   "acc/$100 SNR": 0.02805313990178145,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 1000.0,
+   "SNR": 20.0,
+   "acc": 0.8453125,
+   "acc/$100 corner": 0.12100961426701788,
+   "acc/$100 SNR": 0.019482883968426384,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 1000.0,
+   "SNR": 30.0,
+   "acc": 0.8709374999999999,
+   "acc/$100 corner": 0.08967743739176506,
+   "acc/$100 SNR": -0.01478014970647612,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 1000.0,
+   "SNR": 45.0,
+   "acc": 0.819375,
+   "acc/$100 corner": 0.03002346131441939,
+   "acc/$100 SNR": -0.05876445064020622,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 3000.0,
+   "SNR": 2.0,
+   "acc": 0.4359375,
+   "acc/$100 corner": 0.03100856432877284,
+   "acc/$100 SNR": 0.03953244861250238,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 3000.0,
+   "SNR": 3.0,
+   "acc": 0.47062499999999996,
+   "acc/$100 corner": 0.045001096851115016,
+   "acc/$100 SNR": 0.07105156304679491,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 3000.0,
+   "SNR": 4.5,
+   "acc": 0.560625,
+   "acc/$100 corner": 0.09334930553279844,
+   "acc/$100 SNR": 0.08742594637931496,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 3000.0,
+   "SNR": 7.0,
+   "acc": 0.6284375,
+   "acc/$100 corner": 0.10541934697526419,
+   "acc/$100 SNR": 0.09574984496128688,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 3000.0,
+   "SNR": 10.0,
+   "acc": 0.7178125,
+   "acc/$100 corner": 0.14943891943318827,
+   "acc/$100 SNR": 0.06504211598092069,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 3000.0,
+   "SNR": 14.0,
+   "acc": 0.7303124999999999,
+   "acc/$100 corner": 0.11918021644709749,
+   "acc/$100 SNR": 0.033989908239210775,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 3000.0,
+   "SNR": 20.0,
+   "acc": 0.7703125,
+   "acc/$100 corner": 0.128613691678628,
+   "acc/$100 SNR": 0.05023792419111787,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 3000.0,
+   "SNR": 30.0,
+   "acc": 0.8128124999999999,
+   "acc/$100 corner": 0.08635065352418582,
+   "acc/$100 SNR": 0.03739555949831308,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 3000.0,
+   "SNR": 45.0,
+   "acc": 0.8359375,
+   "acc/$100 corner": 0.036439401630465426,
+   "acc/$100 SNR": 0.026354965741668335,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10000.0,
+   "SNR": 2.0,
+   "acc": 0.4296875,
+   "acc/$100 corner": 0.003610982471538108,
+   "acc/$100 SNR": 0.054490672411827604,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10000.0,
+   "SNR": 3.0,
+   "acc": 0.4775,
+   "acc/$100 corner": 0.011039511007251054,
+   "acc/$100 SNR": 0.05555911696892231,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10000.0,
+   "SNR": 4.5,
+   "acc": 0.5271875,
+   "acc/$100 corner": 0.04625971171567637,
+   "acc/$100 SNR": 0.05439706012056512,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10000.0,
+   "SNR": 7.0,
+   "acc": 0.576875,
+   "acc/$100 corner": 0.04777026848399979,
+   "acc/$100 SNR": 0.05815964586736596,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10000.0,
+   "SNR": 10.0,
+   "acc": 0.6256249999999999,
+   "acc/$100 corner": 0.0943583642410393,
+   "acc/$100 SNR": 0.08432380437442744,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10000.0,
+   "SNR": 14.0,
+   "acc": 0.7015625000000001,
+   "acc/$100 corner": 0.0840770646925154,
+   "acc/$100 SNR": 0.047179074860609946,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10000.0,
+   "SNR": 20.0,
+   "acc": 0.69125,
+   "acc/$100 corner": 0.08808810184813518,
+   "acc/$100 SNR": 0.034393944005559174,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10000.0,
+   "SNR": 30.0,
+   "acc": 0.7690625,
+   "acc/$100 corner": 0.02813079207756225,
+   "acc/$100 SNR": 0.04380622684088098,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 10000.0,
+   "SNR": 45.0,
+   "acc": 0.768125,
+   "acc/$100 corner": 0.03472705276438808,
+   "acc/$100 SNR": -0.0010684445570946998,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30000.0,
+   "SNR": 2.0,
+   "acc": 0.4309375,
+   "acc/$100 corner": 0.005749629243553499,
+   "acc/$100 SNR": 0.03276563308423628,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30000.0,
+   "SNR": 3.0,
+   "acc": 0.4596875,
+   "acc/$100 corner": 0.012940530360153699,
+   "acc/$100 SNR": 0.041847411819540846,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30000.0,
+   "SNR": 4.5,
+   "acc": 0.504375,
+   "acc/$100 corner": 0.041507163333420236,
+   "acc/$100 SNR": 0.058150889714623635,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30000.0,
+   "SNR": 7.0,
+   "acc": 0.5675,
+   "acc/$100 corner": 0.02590854592562119,
+   "acc/$100 SNR": 0.0521159652716953,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30000.0,
+   "SNR": 10.0,
+   "acc": 0.5990625,
+   "acc/$100 corner": 0.033525744948159346,
+   "acc/$100 SNR": 0.0441424745997967,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30000.0,
+   "SNR": 14.0,
+   "acc": 0.6334375000000001,
+   "acc/$100 corner": 0.07267094857510073,
+   "acc/$100 SNR": 0.04139101315432869,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30000.0,
+   "SNR": 20.0,
+   "acc": 0.660625,
+   "acc/$100 corner": 0.020126659981870947,
+   "acc/$100 SNR": 0.07957524386964088,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30000.0,
+   "SNR": 30.0,
+   "acc": 0.7746875,
+   "acc/$100 corner": 0.02860604691578783,
+   "acc/$100 SNR": 0.0717638594181913,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 30000.0,
+   "SNR": 45.0,
+   "acc": 0.7865625,
+   "acc/$100 corner": 0.036152817279065115,
+   "acc/$100 SNR": 0.013533631056532443,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100000.0,
+   "SNR": 2.0,
+   "acc": 0.421875,
+   "acc/$100 corner": 0.014443278487604846,
+   "acc/$100 SNR": 0.04808000506925966,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100000.0,
+   "SNR": 3.0,
+   "acc": 0.4640625,
+   "acc/$100 corner": -0.006972617200912645,
+   "acc/$100 SNR": 0.03151911443429245,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100000.0,
+   "SNR": 4.5,
+   "acc": 0.4771875,
+   "acc/$100 corner": 0.04332983546281472,
+   "acc/$100 SNR": 0.041583070024905355,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100000.0,
+   "SNR": 7.0,
+   "acc": 0.5446875,
+   "acc/$100 corner": 0.03635721826190198,
+   "acc/$100 SNR": 0.06177655340702255,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100000.0,
+   "SNR": 10.0,
+   "acc": 0.586875,
+   "acc/$100 corner": 0.019423719345399708,
+   "acc/$100 SNR": 0.04972038408942373,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100000.0,
+   "SNR": 14.0,
+   "acc": 0.6196875,
+   "acc/$100 corner": 0.02191393977429731,
+   "acc/$100 SNR": 0.055419839940750254,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100000.0,
+   "SNR": 20.0,
+   "acc": 0.6709375,
+   "acc/$100 corner": -0.01643545483072272,
+   "acc/$100 SNR": 0.06699246006771191,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100000.0,
+   "SNR": 30.0,
+   "acc": 0.7303125,
+   "acc/$100 corner": 0.0707222601806859,
+   "acc/$100 SNR": 0.026176891648819128,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "tuned HMM",
+   "f_c": 100000.0,
+   "SNR": 45.0,
+   "acc": 0.7168749999999999,
+   "acc/$100 corner": 0.111063831128824,
+   "acc/$100 SNR": -0.015314371985023568,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10.0,
+   "SNR": 2.0,
+   "acc": 0.9275,
+   "acc/$100 corner": 0.06931763433196661,
+   "acc/$100 SNR": 0.04202548591238992,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10.0,
+   "SNR": 3.0,
+   "acc": 0.964375,
+   "acc/$100 corner": 0.012007779175616205,
+   "acc/$100 SNR": 0.02154696523474235,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10.0,
+   "SNR": 4.5,
+   "acc": 0.9653125,
+   "acc/$100 corner": 0.014736819897347408,
+   "acc/$100 SNR": -0.0014760804004701662,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10.0,
+   "SNR": 7.0,
+   "acc": 0.9612499999999999,
+   "acc/$100 corner": -0.006549697732154382,
+   "acc/$100 SNR": 0.0014624724815880026,
+   "marginal $100 goes to": "neither (saturated)"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10.0,
+   "SNR": 10.0,
+   "acc": 0.9659374999999999,
+   "acc/$100 corner": -0.005458081443462017,
+   "acc/$100 SNR": 0.010456630318693705,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10.0,
+   "SNR": 14.0,
+   "acc": 0.9765625,
+   "acc/$100 corner": 0.0038206570104233734,
+   "acc/$100 SNR": 0.0006299822991654066,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10.0,
+   "SNR": 20.0,
+   "acc": 0.965625,
+   "acc/$100 corner": -0.006549697732154576,
+   "acc/$100 SNR": -0.004538596311902972,
+   "marginal $100 goes to": "neither (saturated)"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10.0,
+   "SNR": 30.0,
+   "acc": 0.97125,
+   "acc/$100 corner": -0.013099395464308765,
+   "acc/$100 SNR": 0.004629926414076779,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10.0,
+   "SNR": 45.0,
+   "acc": 0.9737499999999999,
+   "acc/$100 corner": 0.016920052474731752,
+   "acc/$100 SNR": 0.002849185485585698,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30.0,
+   "SNR": 2.0,
+   "acc": 0.8878125,
+   "acc/$100 corner": 0.06499763537795014,
+   "acc/$100 SNR": 0.07942104541070304,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30.0,
+   "SNR": 3.0,
+   "acc": 0.9575,
+   "acc/$100 corner": 0.02932847216289225,
+   "acc/$100 SNR": 0.039354374519653255,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30.0,
+   "SNR": 4.5,
+   "acc": 0.9568749999999999,
+   "acc/$100 corner": 0.00556692312533182,
+   "acc/$100 SNR": 0.00369503029448189,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30.0,
+   "SNR": 7.0,
+   "acc": 0.965,
+   "acc/$100 corner": -0.0029494428939288997,
+   "acc/$100 SNR": 0.0067079955300202165,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30.0,
+   "SNR": 10.0,
+   "acc": 0.9690624999999999,
+   "acc/$100 corner": -0.0019034051003442392,
+   "acc/$100 SNR": 0.0063092464414949605,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30.0,
+   "SNR": 14.0,
+   "acc": 0.974375,
+   "acc/$100 corner": 0.00912656291714109,
+   "acc/$100 SNR": 0.0006097905901686721,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30.0,
+   "SNR": 20.0,
+   "acc": 0.9693750000000001,
+   "acc/$100 corner": -0.009840638048200326,
+   "acc/$100 SNR": 0.0015539500030044007,
+   "marginal $100 goes to": "neither (saturated)"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30.0,
+   "SNR": 30.0,
+   "acc": 0.97875,
+   "acc/$100 corner": -0.0011463374056012536,
+   "acc/$100 SNR": -0.00302725957843486,
+   "marginal $100 goes to": "neither (saturated)"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30.0,
+   "SNR": 45.0,
+   "acc": 0.9640625,
+   "acc/$100 corner": 0.0012430583964552027,
+   "acc/$100 SNR": -0.01673896472781629,
+   "marginal $100 goes to": "neither (saturated)"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100.0,
+   "SNR": 2.0,
+   "acc": 0.8500000000000001,
+   "acc/$100 corner": 0.09838843826645498,
+   "acc/$100 SNR": 0.08796860186746025,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100.0,
+   "SNR": 3.0,
+   "acc": 0.9271875,
+   "acc/$100 corner": 0.06985406199338517,
+   "acc/$100 SNR": 0.06250400659003759,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100.0,
+   "SNR": 4.5,
+   "acc": 0.9596875,
+   "acc/$100 corner": 0.004139965736934352,
+   "acc/$100 SNR": 0.0216606443558874,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100.0,
+   "SNR": 7.0,
+   "acc": 0.964375,
+   "acc/$100 corner": -0.0032348343716082084,
+   "acc/$100 SNR": 0.004654073972937193,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100.0,
+   "SNR": 10.0,
+   "acc": 0.9678125,
+   "acc/$100 corner": -0.0039011454441006954,
+   "acc/$100 SNR": 0.00017428246972217565,
+   "marginal $100 goes to": "neither (saturated)"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100.0,
+   "SNR": 14.0,
+   "acc": 0.965,
+   "acc/$100 corner": 0.014263609515372533,
+   "acc/$100 SNR": 0.006070271281439332,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100.0,
+   "SNR": 20.0,
+   "acc": 0.9778125,
+   "acc/$100 corner": -0.005274374405327779,
+   "acc/$100 SNR": 0.005330927759646276,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100.0,
+   "SNR": 30.0,
+   "acc": 0.97125,
+   "acc/$100 corner": 0.011410887612297952,
+   "acc/$100 SNR": -0.0021368891141893,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100.0,
+   "SNR": 45.0,
+   "acc": 0.9740624999999999,
+   "acc/$100 corner": 0.00466775612860959,
+   "acc/$100 SNR": 0.0032053336712839736,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 300.0,
+   "SNR": 2.0,
+   "acc": 0.7737499999999999,
+   "acc/$100 corner": 0.19581568010270806,
+   "acc/$100 SNR": 0.11646045672331799,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 300.0,
+   "SNR": 3.0,
+   "acc": 0.8759375,
+   "acc/$100 corner": 0.13068668128626532,
+   "acc/$100 SNR": 0.10203645520253997,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 300.0,
+   "SNR": 4.5,
+   "acc": 0.9528125,
+   "acc/$100 corner": 0.06378444793425013,
+   "acc/$100 SNR": 0.05350659893215526,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 300.0,
+   "SNR": 7.0,
+   "acc": 0.9684375,
+   "acc/$100 corner": 0.010072301098709343,
+   "acc/$100 SNR": 0.010659772684537069,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 300.0,
+   "SNR": 10.0,
+   "acc": 0.9731249999999999,
+   "acc/$100 corner": 0.011544636798232108,
+   "acc/$100 SNR": -0.008314959463394148,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 300.0,
+   "SNR": 14.0,
+   "acc": 0.9571875000000001,
+   "acc/$100 corner": -0.009261504976795787,
+   "acc/$100 SNR": 0.0009220896749625821,
+   "marginal $100 goes to": "neither (saturated)"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 300.0,
+   "SNR": 20.0,
+   "acc": 0.9765625,
+   "acc/$100 corner": 0.00922089816055377,
+   "acc/$100 SNR": 0.007187379360833912,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 300.0,
+   "SNR": 30.0,
+   "acc": 0.9650000000000001,
+   "acc/$100 corner": 0.0002423989139958375,
+   "acc/$100 SNR": -0.00908177873530458,
+   "marginal $100 goes to": "neither (saturated)"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 300.0,
+   "SNR": 45.0,
+   "acc": 0.9606250000000001,
+   "acc/$100 corner": 0.008469794834414604,
+   "acc/$100 SNR": -0.004986074599775098,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 1000.0,
+   "SNR": 2.0,
+   "acc": 0.6078125,
+   "acc/$100 corner": 0.17726523405353856,
+   "acc/$100 SNR": 0.17985483377760103,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 1000.0,
+   "SNR": 3.0,
+   "acc": 0.765625,
+   "acc/$100 corner": 0.17606392623731001,
+   "acc/$100 SNR": 0.15349986803593274,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 1000.0,
+   "SNR": 4.5,
+   "acc": 0.8771875,
+   "acc/$100 corner": 0.10402464628706355,
+   "acc/$100 SNR": 0.1028992876698845,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 1000.0,
+   "SNR": 7.0,
+   "acc": 0.9503124999999999,
+   "acc/$100 corner": 0.03689910000058472,
+   "acc/$100 SNR": 0.035057488241549896,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 1000.0,
+   "SNR": 10.0,
+   "acc": 0.9515625,
+   "acc/$100 corner": 0.02181872999469499,
+   "acc/$100 SNR": 0.019999406089111105,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 1000.0,
+   "SNR": 14.0,
+   "acc": 0.97875,
+   "acc/$100 corner": -0.009261504976795787,
+   "acc/$100 SNR": 0.011155422871535517,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 1000.0,
+   "SNR": 20.0,
+   "acc": 0.9659375,
+   "acc/$100 corner": 0.01949499135701675,
+   "acc/$100 SNR": -0.005497602026175737,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 1000.0,
+   "SNR": 30.0,
+   "acc": 0.9721875,
+   "acc/$100 corner": -0.0008991669967221375,
+   "acc/$100 SNR": -0.00017807409284912681,
+   "marginal $100 goes to": "neither (saturated)"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 1000.0,
+   "SNR": 45.0,
+   "acc": 0.965625,
+   "acc/$100 corner": -0.01179300008083158,
+   "acc/$100 SNR": -0.007479111899662647,
+   "marginal $100 goes to": "neither (saturated)"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 3000.0,
+   "SNR": 2.0,
+   "acc": 0.551875,
+   "acc/$100 corner": 0.06534271965140402,
+   "acc/$100 SNR": 0.12856949503705734,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 3000.0,
+   "SNR": 3.0,
+   "acc": 0.6646875,
+   "acc/$100 corner": 0.07649803762904167,
+   "acc/$100 SNR": 0.15634905352151848,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 3000.0,
+   "SNR": 4.5,
+   "acc": 0.8262499999999999,
+   "acc/$100 corner": 0.10449990112528923,
+   "acc/$100 SNR": 0.14543907254166327,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 3000.0,
+   "SNR": 7.0,
+   "acc": 0.925,
+   "acc/$100 corner": 0.033334688713892544,
+   "acc/$100 SNR": 0.060917933454551765,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 3000.0,
+   "SNR": 10.0,
+   "acc": 0.9456249999999999,
+   "acc/$100 corner": -0.001706384497473327,
+   "acc/$100 SNR": 0.03085939623694367,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 3000.0,
+   "SNR": 14.0,
+   "acc": 0.9709375,
+   "acc/$100 corner": 0.011412080486018864,
+   "acc/$100 SNR": 0.006882375069294344,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 3000.0,
+   "SNR": 20.0,
+   "acc": 0.9534374999999999,
+   "acc/$100 corner": 0.009514639754278631,
+   "acc/$100 SNR": -0.004728305247794218,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 3000.0,
+   "SNR": 30.0,
+   "acc": 0.9671875,
+   "acc/$100 corner": -0.0028001863496247372,
+   "acc/$100 SNR": 0.011930964220890386,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 3000.0,
+   "SNR": 45.0,
+   "acc": 0.974375,
+   "acc/$100 corner": -0.001812648478093648,
+   "acc/$100 SNR": 0.00819140827105907,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10000.0,
+   "SNR": 2.0,
+   "acc": 0.5331250000000001,
+   "acc/$100 corner": 0.04507992473615765,
+   "acc/$100 SNR": 0.17344416643503294,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10000.0,
+   "SNR": 3.0,
+   "acc": 0.6853125,
+   "acc/$100 corner": 0.055093676803077134,
+   "acc/$100 SNR": 0.12358342043728221,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10000.0,
+   "SNR": 4.5,
+   "acc": 0.75,
+   "acc/$100 corner": 0.03029811692861188,
+   "acc/$100 SNR": 0.11930358961108731,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10000.0,
+   "SNR": 7.0,
+   "acc": 0.9115624999999999,
+   "acc/$100 corner": 0.01992128926295485,
+   "acc/$100 SNR": 0.10661529741996256,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10000.0,
+   "SNR": 10.0,
+   "acc": 0.955,
+   "acc/$100 corner": 0.001432921757001197,
+   "acc/$100 SNR": 0.03460587517439384,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10000.0,
+   "SNR": 14.0,
+   "acc": 0.9653125,
+   "acc/$100 corner": 0.010555906052980105,
+   "acc/$100 SNR": 0.00139180486838771,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10000.0,
+   "SNR": 20.0,
+   "acc": 0.9559375,
+   "acc/$100 corner": -0.002757193785941081,
+   "acc/$100 SNR": 0.004705404620826951,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10000.0,
+   "SNR": 30.0,
+   "acc": 0.9768749999999999,
+   "acc/$100 corner": -0.004797926693381564,
+   "acc/$100 SNR": 0.005876445064020667,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 10000.0,
+   "SNR": 45.0,
+   "acc": 0.96625,
+   "acc/$100 corner": -0.0052373462102480355,
+   "acc/$100 SNR": -0.012109038313739343,
+   "marginal $100 goes to": "neither (saturated)"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30000.0,
+   "SNR": 2.0,
+   "acc": 0.499375,
+   "acc/$100 corner": 0.04555517957438341,
+   "acc/$100 SNR": 0.12358342043728224,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30000.0,
+   "SNR": 3.0,
+   "acc": 0.6078125,
+   "acc/$100 corner": 0.05533130422218989,
+   "acc/$100 SNR": 0.16008860947134979,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30000.0,
+   "SNR": 4.5,
+   "acc": 0.7803125,
+   "acc/$100 corner": -0.00249446690895605,
+   "acc/$100 SNR": 0.1628873557212197,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30000.0,
+   "SNR": 7.0,
+   "acc": 0.9009375,
+   "acc/$100 corner": 0.026099602159888047,
+   "acc/$100 SNR": 0.08838684004125227,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30000.0,
+   "SNR": 10.0,
+   "acc": 0.945625,
+   "acc/$100 corner": 0.012363783036190937,
+   "acc/$100 SNR": 0.037158744877799764,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30000.0,
+   "SNR": 14.0,
+   "acc": 0.9584375,
+   "acc/$100 corner": 0.004377593156047188,
+   "acc/$100 SNR": 0.008071866739995418,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30000.0,
+   "SNR": 20.0,
+   "acc": 0.9568749999999999,
+   "acc/$100 corner": 0.0019953545963151873,
+   "acc/$100 SNR": 0.008090122786354645,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30000.0,
+   "SNR": 30.0,
+   "acc": 0.9740625,
+   "acc/$100 corner": 0.002806150718228558,
+   "acc/$100 SNR": 0.012465186499437767,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 30000.0,
+   "SNR": 45.0,
+   "acc": 0.97875,
+   "acc/$100 corner": -0.007851247820488775,
+   "acc/$100 SNR": 0.005342222785473246,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100000.0,
+   "SNR": 2.0,
+   "acc": 0.48,
+   "acc/$100 corner": 0.030878733318327745,
+   "acc/$100 SNR": 0.16881424002095627,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100000.0,
+   "SNR": 3.0,
+   "acc": 0.628125,
+   "acc/$100 corner": -0.03237286557566624,
+   "acc/$100 SNR": 0.15225334938598903,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100000.0,
+   "SNR": 4.5,
+   "acc": 0.7471875000000001,
+   "acc/$100 corner": 0.05279267309262452,
+   "acc/$100 SNR": 0.1369165774310122,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100000.0,
+   "SNR": 7.0,
+   "acc": 0.879375,
+   "acc/$100 corner": 0.03436504191878394,
+   "acc/$100 SNR": 0.10566158826187735,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100000.0,
+   "SNR": 10.0,
+   "acc": 0.9406249999999999,
+   "acc/$100 corner": 0.007968705372471846,
+   "acc/$100 SNR": 0.0528752053640306,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100000.0,
+   "SNR": 14.0,
+   "acc": 0.9609375,
+   "acc/$100 corner": -0.003984352686235746,
+   "acc/$100 SNR": 0.009441421117714954,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100000.0,
+   "SNR": 20.0,
+   "acc": 0.953125,
+   "acc/$100 corner": 0.005976529029353621,
+   "acc/$100 SNR": 0.005615692227073958,
+   "marginal $100 goes to": "corner"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100000.0,
+   "SNR": 30.0,
+   "acc": 0.9737499999999999,
+   "acc/$100 corner": 0.0004980440857797338,
+   "acc/$100 SNR": 0.011930964220890386,
+   "marginal $100 goes to": "SNR"
+  },
+  {
+   "decoder": "perfect clock",
+   "f_c": 100000.0,
+   "SNR": 45.0,
+   "acc": 0.9740625,
+   "acc/$100 corner": 0.007470661286692114,
+   "acc/$100 SNR": 0.00035614818569840206,
+   "marginal $100 goes to": "corner"
+  }
+ ]
+}

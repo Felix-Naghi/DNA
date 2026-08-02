@@ -1,0 +1,76 @@
+{
+ "id": "B5b",
+ "block": "B",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.9580208333333333,
+ "control": 0.9605208333333333,
+ "verdict": "ARTEFACT",
+ "note": "log-space refinement around rho=0.98",
+ "hypothesis": "Local log-space refinement around the winning point.",
+ "prediction": "refined metric reported; a refinement that finds nothing better is reported as such.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 23.17581343650818,
+ "t": "2026-07-26 09:41:28",
+ "detail": {
+  "rows": [
+   {
+    "rho": 0.995,
+    "acc": 0.9580208333333333
+   },
+   {
+    "rho": 0.99,
+    "acc": 0.9536458333333334
+   },
+   {
+    "rho": 0.98,
+    "acc": 0.9406770833333334
+   },
+   {
+    "rho": 0.96,
+    "acc": 0.9086979166666667
+   },
+   {
+    "rho": 0.9199999999999999,
+    "acc": 0.8458333333333332
+   }
+  ]
+ },
+ "rows": [
+  {
+   "rho": 0.995,
+   "acc": 0.9580208333333333
+  },
+  {
+   "rho": 0.99,
+   "acc": 0.9536458333333334
+  },
+  {
+   "rho": 0.98,
+   "acc": 0.9406770833333334
+  },
+  {
+   "rho": 0.96,
+   "acc": 0.9086979166666667
+  },
+  {
+   "rho": 0.9199999999999999,
+   "acc": 0.8458333333333332
+  }
+ ]
+}

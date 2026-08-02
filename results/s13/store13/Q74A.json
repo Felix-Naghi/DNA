@@ -1,0 +1,15 @@
+{
+ "artefact": {
+  "path": "build\\BOM.md",
+  "bytes": 3588,
+  "lines": 62
+ },
+ "buy_now_usd": 455,
+ "deferred_usd": 3610,
+ "per_run_usd": 15,
+ "the_gate_on_the_expensive_line": "the $2500 front end is released only by M1 n = 2 AND M3 s_b >= 0.08",
+ "marks": {
+  "every price": "ASSUMED unless a vendor is named on the line"
+ },
+ "reading": "build/BOM.md written (62 lines): $455 to buy now ($335 rig + $120 oligos), $3610 deferred behind explicit gates, $15 per subsequent run. Every price is ASSUMED; five lines name a vendor."
+}

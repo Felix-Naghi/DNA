@@ -1,0 +1,30 @@
+{
+ "replaces": "s_b, carried as a x1.0-4.0 boost on a 0.033 base, 68 code sites and 0 derivations -- the project's largest CHOSEN parameter.",
+ "old_mark": "ASSUMED (report10's load-bearing x3)",
+ "new_mark": "EXTERNAL-DERIVED (Venta et al. 2013 homopolymer levels through the Q38A mapping; bounded by Lee et al. 2014)",
+ "derived_interval_boost": [
+  0.296151179168909,
+  1.5377543015358777
+ ],
+ "derived_central_boost": 0.9517738986049264,
+ "acc_by_boost": {
+  "0.2962": 0.4671875,
+  "0.9518": 0.76552734375,
+  "1.0": 0.7831705729166667,
+  "1.5378": 0.86552734375,
+  "3.0": 0.9294921875000001
+ },
+ "live_claim_acc": 0.9229,
+ "acc_at_derived_central": 0.76552734375,
+ "delta_vs_live_claim": -0.15737265625000008,
+ "direction": "DROP",
+ "still_chosen_inside_the_derivation": [
+  "BASE_C, the per-base contrast vector -- and Q38C's ratio test says the measurement does not agree with it. The order-free route still uses it through var(c_subset) inside k_hp.",
+  "rho, the idiosyncratic fraction (0.55) -- swept in Q38C.",
+  "the constriction profile shape -- swept in Q38C.",
+  "the ASSUMED-PAIRING of Venta's 9.9 nS / 1 V example with the three quoted amplitudes.",
+  "that a 30-40 nt homopolymer's blockade IS the w-mer level, with no whole-strand steric term."
+ ],
+ "what_this_does_not_do": "it does not make the model right. It makes one scalar externally derived and reports the interval that derivation leaves. Q38C's falsification of the c-vector is a SEPARATE and unfixed problem.",
+ "reading": "s_b moves from CHOSEN x3 to EXTERNAL-DERIVED boost-equivalent 0.95 (interval 0.30 to 1.54). The live spec goes from 0.9229 to 0.7655, a -0.1574 DROP. That is the deliverable in either direction, and it is a drop."
+}

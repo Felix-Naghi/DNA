@@ -1,0 +1,125 @@
+{
+ "id": "Y2",
+ "block": "Q20",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.88383056640625,
+ "control": 0.3553304036458333,
+ "sd_pool": 0.0027771025484125333,
+ "sd_seed": null,
+ "sd_draw": 0.011484040161827136,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "1.02nm 0.8838+-0.0041 [1/8]; window CLOSED inside the sweep; exact sweep reached w=3 (cost-truncated)",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "At the MEASURED blockade the effective-sensing-length window that clears 0.90 at N = 3 is narrower than F1's, and extending the sweep upward CLOSES it -- longer sensing regions average over more bases and the decoder loses more than the extra carriers gain.",
+ "prediction": "length sweep w from 3 upward, decoder-EXACT at every scored row, at N = 3 with the read budget held at 96, 8 level-map draws x 8 pools, blockade 0.25 MEASURED. A cost probe run under the single-writer lock sizes the top of the sweep against a 4.0 s/read budget, and the probe is repeated if any outsider python process is alive (CONTENTION-DAMAGED probes are discarded, not trusted). DELIVERABLE: draw-averaged accuracy vs L_eff, the fraction of draws clearing 0.90 at each length, the window width on the mean and at the strict lower-2-sem bound, and whether the window CLOSED inside the sweep or was truncated by cost. Control on every row. No gate.",
+ "param_marks": {
+  "blockade": "MEASURED (Lee et al., Sci Rep 4:7448 (2014): dI_B/I_0 = 29.5+-5.7% at 20 nm, 25.4+-4.5% at 10 nm, 25.3+-3.3% at 5 nm SiN, 40 nt ssDNA, ~2.5 nm pores. Session-13 anchor: mean 0.25, sd 0.045)",
+  "effective_sensing_length": "MEASURED ANCHOR (Lee et al.: 2.4 nm effective from a 5 nm physical SiN membrane, estimated from the ionic current; ratio 0.48)",
+  "base_discrimination": "EXTERNAL EVIDENCE (Lee et al.: a 1.5 nm pore in 5 nm SiN DISCRIMINATED poly-A40 from poly-T40 ssDNA)",
+  "rms_noise": "EXTERNAL EVIDENCE (Lee et al.: sub-10 pA ionic-current RMS on a quartz substrate)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; integer-seeded, reproducible)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's load-bearing number; 68 code sites, 0 derivations -- session-12 Q12a)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN; the published rig used 5 nm)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured session 13)"
+ },
+ "seed": 1337,
+ "wall_s": 523.3258013725281,
+ "t": "2026-07-29 16:59:03",
+ "detail": {
+  "rows": [
+   {
+    "w": 3,
+    "L_eff_nm": 1.02,
+    "N": 3,
+    "n_reads": 96,
+    "decoder_exact": true,
+    "blockade": 0.25,
+    "acc_draw_and_pool_averaged": 0.88383056640625,
+    "sd_over_draws": 0.011484040161827136,
+    "sem_over_draws": 0.004060221336923312,
+    "lower_2sem": 0.8757101237324034,
+    "ctrl": 0.3553304036458333,
+    "beats_control_by": 0.5285001627604167,
+    "control_margin_in_combined_sd": 73.08627109336535,
+    "mean_sd_pool": 0.0027771025484125333,
+    "n_draws_clearing_090": 1,
+    "n_draws": 8,
+    "frac_draws_clearing_090": 0.125,
+    "wilson_95": [
+     0.02241690886329618,
+     0.4708948057698615
+    ],
+    "clears_on_mean": false,
+    "clears_at_lower_2sem": false,
+    "verdict": "FAILS"
+   }
+  ],
+  "cost_probes": [
+   {
+    "w": 3,
+    "contention_damaged": true,
+    "attempts_used": 3,
+    "note": "no quiet probe obtainable; the sweep top is set from the conservative default instead"
+   }
+  ],
+  "N": 3,
+  "w_swept": [
+   3
+  ],
+  "w_exact_max_affordable": 3,
+  "budget_s_per_read": 4.0,
+  "blockade": 0.25,
+  "blockade_mark": "MEASURED",
+  "lengths_clearing_on_mean": [],
+  "lengths_clearing_strict": [],
+  "window_width_nm_on_mean": 0.0,
+  "window_width_nm_strict": 0.0,
+  "window_closed_inside_the_sweep": true,
+  "window_still_open_at_top": false,
+  "truncated_by_cost": true,
+  "accuracy_trend_with_length": "falling",
+  "reading": "1.02nm 0.8838+-0.0041 [1/8]"
+ },
+ "rows": [
+  {
+   "w": 3,
+   "L_eff_nm": 1.02,
+   "N": 3,
+   "n_reads": 96,
+   "decoder_exact": true,
+   "blockade": 0.25,
+   "acc_draw_and_pool_averaged": 0.88383056640625,
+   "sd_over_draws": 0.011484040161827136,
+   "sem_over_draws": 0.004060221336923312,
+   "lower_2sem": 0.8757101237324034,
+   "ctrl": 0.3553304036458333,
+   "beats_control_by": 0.5285001627604167,
+   "control_margin_in_combined_sd": 73.08627109336535,
+   "mean_sd_pool": 0.0027771025484125333,
+   "n_draws_clearing_090": 1,
+   "n_draws": 8,
+   "frac_draws_clearing_090": 0.125,
+   "wilson_95": [
+    0.02241690886329618,
+    0.4708948057698615
+   ],
+   "clears_on_mean": false,
+   "clears_at_lower_2sem": false,
+   "verdict": "FAILS"
+  }
+ ]
+}

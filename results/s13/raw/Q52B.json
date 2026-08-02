@@ -1,0 +1,168 @@
+{
+ "id": "Q52B",
+ "block": "Q52",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 1.1390632023521345,
+ "control": 0.9783471781089659,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "boost 0.2962 (s_b 0.0141): per-read error 0.5489, systematic fraction 113.9%, map component -0.0256, fitted asymptote 0.0070 (error floor 0.9930); boost 0.5598 (s_b 0.0266): per-read error 0.4264, systematic fraction 97.8%, map component -0.0291, fitted asymptote 0.3692 (error floor 0.6308)",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The systematic fraction and the asymptotic ceiling AT EACH BRACKET ENDPOINT. A low s_b raises the systematic share, so the ceiling may fall FASTER than single-read accuracy does.",
+ "prediction": "at each endpoint, split the per-read error into a stochastic part that averages out with depth and a systematic part that does not, using the one-pore against eight-pore ablation at fixed total coverage for the map component, and fit the asymptote on the measured curve. Report BOTH, and report the ratio of the systematic fraction at the two endpoints -- that ratio is the quantity the brief actually asks for and it has never been measured.",
+ "param_marks": {
+  "systematic_split": "MEASURED here at each endpoint",
+  "asymptote": "FITTED, with its residual and the deepest MEASURED point always beside it",
+  "map_draw": "SIMULATED (coh2 map_table draw = one pore's level table)"
+ },
+ "seed": 1337,
+ "wall_s": 690.1608154773712,
+ "t": "2026-07-30 15:01:57",
+ "detail": {
+  "pore_builder_guard": {
+   "w_phys": 4,
+   "n_fields_checked": 14,
+   "s_b_at_boost_3": 0.14260714285714288,
+   "s_b_per_unit_boost": 0.047535714285714285,
+   "verdict": "pore_kw is bit-identical to anchored_pore at the defaults",
+   "solid_state_class_builder": "bit-identical to cell38.pore_kw at boost 3.0"
+  },
+  "bracket_boost": [
+   0.2962,
+   0.5598
+  ],
+  "bracket_source": "Q49B",
+  "rows": [
+   {
+    "boost": 0.2962,
+    "s_b": 0.014080078571428572,
+    "endpoint": "LOW (worst)",
+    "per_read_error": 0.5489251302083333,
+    "consensus_error_one_pore_at_c30": 0.6252604166666667,
+    "consensus_error_eight_pores_at_c30": 0.6508463541666667,
+    "map_draw_component": -0.025585937500000044,
+    "systematic_fraction_of_the_per_read_error": 1.1390632023521345,
+    "systematic_fraction_excluding_the_map": 1.1856741809573397,
+    "stochastic_fraction": -0.13906320235213454,
+    "err_rate_hp3": 0.6246688741721854,
+    "err_rate_nonhp3": 0.6031199351701783,
+    "nn_mean_at_err": 0.01101320626251623,
+    "nn_mean_at_ok": 0.014584826263699412,
+    "n_curve_points": 9,
+    "fitted_asymptote": 0.007044507332352875,
+    "fit_exponent_p": 0.2,
+    "fit_K": -0.5540574792596431,
+    "fit_rms_residual": 0.10226457806251309,
+    "asymptotic_error_floor": 0.9929554926676472,
+    "deepest_measured": {
+     "coverage": 100,
+     "accuracy": 0.028841145833333342
+    }
+   },
+   {
+    "boost": 0.5598,
+    "s_b": 0.026610492857142856,
+    "endpoint": "HIGH (best)",
+    "per_read_error": 0.4263541666666668,
+    "consensus_error_one_pore_at_c30": 0.4171223958333332,
+    "consensus_error_eight_pores_at_c30": 0.4462239583333334,
+    "map_draw_component": -0.029101562500000178,
+    "systematic_fraction_of_the_per_read_error": 0.9783471781089659,
+    "systematic_fraction_excluding_the_map": 1.0466039579770336,
+    "stochastic_fraction": 0.021652821891034124,
+    "err_rate_hp3": 0.3587748344370861,
+    "err_rate_nonhp3": 0.38788492706645056,
+    "nn_mean_at_err": 0.009603818648961112,
+    "nn_mean_at_ok": 0.014154781132769583,
+    "n_curve_points": 9,
+    "fitted_asymptote": 0.3691841591913592,
+    "fit_exponent_p": 0.2,
+    "fit_K": -0.26838026539063886,
+    "fit_rms_residual": 0.08242187665644957,
+    "asymptotic_error_floor": 0.6308158408086408,
+    "deepest_measured": {
+     "coverage": 100,
+     "accuracy": 0.2904947916666667
+    }
+   }
+  ],
+  "systematic_fraction_ratio_low_over_high": 1.1642729982150248,
+  "does_the_ceiling_fall_faster_than_single_read_accuracy": {
+   "single_read_ratio_low_over_high": 0.7863298983112404,
+   "asymptote_ratio_low_over_high": 0.019081282760838866,
+   "reading": "if the asymptote ratio is SMALLER than the single-read ratio, the ceiling falls faster than single-read accuracy as s_b drops -- which is what the brief predicts and is the reason a low s_b is worse than it looks."
+  },
+  "comparison_at_the_derived_s_b_Q45B": {
+   "systematic_fraction": 0.5117489512780035,
+   "map_draw_component": 0.015087890625000044,
+   "boost": 0.9518,
+   "note": "Q45B measured the same split at the DERIVED boost, which Q49 has since placed above the solid-state bracket. The two are reported side by side and the bracket rows are the ones that describe the device."
+  },
+  "why_this_matters_more_than_the_single_read_number": "coverage is free, so the single-read number is not the product. The pair that describes the device is (consensus at realistic depth, systematic ceiling), and a rising systematic fraction means depth buys less at exactly the point where more of it is needed.",
+  "reading": "boost 0.2962 (s_b 0.0141): per-read error 0.5489, systematic fraction 113.9%, map component -0.0256, fitted asymptote 0.0070 (error floor 0.9930); boost 0.5598 (s_b 0.0266): per-read error 0.4264, systematic fraction 97.8%, map component -0.0291, fitted asymptote 0.3692 (error floor 0.6308)"
+ },
+ "rows": [
+  {
+   "boost": 0.2962,
+   "s_b": 0.014080078571428572,
+   "endpoint": "LOW (worst)",
+   "per_read_error": 0.5489251302083333,
+   "consensus_error_one_pore_at_c30": 0.6252604166666667,
+   "consensus_error_eight_pores_at_c30": 0.6508463541666667,
+   "map_draw_component": -0.025585937500000044,
+   "systematic_fraction_of_the_per_read_error": 1.1390632023521345,
+   "systematic_fraction_excluding_the_map": 1.1856741809573397,
+   "stochastic_fraction": -0.13906320235213454,
+   "err_rate_hp3": 0.6246688741721854,
+   "err_rate_nonhp3": 0.6031199351701783,
+   "nn_mean_at_err": 0.01101320626251623,
+   "nn_mean_at_ok": 0.014584826263699412,
+   "n_curve_points": 9,
+   "fitted_asymptote": 0.007044507332352875,
+   "fit_exponent_p": 0.2,
+   "fit_K": -0.5540574792596431,
+   "fit_rms_residual": 0.10226457806251309,
+   "asymptotic_error_floor": 0.9929554926676472,
+   "deepest_measured": {
+    "coverage": 100,
+    "accuracy": 0.028841145833333342
+   }
+  },
+  {
+   "boost": 0.5598,
+   "s_b": 0.026610492857142856,
+   "endpoint": "HIGH (best)",
+   "per_read_error": 0.4263541666666668,
+   "consensus_error_one_pore_at_c30": 0.4171223958333332,
+   "consensus_error_eight_pores_at_c30": 0.4462239583333334,
+   "map_draw_component": -0.029101562500000178,
+   "systematic_fraction_of_the_per_read_error": 0.9783471781089659,
+   "systematic_fraction_excluding_the_map": 1.0466039579770336,
+   "stochastic_fraction": 0.021652821891034124,
+   "err_rate_hp3": 0.3587748344370861,
+   "err_rate_nonhp3": 0.38788492706645056,
+   "nn_mean_at_err": 0.009603818648961112,
+   "nn_mean_at_ok": 0.014154781132769583,
+   "n_curve_points": 9,
+   "fitted_asymptote": 0.3691841591913592,
+   "fit_exponent_p": 0.2,
+   "fit_K": -0.26838026539063886,
+   "fit_rms_residual": 0.08242187665644957,
+   "asymptotic_error_floor": 0.6308158408086408,
+   "deepest_measured": {
+    "coverage": 100,
+    "accuracy": 0.2904947916666667
+   }
+  }
+ ]
+}

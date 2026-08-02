@@ -1,0 +1,127 @@
+{
+ "rows": [
+  {
+   "N": 1,
+   "n_reads": 96,
+   "blockade": 0.25,
+   "acc_draw_and_pool_averaged": 0.83041259765625,
+   "sd_over_draws": 0.00335974436743345,
+   "sem_over_draws": 0.00118784901263275,
+   "ctrl": 0.32599039713541667,
+   "beats_control_by": 0.5044222005208333,
+   "mean_sd_pool": 0.004267242081642975,
+   "n_draws_clearing_090": 0,
+   "frac_draws_clearing_090": 0.0,
+   "verdict": "FAILS"
+  },
+  {
+   "N": 3,
+   "n_reads": 96,
+   "blockade": 0.25,
+   "acc_draw_and_pool_averaged": 0.89737548828125,
+   "sd_over_draws": 0.0038384799527144417,
+   "sem_over_draws": 0.0013571076020065,
+   "ctrl": 0.34175537109375,
+   "beats_control_by": 0.5556201171875,
+   "mean_sd_pool": 0.0036545116518469575,
+   "n_draws_clearing_090": 2,
+   "frac_draws_clearing_090": 0.25,
+   "verdict": "UNRESOLVED"
+  },
+  {
+   "N": 5,
+   "n_reads": 96,
+   "blockade": 0.25,
+   "acc_draw_and_pool_averaged": 0.9229166666666666,
+   "sd_over_draws": 0.003142881550219363,
+   "sem_over_draws": 0.0011111764283131,
+   "ctrl": 0.34955159505208333,
+   "beats_control_by": 0.5733650716145833,
+   "mean_sd_pool": 0.003117517625534698,
+   "n_draws_clearing_090": 8,
+   "frac_draws_clearing_090": 1.0,
+   "verdict": "CLEARS"
+  },
+  {
+   "N": 10,
+   "n_reads": 96,
+   "blockade": 0.25,
+   "acc_draw_and_pool_averaged": 0.9538273111979166,
+   "sd_over_draws": 0.002454653882794965,
+   "sem_over_draws": 0.0008678512029951042,
+   "ctrl": 0.3651676432291666,
+   "beats_control_by": 0.58865966796875,
+   "mean_sd_pool": 0.0018367121569156728,
+   "n_draws_clearing_090": 8,
+   "frac_draws_clearing_090": 1.0,
+   "verdict": "CLEARS"
+  },
+  {
+   "N": 20,
+   "n_reads": 96,
+   "blockade": 0.25,
+   "acc_draw_and_pool_averaged": 0.9486336263020834,
+   "sd_over_draws": 0.0027603847231049035,
+   "sem_over_draws": 0.0009759433781956137,
+   "ctrl": 0.362568359375,
+   "beats_control_by": 0.5860652669270834,
+   "mean_sd_pool": 0.0022991546855391067,
+   "n_draws_clearing_090": 8,
+   "frac_draws_clearing_090": 1.0,
+   "verdict": "CLEARS"
+  },
+  {
+   "N": 50,
+   "n_reads": 96,
+   "blockade": 0.25,
+   "acc_draw_and_pool_averaged": 0.9367073567708334,
+   "sd_over_draws": 0.0023324918462230212,
+   "sem_over_draws": 0.000824660400763314,
+   "ctrl": 0.36649007161458336,
+   "beats_control_by": 0.57021728515625,
+   "mean_sd_pool": 0.0020327017387757303,
+   "n_draws_clearing_090": 8,
+   "frac_draws_clearing_090": 1.0,
+   "verdict": "CLEARS"
+  }
+ ],
+ "fit": {
+  "asymptote_A": 0.952440054122494,
+  "B": 0.12376441488975277,
+  "p": 0.91,
+  "rss": 0.000538148390680041,
+  "r2": 0.9494141242770883,
+  "pred": [
+   0.8286756392327412,
+   0.9068977025902627,
+   0.9238290507165616,
+   0.937213704664821,
+   0.944336817947313,
+   0.9489201317233015
+  ]
+ },
+ "targets": {
+  "0.9": {
+   "N_required": 2.6,
+   "reachable": true,
+   "why": "fitted N = 2.6 re-reads"
+  },
+  "0.95": {
+   "N_required": 74.8,
+   "reachable": true,
+   "why": "fitted N = 74.8 re-reads"
+  },
+  "0.99": {
+   "N_required": null,
+   "reachable": false,
+   "why": "the fitted asymptote is 0.9524, below 0.99: NO N REACHES IT"
+  }
+ },
+ "ceiling_estimate": 0.952440054122494,
+ "ceiling_note": "acc(N) = A - B N^-p fitted over the whole ladder; A is the ceiling re-reads approach. Re-reads average over the CHANNEL realisation, not over the level-map draw, so the draw-to-draw spread at the top of the ladder is an irreducible term: sd 0.0023 at N = 50, against 0.0034 at N = 1.",
+ "draw_sd_at_N1": 0.00335974436743345,
+ "draw_sd_at_Nmax": 0.0023324918462230212,
+ "draw_sd_not_averaged_away": true,
+ "max_measured_acc": 0.9538273111979166,
+ "max_measured_at_N": 10
+}

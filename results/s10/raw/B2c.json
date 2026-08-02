@@ -1,0 +1,235 @@
+{
+ "id": "B2c",
+ "block": "B",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.96375,
+ "control": 0.5759374999999999,
+ "verdict": "MEASURED",
+ "note": "ohmic (kappa=1, s_share=1) accuracy 0.0205 vs none 0.5759",
+ "hypothesis": "Two-frequency ratiometric. For an OHMIC pore both carriers see the same conductance, so the k-mer signal cancels with the noise.",
+ "prediction": "PREDICTED DEAD at s_share=1: accuracy collapses to chance. Only useful if the second carrier sees delta but not the signal.",
+ "param_marks": {
+  "mult_frac": "ASSUMED (swept 0-1; the literature argues for 1.0)",
+  "f_c": "ASSUMED (session 8 D4, untreated SiN)",
+  "i_open": "ASSUMED (session 8 D4)",
+  "blockade": "ASSUMED -- NEW THIS SESSION, session 8 never represented it",
+  "spread_frac": "ASSUMED (session 8 D4)",
+  "i_white": "ASSUMED (session 8 D4)",
+  "nc_block_exp": "ASSUMED (A1; 0 / 0.5 / 1 all carried)",
+  "rho_reference": "ASSUMED (swept 0-0.999; unmeasured, report9 falsification #3)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)"
+ },
+ "seed": 1337,
+ "wall_s": 15.483649969100952,
+ "t": "2026-07-26 09:36:26",
+ "detail": {
+  "ohmic_case_kappa1_sshare1": {
+   "kappa": 1.0,
+   "s_share": 1.0,
+   "acc": 0.020520833333333353,
+   "ctrl": 0.020520833333333353
+  },
+  "none": 0.5759374999999999,
+  "rows": [
+   {
+    "kappa": 1.0,
+    "s_share": 0.0,
+    "acc": 0.96375,
+    "ctrl": 0.38135416666666666
+   },
+   {
+    "kappa": 1.0,
+    "s_share": 0.1,
+    "acc": 0.9506249999999999,
+    "ctrl": 0.38218749999999996
+   },
+   {
+    "kappa": 1.0,
+    "s_share": 0.5,
+    "acc": 0.7515625,
+    "ctrl": 0.39697916666666666
+   },
+   {
+    "kappa": 1.0,
+    "s_share": 1.0,
+    "acc": 0.020520833333333353,
+    "ctrl": 0.020520833333333353
+   },
+   {
+    "kappa": 0.9,
+    "s_share": 0.0,
+    "acc": 0.9582291666666666,
+    "ctrl": 0.38135416666666666
+   },
+   {
+    "kappa": 0.9,
+    "s_share": 0.1,
+    "acc": 0.9464583333333332,
+    "ctrl": 0.3854166666666667
+   },
+   {
+    "kappa": 0.9,
+    "s_share": 0.5,
+    "acc": 0.7326041666666666,
+    "ctrl": 0.40031250000000007
+   },
+   {
+    "kappa": 0.9,
+    "s_share": 1.0,
+    "acc": 0.020833333333333353,
+    "ctrl": 0.020833333333333353
+   },
+   {
+    "kappa": 0.5,
+    "s_share": 0.0,
+    "acc": 0.7702083333333333,
+    "ctrl": 0.3628125
+   },
+   {
+    "kappa": 0.5,
+    "s_share": 0.1,
+    "acc": 0.7342708333333334,
+    "ctrl": 0.36052083333333335
+   },
+   {
+    "kappa": 0.5,
+    "s_share": 0.5,
+    "acc": 0.5360416666666666,
+    "ctrl": 0.3848958333333334
+   },
+   {
+    "kappa": 0.5,
+    "s_share": 1.0,
+    "acc": 0.02718750000000002,
+    "ctrl": 0.027500000000000024
+   },
+   {
+    "kappa": 0.0,
+    "s_share": 0.0,
+    "acc": 0.5760416666666667,
+    "ctrl": 0.36895833333333333
+   },
+   {
+    "kappa": 0.0,
+    "s_share": 0.1,
+    "acc": 0.5511458333333333,
+    "ctrl": 0.3852083333333334
+   },
+   {
+    "kappa": 0.0,
+    "s_share": 0.5,
+    "acc": 0.4305208333333333,
+    "ctrl": 0.37291666666666673
+   },
+   {
+    "kappa": 0.0,
+    "s_share": 1.0,
+    "acc": 0.033854166666666685,
+    "ctrl": 0.034062500000000016
+   }
+  ]
+ },
+ "rows": [
+  {
+   "kappa": 1.0,
+   "s_share": 0.0,
+   "acc": 0.96375,
+   "ctrl": 0.38135416666666666
+  },
+  {
+   "kappa": 1.0,
+   "s_share": 0.1,
+   "acc": 0.9506249999999999,
+   "ctrl": 0.38218749999999996
+  },
+  {
+   "kappa": 1.0,
+   "s_share": 0.5,
+   "acc": 0.7515625,
+   "ctrl": 0.39697916666666666
+  },
+  {
+   "kappa": 1.0,
+   "s_share": 1.0,
+   "acc": 0.020520833333333353,
+   "ctrl": 0.020520833333333353
+  },
+  {
+   "kappa": 0.9,
+   "s_share": 0.0,
+   "acc": 0.9582291666666666,
+   "ctrl": 0.38135416666666666
+  },
+  {
+   "kappa": 0.9,
+   "s_share": 0.1,
+   "acc": 0.9464583333333332,
+   "ctrl": 0.3854166666666667
+  },
+  {
+   "kappa": 0.9,
+   "s_share": 0.5,
+   "acc": 0.7326041666666666,
+   "ctrl": 0.40031250000000007
+  },
+  {
+   "kappa": 0.9,
+   "s_share": 1.0,
+   "acc": 0.020833333333333353,
+   "ctrl": 0.020833333333333353
+  },
+  {
+   "kappa": 0.5,
+   "s_share": 0.0,
+   "acc": 0.7702083333333333,
+   "ctrl": 0.3628125
+  },
+  {
+   "kappa": 0.5,
+   "s_share": 0.1,
+   "acc": 0.7342708333333334,
+   "ctrl": 0.36052083333333335
+  },
+  {
+   "kappa": 0.5,
+   "s_share": 0.5,
+   "acc": 0.5360416666666666,
+   "ctrl": 0.3848958333333334
+  },
+  {
+   "kappa": 0.5,
+   "s_share": 1.0,
+   "acc": 0.02718750000000002,
+   "ctrl": 0.027500000000000024
+  },
+  {
+   "kappa": 0.0,
+   "s_share": 0.0,
+   "acc": 0.5760416666666667,
+   "ctrl": 0.36895833333333333
+  },
+  {
+   "kappa": 0.0,
+   "s_share": 0.1,
+   "acc": 0.5511458333333333,
+   "ctrl": 0.3852083333333334
+  },
+  {
+   "kappa": 0.0,
+   "s_share": 0.5,
+   "acc": 0.4305208333333333,
+   "ctrl": 0.37291666666666673
+  },
+  {
+   "kappa": 0.0,
+   "s_share": 1.0,
+   "acc": 0.033854166666666685,
+   "ctrl": 0.034062500000000016
+  }
+ ]
+}

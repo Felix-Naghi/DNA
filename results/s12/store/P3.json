@@ -1,0 +1,82 @@
+{
+ "criteria": [
+  {
+   "rank": 1,
+   "criterion": "the first CBD pore's inferred effective sensing length exceeds None nm",
+   "why": "H3: above it no salt, no N and no front end reaches 0.90",
+   "measurement": "open-pore conductance + blocked-level depth (H6: the pair, because conductance alone is degenerate)",
+   "usd": 335,
+   "hours": 4,
+   "kills": "the whole project on this route"
+  },
+  {
+   "rank": 2,
+   "criterion": "s_b on the actual pore implies a boost below None",
+   "why": "G3: the x3 boost is CHOSEN, not measured, and below the threshold the spec cannot reach 0.90",
+   "measurement": "blocked-level histogram on a known template",
+   "usd": 335,
+   "hours": 6,
+   "kills": "the whole project"
+  },
+  {
+   "rank": 3,
+   "criterion": "sigma_delta does not fall as 1/sqrt(C) between 1 and 4 M",
+   "why": "the salt lever is Hooge's 1/N_c; if fractional noise is flat in C the mechanism is not carrier-number fluctuation",
+   "measurement": "open-pore PSD at two concentrations",
+   "usd": 335,
+   "hours": 3,
+   "kills": "the salt lever"
+  }
+ ],
+ "cheapest_fastest": {
+  "rank": 3,
+  "criterion": "sigma_delta does not fall as 1/sqrt(C) between 1 and 4 M",
+  "why": "the salt lever is Hooge's 1/N_c; if fractional noise is flat in C the mechanism is not carrier-number fluctuation",
+  "measurement": "open-pore PSD at two concentrations",
+  "usd": 335,
+  "hours": 3,
+  "kills": "the salt lever"
+ },
+ "first_to_run": {
+  "rank": 1,
+  "criterion": "the first CBD pore's inferred effective sensing length exceeds None nm",
+  "why": "H3: above it no salt, no N and no front end reaches 0.90",
+  "measurement": "open-pore conductance + blocked-level depth (H6: the pair, because conductance alone is degenerate)",
+  "usd": 335,
+  "hours": 4,
+  "kills": "the whole project on this route"
+ },
+ "note": "criteria 1 and 2 are measured on the SAME pore in the same afternoon, so the project's two kill conditions cost one rig and one template between them.",
+ "s4_top3": [
+  {
+   "parameter": "L_eff",
+   "assumed": true,
+   "ST_total_effect": 1.0333914502956991,
+   "above_noise_floor": true,
+   "measurement": "same measurement as d -- the PAIR (G, blockade depth) resolves both; no electron microscope needed",
+   "bom_subset": "pore + flow cell + TIA + ADC",
+   "usd": 295,
+   "hours": 4
+  },
+  {
+   "parameter": "f_c_mult",
+   "assumed": true,
+   "ST_total_effect": 0.08586436704502787,
+   "above_noise_floor": true,
+   "measurement": "open-pore noise PSD at the working bias",
+   "bom_subset": "pore + flow cell + TIA + ADC",
+   "usd": 295,
+   "hours": 3
+  },
+  {
+   "parameter": "d",
+   "assumed": true,
+   "ST_total_effect": 0.04898987773892791,
+   "above_noise_floor": true,
+   "measurement": "open-pore conductance plus blocked-level depth on the fabricated pore (H6 shows G alone is degenerate with L_eff)",
+   "bom_subset": "pore + flow cell + TIA + ADC",
+   "usd": 295,
+   "hours": 4
+  }
+ ]
+}

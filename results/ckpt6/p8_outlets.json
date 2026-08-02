@@ -1,0 +1,435 @@
+{
+ "RO6": {
+  "payload_error": {
+   "v10000_snr3_rep1": 0.6229166666666666,
+   "v10000_snr3_rep3": 0.53125,
+   "v10000_snr3_rep5": 0.5104166666666667,
+   "v10000_snr3_rep9": 0.5145833333333333,
+   "v10000_snr10_rep1": 0.4520833333333333,
+   "v10000_snr10_rep3": 0.33541666666666664,
+   "v10000_snr10_rep5": 0.3270833333333333,
+   "v10000_snr10_rep9": 0.36666666666666664,
+   "v1000_snr3_rep1": 0.5416666666666666,
+   "v1000_snr3_rep3": 0.42916666666666664,
+   "v1000_snr3_rep5": 0.41041666666666665,
+   "v1000_snr3_rep9": 0.44166666666666665,
+   "v1000_snr10_rep1": 0.20416666666666666,
+   "v1000_snr10_rep3": 0.18541666666666665,
+   "v1000_snr10_rep5": 0.26458333333333334,
+   "v1000_snr10_rep9": 0.29583333333333334
+  },
+  "gate_value": 0.18541666666666665,
+  "best_passive_braking": 0.3270833333333333,
+  "passed": false,
+  "prereg": {
+   "name": "DESIGNED TEMPLATES WITH ERROR CORRECTION",
+   "mechanism": "If the DNA is one you designed, the payload can be encoded with markers plus redundancy matched to the measured error profile.",
+   "prediction": "payload recovered at < 1e-3 symbol error using a physically achievable configuration",
+   "gate": "payload error < 1e-3 at a configuration reachable with passive braking",
+   "falsifier": "payload error stays >= 1e-3"
+  }
+ },
+ "RO10": {
+  "accuracy": {
+   "base": 0.435,
+   "brake2x": 0.45375,
+   "snr2x": 0.64125,
+   "adc2x": 0.415,
+   "pinkhalf": 0.47312499999999996
+  },
+  "gradient": {
+   "brake2x": {
+    "delta_acc": 0.01874999999999999,
+    "cost_usd": 20.0,
+    "acc_per_100usd": 0.09374999999999994
+   },
+   "snr2x": {
+    "delta_acc": 0.20625,
+    "cost_usd": 150.0,
+    "acc_per_100usd": 0.13749999999999998
+   },
+   "adc2x": {
+    "delta_acc": -0.020000000000000018,
+    "cost_usd": 60.0,
+    "acc_per_100usd": -0.03333333333333337
+   },
+   "pinkhalf": {
+    "delta_acc": 0.038124999999999964,
+    "cost_usd": 120.0,
+    "acc_per_100usd": 0.031770833333333304
+   }
+  },
+  "winner": "snr2x",
+  "gate_value": "snr2x",
+  "passed": true,
+  "prereg": {
+   "name": "BANDWIDTH ALLOCATION",
+   "mechanism": "With a fixed budget, accuracy per dollar differs between a faster ADC, a quieter front end, and more braking.",
+   "prediction": "the accuracy gradient is largest for front-end noise, not ADC rate",
+   "gate": "rank the three axes by accuracy gain per unit cost and name the winner",
+   "falsifier": "(descriptive outlet -- reports a ranking, cannot fail)"
+  }
+ },
+ "RO2": {
+  "by_point": {
+   "v3000_snr3": {
+    "ratchet": 0.499375,
+    "braked_cv1.5": 0.38687499999999997,
+    "braked_cvmatched": 0.52125
+   },
+   "v3000_snr10": {
+    "ratchet": 0.8887499999999999,
+    "braked_cv1.5": 0.7006249999999999,
+    "braked_cvmatched": 0.9325
+   },
+   "v1000_snr3": {
+    "ratchet": 0.56,
+    "braked_cv1.5": 0.4025,
+    "braked_cvmatched": 0.59375
+   },
+   "v1000_snr10": {
+    "ratchet": 0.8831249999999999,
+    "braked_cv1.5": 0.77125,
+    "braked_cvmatched": 0.8775
+   },
+   "v300_snr3": {
+    "ratchet": 0.57875,
+    "braked_cv1.5": 0.494375,
+    "braked_cvmatched": 0.6156250000000001
+   },
+   "v300_snr10": {
+    "ratchet": 0.8475,
+    "braked_cv1.5": 0.7575,
+    "braked_cvmatched": 0.8625
+   },
+   "v100_snr3": {
+    "ratchet": 0.620625,
+    "braked_cv1.5": 0.485625,
+    "braked_cvmatched": 0.625625
+   },
+   "v100_snr10": {
+    "ratchet": 0.768125,
+    "braked_cv1.5": 0.72375,
+    "braked_cvmatched": 0.76875
+   }
+  },
+  "mean_diff_vs_braked_cv1.5": 0.11546875000000001,
+  "max_abs_diff_vs_braked_cv1.5": 0.188125,
+  "mean_diff_vs_cv_matched": -0.018906250000000027,
+  "max_abs_diff_vs_cv_matched": 0.04375000000000007,
+  "gate_value": 0.04375000000000007,
+  "passed": true,
+  "prereg": {
+   "name": "ENZYME-AS-TIMER",
+   "mechanism": "If the enzyme ratchet is stochastic (stays/skips/back-steps) it supplies a slowdown, not deterministic registry; then any brake at the same effective rate should perform the same.",
+   "prediction": "RATCHET and BRAKED accuracy differ by < 5 points at matched effective base rate and matched samples_per_base",
+   "gate": "|acc(RATCHET) - acc(BRAKED)| < 0.05 at matched effective rate",
+   "falsifier": "the ratchet beats the brake by >= 5 points at matched rate"
+  }
+ },
+ "RO3": {
+  "by_point": {
+   "v10000_snr3": {
+    "uniform": 0.34125,
+    "prior": 0.354375
+   },
+   "v10000_snr10": {
+    "uniform": 0.535625,
+    "prior": 0.5375
+   },
+   "v3000_snr3": {
+    "uniform": 0.390625,
+    "prior": 0.37687499999999996
+   },
+   "v3000_snr10": {
+    "uniform": 0.716875,
+    "prior": 0.68875
+   },
+   "v1000_snr3": {
+    "uniform": 0.4375,
+    "prior": 0.41500000000000004
+   },
+   "v1000_snr10": {
+    "uniform": 0.75375,
+    "prior": 0.7525
+   },
+   "v300_snr3": {
+    "uniform": 0.465625,
+    "prior": 0.4925
+   },
+   "v300_snr10": {
+    "uniform": 0.7793749999999999,
+    "prior": 0.7793749999999999
+   },
+   "v100_snr3": {
+    "uniform": 0.47375,
+    "prior": 0.504375
+   },
+   "v100_snr10": {
+    "uniform": 0.745625,
+    "prior": 0.7481249999999999
+   }
+  },
+  "mean_gain": 0.0009374999999999745,
+  "slowdown_reduction": {
+   "snr3": {
+    "target": 0.47375,
+    "v_uniform": 100.0,
+    "v_prior": 300.0,
+    "slowdown_reduction": 3.0
+   },
+   "snr10": {
+    "target": 0.7793749999999999,
+    "v_uniform": 300.0,
+    "v_prior": 300.0,
+    "slowdown_reduction": 1.0
+   }
+  },
+  "gate_value": 3.0,
+  "passed": true,
+  "prereg": {
+   "name": "SEQUENCE PRIOR AS FREE CAPACITY",
+   "mechanism": "Real genomes are far from iid; an autoregressive prior over the 543 genomes supplies information the channel then does not have to carry. Costs zero hardware.",
+   "prediction": "the prior cuts the slowdown required for a fixed accuracy by >= 3x",
+   "gate": "required slowdown for the same accuracy falls by >= 3x with the prior",
+   "falsifier": "reduction < 3x"
+  }
+ },
+ "RO5": {
+  "configs": {
+   "adc30000_vlo100": {
+    "latency_s": 0.00023333333333333333,
+    "v_eff": 97.71986970684038,
+    "extra_slowdown_vs_passive": 102.33333333333334,
+    "duty_fraction_fast": 0.02280130293159609
+   },
+   "adc30000_vlo30": {
+    "latency_s": 0.00023333333333333333,
+    "v_eff": 29.791459781529294,
+    "extra_slowdown_vs_passive": 335.6666666666667,
+    "duty_fraction_fast": 0.006951340615690168
+   },
+   "adc30000_vlo10": {
+    "latency_s": 0.00023333333333333333,
+    "v_eff": 9.976720984369804,
+    "extra_slowdown_vs_passive": 1002.3333333333334,
+    "duty_fraction_fast": 0.002327901563019621
+   },
+   "adc100000_vlo100": {
+    "latency_s": 8.999999999999999e-05,
+    "v_eff": 99.10802775024777,
+    "extra_slowdown_vs_passive": 100.9,
+    "duty_fraction_fast": 0.008919722497522299
+   },
+   "adc100000_vlo30": {
+    "latency_s": 8.999999999999999e-05,
+    "v_eff": 29.91921811110003,
+    "extra_slowdown_vs_passive": 334.23333333333335,
+    "duty_fraction_fast": 0.0026927296299990027
+   },
+   "adc100000_vlo10": {
+    "latency_s": 8.999999999999999e-05,
+    "v_eff": 9.991008092716553,
+    "extra_slowdown_vs_passive": 1000.9000000000002,
+    "duty_fraction_fast": 0.0008991907283444898
+   },
+   "adc250000_vlo100": {
+    "latency_s": 3.5999999999999994e-05,
+    "v_eff": 99.64129135113592,
+    "extra_slowdown_vs_passive": 100.35999999999999,
+    "duty_fraction_fast": 0.0035870864886408923
+   },
+   "adc250000_vlo30": {
+    "latency_s": 3.5999999999999994e-05,
+    "v_eff": 29.96763495424941,
+    "extra_slowdown_vs_passive": 333.6933333333333,
+    "duty_fraction_fast": 0.0010788348583529786
+   },
+   "adc250000_vlo10": {
+    "latency_s": 3.5999999999999994e-05,
+    "v_eff": 9.996401295533609,
+    "extra_slowdown_vs_passive": 1000.3599999999999,
+    "duty_fraction_fast": 0.0003598704466392098
+   },
+   "adc1e+06_vlo100": {
+    "latency_s": 1.3999999999999998e-05,
+    "v_eff": 99.86019572598362,
+    "extra_slowdown_vs_passive": 100.14,
+    "duty_fraction_fast": 0.0013980427401637705
+   },
+   "adc1e+06_vlo30": {
+    "latency_s": 1.3999999999999998e-05,
+    "v_eff": 29.987405289778295,
+    "extra_slowdown_vs_passive": 333.4733333333333,
+    "duty_fraction_fast": 0.00041982367405689607
+   },
+   "adc1e+06_vlo10": {
+    "latency_s": 1.3999999999999998e-05,
+    "v_eff": 9.998600195972564,
+    "extra_slowdown_vs_passive": 1000.14,
+    "duty_fraction_fast": 0.00013998040274361588
+   }
+  },
+  "v_passive_ref": 10000.0,
+  "gate_value": 1002.3333333333334,
+  "passed": true,
+  "prereg": {
+   "name": "ADAPTIVE VOLTAGE BRAKE",
+   "mechanism": "Closed-loop control: detect translocation onset and drop the voltage to slow the strand, restore it to advance.",
+   "prediction": "achievable extra slowdown > 5x beyond passive braking at a realistic ADC+MCU loop latency",
+   "gate": "effective slowdown > 5x beyond passive at buildable latency",
+   "falsifier": "latency limits the extra slowdown to <= 5x"
+  }
+ },
+ "RO4": {
+  "by_cv": {
+   "cv0.5": {
+    "fixed_rate": 0.9033333333333333,
+    "joint_estimate": 0.9108333333333333,
+    "gain": 0.007499999999999951
+   },
+   "cv1.5": {
+    "fixed_rate": 0.7600000000000001,
+    "joint_estimate": 0.775,
+    "gain": 0.014999999999999902
+   },
+   "cv2.5": {
+    "fixed_rate": 0.5025000000000001,
+    "joint_estimate": 0.5133333333333333,
+    "gain": 0.01083333333333325
+   }
+  },
+  "gate_value": 0.014999999999999902,
+  "passed": false,
+  "prereg": {
+   "name": "VELOCITY AS SELF-CLOCK",
+   "mechanism": "Sequence-dependent velocity ruins fixed-rate alignment, but the velocity profile can be estimated jointly with the sequence, as a modem recovers its clock.",
+   "prediction": "joint per-read velocity estimation beats the fixed nominal-rate assumption when dwell CV is high",
+   "gate": "accuracy gain > 0.02 at dwell CV >= 1.5",
+   "falsifier": "no gain, or a loss, at high dwell CV"
+  }
+ },
+ "RO7": {
+  "by_cv": {
+   "cv0.5": {
+    "no_anchors": 0.8923303834808259,
+    "anchor_clock": 0.8196902654867256,
+    "gain": -0.0726401179941003
+   },
+   "cv1.5": {
+    "no_anchors": 0.7374631268436579,
+    "anchor_clock": 0.705014749262537,
+    "gain": -0.032448377581120846
+   },
+   "cv2.5": {
+    "no_anchors": 0.5158554572271387,
+    "anchor_clock": 0.528023598820059,
+    "gain": 0.012168141592920345
+   }
+  },
+  "gate_value": 0.012168141592920345,
+  "passed": false,
+  "prereg": {
+   "name": "PERIODIC ANCHORS AS A CLOCK",
+   "mechanism": "report4 killed fiducials for ALIGNMENT; here they serve a different function, calibrating VELOCITY between anchors.",
+   "prediction": "anchor-derived per-segment velocity calibration lowers base error at high dwell CV",
+   "gate": "base error falls by > 0.02 at dwell CV >= 1.5",
+   "falsifier": "no reduction"
+  }
+ },
+ "RO8": {
+  "by_point": {
+   "v1000_snr3": {
+    "single": 0.43875,
+    "fused": 0.58125,
+    "err_single": 0.56125,
+    "err_fused": 0.41874999999999996,
+    "err_ratio": 0.7461024498886413,
+    "beats_sqrt2": false
+   },
+   "v1000_snr10": {
+    "single": 0.756875,
+    "fused": 0.881875,
+    "err_single": 0.24312500000000004,
+    "err_fused": 0.11812500000000004,
+    "err_ratio": 0.4858611825192803,
+    "beats_sqrt2": true
+   }
+  },
+  "gate_value": 0.4858611825192803,
+  "passed": true,
+  "prereg": {
+   "name": "TWO PORES IN SERIES",
+   "mechanism": "One molecule through two pores at a known separation gives two looks with intrinsic co-registration via the fixed delay.",
+   "prediction": "fused accuracy beats a single pore by more than sqrt(2) worth of averaging",
+   "gate": "fused error < single-pore error / sqrt(2)",
+   "falsifier": "fusion is no better than plain averaging"
+  }
+ },
+ "RO9": {
+  "by_point": {
+   "v1000_snr3": {
+    "acc4": 0.436875,
+    "acc3_AGY": 0.47687500000000005,
+    "per_base_acc": {
+     "A": 0.8942731277533039,
+     "C": 0.8934010152284264,
+     "G": 0.8793103448275862,
+     "T": 0.9212962962962963
+    }
+   },
+   "v1000_snr10": {
+    "acc4": 0.7625000000000001,
+    "acc3_AGY": 0.7799999999999999,
+    "per_base_acc": {
+     "A": 0.9444444444444444,
+     "C": 0.9566563467492261,
+     "G": 0.9531772575250836,
+     "T": 0.9590643274853801
+    }
+   },
+   "v10000_snr10": {
+    "acc4": 0.5487500000000001,
+    "acc3_AGY": 0.5725,
+    "per_base_acc": {
+     "A": 0.9375,
+     "C": 0.9423868312757202,
+     "G": 0.9333333333333333,
+     "T": 0.9515418502202643
+    }
+   }
+  },
+  "gate_value": 0.040000000000000036,
+  "passed": false,
+  "prereg": {
+   "name": "ASYMMETRIC ALPHABET COST",
+   "mechanism": "If C/T are the confusable pair, a 3-symbol alphabet {A, G, pyrimidine} may be nearly free and is worth more than a 2-bit fallback.",
+   "prediction": "3-letter accuracy exceeds 4-letter accuracy by >= 10 points at the same physical configuration",
+   "gate": "acc(3-letter) - acc(4-letter) >= 0.10",
+   "falsifier": "the 3-letter alphabet buys < 10 points"
+  }
+ },
+ "RO1": {
+  "acc_by_N": {
+   "1": 0.3583333333333332,
+   "5": 0.3541666666666667,
+   "20": 0.3325
+  },
+  "gate_value": 0.3325,
+  "passed": false,
+  "decoder": "hmm",
+  "ctc_acc_by_N": {
+   "1": 0.27666666666666667,
+   "5": 0.275,
+   "20": 0.27166666666666667
+  },
+  "ctc_gate_value": 0.27166666666666667,
+  "prereg": {
+   "name": "PASSIVE BRAKING SUFFICIENCY",
+   "mechanism": "LiCl + glycerol + low voltage gives ~50-100x slowdown; combined with a CTC decoder and N=20 re-reads that may be enough for base resolution without an enzyme.",
+   "prediction": "consensus base accuracy >= 0.90 at v=1e4 b/s, 30 kSPS, SNR 3, w=4, N=20",
+   "gate": "90% consensus base accuracy at v=1e4, 30 kSPS, SNR 3, N=20",
+   "falsifier": "consensus accuracy stays below 0.90 at N=20"
+  }
+ }
+}

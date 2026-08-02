@@ -1,0 +1,90 @@
+{
+ "id": "Q48E",
+ "block": "Q48",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": 0.0,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "ONE-PAGE HANDOFF regenerated from 147 findings. 0 line(s) degraded to NOT RUN. The project's headline was never a number; it was an interval whose width is set by one unmeasured parameter. Thirteen sessions of simulation narrowed the sampling error to 0.007 and left the parameter error at several tenths of accuracy. The next hour of reading a methods section is worth more than the last hundred hours of compute -- and that is the finding, not a complaint about the compute.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "The kill criterion and the one-page handoff: $400 and a bench tomorrow -- what to buy, what to measure first, what result means stop, and what the device is good for at each achievable tier.",
+ "prediction": "one page, regenerated from findings on every item, degrading to NOT RUN per line. It supersedes Q37E and Q43F rather than appending to them.",
+ "param_marks": {
+  "handoff": "DERIVED from everything on disk"
+ },
+ "seed": 1337,
+ "wall_s": 0.0029993057250976562,
+ "t": "2026-07-30 10:46:07",
+ "detail": {
+  "handoff": {
+   "1. WHAT THIS IS": "a simulated solid-state nanopore sequencer, anchored to two published measurements (Lee 2014 blockade and noise, Venta 2013 homopolymer levels) with one derived parameter and five still chosen. No hardware has been built or measured.",
+   "2. THE NUMBER": "de-novo consensus [0.16559244791666664, 0.9522786458333332] at coverage 20 and [0.23723958333333334, 0.8475911458333334] at coverage 1, single-read [0.16537109375, 0.8242968749999999], across the s_b interval four published sources support. An INTERVAL, not a point -- the parameter uncertainty is orders of magnitude larger than the sampling uncertainty.",
+   "3. THE CEILING": "0.5117489512780035 of the per-read error is systematic within one pore, so coverage cannot remove it. Fitted asymptotes: [0.8161597304655245, 0.8955374725619664].",
+   "4. WHAT IT IS FOR": "highest task rung that clears: 1 (robustly: 1). P(useful device) = 0.5714285714285714.",
+   "5. WHAT TO BUY, $400 AND A BENCH TOMORROW": [
+    "$0 -- READ THE METHODS SECTION of the homopolymer paper and write down the KCl concentration. It moves the derived s_b by up to 3.5x (Q44F). Do this before spending anything.",
+    "$0 -- flip the sign of BASE_C and re-run one accuracy point. The pipeline should be invariant; if it is not, that is a bug worth finding, and if it is, external consistency improves for free (Q44A).",
+    [
+     {
+      "item": "solid-state nanopore chip, 1.5 nm pore in 5 nm SiN",
+      "usd": 150,
+      "why": "B1/B2: the configuration the published discrimination was achieved at and the one the model reproduces (B2 PASS 1.0000 vs gate 0.75)",
+      "mark": "ASSUMED price"
+     },
+     {
+      "item": "low-noise transimpedance amplifier / headstage",
+      "usd": 180,
+      "why": "B1: the model sits at 12.1 pA in-band against the published sub-10 pA, so the front end is the term that decides whether the rig matches the paper",
+      "mark": "ASSUMED price"
+     },
+     {
+      "item": "salts, ssDNA homopolymer oligos (A40, T40), consumables",
+      "usd": 70,
+      "why": "B2/B4: the 2-way and 4-way homopolymer discrimination ladder is the cheapest real test",
+      "mark": "ASSUMED price"
+     }
+    ],
+    "a SECOND PORE if Q45E's gain held -- it is the only purchase that attacks a systematic term."
+   ],
+   "6. WHAT TO MEASURE FIRST": [
+    "the open-pore conductance vs KCl concentration -- it pins C*, which is worth a factor of up to 3.5 on the derived s_b",
+    "the in-band current noise at the operating salt -- the model says 19 pA at the live spec against a published sub-10 pA, and which of those a real device gives decides whether every number here is a floor or already optimistic",
+    "the blockade of a homopolymer vs a mixed-sequence strand -- one number, and it pins s_b directly with no k_hp conversion at all"
+   ],
+   "7. WHAT RESULT MEANS STOP": "THE PROJECT ENDS if the measured s_b on this project's own pores is at or below 0.03 of the blocked current, OR if the 1/f corner is at or above 50 kHz. UNCHANGED from Q37D. What changed is the best estimate it is compared against: s_b is no longer a chosen 0.1426 (boost x3) but an externally derived interval whose LOWER END sits below the threshold.",
+   "8. WHAT IT IS GOOD FOR AT EACH TIER": [
+    "At ~0.77 single read, ~0.90 at modest depth this device can AMR gene presence / absence, and it cannot strain ID / sub-species typing.",
+    "At ~0.95 consensus at depth this device can AMR gene presence / absence, and it cannot strain ID / sub-species typing.",
+    "At ~0.99 consensus at depth this device can de-novo draft assembly, and it cannot single point-variant calling, de novo.",
+    "At reference-guided, known reference this device can de-novo draft assembly, and it cannot single point-variant calling, de novo."
+   ],
+   "9. THE THREE NUMBERS NOT TO TRUST": [
+    "any single value of s_b -- the four published endpoints do not intersect (Q44D), and the two solid-state ones intersect only on boost [0.30, 0.56]",
+    "0.9229, the old live claim -- it used a CHOSEN x3 that no source supports",
+    "any re-anchored-noise number quoted without its condition: they all require a 4.8x corner reduction Q39E cannot buy"
+   ],
+   "10. WHAT WOULD CHANGE THE VERDICT MOST": "The BOM's top line is not hardware: verifying the published rig's SALT is free and moves the derived s_b by up to 3.5x. Coverage is free and buys the stochastic term (0.48825104872199654 of the per-read error). A SECOND PORE buys 0.0077473958333333336 at 2 pores and 0.013134765625 at 5, and it is the only purchase that attacks the SYSTEMATIC map term -- FAVOURED -- it buys down a systematic term. The 4.8x corner reduction is worth 0.13147786458333333 but has no known price. Five parameters remain CHOSEN, ranked by influence with BASE_C and C* at the top -- both now with a specific, cheap way to settle them."
+  },
+  "supersedes": [
+   "Q37E",
+   "Q43F"
+  ],
+  "n_findings_on_disk": 147,
+  "degraded_lines": [],
+  "kill_criterion": "THE PROJECT ENDS if the measured s_b on this project's own pores is at or below 0.03 of the blocked current, OR if the 1/f corner is at or above 50 kHz. UNCHANGED from Q37D. What changed is the best estimate it is compared against: s_b is no longer a chosen 0.1426 (boost x3) but an externally derived interval whose LOWER END sits below the threshold.",
+  "the_honest_summary": "The project's headline was never a number; it was an interval whose width is set by one unmeasured parameter. Thirteen sessions of simulation narrowed the sampling error to 0.007 and left the parameter error at several tenths of accuracy. The next hour of reading a methods section is worth more than the last hundred hours of compute -- and that is the finding, not a complaint about the compute.",
+  "reading": "ONE-PAGE HANDOFF regenerated from 147 findings. 0 line(s) degraded to NOT RUN. The project's headline was never a number; it was an interval whose width is set by one unmeasured parameter. Thirteen sessions of simulation narrowed the sampling error to 0.007 and left the parameter error at several tenths of accuracy. The next hour of reading a methods section is worth more than the last hundred hours of compute -- and that is the finding, not a complaint about the compute."
+ },
+ "rows": []
+}

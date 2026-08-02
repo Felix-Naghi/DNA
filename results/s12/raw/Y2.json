@@ -1,0 +1,131 @@
+{
+ "id": "Y2",
+ "block": "Q9",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": 0.0,
+ "sd_pool": null,
+ "sd_seed": null,
+ "n_pools": 8,
+ "verdict": "MEASURED",
+ "note": "tolerance (draw+pool averaged, decoder-exact) None nm; joint yield over three assumed d->L_eff maps 0.000..0.000 of fabricated pores",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "9c/9d. The maximum effective sensing length clearing 0.90 is small enough that only a minority of CBD pores land inside it, and that yield -- not the tolerance -- is the buy gate.",
+ "prediction": "from Y1/Y1b: the interpolated crossing of 0.90 in L_eff and the diameter window, both draw- and pool-averaged, quoted with the single-pore criterion (fraction of individual maps clearing 0.90) beside the population mean. Then a Monte-Carlo yield over 200,000 fabricated pores with d ~ N(1.3, 0.6) nm (EXTERNAL EVIDENCE, as supplied) under THREE assumed d -> L_eff maps: the double-cone equivalent length with theta ~ N(10, 3) deg, L_eff = d, and an independent lognormal with the same median and cv 0.46. Report the yield under each and the spread between them. No gate: the yield figure is the deliverable.",
+ "param_marks": {
+  "accuracy": "SIMULATED (end-to-end simulate-and-decode, no surrogate)",
+  "decoder": "SIMULATED (session 8 tuned HMM, imported unchanged)",
+  "molecule_pool": "SIMULATED (real genome reads; pool now integer-seeded and reproducible -- see tests/determinism.py)",
+  "mult_frac": "ASSUMED (swept; the literature argues for 1.0)",
+  "s_b_x3_enhancement": "ASSUMED (report10's stated load-bearing number)",
+  "alpha_H": "EXTERNAL EVIDENCE (Smeets PNAS 2008, 1.1e-4)",
+  "C_star": "ASSUMED (0.37 M blockade/enhancement crossover)",
+  "base_rise": "EXTERNAL EVIDENCE (0.34 nm per base)",
+  "membrane_thickness": "EXTERNAL EVIDENCE (CBD literature: ~10 nm SiN)",
+  "effective_sensing_length": "ASSUMED (constriction-profile derived)",
+  "pool_variance": "MEASURED (report11 P1f; re-measured this session)"
+ },
+ "seed": 1337,
+ "wall_s": 0.028516530990600586,
+ "t": "2026-07-26 23:06:39",
+ "detail": {
+  "required_cone_half_angle_deg": null,
+  "cone_angle_reading": null,
+  "tolerance_L_eff_nm_population_mean": null,
+  "tolerance_L_eff_nm_median_pore": null,
+  "tolerance_L_eff_nm_strict_lower_2sem": null,
+  "interpolated_crossing_nm": null,
+  "tolerance_used_for_yield_nm": null,
+  "diameter_window_nm": null,
+  "d_window_used_for_yield_nm": [
+   1.2,
+   2.2
+  ],
+  "cbd_precision_external": "1.3 +- 0.6 nm diameter, automated CBD in ~10 nm SiN (EXTERNAL EVIDENCE, as supplied)",
+  "cbd_precision_is_on_DIAMETER": "the quoted 1.3 +- 0.6 nm is a DIAMETER figure. No published precision on the effective SENSING LENGTH exists in this tree, so every d -> L_eff map below is ASSUMED and the yield is quoted as a RANGE across three of them rather than as one number.",
+  "yield_models": {
+   "double_cone_theta_N(10,3)deg": {
+    "n": 20000,
+    "median_L_eff_nm": 4.2296289108520755,
+    "p10_L_eff_nm": 2.237511189179953,
+    "p90_L_eff_nm": 5.915735482967759,
+    "frac_L_inside_tolerance": 0.0,
+    "frac_d_inside_window": 0.49775,
+    "joint_yield": 0.0,
+    "pores_per_usable_pore": null
+   },
+   "L_eff_equals_d": {
+    "n": 20000,
+    "median_L_eff_nm": 1.293109882837398,
+    "p10_L_eff_nm": 0.5321293548159977,
+    "p90_L_eff_nm": 2.053190238093369,
+    "frac_L_inside_tolerance": 0.0,
+    "frac_d_inside_window": 0.49775,
+    "joint_yield": 0.0,
+    "pores_per_usable_pore": null
+   },
+   "independent_lognormal_median_of_cone_cv0.46": {
+    "n": 20000,
+    "median_L_eff_nm": 4.201376628750049,
+    "p10_L_eff_nm": 2.4084829935538403,
+    "p90_L_eff_nm": 7.325607802374419,
+    "frac_L_inside_tolerance": 0.0,
+    "frac_d_inside_window": 0.49775,
+    "joint_yield": 0.0,
+    "pores_per_usable_pore": null
+   }
+  },
+  "joint_yield_min": 0.0,
+  "joint_yield_max": 0.0,
+  "joint_yield_median": 0.0,
+  "required_L_eff_precision_statement": null,
+  "buy_gate": "the buy gate is the JOINT YIELD, not the tolerance: a tolerance that only one pore in N meets is a cost multiplier on every downstream number.",
+  "marks": {
+   "tolerance": "MEASURED (draw- and pool-averaged, decoder-exact rows only)",
+   "cbd_diameter_spread": "EXTERNAL EVIDENCE (as supplied)",
+   "d_to_L_eff_map": "ASSUMED (three variants)",
+   "theta": "ASSUMED N(10, 3) deg",
+   "d_min_thread": "ASSUMED 1.2 nm"
+  }
+ },
+ "rows": [
+  {
+   "model": "double_cone_theta_N(10,3)deg",
+   "n": 20000,
+   "median_L_eff_nm": 4.2296289108520755,
+   "p10_L_eff_nm": 2.237511189179953,
+   "p90_L_eff_nm": 5.915735482967759,
+   "frac_L_inside_tolerance": 0.0,
+   "frac_d_inside_window": 0.49775,
+   "joint_yield": 0.0,
+   "pores_per_usable_pore": null
+  },
+  {
+   "model": "L_eff_equals_d",
+   "n": 20000,
+   "median_L_eff_nm": 1.293109882837398,
+   "p10_L_eff_nm": 0.5321293548159977,
+   "p90_L_eff_nm": 2.053190238093369,
+   "frac_L_inside_tolerance": 0.0,
+   "frac_d_inside_window": 0.49775,
+   "joint_yield": 0.0,
+   "pores_per_usable_pore": null
+  },
+  {
+   "model": "independent_lognormal_median_of_cone_cv0.46",
+   "n": 20000,
+   "median_L_eff_nm": 4.201376628750049,
+   "p10_L_eff_nm": 2.4084829935538403,
+   "p90_L_eff_nm": 7.325607802374419,
+   "frac_L_inside_tolerance": 0.0,
+   "frac_d_inside_window": 0.49775,
+   "joint_yield": 0.0,
+   "pores_per_usable_pore": null
+  }
+ ]
+}
