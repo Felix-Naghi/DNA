@@ -338,6 +338,9 @@ def main():
     H["X3_verdict"] = v3; H["X3_axopatch_d_edge"] = round(ax["d_edge"], 5); H["X3_axopatch_margin_x"] = round(0.015 / ax["d_edge"], 1)
     H["X3_e16_d_edge"] = round(e16["d_edge"], 4); H["X3_density_pass"] = X3["density_only_pass"]
     H["X3_cmos_d_edge"] = round([r for r in X3["rows"] if "CMOS" in r["cfg"]][0]["d_edge"], 3)
+    # ---- A2 (XR6): Latin-hypercube test of the X1 survival
+    from src.xr import a2_check
+    a2_check.run(chk, H, git, pre)
     # ---- Y0: honest BOM re-price (two paths) + DAQ spec test
     pre_y = None
     for l in open(ROOT / "results/s13/prereg13.jsonl", encoding="utf8"):

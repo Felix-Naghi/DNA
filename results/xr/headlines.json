@@ -317,6 +317,84 @@
   "Elements e16 (16-channel)"
  ],
  "X3_cmos_d_edge": 0.06,
+ "A2_verdict": "KILL",
+ "A2_P": 0.0302,
+ "A2_n_surv": 121,
+ "A2_n": 4000,
+ "A2_P_wilson": [
+  0.0254,
+  0.036
+ ],
+ "A2_P_lower_upper": [
+  0.023,
+  0.039
+ ],
+ "A2_elasticity": {
+  "p": 0.016,
+  "h": 0.069,
+  "sigma": 0.149,
+  "e": 0.036,
+  "w": 0.068,
+  "r": 0.001
+ },
+ "A2_spearman": {
+  "p": 0.057,
+  "h": 0.282,
+  "sigma": 0.845,
+  "e": 0.138,
+  "w": 0.296,
+  "r": -0.004
+ },
+ "A2_box": {
+  "p": [
+   0.0,
+   0.02
+  ],
+  "h": [
+   0.001,
+   0.911
+  ],
+  "sigma": [
+   0.5,
+   1.403
+  ],
+  "e": [
+   0.0,
+   0.096
+  ],
+  "w": [
+   1.0,
+   5.0
+  ],
+  "r": [
+   0.041,
+   1.988
+  ]
+ },
+ "A2_survivor_w": {
+  "1": 42,
+  "2": 45,
+  "3": 19,
+  "4": 13,
+  "5": 2
+ },
+ "A2_cond": {
+  "sigma<=0.7": [
+   971,
+   0.095
+  ],
+  "e<=0.02": [
+   800,
+   0.05
+  ],
+  "both": [
+   200,
+   0.175
+  ]
+ },
+ "A2_surv_e_gt_0.02": 81,
+ "A2_wide_P": 0.315,
+ "A2_tight_P": 0.0115,
  "Y0_sin_total": 702.97,
  "Y0_sin_low": 603.69,
  "Y0_sin_high": 878.08,
@@ -334,5 +412,5 @@
  "Y0_protein_fe_allin_high": 6778.37,
  "Y0_daq_sin": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
  "Y0_daq_protein": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
- "n_checks": 138
+ "n_checks": 160
 }
