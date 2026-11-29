@@ -341,6 +341,9 @@ def main():
     # ---- A2 (XR6): Latin-hypercube test of the X1 survival
     from src.xr import a2_check
     a2_check.run(chk, H, git, pre)
+    from src.xr import a1_check
+    a1_check.run(chk, H, git, pre)
+    a1_check.run_a67(chk, H, git, pre)
     from src.xr import a3_check
     a3_check.run(chk, H, git, pre)
     from src.xr import a4_check

@@ -395,6 +395,89 @@
  "A2_surv_e_gt_0.02": 81,
  "A2_wide_P": 0.315,
  "A2_tight_P": 0.0115,
+ "A1_acc_0p0023_c20_live": {
+  "0.0833": 0.978,
+  "0.1118": 0.983,
+  "0.1500": 0.985
+ },
+ "A1_acc_c1_live_0p0023": {
+  "0.0833": 0.926,
+  "0.1118": 0.941,
+  "0.1500": 0.953
+ },
+ "A1_amp_passes_by_sb": {
+  "0.0023": [
+   "0.0833",
+   "0.1118",
+   "0.1500"
+  ],
+  "0.015": [
+   "0.1118",
+   "0.1500"
+  ],
+  "0.02": [
+   "0.1500"
+  ],
+  "0.03": []
+ },
+ "A1_unbraked_0p0023_c20": {
+  "0.0833": 0.919,
+  "0.1118": 0.963,
+  "0.1500": 0.976
+ },
+ "A1_unbraked_0p0023_c1": {
+  "0.0833": 0.749,
+  "0.1118": 0.813,
+  "0.1500": 0.853
+ },
+ "A1_gain_usd_per_0p1_live": {
+  "0.0833": 990,
+  "0.1118": 1227,
+  "0.1500": 2163
+ },
+ "A1_gain_live": {
+  "0.0833": 0.521,
+  "0.1118": 0.42,
+  "0.1500": 0.238
+ },
+ "A1_c50_below_c20_all": true,
+ "A1_verif_any_pass": false,
+ "A1_ratchet_c1_0p0833": {
+  "ratchet_clean": 0.928,
+  "ratchet_default": 0.91,
+  "ratchet_slip3x": 0.9
+ },
+ "A1_ratchet_gate_still_pass": true,
+ "A1_gate": "PASS",
+ "A1_n_rows": 254,
+ "A1_gate_min_passing_coverage": {
+  "0.0833": {
+   "motor_live_spec": 1,
+   "motor_ont": 1
+  },
+  "0.1118": {
+   "motor_live_spec": 1,
+   "motor_ont": 1
+  },
+  "0.1500": {
+   "motor_live_spec": 1,
+   "motor_ont": 1
+  }
+ },
+ "A6_sin_a_pos_c20": {
+  "0.0266": 0.99,
+  "0.0141": 0.338
+ },
+ "A6_sin_eer_c20_high": [
+  0.075,
+  0.0,
+  0.029
+ ],
+ "A6_sin_aneg_N3_c1_c20_high": [
+  0.148,
+  0.787
+ ],
+ "A7_verdict": "ACCEPTABLE",
  "A3_m1_n_by_record_s": {
   "2.0": 2.406,
   "6.0": 2.171,
@@ -438,5 +521,5 @@
  "Y0_protein_fe_allin_high": 6778.37,
  "Y0_daq_sin": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
  "Y0_daq_protein": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
- "n_checks": 181
+ "n_checks": 199
 }

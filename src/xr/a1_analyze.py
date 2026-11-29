@@ -144,6 +144,16 @@ def analyse():
             if r and base:
                 var[f"{sb:.4f}|{tag}"] = dict(acc=r["acc"], base=base["acc"], delta=r["acc"] - base["acc"], draws=r["n_draws_clearing_090"], row_pass=r["row_pass"])
     S["variants_denovo"] = var
+    rat = {}
+    for r in rows.values():
+        if r["task"] == "denovo" and r["tag"].startswith("ratchet"):
+            rat.setdefault(f"{r['amp']:g}|{r['s_b']:.4f}|{r['tag']}", {})[r["c"]] = dict(acc=r["acc"], single=r["single_read_acc"], draws=r["n_draws_clearing_090"], row_pass=r["row_pass"])
+    S["ratchet_denovo"] = rat
+    ratv = {}
+    for r in rows.values():
+        if r["task"] == "verification" and r["tag"].startswith("ratchet"):
+            ratv.setdefault(f"{r['amp']:g}|{r['s_b']:.4f}|{r['tag']}", {})[r["c"]] = dict(a_pos=r["a_pos"], eer=[r["N1"]["eer"], r["N2"]["eer"], r["N3"]["eer"]], a_neg=[r["N1"]["a_neg"], r["N2"]["a_neg"], r["N3"]["a_neg"]], passes=r["pass_eer_le_0.05_all"])
+    S["ratchet_verification"] = ratv
     # ---------------- verification
     ver = {}
     for r in rows.values():
@@ -162,6 +172,7 @@ def analyse():
         pc = [c for c, x in v["by_c"].items() if x["passes"]]
         v["min_passing_c"] = min(pc) if pc else None
     S["verification_summary"] = vsum
+    S = json.loads(json.dumps(S))
     json.dump(S, open(RESXR / "a1_summary.json", "w"), indent=1)
     return S
 
@@ -241,19 +252,24 @@ def block(S):
     L.append("")
     L.append("## 6. Verification of an OWW-2 window on the protein path (slip-and-hopping motion model of the simulator)")
     L.append("EER of the reference-guided consensus accuracy for the true window against N1 (shifted), N2 (other genome), N3 (GC-matched shuffle of the target); 120 trials per class; pass = EER <= 0.05 on all three. `a_neg(N3)` is the measured agreement of a mismatched molecule with the claim (X2 had to assume it).")
+    ref = S["verification"].get("vf_a0.0023_sb0.1500_motor_live_spec_c20")
+    if ref:
+        n1 = np.array(ref["raw"]["N1"]); ps = np.array(ref["raw"]["pos"])
+        L.append(f"**Why N1 fails (not isolated).** At amp 0.0023, s_b 0.1500, c = 20 the positives all score at least {ps.min():.3f}, yet {float((n1 > 0.9).mean()):.1%} of the N1 negatives (same genome, claim shifted by 10 to L/2 bases) score above 0.9. Shifts of up to 60 bases are about 10% of the registered |d| range and leave most of the claimed target inside the read, which fits this but was not tested here; N2 and N3 are separated almost perfectly (EER near 0) at every row. The same N1 failure appears for SiN (A6) and under every motion, so it belongs to the statistic and the registered N1 definition, not to the amplifier or the motor.")
     L.append("| amp | s_b | arm | c | a_pos | a_neg N1 / N2 / N3 | EER N1 / N2 / N3 | pass |")
     L.append("|---|---|---|---|---|---|---|---|")
     for k, v in sorted(S["verification_summary"].items(), key=lambda kv: (kv[1]["amp"], kv[1]["arm"], kv[1]["s_b"])):
-        for c, x in sorted(v["by_c"].items()):
+        for c, x in sorted(v["by_c"].items(), key=lambda kv: int(kv[0])):
             L.append(f"| {v['amp']:g} | {v['s_b']:.4f} | {v['arm']} | {c} | {x['a_pos']:.3f} | " + " / ".join(f"{a:.3f}" for a in x["a_neg"]) + " | " + " / ".join(f"{e:.3f}" for e in x["eer"]) + f" | {x['passes']} |")
     L.append("")
     L.append("## 7. Variants at amp 0.0023, motor_live_spec, c=20 (de novo; against the baseline row)")
+    L.append("**Premise correction A1-1:** `skip0` and `skip0.09` are bit-identical to the baseline BY CONSTRUCTION: in the braked motion only dwell times are random and the base index advances by exactly +1; `p_stay`/`p_skip`/`p_back` are read only by the `ratchet` motion. The registered A1 rows therefore contain dwell jitter but no slips or hops. Section 7b carries the slip-and-hopping reading.")
     L.append("| s_b | variant | accuracy | baseline | delta | draws >= 0.90 | row passes |")
     L.append("|---|---|---|---|---|---|---|")
     for k, v in S["variants_denovo"].items():
         sb, tag = k.split("|")
         L.append(f"| {sb} | {tag} | {v['acc']:.3f} | {v['base']:.3f} | {v['delta']:+.3f} | {v['draws']}/8 | {v['row_pass']} |")
-    vv = [r for r in S["verification"].values() if r["tag"]]
+    vv = [r for r in S["verification"].values() if r["tag"] and not r["tag"].startswith("ratchet")]
     if vv:
         L.append("")
         L.append("Verification variants (c=20):")
@@ -262,6 +278,21 @@ def block(S):
         for r in sorted(vv, key=lambda r: (r["s_b"], r["tag"])):
             L.append(f"| {r['s_b']:.4f} | {r['tag']} | {r['a_pos']:.3f} | {r['N1']['eer']:.3f} / {r['N2']['eer']:.3f} / {r['N3']['eer']:.3f} | {r['pass_eer_le_0.05_all']} |")
     L.append("")
+    if S.get("ratchet_denovo"):
+        L.append("## 7b. Ratchet motion (slips and hops), A1-1: motor_live_spec kinetics, de novo (accuracy / draws >= 0.90 of 8, `*` = row passes) and verification")
+        L.append("| amp | s_b | motion | c=1 | c=5 | c=20 | c=50 |")
+        L.append("|---|---|---|---|---|---|---|")
+        for k, v in sorted(S["ratchet_denovo"].items()):
+            amp, sb, tag = k.split("|")
+            L.append(f"| {amp} | {sb} | {tag} | " + " | ".join((f"{v[str(c)]['acc']:.3f} / {v[str(c)]['draws']}{'*' if v[str(c)]['row_pass'] else ''}" if str(c) in v else "-") for c in COVS) + " |")
+        L.append("Verification under ratchet motion (a_pos; EER N1 / N2 / N3; a_neg N3):")
+        L.append("| amp | s_b | motion | c | a_pos | EER N1 / N2 / N3 | a_neg N3 | pass |")
+        L.append("|---|---|---|---|---|---|---|---|")
+        for k, v in sorted(S["ratchet_verification"].items()):
+            amp, sb, tag = k.split("|")
+            for c, x in sorted(v.items(), key=lambda kv: int(kv[0])):
+                L.append(f"| {amp} | {sb} | {tag} | {c} | {x['a_pos']:.3f} | " + " / ".join(f"{e:.3f}" for e in x["eer"]) + f" | {x['a_neg'][2]:.3f} | {x['passes']} |")
+        L.append("")
     L.append("## 8. Reading and limits")
     L.append("Every protein-pore number (open current, blockade, 1/f corner, s_b bracket) is ASSUMED or an external range; the decoder is the session-8 HMM; accuracies are simulated end to end. The amplifier delta is a floor on the cost of the protein route: the pore, bilayer, chamber and enzyme motor are not priced. A pass here says the model clears 0.90; it is not a bench result and the s_b of any protein pore in a home lab is unmeasured.")
     return "\n".join(L) + "\n"

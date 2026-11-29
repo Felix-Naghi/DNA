@@ -60,7 +60,47 @@ def run(chk, H, git, pre):
                 neg = np.array(r["raw"][cls])
                 okv &= abs(auc_ref(pos, neg) - r[cls]["auc"]) < 1e-9 and abs(eer_ref(pos, neg) - r[cls]["eer"]) < 0.01
         chk("A1 verification AUC and EER recomputed from the stored raw scores (6 rows)", okv)
+    cv = S["curves"]
+    H["A1_acc_0p0023_c20_live"] = {f"{sb:.4f}": round(cv[f"0.0023|{sb:.4f}|motor_live_spec"]["acc"][2], 3) for sb in AN.SB}
+    H["A1_acc_c1_live_0p0023"] = {f"{sb:.4f}": round(cv[f"0.0023|{sb:.4f}|motor_live_spec"]["acc"][0], 3) for sb in AN.SB}
+    H["A1_amp_passes_by_sb"] = {f"{amp:g}": [f"{sb:.4f}" for sb in AN.SB if any(cv.get(f"{amp:g}|{sb:.4f}|{a}", {}).get("min_passing_coverage") for a in AN.MOTORS)] for amp in AN.AMPS}
+    H["A1_unbraked_0p0023_c20"] = {f"{sb:.4f}": round(cv[f"0.0023|{sb:.4f}|no_motor_1e4"]["acc"][2], 3) for sb in AN.SB}
+    H["A1_unbraked_0p0023_c1"] = {f"{sb:.4f}": round(cv[f"0.0023|{sb:.4f}|no_motor_1e4"]["acc"][0], 3) for sb in AN.SB}
+    g = S["gain_0p030_to_0p0023_c20"]
+    H["A1_gain_usd_per_0p1_live"] = {k.split("|")[0]: round(v["usd_per_0p1"]) for k, v in g.items() if k.endswith("motor_live_spec") and v["gain"] > 0}
+    H["A1_gain_live"] = {k.split("|")[0]: round(v["gain"], 3) for k, v in g.items() if k.endswith("motor_live_spec")}
+    H["A1_c50_below_c20_all"] = all(d.get("accuracy_falls_20_to_50") for d in cv.values() if "fit" in d)
+    H["A1_verif_any_pass"] = any(x["passes"] for v in S["verification_summary"].values() for x in v["by_c"].values())
+    rv = S["ratchet_denovo"]
+    H["A1_ratchet_c1_0p0833"] = {t: round(rv[f"0.0023|0.0833|{t}"]["1"]["acc"], 3) for t in ("ratchet_clean", "ratchet_default", "ratchet_slip3x")}
+    H["A1_ratchet_gate_still_pass"] = all(rv[f"0.0023|{sb}|{t}"][c]["row_pass"] for sb in ("0.0833", "0.1500") for t in ("ratchet_default", "ratchet_slip3x") for c in ("5", "20"))
     H["A1_gate"] = S["gate_verdict"]; H["A1_n_rows"] = S["n_rows"]
     H["A1_gate_min_passing_coverage"] = S["gate_min_passing_coverage"]
     from src.xr import a1_analyze
     chk("PROTEIN_PATH_A1.md equals its regeneration from a1_summary.json (run a1_analyze if this fails)", (ROOT / "PROTEIN_PATH_A1.md").read_text(encoding="utf-8") == a1_analyze.block(S))
+
+
+def run_a67(chk, H, git, pre):
+    from src.xr import a67_report as R
+    for rid, tok in (("XR10", "A6"), ("XR11", "A7")):
+        chk(f"prereg {rid} ({tok}) row present with its gate text", pre.get(rid) is not None and tok in pre[rid]["gate"])
+        rc = git("log", "--format=%H", "-S", f'"id": "{rid}"', "--", "results/s13/prereg13.jsonl").split()[-1]
+        fin = git("show", "--name-only", "--format=", rc).split()
+        chk(f"{rid} registration commit has no A6/A7 result or sn_ rows", not any(("results/xr/a1/sn_" in f or "a67_" in f or "a6_a7" in f) for f in fin), rc[:8])
+    from src.xr.xr_check import auc_ref, eer_ref
+    ok = True; n = 0
+    for f in sorted((RESXR / "a1").glob("sn_*.json")):
+        r = json.load(open(f)); pos = np.array(r["raw"]["pos"]); n += 1
+        for cls in ("N1", "N2", "N3"):
+            neg = np.array(r["raw"][cls])
+            ok &= abs(auc_ref(pos, neg) - r[cls]["auc"]) < 1e-9 and abs(eer_ref(pos, neg) - r[cls]["eer"]) < 0.01
+        ok &= abs(pos.mean() - r["a_pos"]) < 1e-9 and r["pass_eer_le_0.05_all"] == all(r[c]["eer"] <= 0.05 for c in ("N1", "N2", "N3"))
+    chk("A6 SiN verification AUC, EER, a_pos and the pass flag recomputed from the stored raw scores", ok, f"{n} rows")
+    S = R.analyse()
+    chk("A7 verdict recomputed from the stored rows and the gate tolerance 2 x COMBINED_SD (Q75D gate value)", S["a7_verdict"] == json.load(open(RESXR / "a67_summary.json"))["a7_verdict"] and abs(S["gate_tol"] - 2 * 0.00723118247591637) < 1e-9, S["a7_verdict"])
+    chk("A7 proxy frequencies are twice the ADS1256 -3 dB points (6106 and 4807 Hz, to the nearest Hz) read in Y0", {x["f_sample"] for x in S["a7"]} == {12212, 9614} and abs(2 * 6106 - 12212) == 0 and abs(2 * 4807 - 9614) == 0)
+    chk("SIN_VERIFICATION_AND_DAQ_FILTER.md equals its regeneration (run a67_report if this fails)", (ROOT / "SIN_VERIFICATION_AND_DAQ_FILTER.md").read_text(encoding="utf-8") == R.block(json.load(open(RESXR / "a67_summary.json"))))
+    H["A6_sin_a_pos_c20"] = {"0.0266": round(S["sin"]["0.0266|20"]["a_pos"], 3), "0.0141": round(S["sin"]["0.0141|20"]["a_pos"], 3)}
+    H["A6_sin_eer_c20_high"] = [round(S["sin"]["0.0266|20"][c]["eer"], 3) for c in ("N1", "N2", "N3")]
+    H["A6_sin_aneg_N3_c1_c20_high"] = [round(S["sin"]["0.0266|1"]["N3"]["a_neg"], 3), round(S["sin"]["0.0266|20"]["N3"]["a_neg"], 3)]
+    H["A7_verdict"] = S["a7_verdict"]
