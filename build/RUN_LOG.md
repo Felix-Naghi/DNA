@@ -47,3 +47,9 @@ The central question: NOT answered negatively; in the model a purchased 0.0023 f
 Measured: a_pos at c=20 0.990 (HIGH end) / 0.338 (LOW) reproduce the Tier 2 endpoints. HIGH end EER N1/N2/N3 0.075/0.000/0.029, so no row passes; LOW end at chance. a_neg(N3) rises with coverage 0.15 -> 0.79. Predictions wrong: HIGH end pass (0.65); a_neg(N3) 0.35-0.60. X2 stays CONDITIONALLY COMPARABLE.
 ## 2026-11-29 A7 (XR11) ADS1256 filter proxy -- CLOSED, gate ACCEPTABLE  [commit 477fd3c1; registration 97ecf5c5]
 Measured: lowering f_sample to 12,212 Hz and 9,614 Hz does not cost accuracy in any protein row (deltas +0.0002 to +0.022); SiN verification N1 EER 0.075 -> 0.071 / 0.054. PROXY (hard Nyquist, not sinc). Prediction of a cost at 9,614 Hz in some row (0.4): wrong. Docs: SIN_VERIFICATION_AND_DAQ_FILTER.md. Checker 201/201.
+
+---
+## 2026-11-29 A8 (XR12) why N1 fails -- CLOSED (no gate)  [commit see git log; registration 24f57be8]
+Registered: N1 negatives binned by |d|; near-shift effect iff EER at |d| >= 120 <= 0.05 in both configurations; predicted near-shift effect (P 0.7).
+Measured (480 trials, c=20): protein (amp 0.0023, s_b 0.15) EER by bin [10,30) 0.55, [30,60) 0.53, [60,120) 0.22, [120,250) 0.000, [250,506] 0.000; SiN HIGH end 0.55, 0.35, 0.11, 0.000, 0.000. Verdict NEAR-SHIFT EFFECT: the A1/A6 N1 failure is the statistic's resolution for claims that overlap the 120-base target (shift < 120), not the amplifier, motor or s_b. Registered N1 definition and the A1/A6 fails unchanged. Prediction misses: EER in [10,30) and [30,60) higher than predicted. Checker 205/205.
+Note on the queue: the brief's "section R" was absent; A6, A7 and A8 came from open items in the record. No further open items that fit the settled-list rules remain: K1's two readings cannot be resolved from files; the refolding-aware unzip model and any SiN de novo variant are on the settled list.

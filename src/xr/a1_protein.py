@@ -146,7 +146,7 @@ def _vtrial(job):
     src["N2"] = region(b1, int(rng.integers(0, len(b1))))
     sh = claim.copy(); tg = sh[TARGET].copy(); rng.shuffle(tg); sh[TARGET] = tg
     src["N3"] = sh
-    out = dict(trial=trial)
+    out = dict(trial=trial, d=d)
     for ci, (cls, reg) in enumerate(src.items()):
         reads = []
         for ev in range(c):

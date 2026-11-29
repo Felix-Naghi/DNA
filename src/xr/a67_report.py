@@ -85,6 +85,15 @@ def block(S=None):
     A("")
     A(f"Accuracy does not fall at either setting; where it moves it rises (a lower sampling rate narrows the noise band and costs nothing at 1,000 bases/s). Rows that cost more than the gate tolerance at 9,614 Hz: {len(S['a7_costs_at_9614'])}. Caveats: a hard Nyquist is not a sinc response (the proxy keeps the signal bandwidth loss and drops the roll-off shape), the simulator has no post-ADC filter to test aliasing, and the SiN N1 EER moves by {abs(S['sin_fs']['0.0266|12212']['N1']['eer'] - hi['N1']['eer']):.3f} at 12,212 Hz, inside the sampling noise of a 120-trial EER. So the cheapest DAQ meets the clause that Y0 recorded as untested, in this model.")
     A("")
+    a8 = json.load(open(RESXR / "a8_n1.json"))
+    A("## A8. Why N1 fails: verification EER of the shifted-claim negatives by shift size (XR12; 480 trials, coverage 20)")
+    A("| configuration | |d| bin | negatives | EER vs positives | fraction scoring above 0.9 |")
+    A("|---|---|---|---|---|")
+    for r in a8["results"]:
+        for b in r["bins"]:
+            A(f"| {r['name']} | [{b['lo']}, {b['hi']}) | {b['n']} | {b['eer']:.3f} | {b['frac_gt_0p9']:.3f} |")
+    A(f"**Verdict (registered rule): {a8['verdict']}.** EER for |d| >= 120 is {', '.join(f'{r[chr(101)+chr(101)+chr(114)+chr(95)+chr(103)+chr(101)+chr(49)+chr(50)+chr(48)]:.3f}' for r in a8['results'])} in the two configurations; the failure sits entirely in shifts below 120 bases (the claimed target is 120 bases long, so such a molecule shares part of it). The statistic cannot resolve a shifted claim that overlaps the target; it resolves the rest. **This does not change the registered A1 or A6 results** (N1 was registered as |d| in [10, L/2] and the rows fail it); it says the failure is the resolution of the statistic for overlapping windows, not an amplifier, motor or s_b limit. Prediction check: near-shift effect right; EER in [10, 30) predicted 0.3-0.5, observed {a8['results'][0]['bins'][0]['eer']:.2f} and {a8['results'][1]['bins'][0]['eer']:.2f}; [30, 60) predicted 0.1-0.3, observed {a8['results'][0]['bins'][1]['eer']:.2f} and {a8['results'][1]['bins'][1]['eer']:.2f}; >= 120 below 0.03: right.")
+    A("")
     A("## Predictions versus outcome")
     A(f"A6: HIGH end passes at c = 20 (P 0.65): **wrong** (N1 fails, EER {hi['N1']['eer']:.3f}); LOW end fails (P 0.9): right; a_neg(N3) in 0.35-0.60: **wrong** (coverage-dependent, {S['sin']['0.0266|1']['N3']['a_neg']:.2f} to {hi['N3']['a_neg']:.2f}); a_neg(N2) below a_neg(N3): right; a_pos within 0.15 of the Tier 2 endpoints: right. A7: ACCEPTABLE at 12,212 Hz (P 0.7): right; costs accuracy at 9,614 Hz in some row (P 0.4): wrong, none does; SiN EER changes under 0.02 (P 0.7): see the table.")
     return "\n".join(L) + "\n"

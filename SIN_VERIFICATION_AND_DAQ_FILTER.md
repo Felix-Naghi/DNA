@@ -42,5 +42,20 @@ SiN verification at c = 20 with the filtered sampling rate (baseline in the A6 t
 
 Accuracy does not fall at either setting; where it moves it rises (a lower sampling rate narrows the noise band and costs nothing at 1,000 bases/s). Rows that cost more than the gate tolerance at 9,614 Hz: 0. Caveats: a hard Nyquist is not a sinc response (the proxy keeps the signal bandwidth loss and drops the roll-off shape), the simulator has no post-ADC filter to test aliasing, and the SiN N1 EER moves by 0.004 at 12,212 Hz, inside the sampling noise of a 120-trial EER. So the cheapest DAQ meets the clause that Y0 recorded as untested, in this model.
 
+## A8. Why N1 fails: verification EER of the shifted-claim negatives by shift size (XR12; 480 trials, coverage 20)
+| configuration | |d| bin | negatives | EER vs positives | fraction scoring above 0.9 |
+|---|---|---|---|---|
+| protein_amp0.0023_sb0.15_live_c20 | [10, 30) | 15 | 0.554 | 1.000 |
+| protein_amp0.0023_sb0.15_live_c20 | [30, 60) | 29 | 0.531 | 1.000 |
+| protein_amp0.0023_sb0.15_live_c20 | [60, 120) | 63 | 0.222 | 0.476 |
+| protein_amp0.0023_sb0.15_live_c20 | [120, 250) | 118 | 0.000 | 0.017 |
+| protein_amp0.0023_sb0.15_live_c20 | [250, 507) | 255 | 0.000 | 0.000 |
+| SiN_HIGH_sb0.0266_c20 | [10, 30) | 20 | 0.550 | 1.000 |
+| SiN_HIGH_sb0.0266_c20 | [30, 60) | 37 | 0.351 | 0.973 |
+| SiN_HIGH_sb0.0266_c20 | [60, 120) | 44 | 0.113 | 0.523 |
+| SiN_HIGH_sb0.0266_c20 | [120, 250) | 132 | 0.000 | 0.008 |
+| SiN_HIGH_sb0.0266_c20 | [250, 507) | 247 | 0.000 | 0.000 |
+**Verdict (registered rule): NEAR-SHIFT EFFECT.** EER for |d| >= 120 is 0.000, 0.000 in the two configurations; the failure sits entirely in shifts below 120 bases (the claimed target is 120 bases long, so such a molecule shares part of it). The statistic cannot resolve a shifted claim that overlaps the target; it resolves the rest. **This does not change the registered A1 or A6 results** (N1 was registered as |d| in [10, L/2] and the rows fail it); it says the failure is the resolution of the statistic for overlapping windows, not an amplifier, motor or s_b limit. Prediction check: near-shift effect right; EER in [10, 30) predicted 0.3-0.5, observed 0.55 and 0.55; [30, 60) predicted 0.1-0.3, observed 0.53 and 0.35; >= 120 below 0.03: right.
+
 ## Predictions versus outcome
 A6: HIGH end passes at c = 20 (P 0.65): **wrong** (N1 fails, EER 0.075); LOW end fails (P 0.9): right; a_neg(N3) in 0.35-0.60: **wrong** (coverage-dependent, 0.15 to 0.79); a_neg(N2) below a_neg(N3): right; a_pos within 0.15 of the Tier 2 endpoints: right. A7: ACCEPTABLE at 12,212 Hz (P 0.7): right; costs accuracy at 9,614 Hz in some row (P 0.4): wrong, none does; SiN EER changes under 0.02 (P 0.7): see the table.

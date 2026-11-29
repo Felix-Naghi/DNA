@@ -464,6 +464,7 @@
    "motor_ont": 1
   }
  },
+ "A8_verdict": "NEAR-SHIFT EFFECT",
  "A6_sin_a_pos_c20": {
   "0.0266": 0.99,
   "0.0141": 0.338
@@ -521,5 +522,5 @@
  "Y0_protein_fe_allin_high": 6778.37,
  "Y0_daq_sin": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
  "Y0_daq_protein": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
- "n_checks": 199
+ "n_checks": 203
 }

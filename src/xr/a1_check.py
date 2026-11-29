@@ -100,6 +100,19 @@ def run_a67(chk, H, git, pre):
     chk("A7 verdict recomputed from the stored rows and the gate tolerance 2 x COMBINED_SD (Q75D gate value)", S["a7_verdict"] == json.load(open(RESXR / "a67_summary.json"))["a7_verdict"] and abs(S["gate_tol"] - 2 * 0.00723118247591637) < 1e-9, S["a7_verdict"])
     chk("A7 proxy frequencies are twice the ADS1256 -3 dB points (6106 and 4807 Hz, to the nearest Hz) read in Y0", {x["f_sample"] for x in S["a7"]} == {12212, 9614} and abs(2 * 6106 - 12212) == 0 and abs(2 * 4807 - 9614) == 0)
     chk("SIN_VERIFICATION_AND_DAQ_FILTER.md equals its regeneration (run a67_report if this fails)", (ROOT / "SIN_VERIFICATION_AND_DAQ_FILTER.md").read_text(encoding="utf-8") == R.block(json.load(open(RESXR / "a67_summary.json"))))
+    pre12 = pre.get("XR12")
+    chk("prereg XR12 (A8) carries the |d| >= 120 rule", pre12 is not None and "|d|>=120" in pre12["gate"])
+    rc = git("log", "--format=%H", "-S", '"id": "XR12"', "--", "results/s13/prereg13.jsonl").split()[-1]
+    fin = git("show", "--name-only", "--format=", rc).split()
+    chk("XR12 registration commit has no A8 code or result", not any("a8_" in f for f in fin), rc[:8])
+    a8 = json.load(open(RESXR / "a8_n1.json")); okb = True
+    from src.xr.xr_check import eer_ref
+    for r in a8["results"]:
+        pos = np.array(r["raw"]["pos"]); n1 = np.array(r["raw"]["N1"]); d = np.array(r["raw"]["d"])
+        okb &= abs(eer_ref(pos, n1[d >= 120]) - r["eer_ge120"]) < 0.01 and sum(b["n"] for b in r["bins"]) == len(d)
+    chk("A8 EER for |d| >= 120 and bin counts recomputed from the stored raw scores", okb)
+    chk("A8 verdict follows the registered rule", a8["verdict"] == ("NEAR-SHIFT EFFECT" if all(r["eer_ge120"] <= 0.05 for r in a8["results"]) else "STATISTIC IS THE LIMIT"), a8["verdict"])
+    H["A8_verdict"] = a8["verdict"]
     H["A6_sin_a_pos_c20"] = {"0.0266": round(S["sin"]["0.0266|20"]["a_pos"], 3), "0.0141": round(S["sin"]["0.0141|20"]["a_pos"], 3)}
     H["A6_sin_eer_c20_high"] = [round(S["sin"]["0.0266|20"][c]["eer"], 3) for c in ("N1", "N2", "N3")]
     H["A6_sin_aneg_N3_c1_c20_high"] = [round(S["sin"]["0.0266|1"]["N3"]["a_neg"], 3), round(S["sin"]["0.0266|20"]["N3"]["a_neg"], 3)]
