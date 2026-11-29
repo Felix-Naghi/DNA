@@ -102,7 +102,7 @@ def main():
     q3t = pd.read_csv(RESXR / "xr1_q3_table.csv", keep_default_na=False)
     Ls = {0: 1012, 1: 898}
     z = norm.isf(EPS)
-    for (w_, s_, e_), arm, panel in itertools.product([OP, (3, 1.0, 0.0), (10, 0.5, 0.0)], ("ordered", "dcblind", "count"), ("OWW-2", "OWW-1", "pooled")):
+    for (w_, s_, e_), arm, panel in itertools.product([(5, 1.0, 0.0), (3, 1.0, 0.0), (10, 0.5, 0.0)], ("ordered", "dcblind", "count"), ("OWW-2", "OWW-1", "pooled")):
         sel = {"OWW-2": gid == 0, "OWW-1": gid == 1, "pooled": gid >= 0}[panel]
         idx = np.where(sel)[0]
         d = D[f"D|{w_}|{arm}"].astype(float)[np.ix_(idx, idx)]
@@ -118,18 +118,22 @@ def main():
                 conf += d[i, j] < 2 * np.sqrt(s_ ** 2 + e_ / w_) * z
         row = q3t[(q3t.panel == panel) & (q3t.w == w_) & (q3t.sigma == s_) & (q3t.e == e_) & (q3t.arm == arm)].iloc[0]
         chk(f"Q3 H3a {panel} {arm} w={w_} s={s_} e={e_} recomputed = table", tot == row.pairs and conf == row.confusable, f"{conf}/{tot}")
-        if (w_, s_, e_) == OP:
+        if (w_, s_, e_) == (5, 1.0, 0.0):
             H[f"Q3_H3a_{panel}_{arm}"] = round(conf / tot, 4)
     mc = pd.read_csv(RESXR / "xr1_q3_mc.csv")
-    sub = mc[mc.arm != "count"]
-    gap = float((sub.acc_top1 - sub.analytic_pred).abs().max())
-    H["Q3_MC_vs_analytic_max_gap"] = round(gap, 3)
-    H["Q3_analytic_predictor_reliable"] = bool(gap <= 0.05)
     opmc = mc[(mc.w == w) & (mc.sigma == s) & (mc.e == e)].set_index("arm")
     for arm in ("ordered", "dcblind", "count"):
         H[f"Q3_MC_top1_{arm}"] = round(float(opmc.loc[arm, "acc_top1"]), 3)
     H["Q3_MC_chance"] = round(float(opmc.loc["ordered", "chance"]), 4)
-    chk("Q3 analytic-vs-MC gap rule evaluated (reported unreliable if >0.05)", True, f"gap={gap:.3f}")
+    chk("Q3 analytic rows exist for e=0 ONLY (A1-2: formula fails validation at e>0)", sorted(q3t.e.unique()) == [0.0])
+    pw = json.load(open(RESXR / "xr1_q3_pairwise_check.json"))
+    e0 = [r for r in pw if r["e"] == 0.0]; e1 = [r for r in pw if r["e"] > 0]
+    chk("pairwise formula matches simulation at e=0 (max gap < 0.02, checker tolerance CHOSEN)", max(r["max_abs_gap"] for r in e0) < 0.02,
+        f"max gap {max(r['max_abs_gap'] for r in e0):.4f}")
+    chk("pairwise formula FAILS at e>0 (simulated mean error > 1.5x predicted) which is why those rows were deleted (A1-2)",
+        all(r["mean_sim"] > 1.5 * r["mean_pred"] for r in e1), f"ratios {[round(r['mean_sim'] / r['mean_pred'], 2) for r in e1]}")
+    H["Q3_pairwise_formula_e0_max_gap"] = round(max(r["max_abs_gap"] for r in e0), 4)
+    H["Q3_pairwise_formula_e0.1_sim_over_pred"] = round(float(np.mean([r["mean_sim"] / r["mean_pred"] for r in e1])), 2)
     # transition cells where H3a(dcblind, OWW-2) is strictly between 0.05 and 0.95
     cells = q3t[(q3t.panel == "OWW-2") & (q3t.arm == "dcblind")]
     H["Q3_H3a_dcblind_OWW2_zero_cells"] = [[int(r.w), r.sigma, r.e] for r in cells.itertuples() if r.H3a == 0.0]
@@ -162,13 +166,63 @@ def main():
     chk("2a paired fractions reproduce the obelisk manuscript's reported pair (0.655, 0.656)", sorted(mine) == manu, f"mine={mine} manuscript={manu}")
     H["2a_verdict"] = "DEAD (single-hairpin geometry)" if all(en[n]["frac_unbranched"] < 0.01 for n in en) else ("PARTIAL" if any(en[n]["frac_unbranched"] >= 0.10 for n in en) else "UNRESOLVED")
     chk("2a ensemble rule: both genomes < 1% unbranched", all(en[n]["frac_unbranched"] < 0.01 for n in en), str({n: en[n]["frac_unbranched"] for n in en}))
-    H["2b_run"] = False
+    # ---- 2b-main-axis (XR2BM): recompute from the primary per-position table with an independent implementation
+    L2 = json.load(open(RESXR / "xr2bm_landscape.json"))["results"]
+    P = L2["OWW-2|A_to_B"]
+    tab = pd.read_csv(RESXR / "xr2bm_OWW-2_A_to_B_primary.csv")
+    G0 = tab["G0_kcal"].to_numpy(); xx = tab["x_nm"].to_numpy(); Mm = len(G0) - 1
+    KTc = 0.0019872041 * 310.15; C = 0.14393
+    def b_ref(G0, xx, h, W):
+        Bv = np.zeros(len(G0)); fv = np.zeros(len(G0))
+        for m in range(len(G0)):
+            lo, hi = max(0, m - h), min(len(G0) - 1, m + h)
+            dxx = xx[hi] - xx[lo]
+            fv[m] = ((G0[hi] - G0[lo]) / C) / dxx if dxx > 1e-9 else ((G0[-1] / C) / xx[-1])
+            w0, w1 = max(0, m - W), min(len(G0) - 1, m + W)
+            F = (G0[w0:w1 + 1] - fv[m] * C * xx[w0:w1 + 1]) / KTc
+            pos = m - w0; best = 0.0
+            for k in np.where((F[1:-1] > F[:-2]) & (F[1:-1] >= F[2:]))[0] + 1:
+                left = F[:k + 1][::-1]; right = F[k:]
+                a = k - (int(np.argmax(left[1:] > left[:-1])) if np.any(left[1:] > left[:-1]) else len(left) - 1)
+                bb = k + (int(np.argmax(right[1:] > right[:-1])) if np.any(right[1:] > right[:-1]) else len(right) - 1)
+                if a <= pos <= bb:
+                    best = max(best, F[k] - min(F[a], F[bb]))
+            Bv[m] = best
+        return fv, Bv
+    fr, Br = b_ref(G0, xx, 5, 10)
+    chk("XR2BM B_loc recomputed independently from G0 and x columns = stored", float(np.abs(Br - tab["B_loc_kT"].to_numpy()).max()) < 1e-6 and float(np.abs(fr - tab["f_m_pN"].to_numpy()).max()) < 1e-6)
+    frac = float((Br <= 3.0).mean())
+    chk("XR2BM frac_ok recomputed = stored", abs(frac - P["frac_ok"]) < 1e-12, f"{frac:.4f}")
+    chk("XR2BM verdict recomputed from the registered 0.60 rule", ("PASS" if frac >= 0.60 else "KILL") == P["verdict"] == "KILL")
+    chk("XR2BM every pair opened exactly once (order covers all pairs)", tab["pair_old"].iloc[:-1].nunique() == Mm and Mm == 332)
+    prem = json.load(open(RESXR / "xr2bm_premise.json"))
+    chk("XR2BM premise: axis pairs 285/332 (OWW-2) and 176/294 (OWW-1), brute force = ensemble code", prem["OWW-2"]["axis_pairs"] == 285 and prem["OWW-1"]["axis_pairs"] == 176 and all(v["matches_stored"] for v in prem.values()))
+    ctl = json.load(open(RESXR / "xr2bm_control.json"))
+    chk("XR2BM metric CAN pass (uniform helix frac_ok = 1) and CAN fail (5-pair AU/GC blocks < 0.6)", ctl["uniform_helix"]["frac_ok"] == 1.0 and ctl["AU_GC_blocks_5pair"]["frac_ok"] < 0.6)
+    chk("XR2BM every sensitivity setting also KILLs (no flip)", (not P["fragile"]) and P["sens_frac_range"][1] < 0.60, f"sens range {P['sens_frac_range']}")
+    pre2 = pre["XR2BM"]["gate"]
+    chk("prereg XR2BM carries 0.60 / 3 kT / RECONSTRUCTED text", "frac_ok>=0.60" in pre2 and "3 kT" in pre2 and "RECONSTRUCTED" in pre2 and "never relaxed" in pre2)
+    rc = git("log", "--format=%H", "-S", '"id": "XR2BM"', "--", "results/s13/prereg13.jsonl").split()[-1]
+    fin = git("show", "--name-only", "--format=", rc).split()
+    chk("XR2BM registration commit contains no landscape result (premise json only)", not any("xr2bm_landscape" in f or "_primary.csv" in f or "xr2bm_control" in f for f in fin), rc[:8])
+    H["XR2BM_verdict"] = P["verdict"]; H["XR2BM_frac_ok_OWW2"] = round(frac, 4)
+    H["XR2BM_sens_frac_range"] = [round(v, 4) for v in P["sens_frac_range"]]
+    H["XR2BM_f_bar_pN"] = round(P["f_bar_pN"], 2)
+    H["XR2BM_f_m_p5_p95"] = [round(P["f_m"]["p5"], 2), round(P["f_m"]["p95"], 2)]
+    H["XR2BM_B_loc_median_p90_max"] = [round(float(np.median(Br)), 1), round(float(np.percentile(Br, 90)), 1), round(float(Br.max()), 1)]
+    H["XR2BM_top5_in_orf"] = [P["top5_in_orf"]["k"], P["top5_in_orf"]["of"], round(P["top5_in_orf"]["orf_fraction_of_genome"], 3)]
+    H["XR2BM_branch_points_B_loc"] = [round(b["B_loc_kT"], 1) for b in P["branch_points"]]
+    H["XR2BM_control"] = {k: round(v["frac_ok"], 3) for k, v in ctl.items()}
+    H["XR2BM_OWW1_ungated_frac_ok"] = {k: round(v["frac_ok"], 3) for k, v in L2.items() if k.startswith("OWW-1")}
+    H["XR2BM_OWW2_other_direction_frac_ok_ineligible"] = round(L2["OWW-2|B_to_A"]["frac_ok"], 3)
+    H["XR2BM_cut_loop_dd_w8"] = round(P["cut_loop"]["dd_w8"], 2)
+    H["2b_full_rod_run"] = False
     # ---- the prose documents quote what the tables say
     pkg = (ROOT / "DECISION_PACKAGE_instrument.md").read_text(encoding="utf-8")
     need = {"EER": f"{round(H['Q1_OWW-2_N3_eer_ordered'], 3):.3f}", "AUC ordered": f"{round(H['Q1_OWW-2_N3_auc_ordered'], 3):.3f}",
             "AUC dcblind": f"{round(H['Q1_OWW-2_N3_auc_dcblind'], 3):.3f}", "AUC count": f"{round(H['Q1_OWW-2_N3_auc_count'], 3):.3f}",
             "Q2 p25": f"{round(H['Q2_OWW-2_real_dcblind_p25'], 3):.3f}", "Q2 chance": f"{round(H['Q2_OWW-2_chance_p25'], 3):.3f}",
-            "Q3 top1": f"{round(H['Q3_MC_top1_dcblind'], 3):.3f}", "cells": f"{len(H['Q1_grid_cells_passing_OWW2'])} of 24"}
+            "Q3 top1": f"{round(H['Q3_MC_top1_dcblind'], 3):.3f}", "cells": f"{len(H['Q1_grid_cells_passing_OWW2'])} of 24", "XR2BM frac": f"{round(H['XR2BM_frac_ok_OWW2'], 3):.3f}", "XR2BM sens n": f"{len(json.load(open(RESXR / 'xr2bm_landscape.json'))['results']['OWW-2|A_to_B']['sens'])} other sensitivity"}
     for k, v in need.items():
         chk(f"DECISION_PACKAGE quotes {k} = {v}", v in pkg)
     from src.xr import xr_report

@@ -19,34 +19,31 @@ def classify(db):
 
 
 def main_axis(db):
+    """Main axis = path between two leaf loops with the most base pairs. Loops are tree nodes and base pairs are the EDGES
+    between them, so pairs on a path = (loop nodes on the path) - 1. (A2b-2 corrects an earlier node-weight count that
+    overcounted by one when the path avoids the exterior loop.)"""
     pr, ch, top = loop_tree(db)
-    # tree: ext node 'X' connected to top-level pairs; pair node connected to children. node weight 1 per pair.
     adj = {"X": [("p", p) for p in top]}
     for p in pr:
         adj[("p", p)] = [("p", c) for c in ch[p]]
     nbr = {}
-    for a, bs in adj.items():
-        for b in bs:
-            nbr.setdefault(a, []).append(b)
-            nbr.setdefault(b, []).append(a)
-    w = lambda n: 0 if n == "X" else 1
-
-    def far(src):
-        best = {src: w(src)}
-        stack = [src]
-        prev = {src: None}
-        while stack:
-            u = stack.pop()
-            for v in nbr.get(u, []):
-                if v not in best:
-                    best[v] = best[u] + w(v)
-                    prev[v] = u
-                    stack.append(v)
-        e = max(best, key=best.get)
-        return e, best[e]
-    a, _ = far("X")
-    b, wt = far(a)
-    return dict(pairs_on_axis=int(wt), total_pairs=len(pr), axis_fraction=wt / len(pr))
+    for a_, bs in adj.items():
+        for b_ in bs:
+            nbr.setdefault(a_, []).append(b_)
+            nbr.setdefault(b_, []).append(a_)
+    leaves = [n for n, v in nbr.items() if len(v) == 1]
+    best = 0
+    for s_ in leaves:
+        dist = {s_: 0}
+        st = [s_]
+        while st:
+            u = st.pop()
+            for v in nbr[u]:
+                if v not in dist:
+                    dist[v] = dist[u] + 1
+                    st.append(v)
+        best = max(best, max(dist[t] for t in leaves))
+    return dict(pairs_on_axis=int(best), total_pairs=len(pr), axis_fraction=best / len(pr))
 
 
 def main():
@@ -59,6 +56,7 @@ def main():
         md.temperature = 37.0
         fc = RNA.fold_compound(rna, md)
         db, mfe = fc.mfe()
+        RNA.init_rand(20261128)
         fc.exp_params_rescale(mfe)
         fc.pf()
         RNA.cvar.st_back = 1

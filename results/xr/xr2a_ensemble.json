@@ -2,9 +2,9 @@
  "OWW-2": {
   "n_samples": 1000,
   "frac_unbranched": 0.0,
-  "multiloops_mean": 4.893,
+  "multiloops_mean": 4.849,
   "multiloops_min": 1,
-  "leaves_mean": 10.939,
+  "leaves_mean": 10.951,
   "mfe_axis": {
    "pairs_on_axis": 285,
    "total_pairs": 332,
@@ -19,14 +19,14 @@
  },
  "OWW-1": {
   "n_samples": 1000,
-  "frac_unbranched": 0.001,
-  "multiloops_mean": 3.536,
-  "multiloops_min": 0,
-  "leaves_mean": 13.626,
+  "frac_unbranched": 0.0,
+  "multiloops_mean": 3.549,
+  "multiloops_min": 1,
+  "leaves_mean": 13.739,
   "mfe_axis": {
-   "pairs_on_axis": 177,
+   "pairs_on_axis": 176,
    "total_pairs": 294,
-   "axis_fraction": 0.6020408163265306
+   "axis_fraction": 0.5986394557823129
   },
   "mfe_class": {
    "multiloops": 3,

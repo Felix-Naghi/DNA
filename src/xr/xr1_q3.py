@@ -7,6 +7,9 @@ from src.xr.xr_common import *
 
 ZEPS = float(norm.isf(EPS))
 STRIDE = 10
+# A1-2: the Gaussian pairwise formula behind H3a/H3b/H3c is validated by simulation only at e=0 (xr1_q3_pairwise_check.py);
+# at e=0.1 it understates pair error ~2.4x, so analytic rows exist for e=0 ONLY. Monte Carlo rows keep both e.
+E_ANALYTIC = (0.0,)
 
 
 def pair_D(T):
@@ -68,7 +71,7 @@ def main():
         D = pair_D(Tpool)
         for arm in D: store[f"D|{w}|{arm}"] = D[arm].astype(np.float32)
         Tc = run_mean(cwin, w); Dc = pair_D(Tc)
-        for s, e in itertools.product(SIGMA_GRID, E_GRID):
+        for s, e in itertools.product(SIGMA_GRID, E_ANALYTIC):
             th = thr(s, e, w)
             for arm in ("ordered", "dcblind", "count"):
                 # per genome (own panel, non-overlap pairs), pooled (all non-overlap), cross-only, catalogue
@@ -94,7 +97,7 @@ def main():
                 Tbc = Tb - Tb.mean(1, keepdims=True); Tsc = Ts - Ts.mean(1, keepdims=True)
                 dist["dcblind"] = np.minimum(np.linalg.norm(Tbc - Tsc, axis=1), np.linalg.norm(Tbc - Tsc[:, ::-1], axis=1))
                 for arm, dv in dist.items():
-                    for s, e in itertools.product(SIGMA_GRID, E_GRID):
+                    for s, e in itertools.product(SIGMA_GRID, E_ANALYTIC):
                         shift_rows.append(dict(genome=k, w=w, sigma=s, e=e, arm=arm, d=d, frac_dist=float((dv >= thr(s, e, w)).mean())))
         # Monte Carlo N-way identification on pooled panel
         Tp = Tpool; Tpa = np.concatenate([Tp, Tp[:, ::-1]]); n2 = (Tpa ** 2).sum(1)
@@ -114,10 +117,7 @@ def main():
                 same = gid[pred] == gid[wi]
                 dd = np.abs(off[pred] - off[wi]); dd = np.minimum(dd, np.array([Lg[x] for x in gid[wi]]) - dd)
                 near = float((same & (dd <= STRIDE)).mean())
-                Dm = D[arm]; P = norm.sf(Dm / (2 * np.sqrt(s ** 2 + e / w))); np.fill_diagonal(P, 0)
-                predacc = float(np.prod(1 - P, axis=1).mean())
-                mc_rows.append(dict(w=w, sigma=s, e=e, arm=arm, n=nR, N_panel=len(Tp), acc_top1=acc, acc_within_stride=near,
-                                    analytic_pred=predacc, chance=1 / len(Tp)))
+                mc_rows.append(dict(w=w, sigma=s, e=e, arm=arm, n=nR, N_panel=len(Tp), acc_top1=acc, acc_within_stride=near, chance=1 / len(Tp)))
     np.savez_compressed(RESXR / "xr1_q3_D.npz", gid=gid, off=off, **store)
     for name, rr in (("xr1_q3_table.csv", rows), ("xr1_q3_shift.csv", shift_rows), ("xr1_q3_mc.csv", mc_rows)):
         with open(RESXR / name, "w", newline="") as f:

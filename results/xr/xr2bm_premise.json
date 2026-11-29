@@ -3,7 +3,7 @@
   "axis_pairs": 285,
   "total_pairs": 332,
   "axis_fraction": 0.858433734939759,
-  "stored_fraction": 0.858,
+  "stored_fraction": 0.858433734939759,
   "matches_stored": true,
   "n_leaves": 9,
   "ends": [
@@ -32,10 +32,10 @@
   ]
  },
  "OWW-1": {
-  "axis_pairs": 177,
+  "axis_pairs": 176,
   "total_pairs": 294,
-  "axis_fraction": 0.6020408163265306,
-  "stored_fraction": 0.602,
+  "axis_fraction": 0.5986394557823129,
+  "stored_fraction": 0.5986394557823129,
   "matches_stored": true,
   "n_leaves": 15,
   "ends": [

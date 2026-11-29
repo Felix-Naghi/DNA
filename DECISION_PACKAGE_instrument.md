@@ -23,14 +23,20 @@ Q75C: no home-buildable front end reaches 0.90).**
   - verification of a 150 nt obelisk window (OWW-2 and OWW-1 each): gate PARTIAL at the registered operating point (w=5, sigma=1.0, e=0.1; EER 0.198, AUC 0.886 vs the 0.05 EER gate); it passes only in 7 of 24 grid cells, all with fork-blur w <= 3 (or w=5 at sigma=0.5, e=0) (`results/xr/headlines.json`);
   - the information is order, not GC (DC-blind AUC 0.890 vs count-only 0.503);
   - localisation and 192-way discrimination are weak at the operating point (P(err<=25) 0.166 vs chance 0.050; top-1 0.204 vs chance 0.005);
-  - the unzip-the-rod idea (H-T2) is DEAD in its single-hairpin form: both circular MFE folds are branched (3-4 multiloops, 9-15 hairpin loops; unbranched in 0-1 of 1000 ensemble samples).
+  - the unzip-the-rod idea (H-T2) is DEAD twice over. As one hairpin: both circular MFE folds are branched (3-4 multiloops, 9-15 hairpin loops; unbranched in 0 of 1000 ensemble samples). As a main-axis unzip with branches traversed as barriers (XR2BM): only 0.024 of fork positions sit at or under the **RECONSTRUCTED** 3 kT ceiling against a 0.60 gate (KILL; all 53 other sensitivity settings also fail; the ceiling was not relaxed). Under the ASSUMED model this rod balances at ~3.8 pN, not at the RECONSTRUCTED 15 pN operating point, so its force window would also sit elsewhere than the instrument's.
   - Real ceiling: Tier 4 protein-DNA mapping and force-extension physics (`PROJECT_SUMMARY` s10-11), which need none of the sequencing inversion.
 - **OBLIN-CHANNEL:** unevidenced (`SEQUENCING_ARGUMENT.md`; Oblin-1 has no ATPase signature, no structural homolog).
 
-## What K1 would have to return for FORK-TWEEZER to proceed
-- As written in the only surviving source (`PROJECT_SUMMARY` s8): **K1 kills if z-precision > 3 nm/frame at 1 kHz.** `HANDOFF_COMBINED` says ">= 500 fps"; those are different statements and the spec that would settle it is lost. **Premise conflict, unresolved.**
-- Passing K1 is necessary, not sufficient. This session's grid says what the read model needs: sigma <= 1.0 at w=1, sigma <= 0.5 at w=3, i.e. noise at or below the full S-W contrast per base at single-base blur. Translating that into nm needs the per-base signal contrast c: sigma = sigma_z / c. If c were ~1 nm (Gate B's "~1 nm per opened bp"; ASSUMED, and a step is not the same thing as an S-W contrast), K1's 3 nm threshold is sigma ~ 3, outside every passing cell. That is one conditional, not a finding; it is why K1 alone does not settle the line.
-- K2-K5 and Gate C (does the fork localise to one bp) are separate and unmeasured.
+## K1: two competing readings, NOT resolved here (do not pick one)
+| reading | what it says K1 is | source |
+|---|---|---|
+| A | z-tracking precision **> 3 nm/frame at 1 kHz** kills the device | `Downloads/PROJECT_SUMMARY_cheap_dna_sequencer.md` s8 kill-gate table. The only surviving primary text, and it is itself a summary of the lost `BUILD_SPEC_FORK.md` |
+| B | z-tracking precision at **>= 500 fps** is the Phase 1 gate (no precision threshold given) | `HANDOFF_COMBINED.md` s2, written 2026-11-28 from the project notes; repeated in the brief |
+They cannot both be the gate: A fixes a precision threshold at 1 kHz, B fixes only a frame rate. A and B may describe different versions of the spec. Nothing on disk settles it.
+
+**Consequence under reading A, with one ASSUMED number.** Every passing cell of the Task 1 grid has sigma <= 1.0 (sigma in units of the S-W contrast per base): five cells need sigma = 0.5 and two (both w=1) allow 1.0. The seven cells are six with w <= 3 and one with w=5 (sigma 0.5, e=0). Translating sigma into nanometres needs the per-base contrast c, with sigma_z = sigma x c. If c ~ 1 nm (Gate B's "~1 nm per opened bp"; ASSUMED, and a step height is not the same thing as an S-W contrast), K1's 3 nm is sigma ~ 3, **outside all seven passing cells**; reaching them would need about 1 nm per frame (two cells) or 0.5 nm per frame (five cells). Treat that as a conditional, not a finding. One further assumption sits inside it: the model's sample is one frame, and averaging frames per fork position trades noise against fork bandwidth, which is a K2 / Gate C question.
+
+**What decides it.** K1 measures sigma_z (a camera and a stuck bead, before any biology). The fork blur w is a different quantity (Phase 3 / Gate C: does the fork localise, and to how many bp), so "can FORK-TWEEZER read an obelisk at all" needs the pair (sigma_z, w) against the passing cells. K1 alone can exclude cells but cannot certify any. K2-K5 are separate and unmeasured.
 
 ## What the $455 returns regardless of either decision
 It is independent hardware and independent physics (current through a pore, not bead height). The first session returns open-pore conductance, noise PSD vs bias, the blocked-level histogram (settles s_b and blockade together) and the dwell histogram (settles translocation speed, the widest-uncertainty wall). **REOPEN everything if s_b >= 0.10 on a pore you made; STOP if dwell is 1e5 bases/s or faster with no brake** (`HANDOFF.md` s6). Neither outcome depends on the tweezer line.

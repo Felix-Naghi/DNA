@@ -243,3 +243,20 @@ being opened, each flagged in/out of the Oblin-1 ORF (ORF = 0.765 of OWW-2; obse
 (R3) every axis junction (branch point) as a candidate intermediate: its position, B_loc, and the escape depth of the nearest local
 minimum of F at f_m; (R4) OWW-1 run identically, UNGATED, both directions, flagged ineligible (dd 5.4 and 5.7 > 5).
 **Blind prediction:** KILL (frac_ok well below 0.60). Uncertainty lies in the metric definition, not the physics.
+
+### A2b-2 (2026-11-28): correction to the main-axis count in A2b-1 and in the 2a ensemble file
+Loops are nodes of the structure tree and base pairs are the edges between them, so a path of k loops contains k-1 pairs. My earlier
+node-weight count equals that only when the path passes through the exterior loop (OWW-2: unchanged, 285/332 = 0.858) and overcounts by
+one otherwise (OWW-1: 177 was wrong; **176/294 = 0.599**). Found by the self-check in `xr2bm_landscape.py` (axis from the rotated tree
+must equal the premise count). The ensemble script was fixed and re-run with a fixed seed (20261128); both genomes now show 0 of 1000
+unbranched samples (the earlier unseeded draw showed 1 for OWW-1). The gated question concerns OWW-2 only, so no gate, kill or verdict moved.
+
+### A1-2 (2026-11-28, Felix's request plus a validation I added): the analytic predictor and the e>0 pairwise rows are deleted
+The registered Monte Carlo check said an analytic number disagreeing by >0.05 "is reported as unreliable". It disagreed by up to 0.49,
+and per Felix it is DELETED rather than retained (the column and all prose that cited it are removed; the old registered sentence is kept
+here as history). I then tested the Gaussian pairwise formula P_ij = Q(d_ij / (2 sigma_eff)) that H3a, H3b and H3c are built on, by
+simulation (`xr1_q3_pairwise_check.py`): at e=0 it matches (max gap < 0.01); at e=0.1 simulated pair error is 2.4-4.8x the formula, because
+flips act on the signal and the decoder is mismatched. So the H3a/H3b/H3c rows at e=0.1 are DELETED too; analytic rows exist for e=0 only.
+Q1, Q2 and the Monte Carlo identification rows are simulation, unaffected, and keep both e. The registered Q3 headline at the operating
+point (e=0.1) therefore cannot be delivered analytically; it is reported as the Monte Carlo top-1 at e=0.1 and as H3a at e=0, w=5, sigma=1.
+No gate moved: Q3 had none.

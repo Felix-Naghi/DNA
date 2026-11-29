@@ -21,7 +21,7 @@ def main():
     F = [feats(b) for b in B]
     M = nonoverlap(gid, off, Ls)
     out = {}
-    for (w, s, e) in [(3, 1.0, 0.0), (10, 0.5, 0.0), OP]:
+    for (w, s, e) in [(3, 1.0, 0.0), (10, 0.5, 0.0), (5, 1.0, 0.0)]:
         D = Z[f"D|{w}|dcblind"].astype(float); conf = (D < thr(s, e, w)) & M
         deg = conf.sum(1) / np.maximum(M.sum(1), 1)
         ncomp, lab = connected_components(csr_matrix(conf), directed=False)

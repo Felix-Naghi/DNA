@@ -27,7 +27,7 @@ def longest(db):
     leaves = [n for n, v in adj.items() if len(v) == 1 and n != "X"]
     if len(adj.get("X", [])) == 1:
         leaves.append("X")
-    w = lambda n: 0 if n == "X" else 1
+    w = lambda n: 1
     best = (-1, None, None, None)
     for s in leaves:
         prev = {s: None}
@@ -53,13 +53,14 @@ def longest(db):
 
 def main():
     r = json.load(open(RESXR / "xr2a_rod.json"))
-    h = json.load(open(RESXR / "headlines.json"))
+    h = json.load(open(RESXR / "xr2a_ensemble.json"))
     out = {}
     for name in ("OWW-2", "OWW-1"):
         R = r[f"{name}|37.0"]
         pr, (wt, a, b, path), leaves = longest(R["structure"])
+        wt = wt - 1                         # pairs are EDGES between loop nodes: k nodes -> k-1 pairs (A2b-2)
         frac = wt / len(pr)
-        stored = h[f"2a_{name}_axis_fraction"]
+        stored = h[name]["mfe_axis"]["axis_fraction"]
         ends = []
         for end in (a, b):
             if end == "X":
@@ -69,7 +70,7 @@ def main():
             ends.append(dict(kind=site["kind"], pair=site["pair"], loop_size=site["loop_size"], centre=site["centre"],
                              dd_w8=site["dd_w8"], eligible=bool(site["dd_w8"] <= 5.0)))
         out[name] = dict(axis_pairs=wt, total_pairs=len(pr), axis_fraction=frac, stored_fraction=stored,
-                         matches_stored=bool(abs(frac - stored) < 0.0015), n_leaves=len(leaves), ends=ends)
+                         matches_stored=bool(abs(frac - stored) < 1e-9), n_leaves=len(leaves), ends=ends)
         print(name, json.dumps(out[name]))
     json.dump(out, open(RESXR / "xr2bm_premise.json", "w"), indent=1)
     if not all(v["matches_stored"] for v in out.values()):

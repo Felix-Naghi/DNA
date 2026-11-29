@@ -205,36 +205,64 @@ These are already identical in both. Keep them that way.
 <!-- XR-BEGIN -->
 ## 7. Obelisk x Reader run, 2026-11-28 (generated from `results/xr/headlines.json`; do not hand-edit)
 
-Plan and gates: `PLAN_xreader.md` (committed before any compute; amendments A2a-1 and A1-1 dated
-and additive). Premise ledger P1-P11 there. Checker: `python -m src.xr.xr_check` (73 checks,
-recomputes from primary tables). Decision package: `DECISION_PACKAGE_instrument.md`.
+### Headline: an SW read carries genuine ORDER information about an obelisk, not just GC content
+In the idealised read model (an ordered 150-sample trace, no registry slip or fork hopping), with the GC signal removed
+the verification AUC is **0.8899** (OWW-2; OWW-1 0.887) against
+**0.5029** for a decoder that sees GC content only (chance 0.5), and 0.8857
+with everything. The control (a GC-matched shuffle of the same window, which a composition-only reader cannot tell apart)
+was built to kill the line and did not. The prediction I registered blind on this point (Q3 not weak for ordered and
+DC-blind decoders) was right in direction. The prediction that the registered gate would pass was wrong, in the
+unfavourable direction (below). This is a statement about the model; whether the instrument delivers an ordered trace at
+the noise and blur of the passing cells is K1 / K2 / Gate C and is not answered here.
 
-**What this is NOT.** None of it makes a cheap single-base de novo sequencer (session 13; Q75C).
-Nothing here reopens single-base resolution, and no result below is evidence for the combination.
+Plan and gates: `PLAN_xreader.md` (committed before any compute; amendments A2a-1, A1-1, A2b-1, A2b-2, A1-2 dated and
+additive). Premise ledger P1-P11 there. Checker: `python -m src.xr.xr_check` (86 checks, recomputes from primary
+tables). Decision package: `DECISION_PACKAGE_instrument.md`.
+
+**What this is NOT.** None of it makes a cheap single-base de novo sequencer (session 13; Q75C). Nothing here reopens
+single-base resolution, and no result below is evidence for the combination beyond the model statement above.
 
 | item | status | headline (MEASURED in simulation unless marked) |
 |---|---|---|
-| Task 0 premises | CLOSED | 11 premises corrected or sourced (P1-P11); `BUILD_SPEC_FORK.md` is DEAD (absent), force window is a RECONSTRUCTION (ASSUMED) |
-| Task 1 Q1 verification | **PARTIAL** | operating point (w=5, sigma=1.0, e=0.1, all CHOSEN): OWW-2 N3 AUC 0.8857, EER 0.1978 against the 0.05 EER gate. The kill (AUC<0.75 on both) did NOT fire. Passes in 7/24 cells: [[1, 0.5, 0.0], [1, 0.5, 0.1], [1, 1.0, 0.0], [1, 1.0, 0.1], [3, 0.5, 0.0], [3, 0.5, 0.1], [5, 0.5, 0.0]] as [w, sigma, e]. My blind prediction of PASS was wrong. |
-| GC control (Q1) | CLOSED | DC-blind AUC 0.8899 vs ordered 0.8857 vs count-only 0.5029 (chance 0.5): the information is order, not GC |
-| Task 1 Q2 localisation | CLOSED | OWW-2 P(err<=25) 0.1655 (DC-blind) vs chance 0.0504, median error 209 nt; OWW-1 0.1908 vs 0.0568. DC-blind shuffle null [0.043, 0.0635] |
-| Task 1 Q3 discrimination | CLOSED | confusable non-overlapping pairs (eps 0.01, DC-blind, op point): pooled 0.9995; 192-way Monte Carlo top-1 0.204 vs chance 0.0052; count-only 0.01. The analytic predictor is UNRELIABLE (max gap to Monte Carlo 0.486). Confusability tracks trace signal energy (Spearman -0.973): low-complexity windows collapse onto everything. Intermediate-H3a cells (neither 0 nor 1): [[3, 1.0, 0.0, 0.395], [3, 1.0, 0.1, 0.509], [10, 0.5, 0.0, 0.406], [10, 0.5, 0.1, 0.467]] |
-| Task 2a rod fold | **DEAD (single-hairpin geometry)** | circular MFE (md.circ=1, Turner 2004, 37 C; reproduces the manuscript's pairing fractions) is BRANCHED: OWW-2 4 multiloops / 9 hairpin loops, OWW-1 3 / 15; unbranched in 0.0 and 0.001 of 1000 ensemble samples. Total 485.0 kT / 444.4 kT at 37 C (650.4 / 597.7 at 25 C); main axis carries 0.858 / 0.602 of pairs. Accessible hairpin loops (8-nt window, cost <= 5 kcal/mol): 5 / 11. |
-| Task 2b fork simulator | NOT RUN | registered run condition (unbranched rod and a cut site) not met. Barrier positions vs the Oblin-1 ORF and long-lived intermediates are therefore UNDETERMINED, not negative. |
+| Task 0 premises | CLOSED | 11 premises corrected or sourced (P1-P11); `BUILD_SPEC_FORK.md` is DEAD (absent); the force window and the 3 kT ceiling are RECONSTRUCTIONS (ASSUMED) |
+| Task 1 Q1 verification | **PARTIAL** | operating point (w=5, sigma=1.0, e=0.1, all CHOSEN): OWW-2 N3 AUC 0.8857, EER 0.1978 against the 0.05 EER gate; the kill (AUC<0.75 on both) did NOT fire. Passes in 7/24 cells: [[1, 0.5, 0.0], [1, 0.5, 0.1], [1, 1.0, 0.0], [1, 1.0, 0.1], [3, 0.5, 0.0], [3, 0.5, 0.1], [5, 0.5, 0.0]] as [w, sigma, e]. |
+| Task 1 Q2 localisation | CLOSED | OWW-2 P(err<=25) 0.1655 (DC-blind) vs chance 0.0504, median error 209 nt; OWW-1 0.1908 vs 0.0568. DC-blind shuffle null [0.043, 0.0635] (chance). Count-only and ordered nulls sit above chance by construction (A1-1). |
+| Task 1 Q3 discrimination | CLOSED | simulation (reliable at every e): 192-way top-1 0.204 DC-blind vs chance 0.0052, count-only 0.01, at the operating point. Pairwise confusability (eps 0.01) exists for **e=0 only**: pooled DC-blind 0.9989 at (w=5, sigma=1.0), i.e. almost no pair is individually distinguishable at 1% error even though identification is far above chance. Confusability tracks trace signal energy (Spearman -0.973): low-complexity windows collapse onto everything. |
+| Task 2a rod fold | **DEAD (single-hairpin geometry)** | circular MFE (md.circ=1, Turner 2004, 37 C; reproduces the manuscript's pairing fractions) is BRANCHED: OWW-2 4 multiloops / 9 hairpin loops, OWW-1 3 / 15; unbranched in 0.0 and 0.0 of 1000 ensemble samples. Total 485.0 kT / 444.4 kT at 37 C. Main axis 0.858 / 0.599 of pairs. |
+| Task 2b-main-axis (XR2BM) | **KILL** | OWW-2, only eligible direction (cut loop dd 3.6 kcal/mol): **0.024** of fork positions have a local barrier at or under the **RECONSTRUCTED** 3 kT ceiling; gate needed 0.60. Every sensitivity setting also KILLs (range [0.024, 0.1411]). Median local barrier 11.2 kT, p90 16.3, max 20.5. Metric control: uniform helix 1.0, 5-pair AU/GC blocks 0.015. The ceiling was not relaxed. |
+| Task 2b full-rod simulator (XR2B) | NOT RUN | superseded in scope by XR2BM |
 | Task 3 | DELIVERED | `DECISION_PACKAGE_instrument.md`; paths renamed in section 2 and in `handoff13.py` |
 
-**H-T status after this run.** H-T2 as framed (unzip the rod as one hairpin) is DEAD at the MFE and
-ensemble level; a branch-aware or main-axis variant is untested and unregistered. H-T1 (obelisk
-windows as the Phase 5 blind target) is conditional on the instrument reaching the passing corner of
-the Q1 grid, which is a K1/K2/Gate C question this work cannot answer. H-T4 is done.
+**2b-main-axis, reported regardless.** (R1) Under the ASSUMED model the molecule balances at a mean force of
+**3.83 pN** (5th-95th percentile of the position force 1.08-7.64 pN):
+about 11 pN below the RECONSTRUCTED 15 pN operating point and spanning more than twice the RECONSTRUCTED 2-3 pN sweep. The
+15 pN figure is a DNA number; this rod is ~40% GC with many loops. The gate does not depend on it (barriers are evaluated at
+each position's own balance force). (R2) The five largest barriers all fall inside the Oblin-1 ORF
+(5 of 5), but the ORF is 0.765 of the genome, so this
+carries no information. (R3) The four axis branch points have local barriers [12.6, 11.4, 13.0, 12.3] kT against a
+background median of 11.2 kT: they are not distinguishable from the roughness everywhere
+else, so they are not special candidate intermediates here. (R4) OWW-1, ungated (neither end passes the cut-loop test):
+{'OWW-1|A_to_B': 0.044, 'OWW-1|B_to_A': 0.047}; OWW-2 other direction (ineligible): 0.036.
+**Consequence, as registered:** under the zipper model with native contacts only (no refolded intermediates), equilibrium
+fork sampling cannot traverse this molecule and FORK-TWEEZER x obelisk-rod unzipping is CLOSED. A refolding-aware model is
+unregistered and untested.
 
-**Premises the brief and handoffs got wrong, newly found here:** P4 force window unsourced; P5 OWW-1
-not read-confirmed; P6 no fork simulator; P7 registry_sim decoders/NO-CALL not reusable; P8 file was
-already tracked; P10 old study numbers do not transfer; **P11 "rod-like" means extended and ~0.66
-paired, not an unbranched hairpin**. My own errors in this run: the PASS prediction (Q1), the
-"must return chance" wording for the shuffle null (A1-1), and a 0.10 checker threshold typed in
-after the fact, which the checker now replaces with the A1-1 test.
+**Deleted, so nobody quotes it (A1-2).** The analytic accuracy predictor disagreed with Monte Carlo by up to 0.49 and was
+removed. The Gaussian pairwise formula behind H3a, H3b and H3c matches simulation at e=0 (max gap
+0.0089) but understates pair error by a factor of 3.3 at
+e=0.1, so those rows exist only for e=0. Monte Carlo rows are kept at both.
 
-**Reported, not done (obelisk repo is read-only here):** documents there that use "rod" to imply a
-single hairpin should say "extended, branched fold, ~0.66 paired".
+**H-T status after this run.** H-T2 as framed (unzip the rod as one hairpin) is DEAD, and its main-axis variant is DEAD under
+the zipper model. H-T1 (obelisk windows as the Phase 5 blind target) is conditional on the instrument reaching the passing
+corner of the Q1 grid, which is a K1/K2/Gate C question. H-T4 is done.
+
+**Premises the brief and handoffs got wrong, newly found here:** P4 force window unsourced; P5 OWW-1 not read-confirmed; P6
+no fork simulator; P7 registry_sim decoders/NO-CALL not reusable; P8 file was already tracked; P10 old study numbers do not
+transfer; **P11 "rod-like" means extended and ~0.66 paired, not an unbranched hairpin**. My own errors in this run: the Q1
+PASS prediction; the "must return chance" wording for the shuffle null (A1-1); a 0.10 checker threshold typed in after the
+fact (replaced); an off-by-one in the OWW-1 main-axis count, 177 corrected to 176 of 294 (A2b-2, OWW-2 unaffected); and the
+e>0 pairwise formula (A1-2).
+
+**Reported, not done (obelisk repo is read-only here):** documents there that use "rod" to imply a single hairpin should say
+"extended, branched fold, ~0.66 paired".
 <!-- XR-END -->

@@ -1,6 +1,6 @@
 # HANDOFF -- orient from this file
 
-_Regenerated 2026-11-28 20:22:21 after every queue item, from results/s13/raw/*.json. Under 150 lines by construction._
+_Regenerated 2026-11-28 20:35:41 after every queue item, from results/s13/raw/*.json. Under 150 lines by construction._
 
 **Standing rule (Q66d).** Agents orient from HANDOFF.md. Never read report13.md or findings13.jsonl to orient -- report13.md is ~330 kB and findings13.jsonl ~540 kB, both append-only. Pull specific rows with `grep`/`jq` by id; never `cat` a findings file.
 
@@ -93,12 +93,12 @@ The cheap $20 arm at N = 3 re-reads: **0.8974 +- 0.0014**, blockade 0.25 MEASURE
 
 ## 9. Obelisk x Reader (2026-11-28; read from results/xr/headlines.json)
 
-* Plan + premise ledger: `PLAN_xreader.md` (P1-P11), rows XR0/XR1/XR2A/XR2B in prereg13.jsonl; synthesis in `HANDOFF_COMBINED.md` section 7. Checker: 73 checks, `python -m src.xr.xr_check`.
-* **Task 1 Q1 (verification) PARTIAL** at the registered operating point (w=5, sigma=1.0, e=0.1, CHOSEN): OWW-2 N3 AUC 0.8857, EER 0.1978; gate needs EER <= 0.05. Passes in 7/24 grid cells [w, sigma, e]: [[1, 0.5, 0.0], [1, 0.5, 0.1], [1, 1.0, 0.0], [1, 1.0, 0.1], [3, 0.5, 0.0], [3, 0.5, 0.1], [5, 0.5, 0.0]]. Idealised model (no registry/hopping), so an upper bound.
-* GC control: DC-blind AUC 0.8899 vs ordered 0.8857; count-only 0.5029 (chance 0.5). The information is order, not GC. OWW-1 reported separately: ordered 0.8848.
-* Q2 localisation (OWW-2, op point): P(err<=25) 0.1655 DC-blind vs chance 0.0504; median error 209 nt. DC-blind null 0.043-0.0635 (chance).
-* Q3 discrimination: confusable non-overlapping pairs at eps 0.01 (DC-blind, op point) 0.9995; Monte Carlo 192-way top-1 0.204 vs chance 0.0052. Analytic predictor UNRELIABLE (max gap 0.486). Confusability tracks trace signal energy (Spearman -0.973).
-* **Task 2a: DEAD (single-hairpin geometry).** Circular MFE folds (md.circ=1, Turner 2004) are BRANCHED: OWW-2 4 multiloops / 9 hairpin loops, OWW-1 3 / 15; unbranched in 0.0 and 0.001 of 1000 ensemble samples. Total 485.0 kT (OWW-2), 444.4 kT (OWW-1) at 37 C. XR2B not run.
+* Plan + premise ledger: `PLAN_xreader.md` (P1-P11, amendments dated), rows XR0/XR1/XR2A/XR2B/XR2BM in prereg13.jsonl; synthesis `HANDOFF_COMBINED.md` s7; decision package `DECISION_PACKAGE_instrument.md`. Checker: 86 checks, `python -m src.xr.xr_check`.
+* **Order, not GC (model statement):** DC-blind verification AUC 0.8899 vs count-only 0.5029 (chance 0.5), OWW-2; OWW-1 0.887. Idealised read model, so an upper bound.
+* **Task 1 Q1 (verification) PARTIAL** at the registered operating point (w=5, sigma=1.0, e=0.1, CHOSEN): OWW-2 EER 0.1978 vs gate 0.05. Passes in 7/24 cells [w, sigma, e]: [[1, 0.5, 0.0], [1, 0.5, 0.1], [1, 1.0, 0.0], [1, 1.0, 0.1], [3, 0.5, 0.0], [3, 0.5, 0.1], [5, 0.5, 0.0]].
+* Q2 (OWW-2, op point): P(err<=25) 0.1655 DC-blind vs chance 0.0504. Q3: 192-way top-1 0.204 vs chance 0.0052; analytic pairwise rows e=0 only (A1-2).
+* **Task 2a: DEAD (single-hairpin geometry).** Circular MFE folds (md.circ=1, Turner 2004) are BRANCHED: OWW-2 4 multiloops / 9 hairpin loops, OWW-1 3 / 15. Total 485.0 kT (OWW-2), 444.4 kT (OWW-1) at 37 C.
+* **Task 2b-main-axis (XR2BM): KILL.** OWW-2 0.024 of fork positions under the RECONSTRUCTED 3 kT ceiling (gate 0.60); mean balance force 3.83 pN (RECONSTRUCTED operating point 15 pN). FORK-TWEEZER x obelisk-rod unzipping closed under the zipper model.
 
 ---
 

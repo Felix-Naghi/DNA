@@ -77,21 +77,21 @@
  ],
  "Q2_null_count_p25_max": 0.1125,
  "Q2_null_ordered_p25_max": 0.077,
- "Q3_H3a_OWW-2_ordered": 0.9997,
- "Q3_H3a_OWW-1_ordered": 0.9996,
- "Q3_H3a_pooled_ordered": 0.9993,
- "Q3_H3a_OWW-2_dcblind": 1.0,
- "Q3_H3a_OWW-1_dcblind": 0.9996,
- "Q3_H3a_pooled_dcblind": 0.9995,
+ "Q3_H3a_OWW-2_ordered": 0.9995,
+ "Q3_H3a_OWW-1_ordered": 0.9985,
+ "Q3_H3a_pooled_ordered": 0.9985,
+ "Q3_H3a_OWW-2_dcblind": 0.9997,
+ "Q3_H3a_OWW-1_dcblind": 0.9989,
+ "Q3_H3a_pooled_dcblind": 0.9989,
  "Q3_H3a_OWW-2_count": 1.0,
  "Q3_H3a_OWW-1_count": 1.0,
  "Q3_H3a_pooled_count": 1.0,
- "Q3_MC_vs_analytic_max_gap": 0.486,
- "Q3_analytic_predictor_reliable": false,
  "Q3_MC_top1_ordered": 0.212,
  "Q3_MC_top1_dcblind": 0.204,
  "Q3_MC_top1_count": 0.01,
  "Q3_MC_chance": 0.0052,
+ "Q3_pairwise_formula_e0_max_gap": 0.0089,
+ "Q3_pairwise_formula_e0.1_sim_over_pred": 3.3,
  "Q3_H3a_dcblind_OWW2_zero_cells": [
   [
    1,
@@ -100,18 +100,8 @@
   ],
   [
    1,
-   0.5,
-   0.1
-  ],
-  [
-   1,
    1.0,
    0.0
-  ],
-  [
-   1,
-   1.0,
-   0.1
   ],
   [
    3,
@@ -119,19 +109,9 @@
    0.0
   ],
   [
-   3,
-   0.5,
-   0.1
-  ],
-  [
    5,
    0.5,
    0.0
-  ],
-  [
-   5,
-   0.5,
-   0.1
   ]
  ],
  "Q3_H3a_dcblind_OWW2_intermediate_cells": [
@@ -142,22 +122,10 @@
    0.395
   ],
   [
-   3,
-   1.0,
-   0.1,
-   0.509
-  ],
-  [
    10,
    0.5,
    0.0,
    0.406
-  ],
-  [
-   10,
-   0.5,
-   0.1,
-   0.467
   ]
  ],
  "Q3_degeneracy_spearman_energy_w3": -0.973,
@@ -177,11 +145,49 @@
  "2a_OWW-1_multiloops": 3,
  "2a_OWW-1_hairpin_loops": 15,
  "2a_OWW-1_unbranched_MFE": false,
- "2a_OWW-1_ensemble_frac_unbranched": 0.001,
- "2a_OWW-1_axis_fraction": 0.602,
+ "2a_OWW-1_ensemble_frac_unbranched": 0.0,
+ "2a_OWW-1_axis_fraction": 0.599,
  "2a_OWW-1_orf_fraction_of_genome": 0.695,
  "2a_OWW-1_n_accessible_hairpin_loops_dd8_le5": 11,
  "2a_verdict": "DEAD (single-hairpin geometry)",
- "2b_run": false,
- "n_checks": 73
+ "XR2BM_verdict": "KILL",
+ "XR2BM_frac_ok_OWW2": 0.024,
+ "XR2BM_sens_frac_range": [
+  0.024,
+  0.1411
+ ],
+ "XR2BM_f_bar_pN": 3.83,
+ "XR2BM_f_m_p5_p95": [
+  1.08,
+  7.64
+ ],
+ "XR2BM_B_loc_median_p90_max": [
+  11.2,
+  16.3,
+  20.5
+ ],
+ "XR2BM_top5_in_orf": [
+  5,
+  5,
+  0.765
+ ],
+ "XR2BM_branch_points_B_loc": [
+  12.6,
+  11.4,
+  13.0,
+  12.3
+ ],
+ "XR2BM_control": {
+  "uniform_helix": 1.0,
+  "AU_GC_blocks_5pair": 0.015,
+  "uniform_plus_0.3kcal_noise": 0.991
+ },
+ "XR2BM_OWW1_ungated_frac_ok": {
+  "OWW-1|A_to_B": 0.044,
+  "OWW-1|B_to_A": 0.047
+ },
+ "XR2BM_OWW2_other_direction_frac_ok_ineligible": 0.036,
+ "XR2BM_cut_loop_dd_w8": 3.6,
+ "2b_full_rod_run": false,
+ "n_checks": 86
 }
