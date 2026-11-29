@@ -203,3 +203,43 @@ that holds is: **the DC-BLIND arm returns chance on the shuffle null** (observed
 over the whole grid). The checker tests that, with a tolerance of +0.02 absolute over the analytic
 chance (a checker tolerance, CHOSEN, not a gate), and records the DC-aware excess as a finding.
 No gate, kill condition or headline moved.
+
+### A2b-1 (2026-11-28): Task 2b-main-axis, a new registered question (Felix's request). Gates fixed BEFORE any landscape compute.
+Status of the original XR2B (full-rod fork simulator): still NOT RUN; this is a narrower, separate question, row `XR2BM`.
+**Premise step (done, `src/xr/xr2bm_premise.py`, `results/xr/xr2bm_premise.json`; no landscape computed):** main axis is
+DEFINED operationally as the path of maximum base-pair count between two leaf loops in the loop tree of the MFE circular fold
+(exterior loop = weight-0 node, each pair = weight-1 node). Brute force over all leaf pairs from the stored fold file gives OWW-2
+285/332 = 0.858 and OWW-1 177/294 = 0.602, matching the earlier figures. Ends: OWW-2 loop 305-314 (8 nt, opening cost dd 3.6 kcal/mol,
+eligible) and loop 816-822 (5 nt, dd 6.0, NOT eligible); OWW-1 loops 70-74 (dd 5.4) and 519-525 (dd 5.7), neither eligible
+(eligible = dd_w8 <= 5 kcal/mol, the XR2A threshold). So the only eligible OWW-2 direction is cut at 305-314, unzip toward 816-822.
+
+**Model (ASSUMED, RECONSTRUCTION of the lost spec; Turner 2004 NN values MEASURED in literature, transfer to bench buffer ASSUMED):**
+- Structure: OWW-2 MFE circular fold, md.circ=1, 37 C, from `xr2a_rod.json`. Linearise at the centre of the cut loop.
+- Fork coordinate m = 0..M (M = 332 pairs), pairs removed in a fixed order, CHOSEN primary "branches as barriers": at each pair, remove
+  it, then fully open every side-child subtree (5'->3', outer pair first, depth first), then continue to the axis child. Branch points
+  are therefore traversed, not excluded. Sensitivity (not gating): sides-last order.
+- E(m) = ViennaRNA `eval_structure` of the linear molecule with the first m pairs removed (native remaining pairs, NO refolding;
+  stated limitation); G0(m) = E(m) - E(0).
+- Extension x(m) = d_nt * (n_ext(m) - n_ext(0)), n_ext = nucleotides not enclosed by any remaining pair; d_nt = 0.55 nm/nt ASSUMED
+  (sensitivity 0.45, 0.65). Conversion 1 pN nm = 0.14393 kcal/mol; kT = 0.61633 kcal/mol at 310.15 K.
+- Position force: f_m = [G0(m+h) - G0(m-h)] / [x(m+h) - x(m-h)] in pN, h = 5 (CHOSEN; sensitivity 3, 10), one-sided at the ends.
+- Landscape at that force: F_m(m') = [G0(m') - f_m x(m') * 0.14393] / kT for m' in [m-W, m+W], W = 10 (CHOSEN; sensitivity 5, 20).
+- Local barrier B_loc(m): over local maxima k of F_m inside the window, a_k and b_k = the minima reached by descending left and right
+  from k within the window (window edges count as ends); barrier(k) = F(k) - min(F(a_k), F(b_k)) (the deeper side: the fork must hop both
+  ways). B_loc(m) = max barrier(k) over maxima whose [a_k, b_k] contains m; 0 if none.
+
+**GATE (fixed now):** frac_ok = #{m in 0..M : B_loc(m) <= 3 kT} / (M+1), 3 kT = the **RECONSTRUCTED** barrier ceiling (Felix's reading,
+ASSUMED, not a spec). **PASS iff frac_ok >= 0.60** on OWW-2 in the one eligible direction.
+**KILL iff frac_ok < 0.60**, which is identical to "branch-point barriers exceed 3 kT at more than 40% of positions" (the two are
+complementary by construction; there is no PARTIAL). On KILL: equilibrium fork sampling cannot traverse this molecule under the
+zipper model and FORK-TWEEZER x obelisk is CLOSED; say so and stop. **The 3 kT ceiling is never relaxed to fit.** A verdict that
+flips under a sensitivity setting is reported as FRAGILE, but the verdict at the registered setting stands.
+Limitation recorded in advance: a zipper model with native contacts only excludes refolded intermediates, so a KILL here is a KILL
+under that model, which is the registered question.
+
+**Reported regardless (obelisk results either way):** (R1) the range of f_m (min, 5th-95th percentile, max) against the RECONSTRUCTED
+15 pN operating point and 2-3 pN sweep width; (R2) the top-5 barrier positions (>= 5 positions apart) as genome coordinates of the pair
+being opened, each flagged in/out of the Oblin-1 ORF (ORF = 0.765 of OWW-2; observed k of 5 vs that fraction, descriptive only);
+(R3) every axis junction (branch point) as a candidate intermediate: its position, B_loc, and the escape depth of the nearest local
+minimum of F at f_m; (R4) OWW-1 run identically, UNGATED, both directions, flagged ineligible (dd 5.4 and 5.7 > 5).
+**Blind prediction:** KILL (frac_ok well below 0.60). Uncertainty lies in the metric definition, not the physics.

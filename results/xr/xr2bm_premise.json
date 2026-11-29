@@ -1,0 +1,66 @@
+{
+ "OWW-2": {
+  "axis_pairs": 285,
+  "total_pairs": 332,
+  "axis_fraction": 0.858433734939759,
+  "stored_fraction": 0.858,
+  "matches_stored": true,
+  "n_leaves": 9,
+  "ends": [
+   {
+    "kind": "hairpin",
+    "pair": [
+     305,
+     314
+    ],
+    "loop_size": 8,
+    "centre": 309,
+    "dd_w8": 3.600006103515625,
+    "eligible": true
+   },
+   {
+    "kind": "hairpin",
+    "pair": [
+     816,
+     822
+    ],
+    "loop_size": 5,
+    "centre": 819,
+    "dd_w8": 6.0,
+    "eligible": false
+   }
+  ]
+ },
+ "OWW-1": {
+  "axis_pairs": 177,
+  "total_pairs": 294,
+  "axis_fraction": 0.6020408163265306,
+  "stored_fraction": 0.602,
+  "matches_stored": true,
+  "n_leaves": 15,
+  "ends": [
+   {
+    "kind": "hairpin",
+    "pair": [
+     70,
+     74
+    ],
+    "loop_size": 3,
+    "centre": 72,
+    "dd_w8": 5.399993896484375,
+    "eligible": false
+   },
+   {
+    "kind": "hairpin",
+    "pair": [
+     519,
+     525
+    ],
+    "loop_size": 5,
+    "centre": 522,
+    "dd_w8": 5.699981689453125,
+    "eligible": false
+   }
+  ]
+ }
+}
