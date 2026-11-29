@@ -35,8 +35,17 @@ All paths are on Felix's laptop (`C:\Users\adria\`).
 | Earlier nanopore registry | Phases 0-9, front-end and registry simulation | `C:\Users\adria\registry_sim` (`Felix-Naghi/registry_sim`) | 2026-08-17 | `PROGRESS.md`, `FINDINGS_PHASE9.md` |
 
 This repo also holds the original **2-letter alphabet study** (`README.md`, `src/`). Its main
-finding was that the SW (strong/weak) alphabet keeps about 99% of four-letter performance for
-detecting foreign DNA. That result carries over to both instruments and to obelisk targets.
+finding was that SW retention depends on the task (`archive/report.md`, re-read 2026-11-28):
+**geometry** (who resembles whom) Mantel r 0.978 at k=1; **anomaly localisation** 0.99 at k=6
+(0.680 vs 0.689 AUC) but 0.89 at k=4 (0.659 vs 0.741); **classification** only 0.34-0.53
+(0.123-0.180 vs 0.234-0.418 at k=1..3). An earlier version of this file said "99% of
+four-letter performance for detecting foreign DNA", which attached the anomaly number to the
+whole study. **PREMISE PROBLEM, corrected 2026-11-28.** Two limits on any transfer: (i) the
+study's classification used bag-of-k-mer features of whole genomes (chance 5%) and its anomaly
+test used a 1500 bp splice in 2000 bp windows, so none of its numbers transfers to a 150 bp
+window or to an *ordered* trace; they are priors, not evidence. (ii) `PROJECT_SUMMARY` line 492:
+SW classification falls from 0.123 to 0.055 (chance) once GC is regressed out, i.e. it is GC
+content in disguise. Task 1 (`PLAN_xreader.md`) establishes its own baselines.
 
 ---
 
@@ -95,12 +104,14 @@ both projects' rules (section 5).
 
 **H-T1. An obelisk-derived DNA hairpin as the tweezer's first known target. HYPOTHESIS.**
 The tweezer build order wants "reproduce a known 150 bp designed barcode" (Phase 4) and then a
-blind read (Phase 5). A cDNA hairpin built from a circularity-confirmed obelisk (OWW-1 or OWW-2,
+blind read (Phase 5). A cDNA hairpin built from a catalogued obelisk (OWW-2 is read-confirmed circular; OWW-1 has only a terminal repeat,
 `obelisk/OWW_genomes.fasta`) would be a natural, non-designed known sequence for the Phase 5
 blind test. It's the tweezer version of the Tier 2 role that survived on the nanopore side.
 *Limits:* simulated read length is about 150 bp (Sinai wall about 300 bp) against a ~1 kb
 genome, so this is a window of the obelisk, not the whole element. It also adds nothing until
-K1 passes. *Cost:* compute only (pick windows whose SW landscape is flat enough for the B = 3 kT
+K1 passes. **Weight OWW-2 as primary (read-level circularity: 4 spanning reads, seam depth 5,
+0.66x mean depth, `confirm5_results.tsv`). OWW-1 rests on the 55 nt terminal repeat alone and
+is a re-detection (`external_lookups.md` 5.2); report it separately, never pooled.** *Cost:* compute only (pick windows whose SW landscape is flat enough for the B = 3 kT
 force window).
 
 **H-T2. Unzip the obelisk rod itself, as a biology measurement. HYPOTHESIS, the most novel
@@ -110,13 +121,29 @@ already measured indirectly (the 21.6%). Measuring that landscape directly would
 obelisk result that no sequence-only method can give. Mechanical unzipping of RNA hairpins has
 published precedent. It also turns the project around: the instrument serves the biology,
 instead of the biology providing an instrument part.
-*What would have to be true:* (a) the circle can be opened at a known point and given handles
-(this runs into the same unknown seam position that killed Route A.0); (b) the simulator's DNA
-nearest-neighbour parameters get replaced with RNA ones, and the force window is re-derived;
-(c) RNA is handled at home without RNase degradation; (d) the rod's bulges and internal loops
-do not push the landscape outside the ~2-3 pN force window. *First gate:* simulate an RNA-NN
-landscape for one real OWW rod and check whether its force window fits the existing
-calibration protocol. Compute only, and it reuses the Path C fork simulator.
+*What would have to be true (REVISED 2026-11-28; premise problems struck below):*
+(a) the circle is opened at a point *you choose*, not the native seam (the native seam is
+irrelevant to the mechanics; Route A.0 needed it for a biological question). This is a design
+cost, not a blocker: the cut must fall in an accessible apical loop at a rod terminus (a cut
+inside a stem gives a nicked stem, not a hairpin), and whether any such loop exists is Task 2a;
+(b) RNA nearest-neighbour parameters (there is no simulator to patch, see below);
+(c) RNase-free handling; (d) the rod's barriers stay under the equilibrium-sampling ceiling at
+the operating force; (e) the rod is ~450-500 bp against a stated read length of ~150 bp and a
+Sinai wall of ~300 bp, and nobody has established whether that wall limits landscape
+measurement or only sequence decoding.
+**Struck: "it reuses the Path C fork simulator".** No fork simulator exists on this machine
+(grep of `src/`, `registry_sim`, `build/`, `results/`: no unzipping, tweezer or
+Cocco/Monasson code; the only hits are the word "tweezers" in two BOM strings). Task 2b is a
+build from scratch. *First gate:* split into **2a** (fold the OWW circles, no spec needed) and
+**2b** (the fork simulator, its own PLAN and gate, not run until 2a reports).
+**Force window: RECONSTRUCTED, ASSUMED, NOT the spec** (Felix, 2026-11-28; the original spec
+is lost). ~15 pN is the OPERATING POINT (`PROJECT_SUMMARY` Gate A, ~12-18 pN for dsDNA);
+"2-3 pN" is the SWEEP WIDTH around it; "B = 3 kT" is a BARRIER CEILING for equilibrium
+sampling (~1.8 kcal/mol). If the original spec surfaces and disagrees, the spec wins.
+**Claim wording:** "first *mechanical* measurement of an obelisk rod's free-energy landscape,
+on a *synthetic* copy of a catalogued sequence", not "first physical measurement on an
+obelisk". It is an in-vitro-transcribed, circularised copy, not a native element. Expected
+failure mode: RNA GC stems carry barriers well above 3 kT.
 
 **H-T3. Circle-closing activity as a library-prep reagent. Long shot, shelved.** The obelisk
 argument's original prize was a sequence-independent circularization activity. That helps
@@ -125,9 +152,13 @@ linear-read pore, so it is not a DNA Reader component either way. Its only live 
 test is obelisk **H.2** (5'-end pile-up in raw RNA-seq from an obelisk-positive SK36 library).
 Everything after that needs a bench collaborator.
 
-**H-T4. Shared analysis tooling. No risk, do anytime.** The SW-alphabet machinery, the
-HMM/DTW/Viterbi decoders and the NO-CALL rule (`registry_sim/FINDINGS_PHASE6.md`) can score
-obelisk genomes as targets. For example: how many 150 bp obelisk windows can be told apart in
+**H-T4. Shared analysis tooling. No risk, do anytime.** The SW-alphabet machinery can score
+obelisk genomes as targets. **Premise corrections (2026-11-28):** `registry_sim`'s HMM/DTW
+model nanopore translocation-velocity jitter (current traces, `forward.py`/`inference.py`) and
+do not transfer to a force-controlled fork; and "the NO-CALL rule" in `FINDINGS_PHASE6.md`
+section 4 is a *requirement* ("any real instrument must carry a confidence measure that can
+emit no call"), not an implemented rule. Task 1 builds a matched-filter decoder and its own
+margin-based NO-CALL. For example: how many 150 bp obelisk windows can be told apart in
 SW at Tier 1 or Tier 2 accuracy? That would put H-T1 on numbers before any hardware.
 
 **Suggested order:** settle section 2, then H-T4 (cheap), then H-T1 (once K1 passes), with H-T2
@@ -157,10 +188,16 @@ These are already identical in both. Keep them that way.
 
 ## 6. Loose ends found while writing this
 
-- `BUILD_SPEC_FORK.md` (the tweezer spec) was not found in Documents, Downloads, Desktop or
-  `registry_sim` at top level. It may be on GitHub or in a chat. Find it and put it beside this file.
+- `BUILD_SPEC_FORK.md` (the tweezer spec): **searched 2026-11-28 and absent** (Downloads,
+  Documents, Desktop, `registry_sim` to depth 3, this repo incl. git history of that name).
+  Felix: assume it is gone. `registry_sim/BUILD_SPEC.md` is the *nanopore* Phase 8 spec, not
+  this. Only `PROJECT_SUMMARY` sections 7-8 survive (gates A-C, K1-K5, build order). The
+  calibration protocol, NN parameters and bead/handle parameters are not recoverable. Anything
+  tweezer-side derived here is a RECONSTRUCTION and is labelled one.
 - The tweezer STEP solids are loose in `Downloads` (`02_rms_adapter_ring`, `03_led_star_20mm_660nm`,
   `04_iris_1to12mm_NOMINAL`, `06_coverslip_22x22_no1.5`, `07_optical_datum_stack_200mm`,
   `RMS40X-Step`). No 01 or 05 was found, though the notes say seven were made.
 - The Chameleon3 CAD is in `Documents\Chameleon3 USB3 S-Mount Board Level ...`.
-- This file has not been committed to git. Commit it with the next normal commit.
+- ~~This file has not been committed to git.~~ **Premise problem, corrected 2026-11-28:** it
+  has been tracked since commit dc49b7ce (`git ls-files` lists it). The brief and this file
+  both said otherwise; neither had checked.

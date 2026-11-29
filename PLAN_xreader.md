@@ -1,0 +1,183 @@
+# PLAN_xreader.md: obelisk x Reader, pre-registration
+
+Registered 2026-11-28, committed BEFORE any compute. Gates and kill conditions below never
+move. Amendments are additive, dated, and appended under "AMENDMENTS". Machine-readable
+mirror: rows `XR0`, `XR1`, `XR2A`, `XR2B` in `results/s13/prereg13.jsonl`.
+
+Every number is tagged **MEASURED** (a file on disk or published measurement), **ASSUMED**
+(taken from reasoning/literature, not checked here) or **CHOSEN** (a design choice of this
+plan). **RECONSTRUCTION** marks anything derived from the lost `BUILD_SPEC_FORK.md`; the spec
+wins if it resurfaces.
+
+Blindness statement: before this commit I had looked only at the OWW FASTA headers/lengths
+(898, 1012 nt). No decoder, fold, GC value or score on either genome exists on record.
+
+## What this is NOT
+None of this makes a cheap single-base de novo sequencer (session 13: de novo dead at the
+MEASURED s_b bracket, 0.7148 +- 0.0085 vs 0.90; Q75C: no home-buildable front end reaches
+0.90). A route to single-base resolution would need its own gate and would have to beat those
+numbers on their own terms. Nothing here reopens it.
+
+## XR0. Premise ledger (established from files, no compute)
+| # | premise in the brief/handoff | truth, with file | status |
+|---|---|---|---|
+| P1 | SW keeps ~99% of 4-letter performance | task-dependent: classification 0.34-0.53, geometry 0.98, anomaly 0.99 (k6) / 0.89 (k4); `archive/report.md` | corrected in `HANDOFF_COMBINED.md` |
+| P2 | H-T2 blocker (a) = unknown native seam | native seam irrelevant; a designed cut at an accessible apical loop is a design cost | corrected |
+| P3 | `BUILD_SPEC_FORK.md` exists | searched, absent; `registry_sim/BUILD_SPEC.md` is the nanopore spec | recorded |
+| P4 | "B=3 kT at 2-3 pN" is the calibration protocol's window | no primary source; Felix's reconstruction: 15 pN operating point, 2-3 pN sweep width, 3 kT barrier ceiling | RECONSTRUCTION, ASSUMED |
+| P5 | OWW-1 and OWW-2 both circularity-confirmed | OWW-2 read-level (4 reads, seam depth 5, 0.66x); OWW-1 terminal repeat only, and a re-detection; `manuscript_layer1.md` L330-340, `confirm5_results.tsv` | OWW-2 primary, OWW-1 separate |
+| P6 | the Reader fork simulator exists and is reusable | no fork simulator on disk | Task 2b is a from-scratch build |
+| P7 | registry_sim HMM/DTW and a "NO-CALL rule" can be reused | HMM/DTW model nanopore velocity jitter; NO-CALL is a requirement statement (FINDINGS_PHASE6 s4), not code | Task 1 builds its own decoder and margin NO-CALL |
+| P8 | `HANDOFF_COMBINED.md` is not in git | tracked since dc49b7ce | corrected |
+| P9 | "first physical measurement on an obelisk" | synthetic circularised copy; wording is "first mechanical measurement of an obelisk rod's free-energy landscape, on a synthetic copy of a catalogued sequence" | corrected (Felix) |
+| P10 | the 2-letter study's numbers speak to 150 bp windows | bag-of-k-mer whole genomes (chance 5%) and 1500-in-2000 bp splice | priors only, never evidence |
+
+## TASK 1. What can an SW instrument do with an obelisk? (XR1)
+
+### Targets
+OWW-2 (1012 nt, PRIMARY) and OWW-1 (898 nt, reported SEPARATELY, never pooled) from
+`obelisk/OWW_genomes.fasta`. Context panel: 300 genomes sampled with seed 20261128 from
+`obelisk/obelisk_catalog.fasta` (7,202 sequences; MEASURED count). SW map: G,C -> 1 (S);
+A,T/U -> 0 (W); windows containing other symbols are dropped. Windows are 150 nt (CHOSEN, from
+the project summary's 150 bp barcode length). Genomes are circles, windows may wrap (CHOSEN).
+SW is strand-symmetric, so the antisense strand has the same SW string reversed: the only
+ambiguity is read direction, and every decoder searches both orientations.
+
+### Read model (CHOSEN throughout; no tweezer measurement exists; K1 unpassed)
+`s` = SW bits of the window. Per-base flip probability `e`. Trailing running mean of width `w`
+(valid mode, so 150-w+1 samples). Additive Gaussian noise `sigma` per sample, in units of the
+full S-W per-base contrast. Grid: w in {1,3,5,10} (project summary: "1-3 bp plausible", published
+5-10 bp), sigma in {0.5,1,2}, e in {0, 0.1}. **Idealisation, stated in advance:** no fork
+hopping, registry slip or indels, so every result is an UPPER BOUND for the instrument. The
+model is force-controlled so the nanopore velocity-jitter HMM/DTW of `registry_sim` is not
+applicable (P7); the decoder is the exact matched filter for the Gaussian channel, which is
+what the HMM reduces to when there is no jitter. The decoder knows `w` and `sigma`, not `e`
+(mismatched when e>0).
+
+### Decoders
+- **ORDERED**: LL(c) = -||y - t(c)||^2 / (2 sigma^2), candidates c = (offset, orientation).
+- **DC-BLIND** (the GC-regressed arm): the same with the mean of `y` and of `t(c)` removed.
+  This is the control Felix made mandatory: discrimination that survives it is not GC in disguise.
+- **COUNT-ONLY**: sees only the mean of `y` (window GC content). The order-free arm; the
+  information regime the 2-letter study actually measured.
+
+### Q1 Verification (GATED)
+Claim "this window is genome X at offset Y". Statistic T = max over orientation of LL(claim) -
+LL(null), null = constant trace at the genome mean S fraction (smoothed). Positives: true source.
+Negative classes, each reported separately:
+- N1 same genome, shifted claim by d, |d| uniform in [10, L/2];
+- N2 the other OWW genome at a random offset;
+- N3 **GC-matched shuffle** of the true window (same S count, order permuted), claim = original
+  offset. This is the Q1 form of the GC control;
+- N4 near shifts d in {1,2,3,5} (reported, not gated).
+n = 4000 per class per condition, fixed seeds. Metrics: AUC and EER with 200-bootstrap CIs.
+**Chance: AUC 0.5, EER 0.5.**
+
+**Operating point for the gate (CHOSEN, blind): w=5, sigma=1.0, e=0.1.** (e>0 so the gate can
+fail; e=0 is reported as the upper bound.)
+- **PASS (Tier 2 worthwhile):** OWW-2 EER <= 0.05 on each of N1, N2, N3 at the operating point.
+  (0.05 is CHOSEN: a single-read error that repeat molecules compound down.)
+- **KILL:** AUC on N3 < 0.75 (a CHOSEN 0.25 margin over chance 0.5) for BOTH OWW genomes at the
+  operating point. Consequence, pre-committed: sections 2-4 of `HANDOFF_COMBINED.md` are
+  rewritten around "the instrument cannot support obelisk labelling".
+- Otherwise **PARTIAL**, with the failing class named.
+
+### Q2 Localisation (not gated; distributions)
+Unknown 150 nt window within the known genome, decoded by argmax over all 2L candidates.
+Error = circular distance between estimated and true window start; orientation accuracy
+separate. n = 4000 per condition. Report P(err=0), P(err<=5), P(err<=25), median, p90, p99, the
+full histogram. **Chance (analytic, uniform on the circle): P(err<=5)=11/L, P(err<=25)=51/L,
+median ~ L/4.** Empirical-null control: decode GC-matched shuffles of the source window (must
+return chance). Headline = DC-BLIND arm; ORDERED and COUNT-ONLY alongside. NO-CALL: margin =
+LL(best) - max LL over candidates >10 nt from the best; risk-coverage at coverage
+{1, 0.9, 0.75, 0.5}, error = err > 10.
+
+### Q3 Discrimination (not gated; headline is the GC-regressed number)
+Panels: OWW-2 windows at stride 10; OWW-1 at stride 10; pooled OWW; catalogue context (stride
+150, 300 genomes). Noiseless templates t_i. Distance d_ij = min over orientations of
+||t_i - t_j||. Pairwise error P_ij = Q(d_ij / (2 sigma_eff)), sigma_eff^2 = sigma^2 + e/w
+(ASSUMED approximation for flips; checked by Monte Carlo). "Distinguishable at error rate eps"
+means P_ij <= eps, **eps = 0.01 (CHOSEN)**.
+- **H3a (headline):** fraction of NON-OVERLAPPING window pairs with P_ij > eps, DC-BLIND arm,
+  each genome separately, at the operating point and across the grid. ORDERED and COUNT-ONLY
+  alongside. Chance: pairs that are indistinguishable give P=0.5.
+- **H3b:** N_dist = size of a greedy maximal pairwise-distinguishable set (a lower bound; ceiling
+  = panel size), DC-BLIND and ORDERED.
+- **H3c:** shift resolution: smallest shift d at which >= 90% of windows are distinguishable
+  from their own d-shifted copy.
+- **Degeneracy:** connected components of the confusability graph; the lowest-decile windows by
+  nearest-neighbour distance, tied to SW run-length entropy, longest SW homopolymer run,
+  autocorrelation period and window GC.
+- Monte Carlo check: N-way identification accuracy on the pooled panel with simulated reads
+  (n=2000) for the three decoders. If it disagrees with the analytic prediction by > 0.05 the
+  analytic number is reported as unreliable.
+
+### Predictions, registered blind (NOT gates)
+1. Q1 PASSES at the operating point; EER ~ 0 for N1 and N2; N3 and N4 are where it degrades.
+   This is an UPPER-BOUND pass (no registry/hopping), so it is weak evidence about the
+   instrument and is not to be reported as support for the combination.
+2. Q3 is NOT weak for the ORDERED and DC-BLIND arms at w<=5, sigma<=1: the 2-letter study's
+   classification weakness was an order-free (bag-of-k-mer, whole-genome) result and an ordered
+   150-sample trace is a different information regime. This contradicts the brief's 0.1
+   expectation. Weakness appears in the COUNT-ONLY arm and at (w=10, sigma=2).
+3. Whatever SW can do here, it is limited by what the instrument delivers, which is K1/K2/Gate C
+   and not answerable by this task.
+
+## TASK 2a. The rod (XR2A). Compute, no spec, no simulator
+
+Tooling: ViennaRNA (pip). **Folding convention matches the obelisk repo: `md.circ = 1`, default
+Turner 2004 parameters, 37 C** (`phase2/scripts/rod_test.py`; sensitivity at 25 C). Parameter
+set: Turner 2004 nearest-neighbour RNA (ViennaRNA default). The NN values are MEASURED in the
+literature (optical melting, 1 M NaCl standard state); applying them to a bench buffer is
+ASSUMED. Oblin-1 ORF coordinates from the obelisk repo's own `circular_orf.py`
+(`find_circular_orfs`), accepted only if the ORF length equals the MEASURED `external_lookups.md`
+values (OWW-1 208 aa, OWW-2 258 aa); otherwise reported as a premise problem.
+
+Outputs per genome (OWW-2 primary, OWW-1 separate):
+- **M1** circular MFE (kcal/mol) and total kT = -MFE/kT (kT at the folding temperature);
+  paired fraction; number of pairs, helices, multiloops.
+- **M2** rod-likeness: UNBRANCHED if the structure has no multiloop with >= 3 branches. If
+  branched, the zipper landscape below is NOT computed and the result is "needs 2b".
+- **M3** every hairpin loop and the exterior (circular closing) loop: size, and accessibility cost
+  dd = MFE(8 contiguous nt forced unpaired at the loop) - MFE. **Gate G2a: an accessible cut site
+  exists if at least one rod-terminal loop has dd <= 5 kcal/mol (CHOSEN; a 16-18 nt DNA:RNA
+  guide hybrid is ASSUMED to be tens of kcal/mol, which dwarfs a few kcal of opening).**
+  CLOSED(yes) / DEAD(no) for the cut-site question.
+- **M4** zipper-model landscape (ASSUMED model: pairs open sequentially from the cut end, remaining
+  pairs stay native, per Cocco-Marko-Monasson): G0(m) = eval_structure(structure with first m pairs
+  removed) - eval(native). Non-native refolding intermediates are EXCLUDED (stated limitation).
+- **M5** tilt: F(m; f) = G0(m) - f * x(m), x = 2 * d_nt * (nt opened), d_nt = 0.55 nm/nt
+  (ASSUMED; sweep 0.45-0.65). Mean force f_bar = G0(M)/x_total. Sanity check S1 (a check on the
+  RECONSTRUCTION, not a gate): f_bar should land in 10-20 pN. Trap depth
+  D(f) = max over a<b of min(maxF[a,b]-F(a), maxF[a,b]-F(b)) on a grid f in f_bar +- 1.5 pN
+  (the reconstructed 2-3 pN sweep). Proxy for the B <= 3 kT ceiling: **long-lived intermediates
+  present iff D(f) > 3 kT for some f in the sweep.** It is a PROXY; the real gate is 2b.
+- **M6** where the largest barriers/traps sit relative to the Oblin-1 ORF (genome coordinates of the
+  opened pair), as counts against the ORF's share of the genome. Descriptive only.
+
+Predictions, blind: obelisk rods are largely but not fully unbranched; D(f) > 3 kT in the sweep
+for both genomes (RNA GC stems); an accessible cut site may or may not exist (genuinely open).
+
+## TASK 2b. Fork simulator (XR2B). Build from scratch; NOT run until 2a reports
+Own gate, registered now, blind to 2a:
+- Model: RNA Turner-2004 landscape + force-dependent ssRNA elasticity (ASSUMED: WLC, Lp 1 nm,
+  0.59 nm/nt contour) + linker/bead compliance (ASSUMED, spring k swept) -> measured-landscape
+  F(z; f). All ASSUMED, RECONSTRUCTION of the lost spec.
+- **PASS:** at least one of OWW-1/OWW-2 has D(f) <= 3 kT for every f in f_c +- 1.5 pN, with f_c
+  the force at which the cumulative fork is half-way along the rod, with f_c in [12, 18] pN.
+- **KILL:** both genomes fail. Consequence: H-T2 needs a different instrument configuration, not
+  a different analysis. Say so and stop. **The window is never widened to fit.**
+- Not run unless 2a finds the rod unbranched and a cut site exists (otherwise 2b has no object).
+
+## TASK 3. Decision package (written, not decided; after 1 and 2)
+One page for Felix: costs, measured ceilings, what K1 must return (K1 as written: z-precision
+> 3 nm/frame at 1 kHz kills; the plan says >= 500 fps), what the $455 buy returns regardless,
+and distinct names for the three "Path C"s. No document is to say "Path C" unqualified.
+
+## Consistency checker
+`src/xr/xr_check.py` recomputes every headline from the primary tables in `results/xr/` and
+asserts equality with `results/xr/headlines.json` and with the numbers `handoff13.py` prints.
+`handoff13.py` is patched (not `HANDOFF.md`) to add the x-reader section from those files.
+
+## AMENDMENTS (additive, dated)
+_none yet_
