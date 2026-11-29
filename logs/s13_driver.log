@@ -14071,3 +14071,2184 @@ BrokenPipeError: [WinError 232] The pipe is being closed
 [12:07:31] plots13: done
 [12:07:31] report13: wrote C:\Users\adria\Downloads\DNA\report13.md (434208 bytes)
 [12:07:31] handoff13: wrote C:\Users\adria\Downloads\DNA\HANDOFF.md (87 lines)
+--- launch #1 2026-11-21 11:29:55 ---
+[11:29:55] ======================================================================
+[11:29:55] driver13: starting
+[11:29:57]   lock13: ACQUIRED by pid 14328 (driver13)
+[11:29:57] === Q75A === (SOLID-STATE: the i_white sweep x s_b x the re-read ladder -- the blind half)
+[11:29:57]     [Q75A solid_state s_b=0.01408 amp=0.12 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:29:59]       [Q75A solid_state s_b=0.01408 amp=0.12 c=1] 51/256 2s eta 6s
+[11:30:00]       [Q75A solid_state s_b=0.01408 amp=0.12 c=1] 102/256 2s eta 3s
+[11:30:00]       [Q75A solid_state s_b=0.01408 amp=0.12 c=1] 153/256 3s eta 2s
+[11:30:01]       [Q75A solid_state s_b=0.01408 amp=0.12 c=1] 204/256 4s eta 1s
+[11:30:02]       [Q75A solid_state s_b=0.01408 amp=0.12 c=1] 255/256 5s eta 0s
+[11:30:02]       [Q75A solid_state s_b=0.01408 amp=0.12 c=1] 256/256 5s eta 0s
+[11:30:02]       [Q75A solid_state s_b=0.01408 amp=0.12] c=1 -> 0.4679 (ctrl 0.4423, 0/8 draws clear)
+[11:30:02]     [Q75A solid_state s_b=0.01408 amp=0.12 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:30:05]       [Q75A solid_state s_b=0.01408 amp=0.12 c=3] 51/256 3s eta 13s
+[11:30:07]       [Q75A solid_state s_b=0.01408 amp=0.12 c=3] 102/256 5s eta 8s
+[11:30:09]       [Q75A solid_state s_b=0.01408 amp=0.12 c=3] 153/256 7s eta 5s
+[11:30:13]       [Q75A solid_state s_b=0.01408 amp=0.12 c=3] 204/256 11s eta 3s
+[11:30:16]       [Q75A solid_state s_b=0.01408 amp=0.12 c=3] 255/256 14s eta 0s
+[11:30:16]       [Q75A solid_state s_b=0.01408 amp=0.12 c=3] 256/256 14s eta 0s
+[11:30:16]       [Q75A solid_state s_b=0.01408 amp=0.12] c=3 -> 0.4669 (ctrl 0.4507, 0/8 draws clear)
+[11:30:16]     [Q75A solid_state s_b=0.01408 amp=0.12 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:30:21]       [Q75A solid_state s_b=0.01408 amp=0.12 c=5] 51/256 5s eta 21s
+[11:30:25]       [Q75A solid_state s_b=0.01408 amp=0.12 c=5] 102/256 9s eta 13s
+[11:30:28]       [Q75A solid_state s_b=0.01408 amp=0.12 c=5] 153/256 12s eta 8s
+[11:30:31]       [Q75A solid_state s_b=0.01408 amp=0.12 c=5] 204/256 15s eta 4s
+[11:30:34]       [Q75A solid_state s_b=0.01408 amp=0.12 c=5] 255/256 18s eta 0s
+[11:30:34]       [Q75A solid_state s_b=0.01408 amp=0.12 c=5] 256/256 18s eta 0s
+[11:30:34]       [Q75A solid_state s_b=0.01408 amp=0.12] c=5 -> 0.4731 (ctrl 0.4483, 0/8 draws clear)
+[11:30:34]     [Q75A solid_state s_b=0.01408 amp=0.12 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:30:44]       [Q75A solid_state s_b=0.01408 amp=0.12 c=10] 51/256 9s eta 38s
+[11:30:51]       [Q75A solid_state s_b=0.01408 amp=0.12 c=10] 102/256 17s eta 26s
+[11:30:58]       [Q75A solid_state s_b=0.01408 amp=0.12 c=10] 153/256 24s eta 16s
+[11:31:07]       [Q75A solid_state s_b=0.01408 amp=0.12 c=10] 204/256 32s eta 8s
+[11:31:13]       [Q75A solid_state s_b=0.01408 amp=0.12 c=10] 255/256 39s eta 0s
+[11:31:13]       [Q75A solid_state s_b=0.01408 amp=0.12 c=10] 256/256 39s eta 0s
+[11:31:13]       [Q75A solid_state s_b=0.01408 amp=0.12] c=10 -> 0.4721 (ctrl 0.4430, 0/8 draws clear)
+[11:31:13]     [Q75A solid_state s_b=0.01408 amp=0.09 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:31:15]       [Q75A solid_state s_b=0.01408 amp=0.09 c=1] 51/256 2s eta 7s
+[11:31:16]       [Q75A solid_state s_b=0.01408 amp=0.09 c=1] 102/256 2s eta 4s
+[11:31:16]       [Q75A solid_state s_b=0.01408 amp=0.09 c=1] 153/256 3s eta 2s
+[11:31:17]       [Q75A solid_state s_b=0.01408 amp=0.09 c=1] 204/256 4s eta 1s
+[11:31:17]       [Q75A solid_state s_b=0.01408 amp=0.09 c=1] 255/256 4s eta 0s
+[11:31:18]       [Q75A solid_state s_b=0.01408 amp=0.09 c=1] 256/256 4s eta 0s
+[11:31:18]       [Q75A solid_state s_b=0.01408 amp=0.09] c=1 -> 0.4717 (ctrl 0.4452, 0/8 draws clear)
+[11:31:18]     [Q75A solid_state s_b=0.01408 amp=0.09 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:31:21]       [Q75A solid_state s_b=0.01408 amp=0.09 c=3] 51/256 3s eta 13s
+[11:31:23]       [Q75A solid_state s_b=0.01408 amp=0.09 c=3] 102/256 5s eta 8s
+[11:31:25]       [Q75A solid_state s_b=0.01408 amp=0.09 c=3] 153/256 7s eta 5s
+[11:31:27]       [Q75A solid_state s_b=0.01408 amp=0.09 c=3] 204/256 10s eta 2s
+[11:31:29]       [Q75A solid_state s_b=0.01408 amp=0.09 c=3] 255/256 12s eta 0s
+[11:31:29]       [Q75A solid_state s_b=0.01408 amp=0.09 c=3] 256/256 12s eta 0s
+[11:31:29]       [Q75A solid_state s_b=0.01408 amp=0.09] c=3 -> 0.4712 (ctrl 0.4492, 0/8 draws clear)
+[11:31:29]     [Q75A solid_state s_b=0.01408 amp=0.09 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:31:34]       [Q75A solid_state s_b=0.01408 amp=0.09 c=5] 51/256 5s eta 20s
+[11:31:38]       [Q75A solid_state s_b=0.01408 amp=0.09 c=5] 102/256 8s eta 13s
+[11:31:41]       [Q75A solid_state s_b=0.01408 amp=0.09 c=5] 153/256 12s eta 8s
+[11:31:46]       [Q75A solid_state s_b=0.01408 amp=0.09 c=5] 204/256 17s eta 4s
+[11:31:49]       [Q75A solid_state s_b=0.01408 amp=0.09 c=5] 255/256 20s eta 0s
+[11:31:49]       [Q75A solid_state s_b=0.01408 amp=0.09 c=5] 256/256 20s eta 0s
+[11:31:49]       [Q75A solid_state s_b=0.01408 amp=0.09] c=5 -> 0.4677 (ctrl 0.4472, 0/8 draws clear)
+[11:31:49]     [Q75A solid_state s_b=0.01408 amp=0.09 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:31:59]       [Q75A solid_state s_b=0.01408 amp=0.09 c=10] 51/256 10s eta 39s
+[11:32:06]       [Q75A solid_state s_b=0.01408 amp=0.09 c=10] 102/256 17s eta 25s
+[11:32:14]       [Q75A solid_state s_b=0.01408 amp=0.09 c=10] 153/256 25s eta 17s
+[11:32:23]       [Q75A solid_state s_b=0.01408 amp=0.09 c=10] 204/256 34s eta 9s
+[11:32:29]       [Q75A solid_state s_b=0.01408 amp=0.09 c=10] 255/256 40s eta 0s
+[11:32:29]       [Q75A solid_state s_b=0.01408 amp=0.09 c=10] 256/256 40s eta 0s
+[11:32:29]       [Q75A solid_state s_b=0.01408 amp=0.09] c=10 -> 0.4728 (ctrl 0.4445, 0/8 draws clear)
+[11:32:29]     [Q75A solid_state s_b=0.01408 amp=0.06 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:32:30]       [Q75A solid_state s_b=0.01408 amp=0.06 c=1] 51/256 1s eta 6s
+[11:32:31]       [Q75A solid_state s_b=0.01408 amp=0.06 c=1] 102/256 2s eta 3s
+[11:32:32]       [Q75A solid_state s_b=0.01408 amp=0.06 c=1] 153/256 3s eta 2s
+[11:32:32]       [Q75A solid_state s_b=0.01408 amp=0.06 c=1] 204/256 3s eta 1s
+[11:32:33]       [Q75A solid_state s_b=0.01408 amp=0.06 c=1] 255/256 4s eta 0s
+[11:32:33]       [Q75A solid_state s_b=0.01408 amp=0.06 c=1] 256/256 4s eta 0s
+[11:32:33]       [Q75A solid_state s_b=0.01408 amp=0.06] c=1 -> 0.4751 (ctrl 0.4455, 0/8 draws clear)
+[11:32:33]     [Q75A solid_state s_b=0.01408 amp=0.06 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:32:36]       [Q75A solid_state s_b=0.01408 amp=0.06 c=3] 51/256 3s eta 14s
+[11:32:38]       [Q75A solid_state s_b=0.01408 amp=0.06 c=3] 102/256 5s eta 8s
+[11:32:41]       [Q75A solid_state s_b=0.01408 amp=0.06 c=3] 153/256 8s eta 5s
+[11:32:43]       [Q75A solid_state s_b=0.01408 amp=0.06 c=3] 204/256 10s eta 3s
+[11:32:45]       [Q75A solid_state s_b=0.01408 amp=0.06 c=3] 255/256 12s eta 0s
+[11:32:45]       [Q75A solid_state s_b=0.01408 amp=0.06 c=3] 256/256 12s eta 0s
+[11:32:45]       [Q75A solid_state s_b=0.01408 amp=0.06] c=3 -> 0.4758 (ctrl 0.4468, 0/8 draws clear)
+[11:32:45]     [Q75A solid_state s_b=0.01408 amp=0.06 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:32:50]       [Q75A solid_state s_b=0.01408 amp=0.06 c=5] 51/256 5s eta 20s
+[11:32:54]       [Q75A solid_state s_b=0.01408 amp=0.06 c=5] 102/256 9s eta 13s
+[11:32:58]       [Q75A solid_state s_b=0.01408 amp=0.06 c=5] 153/256 13s eta 9s
+[11:33:01]       [Q75A solid_state s_b=0.01408 amp=0.06 c=5] 204/256 16s eta 4s
+[11:33:05]       [Q75A solid_state s_b=0.01408 amp=0.06 c=5] 255/256 20s eta 0s
+[11:33:05]       [Q75A solid_state s_b=0.01408 amp=0.06 c=5] 256/256 20s eta 0s
+[11:33:05]       [Q75A solid_state s_b=0.01408 amp=0.06] c=5 -> 0.4768 (ctrl 0.4533, 0/8 draws clear)
+[11:33:05]     [Q75A solid_state s_b=0.01408 amp=0.06 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:33:14]       [Q75A solid_state s_b=0.01408 amp=0.06 c=10] 51/256 9s eta 38s
+[11:33:21]       [Q75A solid_state s_b=0.01408 amp=0.06 c=10] 102/256 16s eta 24s
+[11:33:27]       [Q75A solid_state s_b=0.01408 amp=0.06 c=10] 153/256 22s eta 15s
+[11:33:36]       [Q75A solid_state s_b=0.01408 amp=0.06 c=10] 204/256 31s eta 8s
+[11:33:42]       [Q75A solid_state s_b=0.01408 amp=0.06 c=10] 255/256 37s eta 0s
+[11:33:42]       [Q75A solid_state s_b=0.01408 amp=0.06 c=10] 256/256 37s eta 0s
+[11:33:42]       [Q75A solid_state s_b=0.01408 amp=0.06] c=10 -> 0.4802 (ctrl 0.4472, 0/8 draws clear)
+[11:33:42]     [Q75A solid_state s_b=0.01408 amp=0.045 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:33:43]       [Q75A solid_state s_b=0.01408 amp=0.045 c=1] 51/256 2s eta 6s
+[11:33:44]       [Q75A solid_state s_b=0.01408 amp=0.045 c=1] 102/256 2s eta 3s
+[11:33:44]       [Q75A solid_state s_b=0.01408 amp=0.045 c=1] 153/256 3s eta 2s
+[11:33:45]       [Q75A solid_state s_b=0.01408 amp=0.045 c=1] 204/256 3s eta 1s
+[11:33:46]       [Q75A solid_state s_b=0.01408 amp=0.045 c=1] 255/256 4s eta 0s
+[11:33:46]       [Q75A solid_state s_b=0.01408 amp=0.045 c=1] 256/256 4s eta 0s
+[11:33:46]       [Q75A solid_state s_b=0.01408 amp=0.045] c=1 -> 0.4768 (ctrl 0.4459, 0/8 draws clear)
+[11:33:46]     [Q75A solid_state s_b=0.01408 amp=0.045 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:33:49]       [Q75A solid_state s_b=0.01408 amp=0.045 c=3] 51/256 3s eta 13s
+[11:33:51]       [Q75A solid_state s_b=0.01408 amp=0.045 c=3] 102/256 5s eta 8s
+[11:33:53]       [Q75A solid_state s_b=0.01408 amp=0.045 c=3] 153/256 7s eta 5s
+[11:33:56]       [Q75A solid_state s_b=0.01408 amp=0.045 c=3] 204/256 10s eta 2s
+[11:33:57]       [Q75A solid_state s_b=0.01408 amp=0.045 c=3] 255/256 12s eta 0s
+[11:33:57]       [Q75A solid_state s_b=0.01408 amp=0.045 c=3] 256/256 12s eta 0s
+[11:33:57]       [Q75A solid_state s_b=0.01408 amp=0.045] c=3 -> 0.4825 (ctrl 0.4475, 0/8 draws clear)
+[11:33:57]     [Q75A solid_state s_b=0.01408 amp=0.045 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:34:03]       [Q75A solid_state s_b=0.01408 amp=0.045 c=5] 51/256 5s eta 21s
+[11:34:06]       [Q75A solid_state s_b=0.01408 amp=0.045 c=5] 102/256 8s eta 13s
+[11:34:09]       [Q75A solid_state s_b=0.01408 amp=0.045 c=5] 153/256 11s eta 8s
+[11:34:13]       [Q75A solid_state s_b=0.01408 amp=0.045 c=5] 204/256 16s eta 4s
+[11:34:16]       [Q75A solid_state s_b=0.01408 amp=0.045 c=5] 255/256 19s eta 0s
+[11:34:16]       [Q75A solid_state s_b=0.01408 amp=0.045 c=5] 256/256 19s eta 0s
+[11:34:16]       [Q75A solid_state s_b=0.01408 amp=0.045] c=5 -> 0.4807 (ctrl 0.4549, 0/8 draws clear)
+[11:34:16]     [Q75A solid_state s_b=0.01408 amp=0.045 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:34:27]       [Q75A solid_state s_b=0.01408 amp=0.045 c=10] 51/256 11s eta 43s
+[11:34:34]       [Q75A solid_state s_b=0.01408 amp=0.045 c=10] 102/256 17s eta 26s
+[11:34:41]       [Q75A solid_state s_b=0.01408 amp=0.045 c=10] 153/256 24s eta 16s
+[11:34:50]       [Q75A solid_state s_b=0.01408 amp=0.045 c=10] 204/256 34s eta 9s
+[11:34:57]       [Q75A solid_state s_b=0.01408 amp=0.045 c=10] 255/256 40s eta 0s
+[11:34:57]       [Q75A solid_state s_b=0.01408 amp=0.045 c=10] 256/256 40s eta 0s
+[11:34:57]       [Q75A solid_state s_b=0.01408 amp=0.045] c=10 -> 0.4794 (ctrl 0.4479, 0/8 draws clear)
+[11:34:57]     [Q75A solid_state s_b=0.01408 amp=0.03 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:34:59]       [Q75A solid_state s_b=0.01408 amp=0.03 c=1] 51/256 2s eta 8s
+[11:35:00]       [Q75A solid_state s_b=0.01408 amp=0.03 c=1] 102/256 3s eta 5s
+[11:35:01]       [Q75A solid_state s_b=0.01408 amp=0.03 c=1] 153/256 4s eta 3s
+[11:35:02]       [Q75A solid_state s_b=0.01408 amp=0.03 c=1] 204/256 5s eta 1s
+[11:35:03]       [Q75A solid_state s_b=0.01408 amp=0.03 c=1] 255/256 6s eta 0s
+[11:35:03]       [Q75A solid_state s_b=0.01408 amp=0.03 c=1] 256/256 6s eta 0s
+[11:35:03]       [Q75A solid_state s_b=0.01408 amp=0.03] c=1 -> 0.4799 (ctrl 0.4437, 0/8 draws clear)
+[11:35:03]     [Q75A solid_state s_b=0.01408 amp=0.03 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:35:06]       [Q75A solid_state s_b=0.01408 amp=0.03 c=3] 51/256 3s eta 14s
+[11:35:08]       [Q75A solid_state s_b=0.01408 amp=0.03 c=3] 102/256 6s eta 8s
+[11:35:11]       [Q75A solid_state s_b=0.01408 amp=0.03 c=3] 153/256 8s eta 5s
+[11:35:13]       [Q75A solid_state s_b=0.01408 amp=0.03 c=3] 204/256 10s eta 3s
+[11:35:15]       [Q75A solid_state s_b=0.01408 amp=0.03 c=3] 255/256 12s eta 0s
+[11:35:15]       [Q75A solid_state s_b=0.01408 amp=0.03 c=3] 256/256 12s eta 0s
+[11:35:15]       [Q75A solid_state s_b=0.01408 amp=0.03] c=3 -> 0.4826 (ctrl 0.4492, 0/8 draws clear)
+[11:35:15]     [Q75A solid_state s_b=0.01408 amp=0.03 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:35:20]       [Q75A solid_state s_b=0.01408 amp=0.03 c=5] 51/256 5s eta 21s
+[11:35:23]       [Q75A solid_state s_b=0.01408 amp=0.03 c=5] 102/256 8s eta 13s
+[11:35:27]       [Q75A solid_state s_b=0.01408 amp=0.03 c=5] 153/256 12s eta 8s
+[11:35:31]       [Q75A solid_state s_b=0.01408 amp=0.03 c=5] 204/256 16s eta 4s
+[11:35:34]       [Q75A solid_state s_b=0.01408 amp=0.03 c=5] 255/256 19s eta 0s
+[11:35:34]       [Q75A solid_state s_b=0.01408 amp=0.03 c=5] 256/256 19s eta 0s
+[11:35:34]       [Q75A solid_state s_b=0.01408 amp=0.03] c=5 -> 0.4774 (ctrl 0.4541, 0/8 draws clear)
+[11:35:34]     [Q75A solid_state s_b=0.01408 amp=0.03 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:35:44]       [Q75A solid_state s_b=0.01408 amp=0.03 c=10] 51/256 10s eta 39s
+[11:35:50]       [Q75A solid_state s_b=0.01408 amp=0.03 c=10] 102/256 16s eta 24s
+[11:35:57]       [Q75A solid_state s_b=0.01408 amp=0.03 c=10] 153/256 23s eta 15s
+[11:36:07]       [Q75A solid_state s_b=0.01408 amp=0.03 c=10] 204/256 33s eta 8s
+[11:36:14]       [Q75A solid_state s_b=0.01408 amp=0.03 c=10] 255/256 39s eta 0s
+[11:36:14]       [Q75A solid_state s_b=0.01408 amp=0.03 c=10] 256/256 39s eta 0s
+[11:36:14]       [Q75A solid_state s_b=0.01408 amp=0.03] c=10 -> 0.4796 (ctrl 0.4477, 0/8 draws clear)
+[11:36:14]     [Q75A solid_state s_b=0.01408 amp=0.02 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:36:16]       [Q75A solid_state s_b=0.01408 amp=0.02 c=1] 51/256 2s eta 9s
+[11:36:17]       [Q75A solid_state s_b=0.01408 amp=0.02 c=1] 102/256 3s eta 4s
+[11:36:17]       [Q75A solid_state s_b=0.01408 amp=0.02 c=1] 153/256 4s eta 2s
+[11:36:18]       [Q75A solid_state s_b=0.01408 amp=0.02 c=1] 204/256 4s eta 1s
+[11:36:19]       [Q75A solid_state s_b=0.01408 amp=0.02 c=1] 255/256 5s eta 0s
+[11:36:19]       [Q75A solid_state s_b=0.01408 amp=0.02 c=1] 256/256 5s eta 0s
+[11:36:19]       [Q75A solid_state s_b=0.01408 amp=0.02] c=1 -> 0.4779 (ctrl 0.4465, 0/8 draws clear)
+[11:36:19]     [Q75A solid_state s_b=0.01408 amp=0.02 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:36:22]       [Q75A solid_state s_b=0.01408 amp=0.02 c=3] 51/256 3s eta 14s
+[11:36:24]       [Q75A solid_state s_b=0.01408 amp=0.02 c=3] 102/256 5s eta 8s
+[11:36:26]       [Q75A solid_state s_b=0.01408 amp=0.02 c=3] 153/256 8s eta 5s
+[11:36:29]       [Q75A solid_state s_b=0.01408 amp=0.02 c=3] 204/256 10s eta 3s
+[11:36:31]       [Q75A solid_state s_b=0.01408 amp=0.02 c=3] 255/256 12s eta 0s
+[11:36:31]       [Q75A solid_state s_b=0.01408 amp=0.02 c=3] 256/256 12s eta 0s
+[11:36:31]       [Q75A solid_state s_b=0.01408 amp=0.02] c=3 -> 0.4811 (ctrl 0.4526, 0/8 draws clear)
+[11:36:31]     [Q75A solid_state s_b=0.01408 amp=0.02 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:36:36]       [Q75A solid_state s_b=0.01408 amp=0.02 c=5] 51/256 5s eta 21s
+[11:36:40]       [Q75A solid_state s_b=0.01408 amp=0.02 c=5] 102/256 9s eta 13s
+[11:36:43]       [Q75A solid_state s_b=0.01408 amp=0.02 c=5] 153/256 12s eta 8s
+[11:36:47]       [Q75A solid_state s_b=0.01408 amp=0.02 c=5] 204/256 16s eta 4s
+[11:36:50]       [Q75A solid_state s_b=0.01408 amp=0.02 c=5] 255/256 19s eta 0s
+[11:36:50]       [Q75A solid_state s_b=0.01408 amp=0.02 c=5] 256/256 19s eta 0s
+[11:36:50]       [Q75A solid_state s_b=0.01408 amp=0.02] c=5 -> 0.4799 (ctrl 0.4548, 0/8 draws clear)
+[11:36:50]     [Q75A solid_state s_b=0.01408 amp=0.02 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:36:59]       [Q75A solid_state s_b=0.01408 amp=0.02 c=10] 51/256 9s eta 35s
+[11:37:05]       [Q75A solid_state s_b=0.01408 amp=0.02 c=10] 102/256 15s eta 22s
+[11:37:10]       [Q75A solid_state s_b=0.01408 amp=0.02 c=10] 153/256 20s eta 14s
+[11:37:18]       [Q75A solid_state s_b=0.01408 amp=0.02 c=10] 204/256 28s eta 7s
+[11:37:23]       [Q75A solid_state s_b=0.01408 amp=0.02 c=10] 255/256 33s eta 0s
+[11:37:23]       [Q75A solid_state s_b=0.01408 amp=0.02 c=10] 256/256 33s eta 0s
+[11:37:23]       [Q75A solid_state s_b=0.01408 amp=0.02] c=10 -> 0.4772 (ctrl 0.4498, 0/8 draws clear)
+[11:37:23]     [Q75A solid_state s_b=0.01408 amp=0.015 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:37:25]       [Q75A solid_state s_b=0.01408 amp=0.015 c=1] 51/256 1s eta 6s
+[11:37:25]       [Q75A solid_state s_b=0.01408 amp=0.015 c=1] 102/256 2s eta 3s
+[11:37:26]       [Q75A solid_state s_b=0.01408 amp=0.015 c=1] 153/256 3s eta 2s
+[11:37:26]       [Q75A solid_state s_b=0.01408 amp=0.015 c=1] 204/256 3s eta 1s
+[11:37:27]       [Q75A solid_state s_b=0.01408 amp=0.015 c=1] 255/256 4s eta 0s
+[11:37:27]       [Q75A solid_state s_b=0.01408 amp=0.015 c=1] 256/256 4s eta 0s
+[11:37:27]       [Q75A solid_state s_b=0.01408 amp=0.015] c=1 -> 0.4789 (ctrl 0.4465, 0/8 draws clear)
+[11:37:27]     [Q75A solid_state s_b=0.01408 amp=0.015 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:37:30]       [Q75A solid_state s_b=0.01408 amp=0.015 c=3] 51/256 3s eta 12s
+[11:37:32]       [Q75A solid_state s_b=0.01408 amp=0.015 c=3] 102/256 5s eta 7s
+[11:37:34]       [Q75A solid_state s_b=0.01408 amp=0.015 c=3] 153/256 6s eta 4s
+[11:37:35]       [Q75A solid_state s_b=0.01408 amp=0.015 c=3] 204/256 8s eta 2s
+[11:37:37]       [Q75A solid_state s_b=0.01408 amp=0.015 c=3] 255/256 10s eta 0s
+[11:37:37]       [Q75A solid_state s_b=0.01408 amp=0.015 c=3] 256/256 10s eta 0s
+[11:37:37]       [Q75A solid_state s_b=0.01408 amp=0.015] c=3 -> 0.4813 (ctrl 0.4514, 0/8 draws clear)
+[11:37:37]     [Q75A solid_state s_b=0.01408 amp=0.015 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:37:43]       [Q75A solid_state s_b=0.01408 amp=0.015 c=5] 51/256 6s eta 23s
+[11:37:46]       [Q75A solid_state s_b=0.01408 amp=0.015 c=5] 102/256 8s eta 13s
+[11:37:49]       [Q75A solid_state s_b=0.01408 amp=0.015 c=5] 153/256 12s eta 8s
+[11:37:53]       [Q75A solid_state s_b=0.01408 amp=0.015 c=5] 204/256 16s eta 4s
+[11:37:56]       [Q75A solid_state s_b=0.01408 amp=0.015 c=5] 255/256 18s eta 0s
+[11:37:56]       [Q75A solid_state s_b=0.01408 amp=0.015 c=5] 256/256 18s eta 0s
+[11:37:56]       [Q75A solid_state s_b=0.01408 amp=0.015] c=5 -> 0.4771 (ctrl 0.4516, 0/8 draws clear)
+[11:37:56]     [Q75A solid_state s_b=0.01408 amp=0.015 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:38:05]       [Q75A solid_state s_b=0.01408 amp=0.015 c=10] 51/256 9s eta 37s
+[11:38:11]       [Q75A solid_state s_b=0.01408 amp=0.015 c=10] 102/256 15s eta 23s
+[11:38:17]       [Q75A solid_state s_b=0.01408 amp=0.015 c=10] 153/256 21s eta 14s
+[11:38:24]       [Q75A solid_state s_b=0.01408 amp=0.015 c=10] 204/256 28s eta 7s
+[11:38:30]       [Q75A solid_state s_b=0.01408 amp=0.015 c=10] 255/256 34s eta 0s
+[11:38:30]       [Q75A solid_state s_b=0.01408 amp=0.015 c=10] 256/256 34s eta 0s
+[11:38:30]       [Q75A solid_state s_b=0.01408 amp=0.015] c=10 -> 0.4830 (ctrl 0.4487, 0/8 draws clear)
+[11:38:30]     [Q75A solid_state s_b=0.01935 amp=0.12 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:38:31]       [Q75A solid_state s_b=0.01935 amp=0.12 c=1] 51/256 1s eta 6s
+[11:38:32]       [Q75A solid_state s_b=0.01935 amp=0.12 c=1] 102/256 2s eta 3s
+[11:38:33]       [Q75A solid_state s_b=0.01935 amp=0.12 c=1] 153/256 3s eta 2s
+[11:38:33]       [Q75A solid_state s_b=0.01935 amp=0.12 c=1] 204/256 3s eta 1s
+[11:38:34]       [Q75A solid_state s_b=0.01935 amp=0.12 c=1] 255/256 4s eta 0s
+[11:38:34]       [Q75A solid_state s_b=0.01935 amp=0.12 c=1] 256/256 4s eta 0s
+[11:38:34]       [Q75A solid_state s_b=0.01935 amp=0.12] c=1 -> 0.5139 (ctrl 0.4451, 0/8 draws clear)
+[11:38:34]     [Q75A solid_state s_b=0.01935 amp=0.12 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:38:37]       [Q75A solid_state s_b=0.01935 amp=0.12 c=3] 51/256 3s eta 12s
+[11:38:39]       [Q75A solid_state s_b=0.01935 amp=0.12 c=3] 102/256 5s eta 7s
+[11:38:41]       [Q75A solid_state s_b=0.01935 amp=0.12 c=3] 153/256 7s eta 4s
+[11:38:43]       [Q75A solid_state s_b=0.01935 amp=0.12 c=3] 204/256 9s eta 2s
+[11:38:45]       [Q75A solid_state s_b=0.01935 amp=0.12 c=3] 255/256 11s eta 0s
+[11:38:45]       [Q75A solid_state s_b=0.01935 amp=0.12 c=3] 256/256 11s eta 0s
+[11:38:45]       [Q75A solid_state s_b=0.01935 amp=0.12] c=3 -> 0.5163 (ctrl 0.4514, 0/8 draws clear)
+[11:38:45]     [Q75A solid_state s_b=0.01935 amp=0.12 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:38:49]       [Q75A solid_state s_b=0.01935 amp=0.12 c=5] 51/256 5s eta 19s
+[11:38:52]       [Q75A solid_state s_b=0.01935 amp=0.12 c=5] 102/256 8s eta 12s
+[11:38:56]       [Q75A solid_state s_b=0.01935 amp=0.12 c=5] 153/256 11s eta 7s
+[11:38:59]       [Q75A solid_state s_b=0.01935 amp=0.12 c=5] 204/256 14s eta 4s
+[11:39:02]       [Q75A solid_state s_b=0.01935 amp=0.12 c=5] 255/256 17s eta 0s
+[11:39:02]       [Q75A solid_state s_b=0.01935 amp=0.12 c=5] 256/256 17s eta 0s
+[11:39:02]       [Q75A solid_state s_b=0.01935 amp=0.12] c=5 -> 0.5204 (ctrl 0.4577, 0/8 draws clear)
+[11:39:02]     [Q75A solid_state s_b=0.01935 amp=0.12 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:39:11]       [Q75A solid_state s_b=0.01935 amp=0.12 c=10] 51/256 9s eta 36s
+[11:39:17]       [Q75A solid_state s_b=0.01935 amp=0.12 c=10] 102/256 15s eta 22s
+[11:39:24]       [Q75A solid_state s_b=0.01935 amp=0.12 c=10] 153/256 21s eta 14s
+[11:39:31]       [Q75A solid_state s_b=0.01935 amp=0.12 c=10] 204/256 29s eta 7s
+[11:39:37]       [Q75A solid_state s_b=0.01935 amp=0.12 c=10] 255/256 35s eta 0s
+[11:39:37]       [Q75A solid_state s_b=0.01935 amp=0.12 c=10] 256/256 35s eta 0s
+[11:39:37]       [Q75A solid_state s_b=0.01935 amp=0.12] c=10 -> 0.5290 (ctrl 0.4565, 0/8 draws clear)
+[11:39:37]     [Q75A solid_state s_b=0.01935 amp=0.09 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:39:39]       [Q75A solid_state s_b=0.01935 amp=0.09 c=1] 51/256 2s eta 8s
+[11:39:40]       [Q75A solid_state s_b=0.01935 amp=0.09 c=1] 102/256 3s eta 4s
+[11:39:40]       [Q75A solid_state s_b=0.01935 amp=0.09 c=1] 153/256 3s eta 2s
+[11:39:41]       [Q75A solid_state s_b=0.01935 amp=0.09 c=1] 204/256 4s eta 1s
+[11:39:41]       [Q75A solid_state s_b=0.01935 amp=0.09 c=1] 255/256 4s eta 0s
+[11:39:41]       [Q75A solid_state s_b=0.01935 amp=0.09 c=1] 256/256 4s eta 0s
+[11:39:42]       [Q75A solid_state s_b=0.01935 amp=0.09] c=1 -> 0.5157 (ctrl 0.4518, 0/8 draws clear)
+[11:39:42]     [Q75A solid_state s_b=0.01935 amp=0.09 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:39:45]       [Q75A solid_state s_b=0.01935 amp=0.09 c=3] 51/256 3s eta 12s
+[11:39:46]       [Q75A solid_state s_b=0.01935 amp=0.09 c=3] 102/256 5s eta 7s
+[11:39:48]       [Q75A solid_state s_b=0.01935 amp=0.09 c=3] 153/256 7s eta 5s
+[11:39:50]       [Q75A solid_state s_b=0.01935 amp=0.09 c=3] 204/256 9s eta 2s
+[11:39:52]       [Q75A solid_state s_b=0.01935 amp=0.09 c=3] 255/256 11s eta 0s
+[11:39:52]       [Q75A solid_state s_b=0.01935 amp=0.09 c=3] 256/256 11s eta 0s
+[11:39:52]       [Q75A solid_state s_b=0.01935 amp=0.09] c=3 -> 0.5227 (ctrl 0.4592, 0/8 draws clear)
+[11:39:52]     [Q75A solid_state s_b=0.01935 amp=0.09 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:39:57]       [Q75A solid_state s_b=0.01935 amp=0.09 c=5] 51/256 5s eta 19s
+[11:40:00]       [Q75A solid_state s_b=0.01935 amp=0.09 c=5] 102/256 8s eta 12s
+[11:40:03]       [Q75A solid_state s_b=0.01935 amp=0.09 c=5] 153/256 11s eta 7s
+[11:40:07]       [Q75A solid_state s_b=0.01935 amp=0.09 c=5] 204/256 15s eta 4s
+[11:40:10]       [Q75A solid_state s_b=0.01935 amp=0.09 c=5] 255/256 18s eta 0s
+[11:40:10]       [Q75A solid_state s_b=0.01935 amp=0.09 c=5] 256/256 18s eta 0s
+[11:40:10]       [Q75A solid_state s_b=0.01935 amp=0.09] c=5 -> 0.5240 (ctrl 0.4565, 0/8 draws clear)
+[11:40:10]     [Q75A solid_state s_b=0.01935 amp=0.09 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:40:19]       [Q75A solid_state s_b=0.01935 amp=0.09 c=10] 51/256 9s eta 36s
+[11:40:26]       [Q75A solid_state s_b=0.01935 amp=0.09 c=10] 102/256 16s eta 24s
+[11:40:32]       [Q75A solid_state s_b=0.01935 amp=0.09 c=10] 153/256 22s eta 15s
+[11:40:40]       [Q75A solid_state s_b=0.01935 amp=0.09 c=10] 204/256 30s eta 8s
+[11:40:46]       [Q75A solid_state s_b=0.01935 amp=0.09 c=10] 255/256 36s eta 0s
+[11:40:46]       [Q75A solid_state s_b=0.01935 amp=0.09 c=10] 256/256 36s eta 0s
+[11:40:46]       [Q75A solid_state s_b=0.01935 amp=0.09] c=10 -> 0.5379 (ctrl 0.4572, 0/8 draws clear)
+[11:40:46]     [Q75A solid_state s_b=0.01935 amp=0.06 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:40:48]       [Q75A solid_state s_b=0.01935 amp=0.06 c=1] 51/256 2s eta 6s
+[11:40:48]       [Q75A solid_state s_b=0.01935 amp=0.06 c=1] 102/256 2s eta 3s
+[11:40:49]       [Q75A solid_state s_b=0.01935 amp=0.06 c=1] 153/256 3s eta 2s
+[11:40:50]       [Q75A solid_state s_b=0.01935 amp=0.06 c=1] 204/256 3s eta 1s
+[11:40:50]       [Q75A solid_state s_b=0.01935 amp=0.06 c=1] 255/256 4s eta 0s
+[11:40:50]       [Q75A solid_state s_b=0.01935 amp=0.06 c=1] 256/256 4s eta 0s
+[11:40:50]       [Q75A solid_state s_b=0.01935 amp=0.06] c=1 -> 0.5187 (ctrl 0.4507, 0/8 draws clear)
+[11:40:50]     [Q75A solid_state s_b=0.01935 amp=0.06 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:40:54]       [Q75A solid_state s_b=0.01935 amp=0.06 c=3] 51/256 3s eta 13s
+[11:40:55]       [Q75A solid_state s_b=0.01935 amp=0.06 c=3] 102/256 5s eta 8s
+[11:40:57]       [Q75A solid_state s_b=0.01935 amp=0.06 c=3] 153/256 7s eta 5s
+[11:40:59]       [Q75A solid_state s_b=0.01935 amp=0.06 c=3] 204/256 9s eta 2s
+[11:41:01]       [Q75A solid_state s_b=0.01935 amp=0.06 c=3] 255/256 11s eta 0s
+[11:41:01]       [Q75A solid_state s_b=0.01935 amp=0.06 c=3] 256/256 11s eta 0s
+[11:41:01]       [Q75A solid_state s_b=0.01935 amp=0.06] c=3 -> 0.5215 (ctrl 0.4547, 0/8 draws clear)
+[11:41:01]     [Q75A solid_state s_b=0.01935 amp=0.06 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:41:06]       [Q75A solid_state s_b=0.01935 amp=0.06 c=5] 51/256 5s eta 18s
+[11:41:09]       [Q75A solid_state s_b=0.01935 amp=0.06 c=5] 102/256 8s eta 11s
+[11:41:12]       [Q75A solid_state s_b=0.01935 amp=0.06 c=5] 153/256 11s eta 7s
+[11:41:15]       [Q75A solid_state s_b=0.01935 amp=0.06 c=5] 204/256 14s eta 3s
+[11:41:18]       [Q75A solid_state s_b=0.01935 amp=0.06 c=5] 255/256 16s eta 0s
+[11:41:18]       [Q75A solid_state s_b=0.01935 amp=0.06 c=5] 256/256 17s eta 0s
+[11:41:18]       [Q75A solid_state s_b=0.01935 amp=0.06] c=5 -> 0.5218 (ctrl 0.4562, 0/8 draws clear)
+[11:41:18]     [Q75A solid_state s_b=0.01935 amp=0.06 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:41:26]       [Q75A solid_state s_b=0.01935 amp=0.06 c=10] 51/256 8s eta 32s
+[11:41:31]       [Q75A solid_state s_b=0.01935 amp=0.06 c=10] 102/256 13s eta 20s
+[11:41:37]       [Q75A solid_state s_b=0.01935 amp=0.06 c=10] 153/256 19s eta 13s
+[11:41:43]       [Q75A solid_state s_b=0.01935 amp=0.06 c=10] 204/256 25s eta 6s
+[11:41:48]       [Q75A solid_state s_b=0.01935 amp=0.06 c=10] 255/256 31s eta 0s
+[11:41:49]       [Q75A solid_state s_b=0.01935 amp=0.06 c=10] 256/256 31s eta 0s
+[11:41:49]       [Q75A solid_state s_b=0.01935 amp=0.06] c=10 -> 0.5426 (ctrl 0.4571, 0/8 draws clear)
+[11:41:49]     [Q75A solid_state s_b=0.01935 amp=0.045 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:41:50]       [Q75A solid_state s_b=0.01935 amp=0.045 c=1] 51/256 1s eta 5s
+[11:41:50]       [Q75A solid_state s_b=0.01935 amp=0.045 c=1] 102/256 2s eta 3s
+[11:41:51]       [Q75A solid_state s_b=0.01935 amp=0.045 c=1] 153/256 2s eta 2s
+[11:41:52]       [Q75A solid_state s_b=0.01935 amp=0.045 c=1] 204/256 3s eta 1s
+[11:41:52]       [Q75A solid_state s_b=0.01935 amp=0.045 c=1] 255/256 4s eta 0s
+[11:41:52]       [Q75A solid_state s_b=0.01935 amp=0.045 c=1] 256/256 4s eta 0s
+[11:41:52]       [Q75A solid_state s_b=0.01935 amp=0.045] c=1 -> 0.5204 (ctrl 0.4492, 0/8 draws clear)
+[11:41:52]     [Q75A solid_state s_b=0.01935 amp=0.045 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:41:55]       [Q75A solid_state s_b=0.01935 amp=0.045 c=3] 51/256 3s eta 11s
+[11:41:57]       [Q75A solid_state s_b=0.01935 amp=0.045 c=3] 102/256 4s eta 7s
+[11:41:58]       [Q75A solid_state s_b=0.01935 amp=0.045 c=3] 153/256 6s eta 4s
+[11:42:00]       [Q75A solid_state s_b=0.01935 amp=0.045 c=3] 204/256 8s eta 2s
+[11:42:02]       [Q75A solid_state s_b=0.01935 amp=0.045 c=3] 255/256 10s eta 0s
+[11:42:02]       [Q75A solid_state s_b=0.01935 amp=0.045 c=3] 256/256 10s eta 0s
+[11:42:02]       [Q75A solid_state s_b=0.01935 amp=0.045] c=3 -> 0.5209 (ctrl 0.4544, 0/8 draws clear)
+[11:42:02]     [Q75A solid_state s_b=0.01935 amp=0.045 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:42:06]       [Q75A solid_state s_b=0.01935 amp=0.045 c=5] 51/256 4s eta 17s
+[11:42:09]       [Q75A solid_state s_b=0.01935 amp=0.045 c=5] 102/256 7s eta 11s
+[11:42:12]       [Q75A solid_state s_b=0.01935 amp=0.045 c=5] 153/256 10s eta 7s
+[11:42:15]       [Q75A solid_state s_b=0.01935 amp=0.045 c=5] 204/256 13s eta 3s
+[11:42:18]       [Q75A solid_state s_b=0.01935 amp=0.045 c=5] 255/256 16s eta 0s
+[11:42:18]       [Q75A solid_state s_b=0.01935 amp=0.045 c=5] 256/256 16s eta 0s
+[11:42:18]       [Q75A solid_state s_b=0.01935 amp=0.045] c=5 -> 0.5263 (ctrl 0.4588, 0/8 draws clear)
+[11:42:18]     [Q75A solid_state s_b=0.01935 amp=0.045 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:42:27]       [Q75A solid_state s_b=0.01935 amp=0.045 c=10] 51/256 9s eta 35s
+[11:42:33]       [Q75A solid_state s_b=0.01935 amp=0.045 c=10] 102/256 15s eta 22s
+[11:42:38]       [Q75A solid_state s_b=0.01935 amp=0.045 c=10] 153/256 21s eta 14s
+[11:42:44]       [Q75A solid_state s_b=0.01935 amp=0.045 c=10] 204/256 26s eta 7s
+[11:42:50]       [Q75A solid_state s_b=0.01935 amp=0.045 c=10] 255/256 32s eta 0s
+[11:42:50]       [Q75A solid_state s_b=0.01935 amp=0.045 c=10] 256/256 32s eta 0s
+[11:42:50]       [Q75A solid_state s_b=0.01935 amp=0.045] c=10 -> 0.5404 (ctrl 0.4598, 0/8 draws clear)
+[11:42:50]     [Q75A solid_state s_b=0.01935 amp=0.03 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:42:51]       [Q75A solid_state s_b=0.01935 amp=0.03 c=1] 51/256 1s eta 5s
+[11:42:52]       [Q75A solid_state s_b=0.01935 amp=0.03 c=1] 102/256 2s eta 3s
+[11:42:52]       [Q75A solid_state s_b=0.01935 amp=0.03 c=1] 153/256 2s eta 2s
+[11:42:53]       [Q75A solid_state s_b=0.01935 amp=0.03 c=1] 204/256 3s eta 1s
+[11:42:54]       [Q75A solid_state s_b=0.01935 amp=0.03 c=1] 255/256 4s eta 0s
+[11:42:54]       [Q75A solid_state s_b=0.01935 amp=0.03 c=1] 256/256 4s eta 0s
+[11:42:54]       [Q75A solid_state s_b=0.01935 amp=0.03] c=1 -> 0.5237 (ctrl 0.4496, 0/8 draws clear)
+[11:42:54]     [Q75A solid_state s_b=0.01935 amp=0.03 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:42:56]       [Q75A solid_state s_b=0.01935 amp=0.03 c=3] 51/256 3s eta 11s
+[11:42:58]       [Q75A solid_state s_b=0.01935 amp=0.03 c=3] 102/256 4s eta 6s
+[11:43:00]       [Q75A solid_state s_b=0.01935 amp=0.03 c=3] 153/256 6s eta 4s
+[11:43:01]       [Q75A solid_state s_b=0.01935 amp=0.03 c=3] 204/256 8s eta 2s
+[11:43:03]       [Q75A solid_state s_b=0.01935 amp=0.03 c=3] 255/256 9s eta 0s
+[11:43:03]       [Q75A solid_state s_b=0.01935 amp=0.03 c=3] 256/256 9s eta 0s
+[11:43:03]       [Q75A solid_state s_b=0.01935 amp=0.03] c=3 -> 0.5201 (ctrl 0.4534, 0/8 draws clear)
+[11:43:03]     [Q75A solid_state s_b=0.01935 amp=0.03 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:43:07]       [Q75A solid_state s_b=0.01935 amp=0.03 c=5] 51/256 4s eta 17s
+[11:43:10]       [Q75A solid_state s_b=0.01935 amp=0.03 c=5] 102/256 7s eta 11s
+[11:43:13]       [Q75A solid_state s_b=0.01935 amp=0.03 c=5] 153/256 10s eta 7s
+[11:43:16]       [Q75A solid_state s_b=0.01935 amp=0.03 c=5] 204/256 13s eta 3s
+[11:43:19]       [Q75A solid_state s_b=0.01935 amp=0.03 c=5] 255/256 16s eta 0s
+[11:43:19]       [Q75A solid_state s_b=0.01935 amp=0.03 c=5] 256/256 16s eta 0s
+[11:43:19]       [Q75A solid_state s_b=0.01935 amp=0.03] c=5 -> 0.5256 (ctrl 0.4558, 0/8 draws clear)
+[11:43:19]     [Q75A solid_state s_b=0.01935 amp=0.03 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:43:27]       [Q75A solid_state s_b=0.01935 amp=0.03 c=10] 51/256 8s eta 32s
+[11:43:33]       [Q75A solid_state s_b=0.01935 amp=0.03 c=10] 102/256 14s eta 21s
+[11:43:39]       [Q75A solid_state s_b=0.01935 amp=0.03 c=10] 153/256 19s eta 13s
+[11:43:44]       [Q75A solid_state s_b=0.01935 amp=0.03 c=10] 204/256 25s eta 6s
+[11:43:50]       [Q75A solid_state s_b=0.01935 amp=0.03 c=10] 255/256 31s eta 0s
+[11:43:50]       [Q75A solid_state s_b=0.01935 amp=0.03 c=10] 256/256 31s eta 0s
+[11:43:50]       [Q75A solid_state s_b=0.01935 amp=0.03] c=10 -> 0.5393 (ctrl 0.4582, 0/8 draws clear)
+[11:43:50]     [Q75A solid_state s_b=0.01935 amp=0.02 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:43:52]       [Q75A solid_state s_b=0.01935 amp=0.02 c=1] 51/256 1s eta 5s
+[11:43:52]       [Q75A solid_state s_b=0.01935 amp=0.02 c=1] 102/256 2s eta 3s
+[11:43:53]       [Q75A solid_state s_b=0.01935 amp=0.02 c=1] 153/256 2s eta 2s
+[11:43:53]       [Q75A solid_state s_b=0.01935 amp=0.02 c=1] 204/256 3s eta 1s
+[11:43:54]       [Q75A solid_state s_b=0.01935 amp=0.02 c=1] 255/256 4s eta 0s
+[11:43:54]       [Q75A solid_state s_b=0.01935 amp=0.02 c=1] 256/256 4s eta 0s
+[11:43:54]       [Q75A solid_state s_b=0.01935 amp=0.02] c=1 -> 0.5260 (ctrl 0.4537, 0/8 draws clear)
+[11:43:54]     [Q75A solid_state s_b=0.01935 amp=0.02 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:43:57]       [Q75A solid_state s_b=0.01935 amp=0.02 c=3] 51/256 3s eta 11s
+[11:43:58]       [Q75A solid_state s_b=0.01935 amp=0.02 c=3] 102/256 4s eta 7s
+[11:44:00]       [Q75A solid_state s_b=0.01935 amp=0.02 c=3] 153/256 6s eta 4s
+[11:44:02]       [Q75A solid_state s_b=0.01935 amp=0.02 c=3] 204/256 8s eta 2s
+[11:44:04]       [Q75A solid_state s_b=0.01935 amp=0.02 c=3] 255/256 10s eta 0s
+[11:44:04]       [Q75A solid_state s_b=0.01935 amp=0.02 c=3] 256/256 10s eta 0s
+[11:44:04]       [Q75A solid_state s_b=0.01935 amp=0.02] c=3 -> 0.5201 (ctrl 0.4510, 0/8 draws clear)
+[11:44:04]     [Q75A solid_state s_b=0.01935 amp=0.02 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:44:08]       [Q75A solid_state s_b=0.01935 amp=0.02 c=5] 51/256 4s eta 17s
+[11:44:10]       [Q75A solid_state s_b=0.01935 amp=0.02 c=5] 102/256 7s eta 10s
+[11:44:13]       [Q75A solid_state s_b=0.01935 amp=0.02 c=5] 153/256 9s eta 6s
+[11:44:17]       [Q75A solid_state s_b=0.01935 amp=0.02 c=5] 204/256 13s eta 3s
+[11:44:20]       [Q75A solid_state s_b=0.01935 amp=0.02 c=5] 255/256 16s eta 0s
+[11:44:20]       [Q75A solid_state s_b=0.01935 amp=0.02 c=5] 256/256 16s eta 0s
+[11:44:20]       [Q75A solid_state s_b=0.01935 amp=0.02] c=5 -> 0.5269 (ctrl 0.4579, 0/8 draws clear)
+[11:44:20]     [Q75A solid_state s_b=0.01935 amp=0.02 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:44:28]       [Q75A solid_state s_b=0.01935 amp=0.02 c=10] 51/256 8s eta 34s
+[11:44:34]       [Q75A solid_state s_b=0.01935 amp=0.02 c=10] 102/256 14s eta 21s
+[11:44:40]       [Q75A solid_state s_b=0.01935 amp=0.02 c=10] 153/256 20s eta 13s
+[11:44:46]       [Q75A solid_state s_b=0.01935 amp=0.02 c=10] 204/256 27s eta 7s
+[11:44:52]       [Q75A solid_state s_b=0.01935 amp=0.02 c=10] 255/256 33s eta 0s
+[11:44:52]       [Q75A solid_state s_b=0.01935 amp=0.02 c=10] 256/256 33s eta 0s
+[11:44:52]       [Q75A solid_state s_b=0.01935 amp=0.02] c=10 -> 0.5444 (ctrl 0.4563, 0/8 draws clear)
+[11:44:52]     [Q75A solid_state s_b=0.01935 amp=0.015 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:44:54]       [Q75A solid_state s_b=0.01935 amp=0.015 c=1] 51/256 1s eta 5s
+[11:44:54]       [Q75A solid_state s_b=0.01935 amp=0.015 c=1] 102/256 2s eta 3s
+[11:44:55]       [Q75A solid_state s_b=0.01935 amp=0.015 c=1] 153/256 2s eta 2s
+[11:44:55]       [Q75A solid_state s_b=0.01935 amp=0.015 c=1] 204/256 3s eta 1s
+[11:44:56]       [Q75A solid_state s_b=0.01935 amp=0.015 c=1] 255/256 4s eta 0s
+[11:44:56]       [Q75A solid_state s_b=0.01935 amp=0.015 c=1] 256/256 4s eta 0s
+[11:44:56]       [Q75A solid_state s_b=0.01935 amp=0.015] c=1 -> 0.5271 (ctrl 0.4542, 0/8 draws clear)
+[11:44:56]     [Q75A solid_state s_b=0.01935 amp=0.015 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:44:59]       [Q75A solid_state s_b=0.01935 amp=0.015 c=3] 51/256 3s eta 11s
+[11:45:00]       [Q75A solid_state s_b=0.01935 amp=0.015 c=3] 102/256 4s eta 7s
+[11:45:02]       [Q75A solid_state s_b=0.01935 amp=0.015 c=3] 153/256 6s eta 4s
+[11:45:04]       [Q75A solid_state s_b=0.01935 amp=0.015 c=3] 204/256 8s eta 2s
+[11:45:05]       [Q75A solid_state s_b=0.01935 amp=0.015 c=3] 255/256 9s eta 0s
+[11:45:05]       [Q75A solid_state s_b=0.01935 amp=0.015 c=3] 256/256 9s eta 0s
+[11:45:06]       [Q75A solid_state s_b=0.01935 amp=0.015] c=3 -> 0.5194 (ctrl 0.4536, 0/8 draws clear)
+[11:45:06]     [Q75A solid_state s_b=0.01935 amp=0.015 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:45:10]       [Q75A solid_state s_b=0.01935 amp=0.015 c=5] 51/256 4s eta 16s
+[11:45:12]       [Q75A solid_state s_b=0.01935 amp=0.015 c=5] 102/256 7s eta 10s
+[11:45:15]       [Q75A solid_state s_b=0.01935 amp=0.015 c=5] 153/256 10s eta 7s
+[11:45:18]       [Q75A solid_state s_b=0.01935 amp=0.015 c=5] 204/256 13s eta 3s
+[11:45:21]       [Q75A solid_state s_b=0.01935 amp=0.015 c=5] 255/256 15s eta 0s
+[11:45:21]       [Q75A solid_state s_b=0.01935 amp=0.015 c=5] 256/256 15s eta 0s
+[11:45:21]       [Q75A solid_state s_b=0.01935 amp=0.015] c=5 -> 0.5289 (ctrl 0.4547, 0/8 draws clear)
+[11:45:21]     [Q75A solid_state s_b=0.01935 amp=0.015 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:45:30]       [Q75A solid_state s_b=0.01935 amp=0.015 c=10] 51/256 9s eta 35s
+[11:45:36]       [Q75A solid_state s_b=0.01935 amp=0.015 c=10] 102/256 15s eta 22s
+[11:45:41]       [Q75A solid_state s_b=0.01935 amp=0.015 c=10] 153/256 20s eta 14s
+[11:45:47]       [Q75A solid_state s_b=0.01935 amp=0.015 c=10] 204/256 26s eta 7s
+[11:45:53]       [Q75A solid_state s_b=0.01935 amp=0.015 c=10] 255/256 32s eta 0s
+[11:45:53]       [Q75A solid_state s_b=0.01935 amp=0.015 c=10] 256/256 32s eta 0s
+[11:45:53]       [Q75A solid_state s_b=0.01935 amp=0.015] c=10 -> 0.5455 (ctrl 0.4582, 0/8 draws clear)
+[11:45:53]     [Q75A solid_state s_b=0.02661 amp=0.12 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:45:54]       [Q75A solid_state s_b=0.02661 amp=0.12 c=1] 51/256 1s eta 5s
+[11:45:55]       [Q75A solid_state s_b=0.02661 amp=0.12 c=1] 102/256 2s eta 3s
+[11:45:55]       [Q75A solid_state s_b=0.02661 amp=0.12 c=1] 153/256 3s eta 2s
+[11:45:56]       [Q75A solid_state s_b=0.02661 amp=0.12 c=1] 204/256 3s eta 1s
+[11:45:57]       [Q75A solid_state s_b=0.02661 amp=0.12 c=1] 255/256 4s eta 0s
+[11:45:57]       [Q75A solid_state s_b=0.02661 amp=0.12 c=1] 256/256 4s eta 0s
+[11:45:57]       [Q75A solid_state s_b=0.02661 amp=0.12] c=1 -> 0.5907 (ctrl 0.4596, 0/8 draws clear)
+[11:45:57]     [Q75A solid_state s_b=0.02661 amp=0.12 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:45:59]       [Q75A solid_state s_b=0.02661 amp=0.12 c=3] 51/256 3s eta 11s
+[11:46:01]       [Q75A solid_state s_b=0.02661 amp=0.12 c=3] 102/256 4s eta 7s
+[11:46:03]       [Q75A solid_state s_b=0.02661 amp=0.12 c=3] 153/256 6s eta 4s
+[11:46:05]       [Q75A solid_state s_b=0.02661 amp=0.12 c=3] 204/256 8s eta 2s
+[11:46:06]       [Q75A solid_state s_b=0.02661 amp=0.12 c=3] 255/256 10s eta 0s
+[11:46:06]       [Q75A solid_state s_b=0.02661 amp=0.12 c=3] 256/256 10s eta 0s
+[11:46:06]       [Q75A solid_state s_b=0.02661 amp=0.12] c=3 -> 0.6029 (ctrl 0.4586, 0/8 draws clear)
+[11:46:06]     [Q75A solid_state s_b=0.02661 amp=0.12 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:46:11]       [Q75A solid_state s_b=0.02661 amp=0.12 c=5] 51/256 4s eta 17s
+[11:46:13]       [Q75A solid_state s_b=0.02661 amp=0.12 c=5] 102/256 7s eta 11s
+[11:46:16]       [Q75A solid_state s_b=0.02661 amp=0.12 c=5] 153/256 10s eta 7s
+[11:46:19]       [Q75A solid_state s_b=0.02661 amp=0.12 c=5] 204/256 13s eta 3s
+[11:46:22]       [Q75A solid_state s_b=0.02661 amp=0.12 c=5] 255/256 16s eta 0s
+[11:46:22]       [Q75A solid_state s_b=0.02661 amp=0.12 c=5] 256/256 16s eta 0s
+[11:46:22]       [Q75A solid_state s_b=0.02661 amp=0.12] c=5 -> 0.6105 (ctrl 0.4608, 0/8 draws clear)
+[11:46:22]     [Q75A solid_state s_b=0.02661 amp=0.12 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:46:30]       [Q75A solid_state s_b=0.02661 amp=0.12 c=10] 51/256 8s eta 32s
+[11:46:36]       [Q75A solid_state s_b=0.02661 amp=0.12 c=10] 102/256 14s eta 21s
+[11:46:42]       [Q75A solid_state s_b=0.02661 amp=0.12 c=10] 153/256 20s eta 14s
+[11:46:48]       [Q75A solid_state s_b=0.02661 amp=0.12 c=10] 204/256 26s eta 7s
+[11:46:54]       [Q75A solid_state s_b=0.02661 amp=0.12 c=10] 255/256 32s eta 0s
+[11:46:54]       [Q75A solid_state s_b=0.02661 amp=0.12 c=10] 256/256 32s eta 0s
+[11:46:54]       [Q75A solid_state s_b=0.02661 amp=0.12] c=10 -> 0.6473 (ctrl 0.4661, 0/8 draws clear)
+[11:46:54]     [Q75A solid_state s_b=0.02661 amp=0.09 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:46:55]       [Q75A solid_state s_b=0.02661 amp=0.09 c=1] 51/256 1s eta 6s
+[11:46:56]       [Q75A solid_state s_b=0.02661 amp=0.09 c=1] 102/256 2s eta 3s
+[11:46:57]       [Q75A solid_state s_b=0.02661 amp=0.09 c=1] 153/256 3s eta 2s
+[11:46:57]       [Q75A solid_state s_b=0.02661 amp=0.09 c=1] 204/256 3s eta 1s
+[11:46:58]       [Q75A solid_state s_b=0.02661 amp=0.09 c=1] 255/256 4s eta 0s
+[11:46:58]       [Q75A solid_state s_b=0.02661 amp=0.09 c=1] 256/256 4s eta 0s
+[11:46:58]       [Q75A solid_state s_b=0.02661 amp=0.09] c=1 -> 0.5914 (ctrl 0.4562, 0/8 draws clear)
+[11:46:58]     [Q75A solid_state s_b=0.02661 amp=0.09 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:47:01]       [Q75A solid_state s_b=0.02661 amp=0.09 c=3] 51/256 3s eta 11s
+[11:47:03]       [Q75A solid_state s_b=0.02661 amp=0.09 c=3] 102/256 5s eta 7s
+[11:47:04]       [Q75A solid_state s_b=0.02661 amp=0.09 c=3] 153/256 6s eta 4s
+[11:47:06]       [Q75A solid_state s_b=0.02661 amp=0.09 c=3] 204/256 8s eta 2s
+[11:47:08]       [Q75A solid_state s_b=0.02661 amp=0.09 c=3] 255/256 10s eta 0s
+[11:47:08]       [Q75A solid_state s_b=0.02661 amp=0.09 c=3] 256/256 10s eta 0s
+[11:47:08]       [Q75A solid_state s_b=0.02661 amp=0.09] c=3 -> 0.5955 (ctrl 0.4607, 0/8 draws clear)
+[11:47:08]     [Q75A solid_state s_b=0.02661 amp=0.09 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:47:12]       [Q75A solid_state s_b=0.02661 amp=0.09 c=5] 51/256 4s eta 17s
+[11:47:15]       [Q75A solid_state s_b=0.02661 amp=0.09 c=5] 102/256 7s eta 11s
+[11:47:18]       [Q75A solid_state s_b=0.02661 amp=0.09 c=5] 153/256 10s eta 7s
+[11:47:21]       [Q75A solid_state s_b=0.02661 amp=0.09 c=5] 204/256 13s eta 3s
+[11:47:24]       [Q75A solid_state s_b=0.02661 amp=0.09 c=5] 255/256 16s eta 0s
+[11:47:24]       [Q75A solid_state s_b=0.02661 amp=0.09 c=5] 256/256 16s eta 0s
+[11:47:24]       [Q75A solid_state s_b=0.02661 amp=0.09] c=5 -> 0.6147 (ctrl 0.4590, 0/8 draws clear)
+[11:47:24]     [Q75A solid_state s_b=0.02661 amp=0.09 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:47:32]       [Q75A solid_state s_b=0.02661 amp=0.09 c=10] 51/256 8s eta 34s
+[11:47:39]       [Q75A solid_state s_b=0.02661 amp=0.09 c=10] 102/256 15s eta 22s
+[11:47:45]       [Q75A solid_state s_b=0.02661 amp=0.09 c=10] 153/256 21s eta 14s
+[11:47:50]       [Q75A solid_state s_b=0.02661 amp=0.09 c=10] 204/256 26s eta 7s
+[11:47:56]       [Q75A solid_state s_b=0.02661 amp=0.09 c=10] 255/256 32s eta 0s
+[11:47:56]       [Q75A solid_state s_b=0.02661 amp=0.09 c=10] 256/256 32s eta 0s
+[11:47:56]       [Q75A solid_state s_b=0.02661 amp=0.09] c=10 -> 0.6543 (ctrl 0.4668, 0/8 draws clear)
+[11:47:56]     [Q75A solid_state s_b=0.02661 amp=0.06 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:47:58]       [Q75A solid_state s_b=0.02661 amp=0.06 c=1] 51/256 1s eta 5s
+[11:47:58]       [Q75A solid_state s_b=0.02661 amp=0.06 c=1] 102/256 2s eta 3s
+[11:47:59]       [Q75A solid_state s_b=0.02661 amp=0.06 c=1] 153/256 2s eta 2s
+[11:47:59]       [Q75A solid_state s_b=0.02661 amp=0.06 c=1] 204/256 3s eta 1s
+[11:48:00]       [Q75A solid_state s_b=0.02661 amp=0.06 c=1] 255/256 4s eta 0s
+[11:48:00]       [Q75A solid_state s_b=0.02661 amp=0.06 c=1] 256/256 4s eta 0s
+[11:48:00]       [Q75A solid_state s_b=0.02661 amp=0.06] c=1 -> 0.5928 (ctrl 0.4544, 0/8 draws clear)
+[11:48:00]     [Q75A solid_state s_b=0.02661 amp=0.06 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:48:03]       [Q75A solid_state s_b=0.02661 amp=0.06 c=3] 51/256 3s eta 11s
+[11:48:04]       [Q75A solid_state s_b=0.02661 amp=0.06 c=3] 102/256 4s eta 7s
+[11:48:06]       [Q75A solid_state s_b=0.02661 amp=0.06 c=3] 153/256 6s eta 4s
+[11:48:08]       [Q75A solid_state s_b=0.02661 amp=0.06 c=3] 204/256 8s eta 2s
+[11:48:10]       [Q75A solid_state s_b=0.02661 amp=0.06 c=3] 255/256 10s eta 0s
+[11:48:10]       [Q75A solid_state s_b=0.02661 amp=0.06 c=3] 256/256 10s eta 0s
+[11:48:10]       [Q75A solid_state s_b=0.02661 amp=0.06] c=3 -> 0.5944 (ctrl 0.4572, 0/8 draws clear)
+[11:48:10]     [Q75A solid_state s_b=0.02661 amp=0.06 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:48:14]       [Q75A solid_state s_b=0.02661 amp=0.06 c=5] 51/256 4s eta 17s
+[11:48:17]       [Q75A solid_state s_b=0.02661 amp=0.06 c=5] 102/256 7s eta 11s
+[11:48:20]       [Q75A solid_state s_b=0.02661 amp=0.06 c=5] 153/256 10s eta 7s
+[11:48:23]       [Q75A solid_state s_b=0.02661 amp=0.06 c=5] 204/256 13s eta 3s
+[11:48:26]       [Q75A solid_state s_b=0.02661 amp=0.06 c=5] 255/256 16s eta 0s
+[11:48:26]       [Q75A solid_state s_b=0.02661 amp=0.06 c=5] 256/256 16s eta 0s
+[11:48:26]       [Q75A solid_state s_b=0.02661 amp=0.06] c=5 -> 0.6140 (ctrl 0.4660, 0/8 draws clear)
+[11:48:26]     [Q75A solid_state s_b=0.02661 amp=0.06 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:48:34]       [Q75A solid_state s_b=0.02661 amp=0.06 c=10] 51/256 8s eta 33s
+[11:48:40]       [Q75A solid_state s_b=0.02661 amp=0.06 c=10] 102/256 14s eta 22s
+[11:48:46]       [Q75A solid_state s_b=0.02661 amp=0.06 c=10] 153/256 20s eta 14s
+[11:48:52]       [Q75A solid_state s_b=0.02661 amp=0.06 c=10] 204/256 26s eta 7s
+[11:48:58]       [Q75A solid_state s_b=0.02661 amp=0.06 c=10] 255/256 32s eta 0s
+[11:48:58]       [Q75A solid_state s_b=0.02661 amp=0.06 c=10] 256/256 32s eta 0s
+[11:48:58]       [Q75A solid_state s_b=0.02661 amp=0.06] c=10 -> 0.6556 (ctrl 0.4659, 0/8 draws clear)
+[11:48:58]     [Q75A solid_state s_b=0.02661 amp=0.045 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:48:59]       [Q75A solid_state s_b=0.02661 amp=0.045 c=1] 51/256 1s eta 5s
+[11:49:00]       [Q75A solid_state s_b=0.02661 amp=0.045 c=1] 102/256 2s eta 3s
+[11:49:00]       [Q75A solid_state s_b=0.02661 amp=0.045 c=1] 153/256 2s eta 2s
+[11:49:01]       [Q75A solid_state s_b=0.02661 amp=0.045 c=1] 204/256 3s eta 1s
+[11:49:01]       [Q75A solid_state s_b=0.02661 amp=0.045 c=1] 255/256 4s eta 0s
+[11:49:01]       [Q75A solid_state s_b=0.02661 amp=0.045 c=1] 256/256 4s eta 0s
+[11:49:02]       [Q75A solid_state s_b=0.02661 amp=0.045] c=1 -> 0.5941 (ctrl 0.4559, 0/8 draws clear)
+[11:49:02]     [Q75A solid_state s_b=0.02661 amp=0.045 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:49:04]       [Q75A solid_state s_b=0.02661 amp=0.045 c=3] 51/256 3s eta 11s
+[11:49:06]       [Q75A solid_state s_b=0.02661 amp=0.045 c=3] 102/256 4s eta 7s
+[11:49:08]       [Q75A solid_state s_b=0.02661 amp=0.045 c=3] 153/256 6s eta 4s
+[11:49:10]       [Q75A solid_state s_b=0.02661 amp=0.045 c=3] 204/256 8s eta 2s
+[11:49:11]       [Q75A solid_state s_b=0.02661 amp=0.045 c=3] 255/256 10s eta 0s
+[11:49:11]       [Q75A solid_state s_b=0.02661 amp=0.045 c=3] 256/256 10s eta 0s
+[11:49:11]       [Q75A solid_state s_b=0.02661 amp=0.045] c=3 -> 0.5987 (ctrl 0.4587, 0/8 draws clear)
+[11:49:11]     [Q75A solid_state s_b=0.02661 amp=0.045 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:49:16]       [Q75A solid_state s_b=0.02661 amp=0.045 c=5] 51/256 4s eta 18s
+[11:49:19]       [Q75A solid_state s_b=0.02661 amp=0.045 c=5] 102/256 7s eta 11s
+[11:49:22]       [Q75A solid_state s_b=0.02661 amp=0.045 c=5] 153/256 10s eta 7s
+[11:49:25]       [Q75A solid_state s_b=0.02661 amp=0.045 c=5] 204/256 13s eta 3s
+[11:49:28]       [Q75A solid_state s_b=0.02661 amp=0.045 c=5] 255/256 16s eta 0s
+[11:49:28]       [Q75A solid_state s_b=0.02661 amp=0.045 c=5] 256/256 16s eta 0s
+[11:49:28]       [Q75A solid_state s_b=0.02661 amp=0.045] c=5 -> 0.6160 (ctrl 0.4595, 0/8 draws clear)
+[11:49:28]     [Q75A solid_state s_b=0.02661 amp=0.045 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:49:36]       [Q75A solid_state s_b=0.02661 amp=0.045 c=10] 51/256 8s eta 33s
+[11:49:42]       [Q75A solid_state s_b=0.02661 amp=0.045 c=10] 102/256 14s eta 22s
+[11:49:48]       [Q75A solid_state s_b=0.02661 amp=0.045 c=10] 153/256 21s eta 14s
+[11:49:54]       [Q75A solid_state s_b=0.02661 amp=0.045 c=10] 204/256 26s eta 7s
+[11:50:00]       [Q75A solid_state s_b=0.02661 amp=0.045 c=10] 255/256 32s eta 0s
+[11:50:00]       [Q75A solid_state s_b=0.02661 amp=0.045 c=10] 256/256 32s eta 0s
+[11:50:00]       [Q75A solid_state s_b=0.02661 amp=0.045] c=10 -> 0.6580 (ctrl 0.4633, 0/8 draws clear)
+[11:50:00]     [Q75A solid_state s_b=0.02661 amp=0.03 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:50:01]       [Q75A solid_state s_b=0.02661 amp=0.03 c=1] 51/256 1s eta 5s
+[11:50:02]       [Q75A solid_state s_b=0.02661 amp=0.03 c=1] 102/256 2s eta 3s
+[11:50:02]       [Q75A solid_state s_b=0.02661 amp=0.03 c=1] 153/256 2s eta 2s
+[11:50:03]       [Q75A solid_state s_b=0.02661 amp=0.03 c=1] 204/256 3s eta 1s
+[11:50:03]       [Q75A solid_state s_b=0.02661 amp=0.03 c=1] 255/256 4s eta 0s
+[11:50:03]       [Q75A solid_state s_b=0.02661 amp=0.03 c=1] 256/256 4s eta 0s
+[11:50:03]       [Q75A solid_state s_b=0.02661 amp=0.03] c=1 -> 0.5939 (ctrl 0.4570, 0/8 draws clear)
+[11:50:03]     [Q75A solid_state s_b=0.02661 amp=0.03 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:50:06]       [Q75A solid_state s_b=0.02661 amp=0.03 c=3] 51/256 3s eta 11s
+[11:50:08]       [Q75A solid_state s_b=0.02661 amp=0.03 c=3] 102/256 4s eta 7s
+[11:50:10]       [Q75A solid_state s_b=0.02661 amp=0.03 c=3] 153/256 6s eta 4s
+[11:50:11]       [Q75A solid_state s_b=0.02661 amp=0.03 c=3] 204/256 8s eta 2s
+[11:50:13]       [Q75A solid_state s_b=0.02661 amp=0.03 c=3] 255/256 10s eta 0s
+[11:50:13]       [Q75A solid_state s_b=0.02661 amp=0.03 c=3] 256/256 10s eta 0s
+[11:50:13]       [Q75A solid_state s_b=0.02661 amp=0.03] c=3 -> 0.5993 (ctrl 0.4600, 0/8 draws clear)
+[11:50:13]     [Q75A solid_state s_b=0.02661 amp=0.03 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:50:18]       [Q75A solid_state s_b=0.02661 amp=0.03 c=5] 51/256 4s eta 17s
+[11:50:21]       [Q75A solid_state s_b=0.02661 amp=0.03 c=5] 102/256 8s eta 11s
+[11:50:24]       [Q75A solid_state s_b=0.02661 amp=0.03 c=5] 153/256 11s eta 7s
+[11:50:27]       [Q75A solid_state s_b=0.02661 amp=0.03 c=5] 204/256 14s eta 3s
+[11:50:30]       [Q75A solid_state s_b=0.02661 amp=0.03 c=5] 255/256 17s eta 0s
+[11:50:30]       [Q75A solid_state s_b=0.02661 amp=0.03 c=5] 256/256 17s eta 0s
+[11:50:30]       [Q75A solid_state s_b=0.02661 amp=0.03] c=5 -> 0.6136 (ctrl 0.4618, 0/8 draws clear)
+[11:50:30]     [Q75A solid_state s_b=0.02661 amp=0.03 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:50:38]       [Q75A solid_state s_b=0.02661 amp=0.03 c=10] 51/256 8s eta 31s
+[11:50:44]       [Q75A solid_state s_b=0.02661 amp=0.03 c=10] 102/256 14s eta 21s
+[11:50:49]       [Q75A solid_state s_b=0.02661 amp=0.03 c=10] 153/256 19s eta 13s
+[11:50:56]       [Q75A solid_state s_b=0.02661 amp=0.03 c=10] 204/256 26s eta 7s
+[11:51:01]       [Q75A solid_state s_b=0.02661 amp=0.03 c=10] 255/256 31s eta 0s
+[11:51:01]       [Q75A solid_state s_b=0.02661 amp=0.03 c=10] 256/256 32s eta 0s
+[11:51:01]       [Q75A solid_state s_b=0.02661 amp=0.03] c=10 -> 0.6597 (ctrl 0.4664, 0/8 draws clear)
+[11:51:01]     [Q75A solid_state s_b=0.02661 amp=0.02 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:51:03]       [Q75A solid_state s_b=0.02661 amp=0.02 c=1] 51/256 1s eta 5s
+[11:51:03]       [Q75A solid_state s_b=0.02661 amp=0.02 c=1] 102/256 2s eta 3s
+[11:51:04]       [Q75A solid_state s_b=0.02661 amp=0.02 c=1] 153/256 3s eta 2s
+[11:51:05]       [Q75A solid_state s_b=0.02661 amp=0.02 c=1] 204/256 3s eta 1s
+[11:51:05]       [Q75A solid_state s_b=0.02661 amp=0.02 c=1] 255/256 4s eta 0s
+[11:51:05]       [Q75A solid_state s_b=0.02661 amp=0.02 c=1] 256/256 4s eta 0s
+[11:51:05]       [Q75A solid_state s_b=0.02661 amp=0.02] c=1 -> 0.5930 (ctrl 0.4558, 0/8 draws clear)
+[11:51:05]     [Q75A solid_state s_b=0.02661 amp=0.02 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:51:08]       [Q75A solid_state s_b=0.02661 amp=0.02 c=3] 51/256 3s eta 11s
+[11:51:10]       [Q75A solid_state s_b=0.02661 amp=0.02 c=3] 102/256 4s eta 7s
+[11:51:11]       [Q75A solid_state s_b=0.02661 amp=0.02 c=3] 153/256 6s eta 4s
+[11:51:13]       [Q75A solid_state s_b=0.02661 amp=0.02 c=3] 204/256 8s eta 2s
+[11:51:15]       [Q75A solid_state s_b=0.02661 amp=0.02 c=3] 255/256 10s eta 0s
+[11:51:15]       [Q75A solid_state s_b=0.02661 amp=0.02 c=3] 256/256 10s eta 0s
+[11:51:15]       [Q75A solid_state s_b=0.02661 amp=0.02] c=3 -> 0.6013 (ctrl 0.4590, 0/8 draws clear)
+[11:51:15]     [Q75A solid_state s_b=0.02661 amp=0.02 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:51:19]       [Q75A solid_state s_b=0.02661 amp=0.02 c=5] 51/256 4s eta 17s
+[11:51:22]       [Q75A solid_state s_b=0.02661 amp=0.02 c=5] 102/256 7s eta 11s
+[11:51:25]       [Q75A solid_state s_b=0.02661 amp=0.02 c=5] 153/256 10s eta 7s
+[11:51:29]       [Q75A solid_state s_b=0.02661 amp=0.02 c=5] 204/256 13s eta 3s
+[11:51:31]       [Q75A solid_state s_b=0.02661 amp=0.02 c=5] 255/256 16s eta 0s
+[11:51:31]       [Q75A solid_state s_b=0.02661 amp=0.02 c=5] 256/256 16s eta 0s
+[11:51:31]       [Q75A solid_state s_b=0.02661 amp=0.02] c=5 -> 0.6180 (ctrl 0.4612, 0/8 draws clear)
+[11:51:31]     [Q75A solid_state s_b=0.02661 amp=0.02 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:51:45]       [Q75A solid_state s_b=0.02661 amp=0.02 c=10] 51/256 13s eta 54s
+[11:51:52]       [Q75A solid_state s_b=0.02661 amp=0.02 c=10] 102/256 21s eta 32s
+[11:51:58]       [Q75A solid_state s_b=0.02661 amp=0.02 c=10] 153/256 27s eta 18s
+[11:52:04]       [Q75A solid_state s_b=0.02661 amp=0.02 c=10] 204/256 33s eta 8s
+[11:52:10]       [Q75A solid_state s_b=0.02661 amp=0.02 c=10] 255/256 39s eta 0s
+[11:52:10]       [Q75A solid_state s_b=0.02661 amp=0.02 c=10] 256/256 39s eta 0s
+[11:52:10]       [Q75A solid_state s_b=0.02661 amp=0.02] c=10 -> 0.6634 (ctrl 0.4659, 0/8 draws clear)
+[11:52:10]     [Q75A solid_state s_b=0.02661 amp=0.015 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:52:12]       [Q75A solid_state s_b=0.02661 amp=0.015 c=1] 51/256 2s eta 7s
+[11:52:13]       [Q75A solid_state s_b=0.02661 amp=0.015 c=1] 102/256 2s eta 4s
+[11:52:13]       [Q75A solid_state s_b=0.02661 amp=0.015 c=1] 153/256 3s eta 2s
+[11:52:14]       [Q75A solid_state s_b=0.02661 amp=0.015 c=1] 204/256 3s eta 1s
+[11:52:14]       [Q75A solid_state s_b=0.02661 amp=0.015 c=1] 255/256 4s eta 0s
+[11:52:14]       [Q75A solid_state s_b=0.02661 amp=0.015 c=1] 256/256 4s eta 0s
+[11:52:14]       [Q75A solid_state s_b=0.02661 amp=0.015] c=1 -> 0.5910 (ctrl 0.4556, 0/8 draws clear)
+[11:52:14]     [Q75A solid_state s_b=0.02661 amp=0.015 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:52:17]       [Q75A solid_state s_b=0.02661 amp=0.015 c=3] 51/256 3s eta 11s
+[11:52:19]       [Q75A solid_state s_b=0.02661 amp=0.015 c=3] 102/256 4s eta 7s
+[11:52:21]       [Q75A solid_state s_b=0.02661 amp=0.015 c=3] 153/256 6s eta 4s
+[11:52:22]       [Q75A solid_state s_b=0.02661 amp=0.015 c=3] 204/256 8s eta 2s
+[11:52:24]       [Q75A solid_state s_b=0.02661 amp=0.015 c=3] 255/256 10s eta 0s
+[11:52:24]       [Q75A solid_state s_b=0.02661 amp=0.015 c=3] 256/256 10s eta 0s
+[11:52:24]       [Q75A solid_state s_b=0.02661 amp=0.015] c=3 -> 0.5986 (ctrl 0.4551, 0/8 draws clear)
+[11:52:24]     [Q75A solid_state s_b=0.02661 amp=0.015 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:52:28]       [Q75A solid_state s_b=0.02661 amp=0.015 c=5] 51/256 4s eta 17s
+[11:52:31]       [Q75A solid_state s_b=0.02661 amp=0.015 c=5] 102/256 7s eta 11s
+[11:52:34]       [Q75A solid_state s_b=0.02661 amp=0.015 c=5] 153/256 10s eta 7s
+[11:52:37]       [Q75A solid_state s_b=0.02661 amp=0.015 c=5] 204/256 13s eta 3s
+[11:52:40]       [Q75A solid_state s_b=0.02661 amp=0.015 c=5] 255/256 16s eta 0s
+[11:52:40]       [Q75A solid_state s_b=0.02661 amp=0.015 c=5] 256/256 16s eta 0s
+[11:52:40]       [Q75A solid_state s_b=0.02661 amp=0.015] c=5 -> 0.6164 (ctrl 0.4630, 0/8 draws clear)
+[11:52:40]     [Q75A solid_state s_b=0.02661 amp=0.015 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:52:48]       [Q75A solid_state s_b=0.02661 amp=0.015 c=10] 51/256 8s eta 32s
+[11:52:54]       [Q75A solid_state s_b=0.02661 amp=0.015 c=10] 102/256 14s eta 21s
+[11:53:00]       [Q75A solid_state s_b=0.02661 amp=0.015 c=10] 153/256 20s eta 13s
+[11:53:06]       [Q75A solid_state s_b=0.02661 amp=0.015 c=10] 204/256 26s eta 7s
+[11:53:12]       [Q75A solid_state s_b=0.02661 amp=0.015 c=10] 255/256 32s eta 0s
+[11:53:12]       [Q75A solid_state s_b=0.02661 amp=0.015 c=10] 256/256 32s eta 0s
+[11:53:12]       [Q75A solid_state s_b=0.02661 amp=0.015] c=10 -> 0.6551 (ctrl 0.4679, 0/8 draws clear)
+[11:53:12]       Q75A  gate none None  metric 0.6634  control 0.4659  sd_pool 0.0083  -> MEASURED
+[11:53:12]   [Q75A] done in 1394s
+[11:53:13] plots13: rendering
+[11:53:13]   plot -> s13_a2_live_claim.png
+[11:53:13]   plot -> s13_a3_blockade_envelope.png
+[11:53:13]   plot -> s13_a4_ceiling.png
+[11:53:14]   plot -> s13_a7_noise_colour.png
+[11:53:14]   plot -> s13_b5_ladder.png
+[11:53:14]   plot -> s13_y2_length_window.png
+[11:53:14]   plot -> s13_z2_influence.png
+[11:53:14]   plot -> s13_p3_evi.png
+[11:53:14]   plot -> s13_s2_sobol.png
+[11:53:14]   plot -> s13_s1_lhs.png
+[11:53:14]   plot -> s13_r1_routes.png
+[11:53:15]   plot -> s13_n_architectures.png
+[11:53:15] plots13: done
+[11:53:15] report13: wrote C:\Users\adria\Downloads\DNA\report13.md (434309 bytes)
+[11:53:15] handoff13: wrote C:\Users\adria\Downloads\DNA\HANDOFF.md (86 lines)
+[11:53:15] === Q75B === (PROTEIN: the same sweep, plus a direct replication of section 40b)
+[11:53:15]     [Q75B protein s_b=0.08333 amp=0.12 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:53:17]       [Q75B protein s_b=0.08333 amp=0.12 c=1] 51/256 2s eta 6s
+[11:53:17]       [Q75B protein s_b=0.08333 amp=0.12 c=1] 102/256 2s eta 3s
+[11:53:18]       [Q75B protein s_b=0.08333 amp=0.12 c=1] 153/256 3s eta 2s
+[11:53:19]       [Q75B protein s_b=0.08333 amp=0.12 c=1] 204/256 3s eta 1s
+[11:53:19]       [Q75B protein s_b=0.08333 amp=0.12 c=1] 255/256 4s eta 0s
+[11:53:19]       [Q75B protein s_b=0.08333 amp=0.12 c=1] 256/256 4s eta 0s
+[11:53:19]       [Q75B protein s_b=0.08333 amp=0.12] c=1 -> 0.2894 (ctrl 0.2934, 0/8 draws clear)
+[11:53:19]     [Q75B protein s_b=0.08333 amp=0.12 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:53:22]       [Q75B protein s_b=0.08333 amp=0.12 c=3] 51/256 2s eta 10s
+[11:53:23]       [Q75B protein s_b=0.08333 amp=0.12 c=3] 102/256 4s eta 6s
+[11:53:25]       [Q75B protein s_b=0.08333 amp=0.12 c=3] 153/256 5s eta 4s
+[11:53:26]       [Q75B protein s_b=0.08333 amp=0.12 c=3] 204/256 7s eta 2s
+[11:53:28]       [Q75B protein s_b=0.08333 amp=0.12 c=3] 255/256 8s eta 0s
+[11:53:28]       [Q75B protein s_b=0.08333 amp=0.12 c=3] 256/256 8s eta 0s
+[11:53:28]       [Q75B protein s_b=0.08333 amp=0.12] c=3 -> 0.3101 (ctrl 0.3110, 0/8 draws clear)
+[11:53:28]     [Q75B protein s_b=0.08333 amp=0.12 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:53:31]       [Q75B protein s_b=0.08333 amp=0.12 c=5] 51/256 4s eta 14s
+[11:53:34]       [Q75B protein s_b=0.08333 amp=0.12 c=5] 102/256 6s eta 9s
+[11:53:36]       [Q75B protein s_b=0.08333 amp=0.12 c=5] 153/256 8s eta 6s
+[11:53:39]       [Q75B protein s_b=0.08333 amp=0.12 c=5] 204/256 11s eta 3s
+[11:53:41]       [Q75B protein s_b=0.08333 amp=0.12 c=5] 255/256 13s eta 0s
+[11:53:41]       [Q75B protein s_b=0.08333 amp=0.12 c=5] 256/256 13s eta 0s
+[11:53:41]       [Q75B protein s_b=0.08333 amp=0.12] c=5 -> 0.3124 (ctrl 0.3114, 0/8 draws clear)
+[11:53:41]     [Q75B protein s_b=0.08333 amp=0.12 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:53:47]       [Q75B protein s_b=0.08333 amp=0.12 c=10] 51/256 6s eta 25s
+[11:53:53]       [Q75B protein s_b=0.08333 amp=0.12 c=10] 102/256 11s eta 17s
+[11:53:57]       [Q75B protein s_b=0.08333 amp=0.12 c=10] 153/256 16s eta 11s
+[11:54:02]       [Q75B protein s_b=0.08333 amp=0.12 c=10] 204/256 21s eta 5s
+[11:54:07]       [Q75B protein s_b=0.08333 amp=0.12 c=10] 255/256 26s eta 0s
+[11:54:07]       [Q75B protein s_b=0.08333 amp=0.12 c=10] 256/256 26s eta 0s
+[11:54:07]       [Q75B protein s_b=0.08333 amp=0.12] c=10 -> 0.2576 (ctrl 0.2599, 0/8 draws clear)
+[11:54:07]     [Q75B protein s_b=0.08333 amp=0.09 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:54:08]       [Q75B protein s_b=0.08333 amp=0.09 c=1] 51/256 1s eta 5s
+[11:54:09]       [Q75B protein s_b=0.08333 amp=0.09 c=1] 102/256 2s eta 3s
+[11:54:09]       [Q75B protein s_b=0.08333 amp=0.09 c=1] 153/256 2s eta 2s
+[11:54:10]       [Q75B protein s_b=0.08333 amp=0.09 c=1] 204/256 3s eta 1s
+[11:54:11]       [Q75B protein s_b=0.08333 amp=0.09 c=1] 255/256 3s eta 0s
+[11:54:11]       [Q75B protein s_b=0.08333 amp=0.09 c=1] 256/256 3s eta 0s
+[11:54:11]       [Q75B protein s_b=0.08333 amp=0.09] c=1 -> 0.3430 (ctrl 0.3458, 0/8 draws clear)
+[11:54:11]     [Q75B protein s_b=0.08333 amp=0.09 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:54:13]       [Q75B protein s_b=0.08333 amp=0.09 c=3] 51/256 2s eta 10s
+[11:54:15]       [Q75B protein s_b=0.08333 amp=0.09 c=3] 102/256 4s eta 6s
+[11:54:16]       [Q75B protein s_b=0.08333 amp=0.09 c=3] 153/256 6s eta 4s
+[11:54:18]       [Q75B protein s_b=0.08333 amp=0.09 c=3] 204/256 7s eta 2s
+[11:54:19]       [Q75B protein s_b=0.08333 amp=0.09 c=3] 255/256 9s eta 0s
+[11:54:19]       [Q75B protein s_b=0.08333 amp=0.09 c=3] 256/256 9s eta 0s
+[11:54:19]       [Q75B protein s_b=0.08333 amp=0.09] c=3 -> 0.3609 (ctrl 0.3639, 0/8 draws clear)
+[11:54:19]     [Q75B protein s_b=0.08333 amp=0.09 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:54:23]       [Q75B protein s_b=0.08333 amp=0.09 c=5] 51/256 4s eta 15s
+[11:54:25]       [Q75B protein s_b=0.08333 amp=0.09 c=5] 102/256 6s eta 9s
+[11:54:28]       [Q75B protein s_b=0.08333 amp=0.09 c=5] 153/256 9s eta 6s
+[11:54:30]       [Q75B protein s_b=0.08333 amp=0.09 c=5] 204/256 11s eta 3s
+[11:54:33]       [Q75B protein s_b=0.08333 amp=0.09 c=5] 255/256 14s eta 0s
+[11:54:33]       [Q75B protein s_b=0.08333 amp=0.09 c=5] 256/256 14s eta 0s
+[11:54:33]       [Q75B protein s_b=0.08333 amp=0.09] c=5 -> 0.3659 (ctrl 0.3661, 0/8 draws clear)
+[11:54:33]     [Q75B protein s_b=0.08333 amp=0.09 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:54:41]       [Q75B protein s_b=0.08333 amp=0.09 c=10] 51/256 8s eta 31s
+[11:54:45]       [Q75B protein s_b=0.08333 amp=0.09 c=10] 102/256 13s eta 19s
+[11:54:50]       [Q75B protein s_b=0.08333 amp=0.09 c=10] 153/256 17s eta 12s
+[11:54:55]       [Q75B protein s_b=0.08333 amp=0.09 c=10] 204/256 22s eta 6s
+[11:55:00]       [Q75B protein s_b=0.08333 amp=0.09 c=10] 255/256 27s eta 0s
+[11:55:00]       [Q75B protein s_b=0.08333 amp=0.09 c=10] 256/256 27s eta 0s
+[11:55:00]       [Q75B protein s_b=0.08333 amp=0.09] c=10 -> 0.3206 (ctrl 0.3230, 0/8 draws clear)
+[11:55:00]     [Q75B protein s_b=0.08333 amp=0.06 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:55:01]       [Q75B protein s_b=0.08333 amp=0.06 c=1] 51/256 1s eta 5s
+[11:55:02]       [Q75B protein s_b=0.08333 amp=0.06 c=1] 102/256 2s eta 3s
+[11:55:02]       [Q75B protein s_b=0.08333 amp=0.06 c=1] 153/256 2s eta 2s
+[11:55:03]       [Q75B protein s_b=0.08333 amp=0.06 c=1] 204/256 3s eta 1s
+[11:55:04]       [Q75B protein s_b=0.08333 amp=0.06 c=1] 255/256 3s eta 0s
+[11:55:04]       [Q75B protein s_b=0.08333 amp=0.06 c=1] 256/256 3s eta 0s
+[11:55:04]       [Q75B protein s_b=0.08333 amp=0.06] c=1 -> 0.4084 (ctrl 0.4046, 0/8 draws clear)
+[11:55:04]     [Q75B protein s_b=0.08333 amp=0.06 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:55:06]       [Q75B protein s_b=0.08333 amp=0.06 c=3] 51/256 2s eta 10s
+[11:55:08]       [Q75B protein s_b=0.08333 amp=0.06 c=3] 102/256 4s eta 6s
+[11:55:09]       [Q75B protein s_b=0.08333 amp=0.06 c=3] 153/256 6s eta 4s
+[11:55:11]       [Q75B protein s_b=0.08333 amp=0.06 c=3] 204/256 7s eta 2s
+[11:55:12]       [Q75B protein s_b=0.08333 amp=0.06 c=3] 255/256 9s eta 0s
+[11:55:12]       [Q75B protein s_b=0.08333 amp=0.06 c=3] 256/256 9s eta 0s
+[11:55:12]       [Q75B protein s_b=0.08333 amp=0.06] c=3 -> 0.4215 (ctrl 0.4158, 0/8 draws clear)
+[11:55:12]     [Q75B protein s_b=0.08333 amp=0.06 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:55:16]       [Q75B protein s_b=0.08333 amp=0.06 c=5] 51/256 4s eta 16s
+[11:55:19]       [Q75B protein s_b=0.08333 amp=0.06 c=5] 102/256 6s eta 10s
+[11:55:21]       [Q75B protein s_b=0.08333 amp=0.06 c=5] 153/256 9s eta 6s
+[11:55:24]       [Q75B protein s_b=0.08333 amp=0.06 c=5] 204/256 12s eta 3s
+[11:55:27]       [Q75B protein s_b=0.08333 amp=0.06 c=5] 255/256 14s eta 0s
+[11:55:27]       [Q75B protein s_b=0.08333 amp=0.06 c=5] 256/256 15s eta 0s
+[11:55:27]       [Q75B protein s_b=0.08333 amp=0.06] c=5 -> 0.4268 (ctrl 0.4249, 0/8 draws clear)
+[11:55:27]     [Q75B protein s_b=0.08333 amp=0.06 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:55:34]       [Q75B protein s_b=0.08333 amp=0.06 c=10] 51/256 7s eta 29s
+[11:55:39]       [Q75B protein s_b=0.08333 amp=0.06 c=10] 102/256 12s eta 18s
+[11:55:44]       [Q75B protein s_b=0.08333 amp=0.06 c=10] 153/256 17s eta 12s
+[11:55:49]       [Q75B protein s_b=0.08333 amp=0.06 c=10] 204/256 22s eta 6s
+[11:55:54]       [Q75B protein s_b=0.08333 amp=0.06 c=10] 255/256 28s eta 0s
+[11:55:54]       [Q75B protein s_b=0.08333 amp=0.06 c=10] 256/256 28s eta 0s
+[11:55:54]       [Q75B protein s_b=0.08333 amp=0.06] c=10 -> 0.3957 (ctrl 0.3923, 0/8 draws clear)
+[11:55:54]     [Q75B protein s_b=0.08333 amp=0.045 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:55:56]       [Q75B protein s_b=0.08333 amp=0.045 c=1] 51/256 1s eta 5s
+[11:55:56]       [Q75B protein s_b=0.08333 amp=0.045 c=1] 102/256 2s eta 3s
+[11:55:57]       [Q75B protein s_b=0.08333 amp=0.045 c=1] 153/256 2s eta 2s
+[11:55:57]       [Q75B protein s_b=0.08333 amp=0.045 c=1] 204/256 3s eta 1s
+[11:55:58]       [Q75B protein s_b=0.08333 amp=0.045 c=1] 255/256 3s eta 0s
+[11:55:58]       [Q75B protein s_b=0.08333 amp=0.045 c=1] 256/256 3s eta 0s
+[11:55:58]       [Q75B protein s_b=0.08333 amp=0.045] c=1 -> 0.4419 (ctrl 0.4326, 0/8 draws clear)
+[11:55:58]     [Q75B protein s_b=0.08333 amp=0.045 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:56:00]       [Q75B protein s_b=0.08333 amp=0.045 c=3] 51/256 3s eta 10s
+[11:56:02]       [Q75B protein s_b=0.08333 amp=0.045 c=3] 102/256 4s eta 6s
+[11:56:04]       [Q75B protein s_b=0.08333 amp=0.045 c=3] 153/256 6s eta 4s
+[11:56:05]       [Q75B protein s_b=0.08333 amp=0.045 c=3] 204/256 7s eta 2s
+[11:56:07]       [Q75B protein s_b=0.08333 amp=0.045 c=3] 255/256 9s eta 0s
+[11:56:07]       [Q75B protein s_b=0.08333 amp=0.045 c=3] 256/256 9s eta 0s
+[11:56:07]       [Q75B protein s_b=0.08333 amp=0.045] c=3 -> 0.4470 (ctrl 0.4353, 0/8 draws clear)
+[11:56:07]     [Q75B protein s_b=0.08333 amp=0.045 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:56:11]       [Q75B protein s_b=0.08333 amp=0.045 c=5] 51/256 4s eta 16s
+[11:56:13]       [Q75B protein s_b=0.08333 amp=0.045 c=5] 102/256 6s eta 10s
+[11:56:16]       [Q75B protein s_b=0.08333 amp=0.045 c=5] 153/256 9s eta 6s
+[11:56:19]       [Q75B protein s_b=0.08333 amp=0.045 c=5] 204/256 12s eta 3s
+[11:56:21]       [Q75B protein s_b=0.08333 amp=0.045 c=5] 255/256 14s eta 0s
+[11:56:21]       [Q75B protein s_b=0.08333 amp=0.045 c=5] 256/256 15s eta 0s
+[11:56:21]       [Q75B protein s_b=0.08333 amp=0.045] c=5 -> 0.4522 (ctrl 0.4410, 0/8 draws clear)
+[11:56:21]     [Q75B protein s_b=0.08333 amp=0.045 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:56:29]       [Q75B protein s_b=0.08333 amp=0.045 c=10] 51/256 8s eta 31s
+[11:56:34]       [Q75B protein s_b=0.08333 amp=0.045 c=10] 102/256 13s eta 20s
+[11:56:40]       [Q75B protein s_b=0.08333 amp=0.045 c=10] 153/256 18s eta 12s
+[11:56:45]       [Q75B protein s_b=0.08333 amp=0.045 c=10] 204/256 23s eta 6s
+[11:56:50]       [Q75B protein s_b=0.08333 amp=0.045 c=10] 255/256 29s eta 0s
+[11:56:50]       [Q75B protein s_b=0.08333 amp=0.045 c=10] 256/256 29s eta 0s
+[11:56:50]       [Q75B protein s_b=0.08333 amp=0.045] c=10 -> 0.4366 (ctrl 0.4245, 0/8 draws clear)
+[11:56:50]     [Q75B protein s_b=0.08333 amp=0.03 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:56:51]       [Q75B protein s_b=0.08333 amp=0.03 c=1] 51/256 1s eta 5s
+[11:56:52]       [Q75B protein s_b=0.08333 amp=0.03 c=1] 102/256 2s eta 3s
+[11:56:53]       [Q75B protein s_b=0.08333 amp=0.03 c=1] 153/256 2s eta 2s
+[11:56:53]       [Q75B protein s_b=0.08333 amp=0.03 c=1] 204/256 3s eta 1s
+[11:56:54]       [Q75B protein s_b=0.08333 amp=0.03 c=1] 255/256 3s eta 0s
+[11:56:54]       [Q75B protein s_b=0.08333 amp=0.03 c=1] 256/256 3s eta 0s
+[11:56:54]       [Q75B protein s_b=0.08333 amp=0.03] c=1 -> 0.4920 (ctrl 0.4447, 0/8 draws clear)
+[11:56:54]     [Q75B protein s_b=0.08333 amp=0.03 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:56:56]       [Q75B protein s_b=0.08333 amp=0.03 c=3] 51/256 3s eta 11s
+[11:56:58]       [Q75B protein s_b=0.08333 amp=0.03 c=3] 102/256 4s eta 6s
+[11:57:00]       [Q75B protein s_b=0.08333 amp=0.03 c=3] 153/256 6s eta 4s
+[11:57:01]       [Q75B protein s_b=0.08333 amp=0.03 c=3] 204/256 7s eta 2s
+[11:57:03]       [Q75B protein s_b=0.08333 amp=0.03 c=3] 255/256 9s eta 0s
+[11:57:03]       [Q75B protein s_b=0.08333 amp=0.03 c=3] 256/256 9s eta 0s
+[11:57:03]       [Q75B protein s_b=0.08333 amp=0.03] c=3 -> 0.4941 (ctrl 0.4523, 0/8 draws clear)
+[11:57:03]     [Q75B protein s_b=0.08333 amp=0.03 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:57:07]       [Q75B protein s_b=0.08333 amp=0.03 c=5] 51/256 4s eta 16s
+[11:57:10]       [Q75B protein s_b=0.08333 amp=0.03 c=5] 102/256 7s eta 10s
+[11:57:12]       [Q75B protein s_b=0.08333 amp=0.03 c=5] 153/256 10s eta 6s
+[11:57:15]       [Q75B protein s_b=0.08333 amp=0.03 c=5] 204/256 12s eta 3s
+[11:57:18]       [Q75B protein s_b=0.08333 amp=0.03 c=5] 255/256 15s eta 0s
+[11:57:18]       [Q75B protein s_b=0.08333 amp=0.03 c=5] 256/256 15s eta 0s
+[11:57:18]       [Q75B protein s_b=0.08333 amp=0.03] c=5 -> 0.4998 (ctrl 0.4561, 0/8 draws clear)
+[11:57:18]     [Q75B protein s_b=0.08333 amp=0.03 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:57:25]       [Q75B protein s_b=0.08333 amp=0.03 c=10] 51/256 8s eta 31s
+[11:57:31]       [Q75B protein s_b=0.08333 amp=0.03 c=10] 102/256 13s eta 20s
+[11:57:37]       [Q75B protein s_b=0.08333 amp=0.03 c=10] 153/256 19s eta 13s
+[11:57:42]       [Q75B protein s_b=0.08333 amp=0.03 c=10] 204/256 24s eta 6s
+[11:57:48]       [Q75B protein s_b=0.08333 amp=0.03 c=10] 255/256 30s eta 0s
+[11:57:48]       [Q75B protein s_b=0.08333 amp=0.03 c=10] 256/256 30s eta 0s
+[11:57:48]       [Q75B protein s_b=0.08333 amp=0.03] c=10 -> 0.4999 (ctrl 0.4499, 0/8 draws clear)
+[11:57:48]     [Q75B protein s_b=0.08333 amp=0.02 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:57:49]       [Q75B protein s_b=0.08333 amp=0.02 c=1] 51/256 1s eta 6s
+[11:57:50]       [Q75B protein s_b=0.08333 amp=0.02 c=1] 102/256 2s eta 3s
+[11:57:50]       [Q75B protein s_b=0.08333 amp=0.02 c=1] 153/256 3s eta 2s
+[11:57:51]       [Q75B protein s_b=0.08333 amp=0.02 c=1] 204/256 3s eta 1s
+[11:57:51]       [Q75B protein s_b=0.08333 amp=0.02 c=1] 255/256 4s eta 0s
+[11:57:51]       [Q75B protein s_b=0.08333 amp=0.02 c=1] 256/256 4s eta 0s
+[11:57:51]       [Q75B protein s_b=0.08333 amp=0.02] c=1 -> 0.5941 (ctrl 0.4543, 0/8 draws clear)
+[11:57:51]     [Q75B protein s_b=0.08333 amp=0.02 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:57:55]       [Q75B protein s_b=0.08333 amp=0.02 c=3] 51/256 3s eta 12s
+[11:57:56]       [Q75B protein s_b=0.08333 amp=0.02 c=3] 102/256 5s eta 7s
+[11:57:59]       [Q75B protein s_b=0.08333 amp=0.02 c=3] 153/256 7s eta 5s
+[11:58:01]       [Q75B protein s_b=0.08333 amp=0.02 c=3] 204/256 10s eta 2s
+[11:58:03]       [Q75B protein s_b=0.08333 amp=0.02 c=3] 255/256 12s eta 0s
+[11:58:03]       [Q75B protein s_b=0.08333 amp=0.02 c=3] 256/256 12s eta 0s
+[11:58:03]       [Q75B protein s_b=0.08333 amp=0.02] c=3 -> 0.6116 (ctrl 0.4553, 0/8 draws clear)
+[11:58:03]     [Q75B protein s_b=0.08333 amp=0.02 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:58:08]       [Q75B protein s_b=0.08333 amp=0.02 c=5] 51/256 5s eta 18s
+[11:58:11]       [Q75B protein s_b=0.08333 amp=0.02 c=5] 102/256 8s eta 11s
+[11:58:14]       [Q75B protein s_b=0.08333 amp=0.02 c=5] 153/256 11s eta 7s
+[11:58:17]       [Q75B protein s_b=0.08333 amp=0.02 c=5] 204/256 14s eta 4s
+[11:58:20]       [Q75B protein s_b=0.08333 amp=0.02 c=5] 255/256 17s eta 0s
+[11:58:20]       [Q75B protein s_b=0.08333 amp=0.02 c=5] 256/256 17s eta 0s
+[11:58:20]       [Q75B protein s_b=0.08333 amp=0.02] c=5 -> 0.6248 (ctrl 0.4621, 0/8 draws clear)
+[11:58:20]     [Q75B protein s_b=0.08333 amp=0.02 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:58:29]       [Q75B protein s_b=0.08333 amp=0.02 c=10] 51/256 9s eta 36s
+[11:58:34]       [Q75B protein s_b=0.08333 amp=0.02 c=10] 102/256 15s eta 22s
+[11:58:40]       [Q75B protein s_b=0.08333 amp=0.02 c=10] 153/256 20s eta 14s
+[11:58:46]       [Q75B protein s_b=0.08333 amp=0.02 c=10] 204/256 26s eta 7s
+[11:58:51]       [Q75B protein s_b=0.08333 amp=0.02 c=10] 255/256 31s eta 0s
+[11:58:51]       [Q75B protein s_b=0.08333 amp=0.02 c=10] 256/256 32s eta 0s
+[11:58:51]       [Q75B protein s_b=0.08333 amp=0.02] c=10 -> 0.6558 (ctrl 0.4659, 0/8 draws clear)
+[11:58:51]     [Q75B protein s_b=0.08333 amp=0.015 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:58:53]       [Q75B protein s_b=0.08333 amp=0.015 c=1] 51/256 1s eta 5s
+[11:58:53]       [Q75B protein s_b=0.08333 amp=0.015 c=1] 102/256 2s eta 3s
+[11:58:54]       [Q75B protein s_b=0.08333 amp=0.015 c=1] 153/256 2s eta 2s
+[11:58:54]       [Q75B protein s_b=0.08333 amp=0.015 c=1] 204/256 3s eta 1s
+[11:58:55]       [Q75B protein s_b=0.08333 amp=0.015 c=1] 255/256 4s eta 0s
+[11:58:55]       [Q75B protein s_b=0.08333 amp=0.015 c=1] 256/256 4s eta 0s
+[11:58:55]       [Q75B protein s_b=0.08333 amp=0.015] c=1 -> 0.6872 (ctrl 0.4558, 0/8 draws clear)
+[11:58:55]     [Q75B protein s_b=0.08333 amp=0.015 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:58:58]       [Q75B protein s_b=0.08333 amp=0.015 c=3] 51/256 3s eta 11s
+[11:58:59]       [Q75B protein s_b=0.08333 amp=0.015 c=3] 102/256 4s eta 7s
+[11:59:01]       [Q75B protein s_b=0.08333 amp=0.015 c=3] 153/256 6s eta 4s
+[11:59:03]       [Q75B protein s_b=0.08333 amp=0.015 c=3] 204/256 8s eta 2s
+[11:59:05]       [Q75B protein s_b=0.08333 amp=0.015 c=3] 255/256 10s eta 0s
+[11:59:05]       [Q75B protein s_b=0.08333 amp=0.015 c=3] 256/256 10s eta 0s
+[11:59:05]       [Q75B protein s_b=0.08333 amp=0.015] c=3 -> 0.7271 (ctrl 0.4653, 0/8 draws clear)
+[11:59:05]     [Q75B protein s_b=0.08333 amp=0.015 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[11:59:09]       [Q75B protein s_b=0.08333 amp=0.015 c=5] 51/256 4s eta 17s
+[11:59:12]       [Q75B protein s_b=0.08333 amp=0.015 c=5] 102/256 7s eta 11s
+[11:59:15]       [Q75B protein s_b=0.08333 amp=0.015 c=5] 153/256 10s eta 7s
+[11:59:17]       [Q75B protein s_b=0.08333 amp=0.015 c=5] 204/256 13s eta 3s
+[11:59:20]       [Q75B protein s_b=0.08333 amp=0.015 c=5] 255/256 16s eta 0s
+[11:59:20]       [Q75B protein s_b=0.08333 amp=0.015 c=5] 256/256 16s eta 0s
+[11:59:20]       [Q75B protein s_b=0.08333 amp=0.015] c=5 -> 0.7563 (ctrl 0.4681, 0/8 draws clear)
+[11:59:20]     [Q75B protein s_b=0.08333 amp=0.015 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[11:59:28]       [Q75B protein s_b=0.08333 amp=0.015 c=10] 51/256 8s eta 32s
+[11:59:34]       [Q75B protein s_b=0.08333 amp=0.015 c=10] 102/256 14s eta 21s
+[11:59:40]       [Q75B protein s_b=0.08333 amp=0.015 c=10] 153/256 20s eta 13s
+[11:59:46]       [Q75B protein s_b=0.08333 amp=0.015 c=10] 204/256 25s eta 6s
+[11:59:52]       [Q75B protein s_b=0.08333 amp=0.015 c=10] 255/256 31s eta 0s
+[11:59:52]       [Q75B protein s_b=0.08333 amp=0.015 c=10] 256/256 31s eta 0s
+[11:59:52]       [Q75B protein s_b=0.08333 amp=0.015] c=10 -> 0.7984 (ctrl 0.4712, 0/8 draws clear)
+[11:59:52]     [Q75B protein s_b=0.1118 amp=0.12 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[11:59:53]       [Q75B protein s_b=0.1118 amp=0.12 c=1] 51/256 1s eta 5s
+[11:59:54]       [Q75B protein s_b=0.1118 amp=0.12 c=1] 102/256 2s eta 3s
+[11:59:54]       [Q75B protein s_b=0.1118 amp=0.12 c=1] 153/256 3s eta 2s
+[11:59:55]       [Q75B protein s_b=0.1118 amp=0.12 c=1] 204/256 3s eta 1s
+[11:59:55]       [Q75B protein s_b=0.1118 amp=0.12 c=1] 255/256 4s eta 0s
+[11:59:55]       [Q75B protein s_b=0.1118 amp=0.12 c=1] 256/256 4s eta 0s
+[11:59:55]       [Q75B protein s_b=0.1118 amp=0.12] c=1 -> 0.3442 (ctrl 0.3467, 0/8 draws clear)
+[11:59:55]     [Q75B protein s_b=0.1118 amp=0.12 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[11:59:58]       [Q75B protein s_b=0.1118 amp=0.12 c=3] 51/256 2s eta 10s
+[12:00:00]       [Q75B protein s_b=0.1118 amp=0.12 c=3] 102/256 4s eta 6s
+[12:00:01]       [Q75B protein s_b=0.1118 amp=0.12 c=3] 153/256 5s eta 4s
+[12:00:02]       [Q75B protein s_b=0.1118 amp=0.12 c=3] 204/256 7s eta 2s
+[12:00:04]       [Q75B protein s_b=0.1118 amp=0.12 c=3] 255/256 8s eta 0s
+[12:00:04]       [Q75B protein s_b=0.1118 amp=0.12 c=3] 256/256 8s eta 0s
+[12:00:04]       [Q75B protein s_b=0.1118 amp=0.12] c=3 -> 0.3634 (ctrl 0.3665, 0/8 draws clear)
+[12:00:04]     [Q75B protein s_b=0.1118 amp=0.12 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:00:08]       [Q75B protein s_b=0.1118 amp=0.12 c=5] 51/256 4s eta 15s
+[12:00:10]       [Q75B protein s_b=0.1118 amp=0.12 c=5] 102/256 6s eta 9s
+[12:00:13]       [Q75B protein s_b=0.1118 amp=0.12 c=5] 153/256 9s eta 6s
+[12:00:15]       [Q75B protein s_b=0.1118 amp=0.12 c=5] 204/256 11s eta 3s
+[12:00:18]       [Q75B protein s_b=0.1118 amp=0.12 c=5] 255/256 14s eta 0s
+[12:00:18]       [Q75B protein s_b=0.1118 amp=0.12 c=5] 256/256 14s eta 0s
+[12:00:18]       [Q75B protein s_b=0.1118 amp=0.12] c=5 -> 0.3659 (ctrl 0.3684, 0/8 draws clear)
+[12:00:18]     [Q75B protein s_b=0.1118 amp=0.12 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:00:25]       [Q75B protein s_b=0.1118 amp=0.12 c=10] 51/256 7s eta 29s
+[12:00:30]       [Q75B protein s_b=0.1118 amp=0.12 c=10] 102/256 12s eta 19s
+[12:00:35]       [Q75B protein s_b=0.1118 amp=0.12 c=10] 153/256 17s eta 12s
+[12:00:40]       [Q75B protein s_b=0.1118 amp=0.12 c=10] 204/256 22s eta 6s
+[12:00:45]       [Q75B protein s_b=0.1118 amp=0.12 c=10] 255/256 27s eta 0s
+[12:00:45]       [Q75B protein s_b=0.1118 amp=0.12 c=10] 256/256 27s eta 0s
+[12:00:45]       [Q75B protein s_b=0.1118 amp=0.12] c=10 -> 0.3211 (ctrl 0.3216, 0/8 draws clear)
+[12:00:45]     [Q75B protein s_b=0.1118 amp=0.09 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:00:46]       [Q75B protein s_b=0.1118 amp=0.09 c=1] 51/256 1s eta 5s
+[12:00:47]       [Q75B protein s_b=0.1118 amp=0.09 c=1] 102/256 2s eta 3s
+[12:00:47]       [Q75B protein s_b=0.1118 amp=0.09 c=1] 153/256 2s eta 2s
+[12:00:48]       [Q75B protein s_b=0.1118 amp=0.09 c=1] 204/256 3s eta 1s
+[12:00:48]       [Q75B protein s_b=0.1118 amp=0.09 c=1] 255/256 3s eta 0s
+[12:00:48]       [Q75B protein s_b=0.1118 amp=0.09 c=1] 256/256 3s eta 0s
+[12:00:48]       [Q75B protein s_b=0.1118 amp=0.09] c=1 -> 0.3918 (ctrl 0.3900, 0/8 draws clear)
+[12:00:48]     [Q75B protein s_b=0.1118 amp=0.09 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:00:51]       [Q75B protein s_b=0.1118 amp=0.09 c=3] 51/256 3s eta 10s
+[12:00:52]       [Q75B protein s_b=0.1118 amp=0.09 c=3] 102/256 4s eta 6s
+[12:00:54]       [Q75B protein s_b=0.1118 amp=0.09 c=3] 153/256 6s eta 4s
+[12:00:56]       [Q75B protein s_b=0.1118 amp=0.09 c=3] 204/256 7s eta 2s
+[12:00:57]       [Q75B protein s_b=0.1118 amp=0.09 c=3] 255/256 9s eta 0s
+[12:00:57]       [Q75B protein s_b=0.1118 amp=0.09 c=3] 256/256 9s eta 0s
+[12:00:57]       [Q75B protein s_b=0.1118 amp=0.09] c=3 -> 0.4098 (ctrl 0.4073, 0/8 draws clear)
+[12:00:57]     [Q75B protein s_b=0.1118 amp=0.09 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:01:01]       [Q75B protein s_b=0.1118 amp=0.09 c=5] 51/256 4s eta 15s
+[12:01:04]       [Q75B protein s_b=0.1118 amp=0.09 c=5] 102/256 7s eta 10s
+[12:01:06]       [Q75B protein s_b=0.1118 amp=0.09 c=5] 153/256 9s eta 6s
+[12:01:09]       [Q75B protein s_b=0.1118 amp=0.09 c=5] 204/256 12s eta 3s
+[12:01:11]       [Q75B protein s_b=0.1118 amp=0.09 c=5] 255/256 14s eta 0s
+[12:01:11]       [Q75B protein s_b=0.1118 amp=0.09 c=5] 256/256 14s eta 0s
+[12:01:11]       [Q75B protein s_b=0.1118 amp=0.09] c=5 -> 0.4123 (ctrl 0.4107, 0/8 draws clear)
+[12:01:11]     [Q75B protein s_b=0.1118 amp=0.09 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:01:18]       [Q75B protein s_b=0.1118 amp=0.09 c=10] 51/256 7s eta 27s
+[12:01:24]       [Q75B protein s_b=0.1118 amp=0.09 c=10] 102/256 12s eta 18s
+[12:01:29]       [Q75B protein s_b=0.1118 amp=0.09 c=10] 153/256 17s eta 12s
+[12:01:35]       [Q75B protein s_b=0.1118 amp=0.09 c=10] 204/256 23s eta 6s
+[12:01:40]       [Q75B protein s_b=0.1118 amp=0.09 c=10] 255/256 28s eta 0s
+[12:01:40]       [Q75B protein s_b=0.1118 amp=0.09 c=10] 256/256 28s eta 0s
+[12:01:40]       [Q75B protein s_b=0.1118 amp=0.09] c=10 -> 0.3753 (ctrl 0.3765, 0/8 draws clear)
+[12:01:40]     [Q75B protein s_b=0.1118 amp=0.06 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:01:41]       [Q75B protein s_b=0.1118 amp=0.06 c=1] 51/256 1s eta 5s
+[12:01:42]       [Q75B protein s_b=0.1118 amp=0.06 c=1] 102/256 2s eta 3s
+[12:01:42]       [Q75B protein s_b=0.1118 amp=0.06 c=1] 153/256 2s eta 2s
+[12:01:43]       [Q75B protein s_b=0.1118 amp=0.06 c=1] 204/256 3s eta 1s
+[12:01:43]       [Q75B protein s_b=0.1118 amp=0.06 c=1] 255/256 4s eta 0s
+[12:01:43]       [Q75B protein s_b=0.1118 amp=0.06 c=1] 256/256 4s eta 0s
+[12:01:43]       [Q75B protein s_b=0.1118 amp=0.06] c=1 -> 0.4442 (ctrl 0.4335, 0/8 draws clear)
+[12:01:43]     [Q75B protein s_b=0.1118 amp=0.06 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:01:46]       [Q75B protein s_b=0.1118 amp=0.06 c=3] 51/256 3s eta 10s
+[12:01:48]       [Q75B protein s_b=0.1118 amp=0.06 c=3] 102/256 4s eta 7s
+[12:01:49]       [Q75B protein s_b=0.1118 amp=0.06 c=3] 153/256 6s eta 4s
+[12:01:51]       [Q75B protein s_b=0.1118 amp=0.06 c=3] 204/256 8s eta 2s
+[12:01:53]       [Q75B protein s_b=0.1118 amp=0.06 c=3] 255/256 9s eta 0s
+[12:01:53]       [Q75B protein s_b=0.1118 amp=0.06 c=3] 256/256 9s eta 0s
+[12:01:53]       [Q75B protein s_b=0.1118 amp=0.06] c=3 -> 0.4446 (ctrl 0.4390, 0/8 draws clear)
+[12:01:53]     [Q75B protein s_b=0.1118 amp=0.06 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:01:57]       [Q75B protein s_b=0.1118 amp=0.06 c=5] 51/256 4s eta 17s
+[12:02:00]       [Q75B protein s_b=0.1118 amp=0.06 c=5] 102/256 7s eta 10s
+[12:02:02]       [Q75B protein s_b=0.1118 amp=0.06 c=5] 153/256 10s eta 6s
+[12:02:05]       [Q75B protein s_b=0.1118 amp=0.06 c=5] 204/256 12s eta 3s
+[12:02:08]       [Q75B protein s_b=0.1118 amp=0.06 c=5] 255/256 15s eta 0s
+[12:02:08]       [Q75B protein s_b=0.1118 amp=0.06 c=5] 256/256 15s eta 0s
+[12:02:08]       [Q75B protein s_b=0.1118 amp=0.06] c=5 -> 0.4491 (ctrl 0.4422, 0/8 draws clear)
+[12:02:08]     [Q75B protein s_b=0.1118 amp=0.06 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:02:16]       [Q75B protein s_b=0.1118 amp=0.06 c=10] 51/256 8s eta 32s
+[12:02:21]       [Q75B protein s_b=0.1118 amp=0.06 c=10] 102/256 13s eta 20s
+[12:02:27]       [Q75B protein s_b=0.1118 amp=0.06 c=10] 153/256 19s eta 13s
+[12:02:33]       [Q75B protein s_b=0.1118 amp=0.06 c=10] 204/256 25s eta 6s
+[12:02:38]       [Q75B protein s_b=0.1118 amp=0.06 c=10] 255/256 30s eta 0s
+[12:02:38]       [Q75B protein s_b=0.1118 amp=0.06 c=10] 256/256 30s eta 0s
+[12:02:38]       [Q75B protein s_b=0.1118 amp=0.06] c=10 -> 0.4403 (ctrl 0.4275, 0/8 draws clear)
+[12:02:38]     [Q75B protein s_b=0.1118 amp=0.045 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:02:40]       [Q75B protein s_b=0.1118 amp=0.045 c=1] 51/256 1s eta 5s
+[12:02:40]       [Q75B protein s_b=0.1118 amp=0.045 c=1] 102/256 2s eta 3s
+[12:02:41]       [Q75B protein s_b=0.1118 amp=0.045 c=1] 153/256 3s eta 2s
+[12:02:41]       [Q75B protein s_b=0.1118 amp=0.045 c=1] 204/256 3s eta 1s
+[12:02:42]       [Q75B protein s_b=0.1118 amp=0.045 c=1] 255/256 4s eta 0s
+[12:02:42]       [Q75B protein s_b=0.1118 amp=0.045 c=1] 256/256 4s eta 0s
+[12:02:42]       [Q75B protein s_b=0.1118 amp=0.045] c=1 -> 0.4719 (ctrl 0.4409, 0/8 draws clear)
+[12:02:42]     [Q75B protein s_b=0.1118 amp=0.045 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:02:45]       [Q75B protein s_b=0.1118 amp=0.045 c=3] 51/256 3s eta 11s
+[12:02:46]       [Q75B protein s_b=0.1118 amp=0.045 c=3] 102/256 4s eta 7s
+[12:02:48]       [Q75B protein s_b=0.1118 amp=0.045 c=3] 153/256 6s eta 4s
+[12:02:50]       [Q75B protein s_b=0.1118 amp=0.045 c=3] 204/256 8s eta 2s
+[12:02:51]       [Q75B protein s_b=0.1118 amp=0.045 c=3] 255/256 9s eta 0s
+[12:02:51]       [Q75B protein s_b=0.1118 amp=0.045 c=3] 256/256 9s eta 0s
+[12:02:51]       [Q75B protein s_b=0.1118 amp=0.045] c=3 -> 0.4858 (ctrl 0.4438, 0/8 draws clear)
+[12:02:51]     [Q75B protein s_b=0.1118 amp=0.045 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:02:56]       [Q75B protein s_b=0.1118 amp=0.045 c=5] 51/256 4s eta 17s
+[12:02:58]       [Q75B protein s_b=0.1118 amp=0.045 c=5] 102/256 7s eta 10s
+[12:03:01]       [Q75B protein s_b=0.1118 amp=0.045 c=5] 153/256 10s eta 6s
+[12:03:04]       [Q75B protein s_b=0.1118 amp=0.045 c=5] 204/256 12s eta 3s
+[12:03:07]       [Q75B protein s_b=0.1118 amp=0.045 c=5] 255/256 15s eta 0s
+[12:03:07]       [Q75B protein s_b=0.1118 amp=0.045 c=5] 256/256 15s eta 0s
+[12:03:07]       [Q75B protein s_b=0.1118 amp=0.045] c=5 -> 0.4860 (ctrl 0.4523, 0/8 draws clear)
+[12:03:07]     [Q75B protein s_b=0.1118 amp=0.045 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:03:15]       [Q75B protein s_b=0.1118 amp=0.045 c=10] 51/256 8s eta 32s
+[12:03:20]       [Q75B protein s_b=0.1118 amp=0.045 c=10] 102/256 14s eta 21s
+[12:03:26]       [Q75B protein s_b=0.1118 amp=0.045 c=10] 153/256 19s eta 13s
+[12:03:31]       [Q75B protein s_b=0.1118 amp=0.045 c=10] 204/256 25s eta 6s
+[12:03:36]       [Q75B protein s_b=0.1118 amp=0.045 c=10] 255/256 30s eta 0s
+[12:03:36]       [Q75B protein s_b=0.1118 amp=0.045 c=10] 256/256 30s eta 0s
+[12:03:36]       [Q75B protein s_b=0.1118 amp=0.045] c=10 -> 0.4752 (ctrl 0.4465, 0/8 draws clear)
+[12:03:36]     [Q75B protein s_b=0.1118 amp=0.03 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:03:38]       [Q75B protein s_b=0.1118 amp=0.03 c=1] 51/256 1s eta 5s
+[12:03:38]       [Q75B protein s_b=0.1118 amp=0.03 c=1] 102/256 2s eta 3s
+[12:03:39]       [Q75B protein s_b=0.1118 amp=0.03 c=1] 153/256 2s eta 2s
+[12:03:39]       [Q75B protein s_b=0.1118 amp=0.03 c=1] 204/256 3s eta 1s
+[12:03:40]       [Q75B protein s_b=0.1118 amp=0.03 c=1] 255/256 4s eta 0s
+[12:03:40]       [Q75B protein s_b=0.1118 amp=0.03 c=1] 256/256 4s eta 0s
+[12:03:40]       [Q75B protein s_b=0.1118 amp=0.03] c=1 -> 0.5650 (ctrl 0.4507, 0/8 draws clear)
+[12:03:40]     [Q75B protein s_b=0.1118 amp=0.03 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:03:43]       [Q75B protein s_b=0.1118 amp=0.03 c=3] 51/256 3s eta 10s
+[12:03:44]       [Q75B protein s_b=0.1118 amp=0.03 c=3] 102/256 4s eta 7s
+[12:03:46]       [Q75B protein s_b=0.1118 amp=0.03 c=3] 153/256 6s eta 4s
+[12:03:48]       [Q75B protein s_b=0.1118 amp=0.03 c=3] 204/256 8s eta 2s
+[12:03:49]       [Q75B protein s_b=0.1118 amp=0.03 c=3] 255/256 9s eta 0s
+[12:03:49]       [Q75B protein s_b=0.1118 amp=0.03 c=3] 256/256 9s eta 0s
+[12:03:49]       [Q75B protein s_b=0.1118 amp=0.03] c=3 -> 0.5725 (ctrl 0.4593, 0/8 draws clear)
+[12:03:49]     [Q75B protein s_b=0.1118 amp=0.03 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:03:53]       [Q75B protein s_b=0.1118 amp=0.03 c=5] 51/256 4s eta 16s
+[12:03:56]       [Q75B protein s_b=0.1118 amp=0.03 c=5] 102/256 7s eta 10s
+[12:03:59]       [Q75B protein s_b=0.1118 amp=0.03 c=5] 153/256 10s eta 6s
+[12:04:02]       [Q75B protein s_b=0.1118 amp=0.03 c=5] 204/256 12s eta 3s
+[12:04:04]       [Q75B protein s_b=0.1118 amp=0.03 c=5] 255/256 15s eta 0s
+[12:04:05]       [Q75B protein s_b=0.1118 amp=0.03 c=5] 256/256 15s eta 0s
+[12:04:05]       [Q75B protein s_b=0.1118 amp=0.03] c=5 -> 0.5859 (ctrl 0.4627, 0/8 draws clear)
+[12:04:05]     [Q75B protein s_b=0.1118 amp=0.03 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:04:12]       [Q75B protein s_b=0.1118 amp=0.03 c=10] 51/256 7s eta 30s
+[12:04:18]       [Q75B protein s_b=0.1118 amp=0.03 c=10] 102/256 13s eta 20s
+[12:04:23]       [Q75B protein s_b=0.1118 amp=0.03 c=10] 153/256 19s eta 13s
+[12:04:29]       [Q75B protein s_b=0.1118 amp=0.03 c=10] 204/256 25s eta 6s
+[12:04:35]       [Q75B protein s_b=0.1118 amp=0.03 c=10] 255/256 30s eta 0s
+[12:04:35]       [Q75B protein s_b=0.1118 amp=0.03 c=10] 256/256 30s eta 0s
+[12:04:35]       [Q75B protein s_b=0.1118 amp=0.03] c=10 -> 0.6004 (ctrl 0.4664, 0/8 draws clear)
+[12:04:35]     [Q75B protein s_b=0.1118 amp=0.02 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:04:36]       [Q75B protein s_b=0.1118 amp=0.02 c=1] 51/256 1s eta 5s
+[12:04:37]       [Q75B protein s_b=0.1118 amp=0.02 c=1] 102/256 2s eta 3s
+[12:04:37]       [Q75B protein s_b=0.1118 amp=0.02 c=1] 153/256 2s eta 2s
+[12:04:38]       [Q75B protein s_b=0.1118 amp=0.02 c=1] 204/256 3s eta 1s
+[12:04:39]       [Q75B protein s_b=0.1118 amp=0.02 c=1] 255/256 4s eta 0s
+[12:04:39]       [Q75B protein s_b=0.1118 amp=0.02 c=1] 256/256 4s eta 0s
+[12:04:39]       [Q75B protein s_b=0.1118 amp=0.02] c=1 -> 0.6948 (ctrl 0.4576, 0/8 draws clear)
+[12:04:39]     [Q75B protein s_b=0.1118 amp=0.02 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:04:41]       [Q75B protein s_b=0.1118 amp=0.02 c=3] 51/256 3s eta 11s
+[12:04:43]       [Q75B protein s_b=0.1118 amp=0.02 c=3] 102/256 5s eta 7s
+[12:04:45]       [Q75B protein s_b=0.1118 amp=0.02 c=3] 153/256 6s eta 4s
+[12:04:47]       [Q75B protein s_b=0.1118 amp=0.02 c=3] 204/256 8s eta 2s
+[12:04:48]       [Q75B protein s_b=0.1118 amp=0.02 c=3] 255/256 10s eta 0s
+[12:04:49]       [Q75B protein s_b=0.1118 amp=0.02 c=3] 256/256 10s eta 0s
+[12:04:49]       [Q75B protein s_b=0.1118 amp=0.02] c=3 -> 0.7382 (ctrl 0.4667, 0/8 draws clear)
+[12:04:49]     [Q75B protein s_b=0.1118 amp=0.02 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:04:53]       [Q75B protein s_b=0.1118 amp=0.02 c=5] 51/256 4s eta 18s
+[12:04:56]       [Q75B protein s_b=0.1118 amp=0.02 c=5] 102/256 7s eta 11s
+[12:04:59]       [Q75B protein s_b=0.1118 amp=0.02 c=5] 153/256 10s eta 7s
+[12:05:02]       [Q75B protein s_b=0.1118 amp=0.02 c=5] 204/256 13s eta 3s
+[12:05:05]       [Q75B protein s_b=0.1118 amp=0.02 c=5] 255/256 16s eta 0s
+[12:05:05]       [Q75B protein s_b=0.1118 amp=0.02 c=5] 256/256 16s eta 0s
+[12:05:05]       [Q75B protein s_b=0.1118 amp=0.02] c=5 -> 0.7700 (ctrl 0.4679, 0/8 draws clear)
+[12:05:05]     [Q75B protein s_b=0.1118 amp=0.02 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:05:13]       [Q75B protein s_b=0.1118 amp=0.02 c=10] 51/256 9s eta 34s
+[12:05:19]       [Q75B protein s_b=0.1118 amp=0.02 c=10] 102/256 15s eta 22s
+[12:05:25]       [Q75B protein s_b=0.1118 amp=0.02 c=10] 153/256 20s eta 14s
+[12:05:32]       [Q75B protein s_b=0.1118 amp=0.02 c=10] 204/256 27s eta 7s
+[12:05:38]       [Q75B protein s_b=0.1118 amp=0.02 c=10] 255/256 33s eta 0s
+[12:05:38]       [Q75B protein s_b=0.1118 amp=0.02 c=10] 256/256 33s eta 0s
+[12:05:38]       [Q75B protein s_b=0.1118 amp=0.02] c=10 -> 0.8083 (ctrl 0.4742, 0/8 draws clear)
+[12:05:38]     [Q75B protein s_b=0.1118 amp=0.015 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:05:39]       [Q75B protein s_b=0.1118 amp=0.015 c=1] 51/256 1s eta 5s
+[12:05:40]       [Q75B protein s_b=0.1118 amp=0.015 c=1] 102/256 2s eta 3s
+[12:05:40]       [Q75B protein s_b=0.1118 amp=0.015 c=1] 153/256 3s eta 2s
+[12:05:41]       [Q75B protein s_b=0.1118 amp=0.015 c=1] 204/256 3s eta 1s
+[12:05:42]       [Q75B protein s_b=0.1118 amp=0.015 c=1] 255/256 4s eta 0s
+[12:05:42]       [Q75B protein s_b=0.1118 amp=0.015 c=1] 256/256 4s eta 0s
+[12:05:42]       [Q75B protein s_b=0.1118 amp=0.015] c=1 -> 0.7875 (ctrl 0.4682, 0/8 draws clear)
+[12:05:42]     [Q75B protein s_b=0.1118 amp=0.015 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:05:45]       [Q75B protein s_b=0.1118 amp=0.015 c=3] 51/256 3s eta 12s
+[12:05:47]       [Q75B protein s_b=0.1118 amp=0.015 c=3] 102/256 5s eta 7s
+[12:05:48]       [Q75B protein s_b=0.1118 amp=0.015 c=3] 153/256 7s eta 4s
+[12:05:50]       [Q75B protein s_b=0.1118 amp=0.015 c=3] 204/256 8s eta 2s
+[12:05:52]       [Q75B protein s_b=0.1118 amp=0.015 c=3] 255/256 10s eta 0s
+[12:05:52]       [Q75B protein s_b=0.1118 amp=0.015 c=3] 256/256 10s eta 0s
+[12:05:52]       [Q75B protein s_b=0.1118 amp=0.015] c=3 -> 0.8418 (ctrl 0.4731, 0/8 draws clear)
+[12:05:52]     [Q75B protein s_b=0.1118 amp=0.015 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:05:57]       [Q75B protein s_b=0.1118 amp=0.015 c=5] 51/256 5s eta 18s
+[12:06:00]       [Q75B protein s_b=0.1118 amp=0.015 c=5] 102/256 8s eta 11s
+[12:06:03]       [Q75B protein s_b=0.1118 amp=0.015 c=5] 153/256 11s eta 7s
+[12:06:06]       [Q75B protein s_b=0.1118 amp=0.015 c=5] 204/256 14s eta 3s
+[12:06:09]       [Q75B protein s_b=0.1118 amp=0.015 c=5] 255/256 16s eta 0s
+[12:06:09]       [Q75B protein s_b=0.1118 amp=0.015 c=5] 256/256 17s eta 0s
+[12:06:09]       [Q75B protein s_b=0.1118 amp=0.015] c=5 -> 0.8721 (ctrl 0.4719, 1/8 draws clear)
+[12:06:09]     [Q75B protein s_b=0.1118 amp=0.015 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:06:17]       [Q75B protein s_b=0.1118 amp=0.015 c=10] 51/256 8s eta 33s
+[12:06:23]       [Q75B protein s_b=0.1118 amp=0.015 c=10] 102/256 14s eta 22s
+[12:06:29]       [Q75B protein s_b=0.1118 amp=0.015 c=10] 153/256 20s eta 14s
+[12:06:35]       [Q75B protein s_b=0.1118 amp=0.015 c=10] 204/256 26s eta 7s
+[12:06:41]       [Q75B protein s_b=0.1118 amp=0.015 c=10] 255/256 32s eta 0s
+[12:06:41]       [Q75B protein s_b=0.1118 amp=0.015 c=10] 256/256 32s eta 0s
+[12:06:41]       [Q75B protein s_b=0.1118 amp=0.015] c=10 -> 0.9063 (ctrl 0.4712, 7/8 draws clear)
+[12:06:41]     [Q75B protein s_b=0.15 amp=0.12 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:06:42]       [Q75B protein s_b=0.15 amp=0.12 c=1] 51/256 1s eta 5s
+[12:06:43]       [Q75B protein s_b=0.15 amp=0.12 c=1] 102/256 2s eta 3s
+[12:06:43]       [Q75B protein s_b=0.15 amp=0.12 c=1] 153/256 2s eta 2s
+[12:06:44]       [Q75B protein s_b=0.15 amp=0.12 c=1] 204/256 3s eta 1s
+[12:06:44]       [Q75B protein s_b=0.15 amp=0.12 c=1] 255/256 3s eta 0s
+[12:06:45]       [Q75B protein s_b=0.15 amp=0.12 c=1] 256/256 3s eta 0s
+[12:06:45]       [Q75B protein s_b=0.15 amp=0.12] c=1 -> 0.3917 (ctrl 0.3905, 0/8 draws clear)
+[12:06:45]     [Q75B protein s_b=0.15 amp=0.12 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:06:47]       [Q75B protein s_b=0.15 amp=0.12 c=3] 51/256 2s eta 10s
+[12:06:49]       [Q75B protein s_b=0.15 amp=0.12 c=3] 102/256 4s eta 6s
+[12:06:50]       [Q75B protein s_b=0.15 amp=0.12 c=3] 153/256 6s eta 4s
+[12:06:52]       [Q75B protein s_b=0.15 amp=0.12 c=3] 204/256 7s eta 2s
+[12:06:53]       [Q75B protein s_b=0.15 amp=0.12 c=3] 255/256 9s eta 0s
+[12:06:53]       [Q75B protein s_b=0.15 amp=0.12 c=3] 256/256 9s eta 0s
+[12:06:53]       [Q75B protein s_b=0.15 amp=0.12] c=3 -> 0.4137 (ctrl 0.4050, 0/8 draws clear)
+[12:06:53]     [Q75B protein s_b=0.15 amp=0.12 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:06:57]       [Q75B protein s_b=0.15 amp=0.12 c=5] 51/256 4s eta 15s
+[12:07:00]       [Q75B protein s_b=0.15 amp=0.12 c=5] 102/256 6s eta 10s
+[12:07:02]       [Q75B protein s_b=0.15 amp=0.12 c=5] 153/256 9s eta 6s
+[12:07:05]       [Q75B protein s_b=0.15 amp=0.12 c=5] 204/256 12s eta 3s
+[12:07:08]       [Q75B protein s_b=0.15 amp=0.12 c=5] 255/256 14s eta 0s
+[12:07:08]       [Q75B protein s_b=0.15 amp=0.12 c=5] 256/256 14s eta 0s
+[12:07:08]       [Q75B protein s_b=0.15 amp=0.12] c=5 -> 0.4142 (ctrl 0.4144, 0/8 draws clear)
+[12:07:08]     [Q75B protein s_b=0.15 amp=0.12 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:07:15]       [Q75B protein s_b=0.15 amp=0.12 c=10] 51/256 7s eta 30s
+[12:07:21]       [Q75B protein s_b=0.15 amp=0.12 c=10] 102/256 13s eta 20s
+[12:07:26]       [Q75B protein s_b=0.15 amp=0.12 c=10] 153/256 18s eta 12s
+[12:07:31]       [Q75B protein s_b=0.15 amp=0.12 c=10] 204/256 23s eta 6s
+[12:07:35] plots13: rendering
+[12:07:35]   plot -> s13_a2_live_claim.png
+[12:07:35]   plot -> s13_a3_blockade_envelope.png
+[12:07:36]   plot -> s13_a4_ceiling.png
+[12:07:36]   plot -> s13_a7_noise_colour.png
+[12:07:36]   plot -> s13_b5_ladder.png
+[12:07:36]   plot -> s13_y2_length_window.png
+[12:07:36]   plot -> s13_z2_influence.png
+[12:07:36]   plot -> s13_p3_evi.png
+[12:07:36]   plot -> s13_s2_sobol.png
+[12:07:37]   plot -> s13_s1_lhs.png
+[12:07:37]   plot -> s13_r1_routes.png
+[12:07:37]   plot -> s13_n_architectures.png
+[12:07:37] plots13: done
+ams\Python\Python312\Lib\multiprocessing\connection.py", line 279, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [WinError 232] The pipe is being closed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\adria\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\adria\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\adria\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "C:\Users\adria\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\queues.py", line 376, in put
+    self._writer.send_bytes(obj)
+  File "C:\Users\adria\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\connection.py", line 199, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "C:\Users\adria\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\connection.py", line 279, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [WinError 232] The pipe is being closed
+[12:07:37] report13: wrote C:\Users\adria\Downloads\DNA\report13.md (434336 bytes)
+[12:07:37] handoff13: wrote C:\Users\adria\Downloads\DNA\HANDOFF.md (86 lines)
+--- launch #2 2026-11-21 12:08:38 ---
+[12:08:38] ======================================================================
+[12:08:38] driver13: starting
+[12:08:39]   lock13: stale holder pid 14328 (driver13) -- clearing
+[12:08:40]   lock13: ACQUIRED by pid 37744 (driver13)
+[12:08:41]   [Q75B] previous launch died mid-item -- re-running
+[12:08:41] === Q75B === (PROTEIN: the same sweep, plus a direct replication of section 40b)
+[12:08:41]     [Q75B protein s_b=0.08333 amp=0.12 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:08:42]       [Q75B protein s_b=0.08333 amp=0.12 c=1] 51/256 1s eta 5s
+[12:08:42]       [Q75B protein s_b=0.08333 amp=0.12 c=1] 102/256 2s eta 3s
+[12:08:43]       [Q75B protein s_b=0.08333 amp=0.12 c=1] 153/256 3s eta 2s
+[12:08:44]       [Q75B protein s_b=0.08333 amp=0.12 c=1] 204/256 3s eta 1s
+[12:08:44]       [Q75B protein s_b=0.08333 amp=0.12 c=1] 255/256 4s eta 0s
+[12:08:44]       [Q75B protein s_b=0.08333 amp=0.12 c=1] 256/256 4s eta 0s
+[12:08:44]       [Q75B protein s_b=0.08333 amp=0.12] c=1 -> 0.2894 (ctrl 0.2934, 0/8 draws clear)
+[12:08:44]     [Q75B protein s_b=0.08333 amp=0.12 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:08:47]       [Q75B protein s_b=0.08333 amp=0.12 c=3] 51/256 3s eta 11s
+[12:08:49]       [Q75B protein s_b=0.08333 amp=0.12 c=3] 102/256 4s eta 6s
+[12:08:50]       [Q75B protein s_b=0.08333 amp=0.12 c=3] 153/256 6s eta 4s
+[12:08:51]       [Q75B protein s_b=0.08333 amp=0.12 c=3] 204/256 7s eta 2s
+[12:08:53]       [Q75B protein s_b=0.08333 amp=0.12 c=3] 255/256 8s eta 0s
+[12:08:53]       [Q75B protein s_b=0.08333 amp=0.12 c=3] 256/256 8s eta 0s
+[12:08:53]       [Q75B protein s_b=0.08333 amp=0.12] c=3 -> 0.3101 (ctrl 0.3110, 0/8 draws clear)
+[12:08:53]     [Q75B protein s_b=0.08333 amp=0.12 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:08:57]       [Q75B protein s_b=0.08333 amp=0.12 c=5] 51/256 4s eta 14s
+[12:08:59]       [Q75B protein s_b=0.08333 amp=0.12 c=5] 102/256 6s eta 9s
+[12:09:01]       [Q75B protein s_b=0.08333 amp=0.12 c=5] 153/256 8s eta 6s
+[12:09:04]       [Q75B protein s_b=0.08333 amp=0.12 c=5] 204/256 11s eta 3s
+[12:09:06]       [Q75B protein s_b=0.08333 amp=0.12 c=5] 255/256 13s eta 0s
+[12:09:06]       [Q75B protein s_b=0.08333 amp=0.12 c=5] 256/256 13s eta 0s
+[12:09:06]       [Q75B protein s_b=0.08333 amp=0.12] c=5 -> 0.3124 (ctrl 0.3114, 0/8 draws clear)
+[12:09:06]     [Q75B protein s_b=0.08333 amp=0.12 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:09:12]       [Q75B protein s_b=0.08333 amp=0.12 c=10] 51/256 6s eta 25s
+[12:09:18]       [Q75B protein s_b=0.08333 amp=0.12 c=10] 102/256 11s eta 17s
+[12:09:23]       [Q75B protein s_b=0.08333 amp=0.12 c=10] 153/256 16s eta 11s
+[12:09:27]       [Q75B protein s_b=0.08333 amp=0.12 c=10] 204/256 21s eta 5s
+[12:09:33]       [Q75B protein s_b=0.08333 amp=0.12 c=10] 255/256 26s eta 0s
+[12:09:33]       [Q75B protein s_b=0.08333 amp=0.12 c=10] 256/256 26s eta 0s
+[12:09:33]       [Q75B protein s_b=0.08333 amp=0.12] c=10 -> 0.2576 (ctrl 0.2599, 0/8 draws clear)
+[12:09:33]     [Q75B protein s_b=0.08333 amp=0.09 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:09:34]       [Q75B protein s_b=0.08333 amp=0.09 c=1] 51/256 1s eta 5s
+[12:09:34]       [Q75B protein s_b=0.08333 amp=0.09 c=1] 102/256 2s eta 3s
+[12:09:35]       [Q75B protein s_b=0.08333 amp=0.09 c=1] 153/256 2s eta 1s
+[12:09:35]       [Q75B protein s_b=0.08333 amp=0.09 c=1] 204/256 3s eta 1s
+[12:09:36]       [Q75B protein s_b=0.08333 amp=0.09 c=1] 255/256 3s eta 0s
+[12:09:36]       [Q75B protein s_b=0.08333 amp=0.09 c=1] 256/256 3s eta 0s
+[12:09:36]       [Q75B protein s_b=0.08333 amp=0.09] c=1 -> 0.3430 (ctrl 0.3458, 0/8 draws clear)
+[12:09:36]     [Q75B protein s_b=0.08333 amp=0.09 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:09:38]       [Q75B protein s_b=0.08333 amp=0.09 c=3] 51/256 2s eta 10s
+[12:09:40]       [Q75B protein s_b=0.08333 amp=0.09 c=3] 102/256 4s eta 6s
+[12:09:41]       [Q75B protein s_b=0.08333 amp=0.09 c=3] 153/256 5s eta 4s
+[12:09:43]       [Q75B protein s_b=0.08333 amp=0.09 c=3] 204/256 7s eta 2s
+[12:09:44]       [Q75B protein s_b=0.08333 amp=0.09 c=3] 255/256 8s eta 0s
+[12:09:44]       [Q75B protein s_b=0.08333 amp=0.09 c=3] 256/256 8s eta 0s
+[12:09:44]       [Q75B protein s_b=0.08333 amp=0.09] c=3 -> 0.3609 (ctrl 0.3639, 0/8 draws clear)
+[12:09:44]     [Q75B protein s_b=0.08333 amp=0.09 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:09:48]       [Q75B protein s_b=0.08333 amp=0.09 c=5] 51/256 4s eta 15s
+[12:09:51]       [Q75B protein s_b=0.08333 amp=0.09 c=5] 102/256 6s eta 9s
+[12:09:53]       [Q75B protein s_b=0.08333 amp=0.09 c=5] 153/256 9s eta 6s
+[12:09:56]       [Q75B protein s_b=0.08333 amp=0.09 c=5] 204/256 11s eta 3s
+[12:09:58]       [Q75B protein s_b=0.08333 amp=0.09 c=5] 255/256 14s eta 0s
+[12:09:58]       [Q75B protein s_b=0.08333 amp=0.09 c=5] 256/256 14s eta 0s
+[12:09:58]       [Q75B protein s_b=0.08333 amp=0.09] c=5 -> 0.3659 (ctrl 0.3661, 0/8 draws clear)
+[12:09:58]     [Q75B protein s_b=0.08333 amp=0.09 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:10:05]       [Q75B protein s_b=0.08333 amp=0.09 c=10] 51/256 7s eta 27s
+[12:10:10]       [Q75B protein s_b=0.08333 amp=0.09 c=10] 102/256 12s eta 18s
+[12:10:15]       [Q75B protein s_b=0.08333 amp=0.09 c=10] 153/256 17s eta 11s
+[12:10:20]       [Q75B protein s_b=0.08333 amp=0.09 c=10] 204/256 21s eta 5s
+[12:10:25]       [Q75B protein s_b=0.08333 amp=0.09 c=10] 255/256 26s eta 0s
+[12:10:25]       [Q75B protein s_b=0.08333 amp=0.09 c=10] 256/256 27s eta 0s
+[12:10:25]       [Q75B protein s_b=0.08333 amp=0.09] c=10 -> 0.3206 (ctrl 0.3230, 0/8 draws clear)
+[12:10:25]     [Q75B protein s_b=0.08333 amp=0.06 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:10:26]       [Q75B protein s_b=0.08333 amp=0.06 c=1] 51/256 1s eta 5s
+[12:10:27]       [Q75B protein s_b=0.08333 amp=0.06 c=1] 102/256 2s eta 3s
+[12:10:27]       [Q75B protein s_b=0.08333 amp=0.06 c=1] 153/256 2s eta 2s
+[12:10:28]       [Q75B protein s_b=0.08333 amp=0.06 c=1] 204/256 3s eta 1s
+[12:10:28]       [Q75B protein s_b=0.08333 amp=0.06 c=1] 255/256 3s eta 0s
+[12:10:28]       [Q75B protein s_b=0.08333 amp=0.06 c=1] 256/256 3s eta 0s
+[12:10:28]       [Q75B protein s_b=0.08333 amp=0.06] c=1 -> 0.4084 (ctrl 0.4046, 0/8 draws clear)
+[12:10:28]     [Q75B protein s_b=0.08333 amp=0.06 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:10:31]       [Q75B protein s_b=0.08333 amp=0.06 c=3] 51/256 3s eta 10s
+[12:10:32]       [Q75B protein s_b=0.08333 amp=0.06 c=3] 102/256 4s eta 6s
+[12:10:34]       [Q75B protein s_b=0.08333 amp=0.06 c=3] 153/256 6s eta 4s
+[12:10:35]       [Q75B protein s_b=0.08333 amp=0.06 c=3] 204/256 7s eta 2s
+[12:10:37]       [Q75B protein s_b=0.08333 amp=0.06 c=3] 255/256 9s eta 0s
+[12:10:37]       [Q75B protein s_b=0.08333 amp=0.06 c=3] 256/256 9s eta 0s
+[12:10:37]       [Q75B protein s_b=0.08333 amp=0.06] c=3 -> 0.4215 (ctrl 0.4158, 0/8 draws clear)
+[12:10:37]     [Q75B protein s_b=0.08333 amp=0.06 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:10:41]       [Q75B protein s_b=0.08333 amp=0.06 c=5] 51/256 4s eta 15s
+[12:10:43]       [Q75B protein s_b=0.08333 amp=0.06 c=5] 102/256 6s eta 10s
+[12:10:46]       [Q75B protein s_b=0.08333 amp=0.06 c=5] 153/256 9s eta 6s
+[12:10:49]       [Q75B protein s_b=0.08333 amp=0.06 c=5] 204/256 12s eta 3s
+[12:10:51]       [Q75B protein s_b=0.08333 amp=0.06 c=5] 255/256 14s eta 0s
+[12:10:51]       [Q75B protein s_b=0.08333 amp=0.06 c=5] 256/256 14s eta 0s
+[12:10:51]       [Q75B protein s_b=0.08333 amp=0.06] c=5 -> 0.4268 (ctrl 0.4249, 0/8 draws clear)
+[12:10:51]     [Q75B protein s_b=0.08333 amp=0.06 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:10:58]       [Q75B protein s_b=0.08333 amp=0.06 c=10] 51/256 7s eta 27s
+[12:11:03]       [Q75B protein s_b=0.08333 amp=0.06 c=10] 102/256 12s eta 18s
+[12:11:09]       [Q75B protein s_b=0.08333 amp=0.06 c=10] 153/256 17s eta 12s
+[12:11:14]       [Q75B protein s_b=0.08333 amp=0.06 c=10] 204/256 23s eta 6s
+[12:11:19]       [Q75B protein s_b=0.08333 amp=0.06 c=10] 255/256 28s eta 0s
+[12:11:19]       [Q75B protein s_b=0.08333 amp=0.06 c=10] 256/256 28s eta 0s
+[12:11:19]       [Q75B protein s_b=0.08333 amp=0.06] c=10 -> 0.3957 (ctrl 0.3923, 0/8 draws clear)
+[12:11:19]     [Q75B protein s_b=0.08333 amp=0.045 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:11:20]       [Q75B protein s_b=0.08333 amp=0.045 c=1] 51/256 1s eta 5s
+[12:11:21]       [Q75B protein s_b=0.08333 amp=0.045 c=1] 102/256 2s eta 3s
+[12:11:21]       [Q75B protein s_b=0.08333 amp=0.045 c=1] 153/256 2s eta 2s
+[12:11:22]       [Q75B protein s_b=0.08333 amp=0.045 c=1] 204/256 3s eta 1s
+[12:11:22]       [Q75B protein s_b=0.08333 amp=0.045 c=1] 255/256 3s eta 0s
+[12:11:22]       [Q75B protein s_b=0.08333 amp=0.045 c=1] 256/256 3s eta 0s
+[12:11:22]       [Q75B protein s_b=0.08333 amp=0.045] c=1 -> 0.4419 (ctrl 0.4326, 0/8 draws clear)
+[12:11:22]     [Q75B protein s_b=0.08333 amp=0.045 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:11:25]       [Q75B protein s_b=0.08333 amp=0.045 c=3] 51/256 3s eta 10s
+[12:11:27]       [Q75B protein s_b=0.08333 amp=0.045 c=3] 102/256 4s eta 6s
+[12:11:28]       [Q75B protein s_b=0.08333 amp=0.045 c=3] 153/256 6s eta 4s
+[12:11:30]       [Q75B protein s_b=0.08333 amp=0.045 c=3] 204/256 7s eta 2s
+[12:11:31]       [Q75B protein s_b=0.08333 amp=0.045 c=3] 255/256 9s eta 0s
+[12:11:31]       [Q75B protein s_b=0.08333 amp=0.045 c=3] 256/256 9s eta 0s
+[12:11:31]       [Q75B protein s_b=0.08333 amp=0.045] c=3 -> 0.4470 (ctrl 0.4353, 0/8 draws clear)
+[12:11:31]     [Q75B protein s_b=0.08333 amp=0.045 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:11:35]       [Q75B protein s_b=0.08333 amp=0.045 c=5] 51/256 4s eta 16s
+[12:11:38]       [Q75B protein s_b=0.08333 amp=0.045 c=5] 102/256 6s eta 10s
+[12:11:40]       [Q75B protein s_b=0.08333 amp=0.045 c=5] 153/256 9s eta 6s
+[12:11:43]       [Q75B protein s_b=0.08333 amp=0.045 c=5] 204/256 12s eta 3s
+[12:11:46]       [Q75B protein s_b=0.08333 amp=0.045 c=5] 255/256 14s eta 0s
+[12:11:46]       [Q75B protein s_b=0.08333 amp=0.045 c=5] 256/256 14s eta 0s
+[12:11:46]       [Q75B protein s_b=0.08333 amp=0.045] c=5 -> 0.4522 (ctrl 0.4410, 0/8 draws clear)
+[12:11:46]     [Q75B protein s_b=0.08333 amp=0.045 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:11:53]       [Q75B protein s_b=0.08333 amp=0.045 c=10] 51/256 7s eta 30s
+[12:11:58]       [Q75B protein s_b=0.08333 amp=0.045 c=10] 102/256 13s eta 19s
+[12:12:04]       [Q75B protein s_b=0.08333 amp=0.045 c=10] 153/256 18s eta 12s
+[12:12:09]       [Q75B protein s_b=0.08333 amp=0.045 c=10] 204/256 23s eta 6s
+[12:12:14]       [Q75B protein s_b=0.08333 amp=0.045 c=10] 255/256 28s eta 0s
+[12:12:14]       [Q75B protein s_b=0.08333 amp=0.045 c=10] 256/256 28s eta 0s
+[12:12:14]       [Q75B protein s_b=0.08333 amp=0.045] c=10 -> 0.4366 (ctrl 0.4245, 0/8 draws clear)
+[12:12:14]     [Q75B protein s_b=0.08333 amp=0.03 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:12:15]       [Q75B protein s_b=0.08333 amp=0.03 c=1] 51/256 1s eta 5s
+[12:12:16]       [Q75B protein s_b=0.08333 amp=0.03 c=1] 102/256 2s eta 3s
+[12:12:16]       [Q75B protein s_b=0.08333 amp=0.03 c=1] 153/256 2s eta 2s
+[12:12:17]       [Q75B protein s_b=0.08333 amp=0.03 c=1] 204/256 3s eta 1s
+[12:12:17]       [Q75B protein s_b=0.08333 amp=0.03 c=1] 255/256 4s eta 0s
+[12:12:17]       [Q75B protein s_b=0.08333 amp=0.03 c=1] 256/256 4s eta 0s
+[12:12:17]       [Q75B protein s_b=0.08333 amp=0.03] c=1 -> 0.4920 (ctrl 0.4447, 0/8 draws clear)
+[12:12:17]     [Q75B protein s_b=0.08333 amp=0.03 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:12:20]       [Q75B protein s_b=0.08333 amp=0.03 c=3] 51/256 3s eta 10s
+[12:12:22]       [Q75B protein s_b=0.08333 amp=0.03 c=3] 102/256 4s eta 7s
+[12:12:23]       [Q75B protein s_b=0.08333 amp=0.03 c=3] 153/256 6s eta 4s
+[12:12:25]       [Q75B protein s_b=0.08333 amp=0.03 c=3] 204/256 8s eta 2s
+[12:12:27]       [Q75B protein s_b=0.08333 amp=0.03 c=3] 255/256 9s eta 0s
+[12:12:27]       [Q75B protein s_b=0.08333 amp=0.03 c=3] 256/256 9s eta 0s
+[12:12:27]       [Q75B protein s_b=0.08333 amp=0.03] c=3 -> 0.4941 (ctrl 0.4523, 0/8 draws clear)
+[12:12:27]     [Q75B protein s_b=0.08333 amp=0.03 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:12:31]       [Q75B protein s_b=0.08333 amp=0.03 c=5] 51/256 4s eta 16s
+[12:12:34]       [Q75B protein s_b=0.08333 amp=0.03 c=5] 102/256 7s eta 10s
+[12:12:36]       [Q75B protein s_b=0.08333 amp=0.03 c=5] 153/256 10s eta 6s
+[12:12:39]       [Q75B protein s_b=0.08333 amp=0.03 c=5] 204/256 12s eta 3s
+[12:12:42]       [Q75B protein s_b=0.08333 amp=0.03 c=5] 255/256 15s eta 0s
+[12:12:42]       [Q75B protein s_b=0.08333 amp=0.03 c=5] 256/256 15s eta 0s
+[12:12:42]       [Q75B protein s_b=0.08333 amp=0.03] c=5 -> 0.4998 (ctrl 0.4561, 0/8 draws clear)
+[12:12:42]     [Q75B protein s_b=0.08333 amp=0.03 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:12:49]       [Q75B protein s_b=0.08333 amp=0.03 c=10] 51/256 7s eta 29s
+[12:12:55]       [Q75B protein s_b=0.08333 amp=0.03 c=10] 102/256 13s eta 20s
+[12:13:00]       [Q75B protein s_b=0.08333 amp=0.03 c=10] 153/256 19s eta 13s
+[12:13:06]       [Q75B protein s_b=0.08333 amp=0.03 c=10] 204/256 24s eta 6s
+[12:13:11]       [Q75B protein s_b=0.08333 amp=0.03 c=10] 255/256 30s eta 0s
+[12:13:12]       [Q75B protein s_b=0.08333 amp=0.03 c=10] 256/256 30s eta 0s
+[12:13:12]       [Q75B protein s_b=0.08333 amp=0.03] c=10 -> 0.4999 (ctrl 0.4499, 0/8 draws clear)
+[12:13:12]     [Q75B protein s_b=0.08333 amp=0.02 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:13:13]       [Q75B protein s_b=0.08333 amp=0.02 c=1] 51/256 1s eta 5s
+[12:13:14]       [Q75B protein s_b=0.08333 amp=0.02 c=1] 102/256 2s eta 3s
+[12:13:14]       [Q75B protein s_b=0.08333 amp=0.02 c=1] 153/256 2s eta 2s
+[12:13:15]       [Q75B protein s_b=0.08333 amp=0.02 c=1] 204/256 3s eta 1s
+[12:13:15]       [Q75B protein s_b=0.08333 amp=0.02 c=1] 255/256 4s eta 0s
+[12:13:15]       [Q75B protein s_b=0.08333 amp=0.02 c=1] 256/256 4s eta 0s
+[12:13:15]       [Q75B protein s_b=0.08333 amp=0.02] c=1 -> 0.5941 (ctrl 0.4543, 0/8 draws clear)
+[12:13:15]     [Q75B protein s_b=0.08333 amp=0.02 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:13:18]       [Q75B protein s_b=0.08333 amp=0.02 c=3] 51/256 3s eta 11s
+[12:13:20]       [Q75B protein s_b=0.08333 amp=0.02 c=3] 102/256 4s eta 7s
+[12:13:21]       [Q75B protein s_b=0.08333 amp=0.02 c=3] 153/256 6s eta 4s
+[12:13:23]       [Q75B protein s_b=0.08333 amp=0.02 c=3] 204/256 8s eta 2s
+[12:13:25]       [Q75B protein s_b=0.08333 amp=0.02 c=3] 255/256 9s eta 0s
+[12:13:25]       [Q75B protein s_b=0.08333 amp=0.02 c=3] 256/256 10s eta 0s
+[12:13:25]       [Q75B protein s_b=0.08333 amp=0.02] c=3 -> 0.6116 (ctrl 0.4553, 0/8 draws clear)
+[12:13:25]     [Q75B protein s_b=0.08333 amp=0.02 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:13:29]       [Q75B protein s_b=0.08333 amp=0.02 c=5] 51/256 4s eta 17s
+[12:13:32]       [Q75B protein s_b=0.08333 amp=0.02 c=5] 102/256 7s eta 11s
+[12:13:35]       [Q75B protein s_b=0.08333 amp=0.02 c=5] 153/256 10s eta 7s
+[12:13:38]       [Q75B protein s_b=0.08333 amp=0.02 c=5] 204/256 13s eta 3s
+[12:13:40]       [Q75B protein s_b=0.08333 amp=0.02 c=5] 255/256 15s eta 0s
+[12:13:40]       [Q75B protein s_b=0.08333 amp=0.02 c=5] 256/256 15s eta 0s
+[12:13:40]       [Q75B protein s_b=0.08333 amp=0.02] c=5 -> 0.6248 (ctrl 0.4621, 0/8 draws clear)
+[12:13:40]     [Q75B protein s_b=0.08333 amp=0.02 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:13:48]       [Q75B protein s_b=0.08333 amp=0.02 c=10] 51/256 7s eta 30s
+[12:13:54]       [Q75B protein s_b=0.08333 amp=0.02 c=10] 102/256 13s eta 20s
+[12:14:00]       [Q75B protein s_b=0.08333 amp=0.02 c=10] 153/256 19s eta 13s
+[12:14:06]       [Q75B protein s_b=0.08333 amp=0.02 c=10] 204/256 25s eta 6s
+[12:14:11]       [Q75B protein s_b=0.08333 amp=0.02 c=10] 255/256 31s eta 0s
+[12:14:11]       [Q75B protein s_b=0.08333 amp=0.02 c=10] 256/256 31s eta 0s
+[12:14:11]       [Q75B protein s_b=0.08333 amp=0.02] c=10 -> 0.6558 (ctrl 0.4659, 0/8 draws clear)
+[12:14:11]     [Q75B protein s_b=0.08333 amp=0.015 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:14:13]       [Q75B protein s_b=0.08333 amp=0.015 c=1] 51/256 1s eta 5s
+[12:14:13]       [Q75B protein s_b=0.08333 amp=0.015 c=1] 102/256 2s eta 3s
+[12:14:14]       [Q75B protein s_b=0.08333 amp=0.015 c=1] 153/256 2s eta 2s
+[12:14:14]       [Q75B protein s_b=0.08333 amp=0.015 c=1] 204/256 3s eta 1s
+[12:14:15]       [Q75B protein s_b=0.08333 amp=0.015 c=1] 255/256 4s eta 0s
+[12:14:15]       [Q75B protein s_b=0.08333 amp=0.015 c=1] 256/256 4s eta 0s
+[12:14:15]       [Q75B protein s_b=0.08333 amp=0.015] c=1 -> 0.6872 (ctrl 0.4558, 0/8 draws clear)
+[12:14:15]     [Q75B protein s_b=0.08333 amp=0.015 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:14:18]       [Q75B protein s_b=0.08333 amp=0.015 c=3] 51/256 3s eta 11s
+[12:14:19]       [Q75B protein s_b=0.08333 amp=0.015 c=3] 102/256 4s eta 7s
+[12:14:21]       [Q75B protein s_b=0.08333 amp=0.015 c=3] 153/256 6s eta 4s
+[12:14:23]       [Q75B protein s_b=0.08333 amp=0.015 c=3] 204/256 8s eta 2s
+[12:14:25]       [Q75B protein s_b=0.08333 amp=0.015 c=3] 255/256 10s eta 0s
+[12:14:25]       [Q75B protein s_b=0.08333 amp=0.015 c=3] 256/256 10s eta 0s
+[12:14:25]       [Q75B protein s_b=0.08333 amp=0.015] c=3 -> 0.7271 (ctrl 0.4653, 0/8 draws clear)
+[12:14:25]     [Q75B protein s_b=0.08333 amp=0.015 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:14:29]       [Q75B protein s_b=0.08333 amp=0.015 c=5] 51/256 4s eta 17s
+[12:14:32]       [Q75B protein s_b=0.08333 amp=0.015 c=5] 102/256 7s eta 11s
+[12:14:35]       [Q75B protein s_b=0.08333 amp=0.015 c=5] 153/256 10s eta 7s
+[12:14:38]       [Q75B protein s_b=0.08333 amp=0.015 c=5] 204/256 13s eta 3s
+[12:14:40]       [Q75B protein s_b=0.08333 amp=0.015 c=5] 255/256 16s eta 0s
+[12:14:40]       [Q75B protein s_b=0.08333 amp=0.015 c=5] 256/256 16s eta 0s
+[12:14:40]       [Q75B protein s_b=0.08333 amp=0.015] c=5 -> 0.7563 (ctrl 0.4681, 0/8 draws clear)
+[12:14:40]     [Q75B protein s_b=0.08333 amp=0.015 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:14:48]       [Q75B protein s_b=0.08333 amp=0.015 c=10] 51/256 8s eta 31s
+[12:14:54]       [Q75B protein s_b=0.08333 amp=0.015 c=10] 102/256 13s eta 20s
+[12:14:59]       [Q75B protein s_b=0.08333 amp=0.015 c=10] 153/256 18s eta 12s
+[12:15:06]       [Q75B protein s_b=0.08333 amp=0.015 c=10] 204/256 25s eta 6s
+[12:15:11]       [Q75B protein s_b=0.08333 amp=0.015 c=10] 255/256 31s eta 0s
+[12:15:12]       [Q75B protein s_b=0.08333 amp=0.015 c=10] 256/256 31s eta 0s
+[12:15:12]       [Q75B protein s_b=0.08333 amp=0.015] c=10 -> 0.7984 (ctrl 0.4712, 0/8 draws clear)
+[12:15:12]     [Q75B protein s_b=0.1118 amp=0.12 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:15:13]       [Q75B protein s_b=0.1118 amp=0.12 c=1] 51/256 1s eta 5s
+[12:15:13]       [Q75B protein s_b=0.1118 amp=0.12 c=1] 102/256 2s eta 3s
+[12:15:14]       [Q75B protein s_b=0.1118 amp=0.12 c=1] 153/256 2s eta 2s
+[12:15:14]       [Q75B protein s_b=0.1118 amp=0.12 c=1] 204/256 3s eta 1s
+[12:15:15]       [Q75B protein s_b=0.1118 amp=0.12 c=1] 255/256 3s eta 0s
+[12:15:15]       [Q75B protein s_b=0.1118 amp=0.12 c=1] 256/256 3s eta 0s
+[12:15:15]       [Q75B protein s_b=0.1118 amp=0.12] c=1 -> 0.3442 (ctrl 0.3467, 0/8 draws clear)
+[12:15:15]     [Q75B protein s_b=0.1118 amp=0.12 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:15:18]       [Q75B protein s_b=0.1118 amp=0.12 c=3] 51/256 3s eta 11s
+[12:15:19]       [Q75B protein s_b=0.1118 amp=0.12 c=3] 102/256 4s eta 6s
+[12:15:21]       [Q75B protein s_b=0.1118 amp=0.12 c=3] 153/256 6s eta 4s
+[12:15:22]       [Q75B protein s_b=0.1118 amp=0.12 c=3] 204/256 7s eta 2s
+[12:15:24]       [Q75B protein s_b=0.1118 amp=0.12 c=3] 255/256 9s eta 0s
+[12:15:24]       [Q75B protein s_b=0.1118 amp=0.12 c=3] 256/256 9s eta 0s
+[12:15:24]       [Q75B protein s_b=0.1118 amp=0.12] c=3 -> 0.3634 (ctrl 0.3665, 0/8 draws clear)
+[12:15:24]     [Q75B protein s_b=0.1118 amp=0.12 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:15:28]       [Q75B protein s_b=0.1118 amp=0.12 c=5] 51/256 4s eta 16s
+[12:15:30]       [Q75B protein s_b=0.1118 amp=0.12 c=5] 102/256 6s eta 9s
+[12:15:33]       [Q75B protein s_b=0.1118 amp=0.12 c=5] 153/256 9s eta 6s
+[12:15:35]       [Q75B protein s_b=0.1118 amp=0.12 c=5] 204/256 11s eta 3s
+[12:15:37]       [Q75B protein s_b=0.1118 amp=0.12 c=5] 255/256 13s eta 0s
+[12:15:37]       [Q75B protein s_b=0.1118 amp=0.12 c=5] 256/256 14s eta 0s
+[12:15:37]       [Q75B protein s_b=0.1118 amp=0.12] c=5 -> 0.3659 (ctrl 0.3684, 0/8 draws clear)
+[12:15:37]     [Q75B protein s_b=0.1118 amp=0.12 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:15:44]       [Q75B protein s_b=0.1118 amp=0.12 c=10] 51/256 7s eta 27s
+[12:15:48]       [Q75B protein s_b=0.1118 amp=0.12 c=10] 102/256 11s eta 17s
+[12:15:53]       [Q75B protein s_b=0.1118 amp=0.12 c=10] 153/256 15s eta 10s
+[12:15:59]       [Q75B protein s_b=0.1118 amp=0.12 c=10] 204/256 21s eta 5s
+[12:16:03]       [Q75B protein s_b=0.1118 amp=0.12 c=10] 255/256 25s eta 0s
+[12:16:03]       [Q75B protein s_b=0.1118 amp=0.12 c=10] 256/256 25s eta 0s
+[12:16:03]       [Q75B protein s_b=0.1118 amp=0.12] c=10 -> 0.3211 (ctrl 0.3216, 0/8 draws clear)
+[12:16:03]     [Q75B protein s_b=0.1118 amp=0.09 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:16:04]       [Q75B protein s_b=0.1118 amp=0.09 c=1] 51/256 1s eta 5s
+[12:16:05]       [Q75B protein s_b=0.1118 amp=0.09 c=1] 102/256 2s eta 2s
+[12:16:05]       [Q75B protein s_b=0.1118 amp=0.09 c=1] 153/256 2s eta 1s
+[12:16:05]       [Q75B protein s_b=0.1118 amp=0.09 c=1] 204/256 3s eta 1s
+[12:16:06]       [Q75B protein s_b=0.1118 amp=0.09 c=1] 255/256 3s eta 0s
+[12:16:06]       [Q75B protein s_b=0.1118 amp=0.09 c=1] 256/256 3s eta 0s
+[12:16:06]       [Q75B protein s_b=0.1118 amp=0.09] c=1 -> 0.3918 (ctrl 0.3900, 0/8 draws clear)
+[12:16:06]     [Q75B protein s_b=0.1118 amp=0.09 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:16:08]       [Q75B protein s_b=0.1118 amp=0.09 c=3] 51/256 2s eta 10s
+[12:16:10]       [Q75B protein s_b=0.1118 amp=0.09 c=3] 102/256 4s eta 6s
+[12:16:11]       [Q75B protein s_b=0.1118 amp=0.09 c=3] 153/256 5s eta 4s
+[12:16:13]       [Q75B protein s_b=0.1118 amp=0.09 c=3] 204/256 7s eta 2s
+[12:16:14]       [Q75B protein s_b=0.1118 amp=0.09 c=3] 255/256 8s eta 0s
+[12:16:14]       [Q75B protein s_b=0.1118 amp=0.09 c=3] 256/256 8s eta 0s
+[12:16:14]       [Q75B protein s_b=0.1118 amp=0.09] c=3 -> 0.4098 (ctrl 0.4073, 0/8 draws clear)
+[12:16:14]     [Q75B protein s_b=0.1118 amp=0.09 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:16:18]       [Q75B protein s_b=0.1118 amp=0.09 c=5] 51/256 4s eta 15s
+[12:16:21]       [Q75B protein s_b=0.1118 amp=0.09 c=5] 102/256 6s eta 9s
+[12:16:23]       [Q75B protein s_b=0.1118 amp=0.09 c=5] 153/256 9s eta 6s
+[12:16:26]       [Q75B protein s_b=0.1118 amp=0.09 c=5] 204/256 12s eta 3s
+[12:16:29]       [Q75B protein s_b=0.1118 amp=0.09 c=5] 255/256 14s eta 0s
+[12:16:29]       [Q75B protein s_b=0.1118 amp=0.09 c=5] 256/256 14s eta 0s
+[12:16:29]       [Q75B protein s_b=0.1118 amp=0.09] c=5 -> 0.4123 (ctrl 0.4107, 0/8 draws clear)
+[12:16:29]     [Q75B protein s_b=0.1118 amp=0.09 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:16:36]       [Q75B protein s_b=0.1118 amp=0.09 c=10] 51/256 7s eta 28s
+[12:16:41]       [Q75B protein s_b=0.1118 amp=0.09 c=10] 102/256 12s eta 18s
+[12:16:46]       [Q75B protein s_b=0.1118 amp=0.09 c=10] 153/256 17s eta 12s
+[12:16:51]       [Q75B protein s_b=0.1118 amp=0.09 c=10] 204/256 22s eta 6s
+[12:16:56]       [Q75B protein s_b=0.1118 amp=0.09 c=10] 255/256 27s eta 0s
+[12:16:56]       [Q75B protein s_b=0.1118 amp=0.09 c=10] 256/256 28s eta 0s
+[12:16:57]       [Q75B protein s_b=0.1118 amp=0.09] c=10 -> 0.3753 (ctrl 0.3765, 0/8 draws clear)
+[12:16:57]     [Q75B protein s_b=0.1118 amp=0.06 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:16:58]       [Q75B protein s_b=0.1118 amp=0.06 c=1] 51/256 1s eta 5s
+[12:16:58]       [Q75B protein s_b=0.1118 amp=0.06 c=1] 102/256 2s eta 3s
+[12:16:59]       [Q75B protein s_b=0.1118 amp=0.06 c=1] 153/256 2s eta 2s
+[12:16:59]       [Q75B protein s_b=0.1118 amp=0.06 c=1] 204/256 3s eta 1s
+[12:17:00]       [Q75B protein s_b=0.1118 amp=0.06 c=1] 255/256 3s eta 0s
+[12:17:00]       [Q75B protein s_b=0.1118 amp=0.06 c=1] 256/256 3s eta 0s
+[12:17:00]       [Q75B protein s_b=0.1118 amp=0.06] c=1 -> 0.4442 (ctrl 0.4335, 0/8 draws clear)
+[12:17:00]     [Q75B protein s_b=0.1118 amp=0.06 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:17:03]       [Q75B protein s_b=0.1118 amp=0.06 c=3] 51/256 3s eta 11s
+[12:17:04]       [Q75B protein s_b=0.1118 amp=0.06 c=3] 102/256 4s eta 6s
+[12:17:06]       [Q75B protein s_b=0.1118 amp=0.06 c=3] 153/256 6s eta 4s
+[12:17:07]       [Q75B protein s_b=0.1118 amp=0.06 c=3] 204/256 7s eta 2s
+[12:17:09]       [Q75B protein s_b=0.1118 amp=0.06 c=3] 255/256 9s eta 0s
+[12:17:09]       [Q75B protein s_b=0.1118 amp=0.06 c=3] 256/256 9s eta 0s
+[12:17:09]       [Q75B protein s_b=0.1118 amp=0.06] c=3 -> 0.4446 (ctrl 0.4390, 0/8 draws clear)
+[12:17:09]     [Q75B protein s_b=0.1118 amp=0.06 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:17:13]       [Q75B protein s_b=0.1118 amp=0.06 c=5] 51/256 4s eta 16s
+[12:17:16]       [Q75B protein s_b=0.1118 amp=0.06 c=5] 102/256 7s eta 10s
+[12:17:19]       [Q75B protein s_b=0.1118 amp=0.06 c=5] 153/256 9s eta 6s
+[12:17:21]       [Q75B protein s_b=0.1118 amp=0.06 c=5] 204/256 12s eta 3s
+[12:17:24]       [Q75B protein s_b=0.1118 amp=0.06 c=5] 255/256 15s eta 0s
+[12:17:24]       [Q75B protein s_b=0.1118 amp=0.06 c=5] 256/256 15s eta 0s
+[12:17:24]       [Q75B protein s_b=0.1118 amp=0.06] c=5 -> 0.4491 (ctrl 0.4422, 0/8 draws clear)
+[12:17:24]     [Q75B protein s_b=0.1118 amp=0.06 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:17:31]       [Q75B protein s_b=0.1118 amp=0.06 c=10] 51/256 7s eta 29s
+[12:17:36]       [Q75B protein s_b=0.1118 amp=0.06 c=10] 102/256 13s eta 19s
+[12:17:42]       [Q75B protein s_b=0.1118 amp=0.06 c=10] 153/256 18s eta 12s
+[12:17:47]       [Q75B protein s_b=0.1118 amp=0.06 c=10] 204/256 23s eta 6s
+[12:17:53]       [Q75B protein s_b=0.1118 amp=0.06 c=10] 255/256 29s eta 0s
+[12:17:53]       [Q75B protein s_b=0.1118 amp=0.06 c=10] 256/256 29s eta 0s
+[12:17:53]       [Q75B protein s_b=0.1118 amp=0.06] c=10 -> 0.4403 (ctrl 0.4275, 0/8 draws clear)
+[12:17:53]     [Q75B protein s_b=0.1118 amp=0.045 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:17:54]       [Q75B protein s_b=0.1118 amp=0.045 c=1] 51/256 1s eta 6s
+[12:17:55]       [Q75B protein s_b=0.1118 amp=0.045 c=1] 102/256 2s eta 3s
+[12:17:55]       [Q75B protein s_b=0.1118 amp=0.045 c=1] 153/256 3s eta 2s
+[12:17:56]       [Q75B protein s_b=0.1118 amp=0.045 c=1] 204/256 3s eta 1s
+[12:17:56]       [Q75B protein s_b=0.1118 amp=0.045 c=1] 255/256 4s eta 0s
+[12:17:56]       [Q75B protein s_b=0.1118 amp=0.045 c=1] 256/256 4s eta 0s
+[12:17:56]       [Q75B protein s_b=0.1118 amp=0.045] c=1 -> 0.4719 (ctrl 0.4409, 0/8 draws clear)
+[12:17:56]     [Q75B protein s_b=0.1118 amp=0.045 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:17:59]       [Q75B protein s_b=0.1118 amp=0.045 c=3] 51/256 3s eta 11s
+[12:18:01]       [Q75B protein s_b=0.1118 amp=0.045 c=3] 102/256 4s eta 7s
+[12:18:02]       [Q75B protein s_b=0.1118 amp=0.045 c=3] 153/256 6s eta 4s
+[12:18:04]       [Q75B protein s_b=0.1118 amp=0.045 c=3] 204/256 7s eta 2s
+[12:18:06]       [Q75B protein s_b=0.1118 amp=0.045 c=3] 255/256 9s eta 0s
+[12:18:06]       [Q75B protein s_b=0.1118 amp=0.045 c=3] 256/256 9s eta 0s
+[12:18:06]       [Q75B protein s_b=0.1118 amp=0.045] c=3 -> 0.4858 (ctrl 0.4438, 0/8 draws clear)
+[12:18:06]     [Q75B protein s_b=0.1118 amp=0.045 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:18:10]       [Q75B protein s_b=0.1118 amp=0.045 c=5] 51/256 4s eta 16s
+[12:18:12]       [Q75B protein s_b=0.1118 amp=0.045 c=5] 102/256 7s eta 10s
+[12:18:15]       [Q75B protein s_b=0.1118 amp=0.045 c=5] 153/256 9s eta 6s
+[12:18:18]       [Q75B protein s_b=0.1118 amp=0.045 c=5] 204/256 12s eta 3s
+[12:18:21]       [Q75B protein s_b=0.1118 amp=0.045 c=5] 255/256 15s eta 0s
+[12:18:21]       [Q75B protein s_b=0.1118 amp=0.045 c=5] 256/256 15s eta 0s
+[12:18:21]       [Q75B protein s_b=0.1118 amp=0.045] c=5 -> 0.4860 (ctrl 0.4523, 0/8 draws clear)
+[12:18:21]     [Q75B protein s_b=0.1118 amp=0.045 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:18:28]       [Q75B protein s_b=0.1118 amp=0.045 c=10] 51/256 7s eta 30s
+[12:18:34]       [Q75B protein s_b=0.1118 amp=0.045 c=10] 102/256 13s eta 20s
+[12:18:39]       [Q75B protein s_b=0.1118 amp=0.045 c=10] 153/256 19s eta 13s
+[12:18:45]       [Q75B protein s_b=0.1118 amp=0.045 c=10] 204/256 24s eta 6s
+[12:18:51]       [Q75B protein s_b=0.1118 amp=0.045 c=10] 255/256 30s eta 0s
+[12:18:51]       [Q75B protein s_b=0.1118 amp=0.045 c=10] 256/256 30s eta 0s
+[12:18:51]       [Q75B protein s_b=0.1118 amp=0.045] c=10 -> 0.4752 (ctrl 0.4465, 0/8 draws clear)
+[12:18:51]     [Q75B protein s_b=0.1118 amp=0.03 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:18:52]       [Q75B protein s_b=0.1118 amp=0.03 c=1] 51/256 1s eta 6s
+[12:18:53]       [Q75B protein s_b=0.1118 amp=0.03 c=1] 102/256 2s eta 3s
+[12:18:53]       [Q75B protein s_b=0.1118 amp=0.03 c=1] 153/256 3s eta 2s
+[12:18:54]       [Q75B protein s_b=0.1118 amp=0.03 c=1] 204/256 3s eta 1s
+[12:18:55]       [Q75B protein s_b=0.1118 amp=0.03 c=1] 255/256 4s eta 0s
+[12:18:55]       [Q75B protein s_b=0.1118 amp=0.03 c=1] 256/256 4s eta 0s
+[12:18:55]       [Q75B protein s_b=0.1118 amp=0.03] c=1 -> 0.5650 (ctrl 0.4507, 0/8 draws clear)
+[12:18:55]     [Q75B protein s_b=0.1118 amp=0.03 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:18:58]       [Q75B protein s_b=0.1118 amp=0.03 c=3] 51/256 3s eta 12s
+[12:18:59]       [Q75B protein s_b=0.1118 amp=0.03 c=3] 102/256 5s eta 7s
+[12:19:01]       [Q75B protein s_b=0.1118 amp=0.03 c=3] 153/256 6s eta 4s
+[12:19:03]       [Q75B protein s_b=0.1118 amp=0.03 c=3] 204/256 8s eta 2s
+[12:19:04]       [Q75B protein s_b=0.1118 amp=0.03 c=3] 255/256 10s eta 0s
+[12:19:05]       [Q75B protein s_b=0.1118 amp=0.03 c=3] 256/256 10s eta 0s
+[12:19:05]       [Q75B protein s_b=0.1118 amp=0.03] c=3 -> 0.5725 (ctrl 0.4593, 0/8 draws clear)
+[12:19:05]     [Q75B protein s_b=0.1118 amp=0.03 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:19:09]       [Q75B protein s_b=0.1118 amp=0.03 c=5] 51/256 4s eta 17s
+[12:19:12]       [Q75B protein s_b=0.1118 amp=0.03 c=5] 102/256 7s eta 11s
+[12:19:15]       [Q75B protein s_b=0.1118 amp=0.03 c=5] 153/256 10s eta 7s
+[12:19:17]       [Q75B protein s_b=0.1118 amp=0.03 c=5] 204/256 13s eta 3s
+[12:19:20]       [Q75B protein s_b=0.1118 amp=0.03 c=5] 255/256 16s eta 0s
+[12:19:20]       [Q75B protein s_b=0.1118 amp=0.03 c=5] 256/256 16s eta 0s
+[12:19:20]       [Q75B protein s_b=0.1118 amp=0.03] c=5 -> 0.5859 (ctrl 0.4627, 0/8 draws clear)
+[12:19:20]     [Q75B protein s_b=0.1118 amp=0.03 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:19:28]       [Q75B protein s_b=0.1118 amp=0.03 c=10] 51/256 8s eta 31s
+[12:19:34]       [Q75B protein s_b=0.1118 amp=0.03 c=10] 102/256 13s eta 20s
+[12:19:40]       [Q75B protein s_b=0.1118 amp=0.03 c=10] 153/256 19s eta 13s
+[12:19:46]       [Q75B protein s_b=0.1118 amp=0.03 c=10] 204/256 25s eta 6s
+[12:19:52]       [Q75B protein s_b=0.1118 amp=0.03 c=10] 255/256 31s eta 0s
+[12:19:52]       [Q75B protein s_b=0.1118 amp=0.03 c=10] 256/256 32s eta 0s
+[12:19:52]       [Q75B protein s_b=0.1118 amp=0.03] c=10 -> 0.6004 (ctrl 0.4664, 0/8 draws clear)
+[12:19:52]     [Q75B protein s_b=0.1118 amp=0.02 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:19:53]       [Q75B protein s_b=0.1118 amp=0.02 c=1] 51/256 1s eta 6s
+[12:19:54]       [Q75B protein s_b=0.1118 amp=0.02 c=1] 102/256 2s eta 3s
+[12:19:55]       [Q75B protein s_b=0.1118 amp=0.02 c=1] 153/256 3s eta 2s
+[12:19:55]       [Q75B protein s_b=0.1118 amp=0.02 c=1] 204/256 3s eta 1s
+[12:19:56]       [Q75B protein s_b=0.1118 amp=0.02 c=1] 255/256 4s eta 0s
+[12:19:56]       [Q75B protein s_b=0.1118 amp=0.02 c=1] 256/256 4s eta 0s
+[12:19:56]       [Q75B protein s_b=0.1118 amp=0.02] c=1 -> 0.6948 (ctrl 0.4576, 0/8 draws clear)
+[12:19:56]     [Q75B protein s_b=0.1118 amp=0.02 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:19:59]       [Q75B protein s_b=0.1118 amp=0.02 c=3] 51/256 3s eta 13s
+[12:20:01]       [Q75B protein s_b=0.1118 amp=0.02 c=3] 102/256 5s eta 8s
+[12:20:03]       [Q75B protein s_b=0.1118 amp=0.02 c=3] 153/256 7s eta 5s
+[12:20:04]       [Q75B protein s_b=0.1118 amp=0.02 c=3] 204/256 8s eta 2s
+[12:20:06]       [Q75B protein s_b=0.1118 amp=0.02 c=3] 255/256 10s eta 0s
+[12:20:06]       [Q75B protein s_b=0.1118 amp=0.02 c=3] 256/256 10s eta 0s
+[12:20:06]       [Q75B protein s_b=0.1118 amp=0.02] c=3 -> 0.7382 (ctrl 0.4667, 0/8 draws clear)
+[12:20:06]     [Q75B protein s_b=0.1118 amp=0.02 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:20:11]       [Q75B protein s_b=0.1118 amp=0.02 c=5] 51/256 5s eta 18s
+[12:20:13]       [Q75B protein s_b=0.1118 amp=0.02 c=5] 102/256 7s eta 11s
+[12:20:16]       [Q75B protein s_b=0.1118 amp=0.02 c=5] 153/256 10s eta 7s
+[12:20:19]       [Q75B protein s_b=0.1118 amp=0.02 c=5] 204/256 13s eta 3s
+[12:20:22]       [Q75B protein s_b=0.1118 amp=0.02 c=5] 255/256 16s eta 0s
+[12:20:23]       [Q75B protein s_b=0.1118 amp=0.02 c=5] 256/256 17s eta 0s
+[12:20:23]       [Q75B protein s_b=0.1118 amp=0.02] c=5 -> 0.7700 (ctrl 0.4679, 0/8 draws clear)
+[12:20:23]     [Q75B protein s_b=0.1118 amp=0.02 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:20:31]       [Q75B protein s_b=0.1118 amp=0.02 c=10] 51/256 8s eta 34s
+[12:20:37]       [Q75B protein s_b=0.1118 amp=0.02 c=10] 102/256 14s eta 21s
+[12:20:43]       [Q75B protein s_b=0.1118 amp=0.02 c=10] 153/256 20s eta 13s
+[12:20:49]       [Q75B protein s_b=0.1118 amp=0.02 c=10] 204/256 26s eta 7s
+[12:20:55]       [Q75B protein s_b=0.1118 amp=0.02 c=10] 255/256 32s eta 0s
+[12:20:55]       [Q75B protein s_b=0.1118 amp=0.02 c=10] 256/256 32s eta 0s
+[12:20:55]       [Q75B protein s_b=0.1118 amp=0.02] c=10 -> 0.8083 (ctrl 0.4742, 0/8 draws clear)
+[12:20:55]     [Q75B protein s_b=0.1118 amp=0.015 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:20:57]       [Q75B protein s_b=0.1118 amp=0.015 c=1] 51/256 2s eta 6s
+[12:20:57]       [Q75B protein s_b=0.1118 amp=0.015 c=1] 102/256 2s eta 3s
+[12:20:58]       [Q75B protein s_b=0.1118 amp=0.015 c=1] 153/256 3s eta 2s
+[12:20:58]       [Q75B protein s_b=0.1118 amp=0.015 c=1] 204/256 3s eta 1s
+[12:20:59]       [Q75B protein s_b=0.1118 amp=0.015 c=1] 255/256 4s eta 0s
+[12:20:59]       [Q75B protein s_b=0.1118 amp=0.015 c=1] 256/256 4s eta 0s
+[12:20:59]       [Q75B protein s_b=0.1118 amp=0.015] c=1 -> 0.7875 (ctrl 0.4682, 0/8 draws clear)
+[12:20:59]     [Q75B protein s_b=0.1118 amp=0.015 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:21:02]       [Q75B protein s_b=0.1118 amp=0.015 c=3] 51/256 3s eta 12s
+[12:21:04]       [Q75B protein s_b=0.1118 amp=0.015 c=3] 102/256 5s eta 7s
+[12:21:06]       [Q75B protein s_b=0.1118 amp=0.015 c=3] 153/256 7s eta 4s
+[12:21:07]       [Q75B protein s_b=0.1118 amp=0.015 c=3] 204/256 8s eta 2s
+[12:21:09]       [Q75B protein s_b=0.1118 amp=0.015 c=3] 255/256 10s eta 0s
+[12:21:09]       [Q75B protein s_b=0.1118 amp=0.015 c=3] 256/256 10s eta 0s
+[12:21:09]       [Q75B protein s_b=0.1118 amp=0.015] c=3 -> 0.8418 (ctrl 0.4731, 0/8 draws clear)
+[12:21:09]     [Q75B protein s_b=0.1118 amp=0.015 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:21:14]       [Q75B protein s_b=0.1118 amp=0.015 c=5] 51/256 4s eta 18s
+[12:21:17]       [Q75B protein s_b=0.1118 amp=0.015 c=5] 102/256 7s eta 11s
+[12:21:20]       [Q75B protein s_b=0.1118 amp=0.015 c=5] 153/256 10s eta 7s
+[12:21:22]       [Q75B protein s_b=0.1118 amp=0.015 c=5] 204/256 13s eta 3s
+[12:21:25]       [Q75B protein s_b=0.1118 amp=0.015 c=5] 255/256 16s eta 0s
+[12:21:25]       [Q75B protein s_b=0.1118 amp=0.015 c=5] 256/256 16s eta 0s
+[12:21:26]       [Q75B protein s_b=0.1118 amp=0.015] c=5 -> 0.8721 (ctrl 0.4719, 1/8 draws clear)
+[12:21:26]     [Q75B protein s_b=0.1118 amp=0.015 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:21:34]       [Q75B protein s_b=0.1118 amp=0.015 c=10] 51/256 8s eta 32s
+[12:21:39]       [Q75B protein s_b=0.1118 amp=0.015 c=10] 102/256 14s eta 21s
+[12:21:45]       [Q75B protein s_b=0.1118 amp=0.015 c=10] 153/256 20s eta 13s
+[12:21:51]       [Q75B protein s_b=0.1118 amp=0.015 c=10] 204/256 25s eta 6s
+[12:21:57]       [Q75B protein s_b=0.1118 amp=0.015 c=10] 255/256 32s eta 0s
+[12:21:57]       [Q75B protein s_b=0.1118 amp=0.015 c=10] 256/256 32s eta 0s
+[12:21:57]       [Q75B protein s_b=0.1118 amp=0.015] c=10 -> 0.9063 (ctrl 0.4712, 7/8 draws clear)
+[12:21:57]     [Q75B protein s_b=0.15 amp=0.12 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:21:59]       [Q75B protein s_b=0.15 amp=0.12 c=1] 51/256 1s eta 6s
+[12:21:59]       [Q75B protein s_b=0.15 amp=0.12 c=1] 102/256 2s eta 3s
+[12:22:00]       [Q75B protein s_b=0.15 amp=0.12 c=1] 153/256 2s eta 2s
+[12:22:00]       [Q75B protein s_b=0.15 amp=0.12 c=1] 204/256 3s eta 1s
+[12:22:01]       [Q75B protein s_b=0.15 amp=0.12 c=1] 255/256 3s eta 0s
+[12:22:01]       [Q75B protein s_b=0.15 amp=0.12 c=1] 256/256 3s eta 0s
+[12:22:01]       [Q75B protein s_b=0.15 amp=0.12] c=1 -> 0.3917 (ctrl 0.3905, 0/8 draws clear)
+[12:22:01]     [Q75B protein s_b=0.15 amp=0.12 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:22:04]       [Q75B protein s_b=0.15 amp=0.12 c=3] 51/256 3s eta 10s
+[12:22:05]       [Q75B protein s_b=0.15 amp=0.12 c=3] 102/256 4s eta 6s
+[12:22:07]       [Q75B protein s_b=0.15 amp=0.12 c=3] 153/256 6s eta 4s
+[12:22:08]       [Q75B protein s_b=0.15 amp=0.12 c=3] 204/256 7s eta 2s
+[12:22:10]       [Q75B protein s_b=0.15 amp=0.12 c=3] 255/256 9s eta 0s
+[12:22:10]       [Q75B protein s_b=0.15 amp=0.12 c=3] 256/256 9s eta 0s
+[12:22:10]       [Q75B protein s_b=0.15 amp=0.12] c=3 -> 0.4137 (ctrl 0.4050, 0/8 draws clear)
+[12:22:10]     [Q75B protein s_b=0.15 amp=0.12 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:22:14]       [Q75B protein s_b=0.15 amp=0.12 c=5] 51/256 4s eta 15s
+[12:22:16]       [Q75B protein s_b=0.15 amp=0.12 c=5] 102/256 7s eta 10s
+[12:22:19]       [Q75B protein s_b=0.15 amp=0.12 c=5] 153/256 9s eta 6s
+[12:22:22]       [Q75B protein s_b=0.15 amp=0.12 c=5] 204/256 12s eta 3s
+[12:22:24]       [Q75B protein s_b=0.15 amp=0.12 c=5] 255/256 14s eta 0s
+[12:22:24]       [Q75B protein s_b=0.15 amp=0.12 c=5] 256/256 14s eta 0s
+[12:22:24]       [Q75B protein s_b=0.15 amp=0.12] c=5 -> 0.4142 (ctrl 0.4144, 0/8 draws clear)
+[12:22:24]     [Q75B protein s_b=0.15 amp=0.12 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:22:31]       [Q75B protein s_b=0.15 amp=0.12 c=10] 51/256 7s eta 28s
+[12:22:37]       [Q75B protein s_b=0.15 amp=0.12 c=10] 102/256 12s eta 19s
+[12:22:41]       [Q75B protein s_b=0.15 amp=0.12 c=10] 153/256 17s eta 12s
+[12:22:47]       [Q75B protein s_b=0.15 amp=0.12 c=10] 204/256 22s eta 6s
+[12:22:52]       [Q75B protein s_b=0.15 amp=0.12 c=10] 255/256 28s eta 0s
+[12:22:52]       [Q75B protein s_b=0.15 amp=0.12 c=10] 256/256 28s eta 0s
+[12:22:52]       [Q75B protein s_b=0.15 amp=0.12] c=10 -> 0.3765 (ctrl 0.3762, 0/8 draws clear)
+[12:22:52]     [Q75B protein s_b=0.15 amp=0.09 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:22:53]       [Q75B protein s_b=0.15 amp=0.09 c=1] 51/256 1s eta 6s
+[12:22:54]       [Q75B protein s_b=0.15 amp=0.09 c=1] 102/256 2s eta 3s
+[12:22:54]       [Q75B protein s_b=0.15 amp=0.09 c=1] 153/256 2s eta 2s
+[12:22:55]       [Q75B protein s_b=0.15 amp=0.09 c=1] 204/256 3s eta 1s
+[12:22:56]       [Q75B protein s_b=0.15 amp=0.09 c=1] 255/256 3s eta 0s
+[12:22:56]       [Q75B protein s_b=0.15 amp=0.09 c=1] 256/256 4s eta 0s
+[12:22:56]       [Q75B protein s_b=0.15 amp=0.09] c=1 -> 0.4304 (ctrl 0.4219, 0/8 draws clear)
+[12:22:56]     [Q75B protein s_b=0.15 amp=0.09 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:22:58]       [Q75B protein s_b=0.15 amp=0.09 c=3] 51/256 3s eta 11s
+[12:23:00]       [Q75B protein s_b=0.15 amp=0.09 c=3] 102/256 4s eta 6s
+[12:23:01]       [Q75B protein s_b=0.15 amp=0.09 c=3] 153/256 6s eta 4s
+[12:23:03]       [Q75B protein s_b=0.15 amp=0.09 c=3] 204/256 7s eta 2s
+[12:23:05]       [Q75B protein s_b=0.15 amp=0.09 c=3] 255/256 9s eta 0s
+[12:23:05]       [Q75B protein s_b=0.15 amp=0.09 c=3] 256/256 9s eta 0s
+[12:23:05]       [Q75B protein s_b=0.15 amp=0.09] c=3 -> 0.4373 (ctrl 0.4346, 0/8 draws clear)
+[12:23:05]     [Q75B protein s_b=0.15 amp=0.09 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:23:09]       [Q75B protein s_b=0.15 amp=0.09 c=5] 51/256 4s eta 16s
+[12:23:11]       [Q75B protein s_b=0.15 amp=0.09 c=5] 102/256 7s eta 10s
+[12:23:14]       [Q75B protein s_b=0.15 amp=0.09 c=5] 153/256 9s eta 6s
+[12:23:17]       [Q75B protein s_b=0.15 amp=0.09 c=5] 204/256 12s eta 3s
+[12:23:19]       [Q75B protein s_b=0.15 amp=0.09 c=5] 255/256 14s eta 0s
+[12:23:19]       [Q75B protein s_b=0.15 amp=0.09 c=5] 256/256 14s eta 0s
+[12:23:19]       [Q75B protein s_b=0.15 amp=0.09] c=5 -> 0.4448 (ctrl 0.4373, 0/8 draws clear)
+[12:23:19]     [Q75B protein s_b=0.15 amp=0.09 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:23:26]       [Q75B protein s_b=0.15 amp=0.09 c=10] 51/256 7s eta 28s
+[12:23:32]       [Q75B protein s_b=0.15 amp=0.09 c=10] 102/256 12s eta 19s
+[12:23:37]       [Q75B protein s_b=0.15 amp=0.09 c=10] 153/256 17s eta 12s
+[12:23:42]       [Q75B protein s_b=0.15 amp=0.09 c=10] 204/256 23s eta 6s
+[12:23:48]       [Q75B protein s_b=0.15 amp=0.09 c=10] 255/256 28s eta 0s
+[12:23:48]       [Q75B protein s_b=0.15 amp=0.09 c=10] 256/256 28s eta 0s
+[12:23:48]       [Q75B protein s_b=0.15 amp=0.09] c=10 -> 0.4206 (ctrl 0.4139, 0/8 draws clear)
+[12:23:48]     [Q75B protein s_b=0.15 amp=0.06 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:23:49]       [Q75B protein s_b=0.15 amp=0.06 c=1] 51/256 1s eta 6s
+[12:23:50]       [Q75B protein s_b=0.15 amp=0.06 c=1] 102/256 2s eta 3s
+[12:23:50]       [Q75B protein s_b=0.15 amp=0.06 c=1] 153/256 3s eta 2s
+[12:23:51]       [Q75B protein s_b=0.15 amp=0.06 c=1] 204/256 3s eta 1s
+[12:23:51]       [Q75B protein s_b=0.15 amp=0.06 c=1] 255/256 4s eta 0s
+[12:23:51]       [Q75B protein s_b=0.15 amp=0.06 c=1] 256/256 4s eta 0s
+[12:23:51]       [Q75B protein s_b=0.15 amp=0.06] c=1 -> 0.4734 (ctrl 0.4435, 0/8 draws clear)
+[12:23:51]     [Q75B protein s_b=0.15 amp=0.06 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:23:54]       [Q75B protein s_b=0.15 amp=0.06 c=3] 51/256 3s eta 11s
+[12:23:56]       [Q75B protein s_b=0.15 amp=0.06 c=3] 102/256 4s eta 7s
+[12:23:58]       [Q75B protein s_b=0.15 amp=0.06 c=3] 153/256 6s eta 4s
+[12:23:59]       [Q75B protein s_b=0.15 amp=0.06 c=3] 204/256 8s eta 2s
+[12:24:01]       [Q75B protein s_b=0.15 amp=0.06 c=3] 255/256 9s eta 0s
+[12:24:01]       [Q75B protein s_b=0.15 amp=0.06 c=3] 256/256 10s eta 0s
+[12:24:01]       [Q75B protein s_b=0.15 amp=0.06] c=3 -> 0.4792 (ctrl 0.4427, 0/8 draws clear)
+[12:24:01]     [Q75B protein s_b=0.15 amp=0.06 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:24:06]       [Q75B protein s_b=0.15 amp=0.06 c=5] 51/256 5s eta 19s
+[12:24:09]       [Q75B protein s_b=0.15 amp=0.06 c=5] 102/256 7s eta 11s
+[12:24:11]       [Q75B protein s_b=0.15 amp=0.06 c=5] 153/256 10s eta 7s
+[12:24:14]       [Q75B protein s_b=0.15 amp=0.06 c=5] 204/256 13s eta 3s
+[12:24:17]       [Q75B protein s_b=0.15 amp=0.06 c=5] 255/256 16s eta 0s
+[12:24:17]       [Q75B protein s_b=0.15 amp=0.06 c=5] 256/256 16s eta 0s
+[12:24:17]       [Q75B protein s_b=0.15 amp=0.06] c=5 -> 0.4875 (ctrl 0.4516, 0/8 draws clear)
+[12:24:17]     [Q75B protein s_b=0.15 amp=0.06 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:24:25]       [Q75B protein s_b=0.15 amp=0.06 c=10] 51/256 8s eta 31s
+[12:24:30]       [Q75B protein s_b=0.15 amp=0.06 c=10] 102/256 13s eta 20s
+[12:24:36]       [Q75B protein s_b=0.15 amp=0.06 c=10] 153/256 19s eta 13s
+[12:24:41]       [Q75B protein s_b=0.15 amp=0.06 c=10] 204/256 24s eta 6s
+[12:24:47]       [Q75B protein s_b=0.15 amp=0.06 c=10] 255/256 30s eta 0s
+[12:24:47]       [Q75B protein s_b=0.15 amp=0.06 c=10] 256/256 30s eta 0s
+[12:24:47]       [Q75B protein s_b=0.15 amp=0.06] c=10 -> 0.4819 (ctrl 0.4475, 0/8 draws clear)
+[12:24:47]     [Q75B protein s_b=0.15 amp=0.045 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:24:49]       [Q75B protein s_b=0.15 amp=0.045 c=1] 51/256 2s eta 6s
+[12:24:49]       [Q75B protein s_b=0.15 amp=0.045 c=1] 102/256 2s eta 3s
+[12:24:50]       [Q75B protein s_b=0.15 amp=0.045 c=1] 153/256 3s eta 2s
+[12:24:50]       [Q75B protein s_b=0.15 amp=0.045 c=1] 204/256 3s eta 1s
+[12:24:51]       [Q75B protein s_b=0.15 amp=0.045 c=1] 255/256 4s eta 0s
+[12:24:51]       [Q75B protein s_b=0.15 amp=0.045 c=1] 256/256 4s eta 0s
+[12:24:51]       [Q75B protein s_b=0.15 amp=0.045] c=1 -> 0.5374 (ctrl 0.4498, 0/8 draws clear)
+[12:24:51]     [Q75B protein s_b=0.15 amp=0.045 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:24:54]       [Q75B protein s_b=0.15 amp=0.045 c=3] 51/256 3s eta 11s
+[12:24:56]       [Q75B protein s_b=0.15 amp=0.045 c=3] 102/256 5s eta 7s
+[12:24:57]       [Q75B protein s_b=0.15 amp=0.045 c=3] 153/256 6s eta 4s
+[12:24:59]       [Q75B protein s_b=0.15 amp=0.045 c=3] 204/256 8s eta 2s
+[12:25:01]       [Q75B protein s_b=0.15 amp=0.045 c=3] 255/256 10s eta 0s
+[12:25:01]       [Q75B protein s_b=0.15 amp=0.045 c=3] 256/256 10s eta 0s
+[12:25:01]       [Q75B protein s_b=0.15 amp=0.045] c=3 -> 0.5335 (ctrl 0.4541, 0/8 draws clear)
+[12:25:01]     [Q75B protein s_b=0.15 amp=0.045 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:25:05]       [Q75B protein s_b=0.15 amp=0.045 c=5] 51/256 4s eta 17s
+[12:25:08]       [Q75B protein s_b=0.15 amp=0.045 c=5] 102/256 7s eta 11s
+[12:25:11]       [Q75B protein s_b=0.15 amp=0.045 c=5] 153/256 10s eta 7s
+[12:25:13]       [Q75B protein s_b=0.15 amp=0.045 c=5] 204/256 13s eta 3s
+[12:25:16]       [Q75B protein s_b=0.15 amp=0.045 c=5] 255/256 16s eta 0s
+[12:25:16]       [Q75B protein s_b=0.15 amp=0.045 c=5] 256/256 16s eta 0s
+[12:25:16]       [Q75B protein s_b=0.15 amp=0.045] c=5 -> 0.5477 (ctrl 0.4553, 0/8 draws clear)
+[12:25:16]     [Q75B protein s_b=0.15 amp=0.045 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:25:24]       [Q75B protein s_b=0.15 amp=0.045 c=10] 51/256 8s eta 31s
+[12:25:30]       [Q75B protein s_b=0.15 amp=0.045 c=10] 102/256 14s eta 21s
+[12:25:35]       [Q75B protein s_b=0.15 amp=0.045 c=10] 153/256 19s eta 13s
+[12:25:41]       [Q75B protein s_b=0.15 amp=0.045 c=10] 204/256 25s eta 6s
+[12:25:47]       [Q75B protein s_b=0.15 amp=0.045 c=10] 255/256 31s eta 0s
+[12:25:47]       [Q75B protein s_b=0.15 amp=0.045 c=10] 256/256 31s eta 0s
+[12:25:47]       [Q75B protein s_b=0.15 amp=0.045] c=10 -> 0.5502 (ctrl 0.4602, 0/8 draws clear)
+[12:25:47]     [Q75B protein s_b=0.15 amp=0.03 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:25:49]       [Q75B protein s_b=0.15 amp=0.03 c=1] 51/256 2s eta 7s
+[12:25:50]       [Q75B protein s_b=0.15 amp=0.03 c=1] 102/256 2s eta 3s
+[12:25:50]       [Q75B protein s_b=0.15 amp=0.03 c=1] 153/256 3s eta 2s
+[12:25:51]       [Q75B protein s_b=0.15 amp=0.03 c=1] 204/256 3s eta 1s
+[12:25:51]       [Q75B protein s_b=0.15 amp=0.03 c=1] 255/256 4s eta 0s
+[12:25:51]       [Q75B protein s_b=0.15 amp=0.03 c=1] 256/256 4s eta 0s
+[12:25:51]       [Q75B protein s_b=0.15 amp=0.03] c=1 -> 0.6581 (ctrl 0.4566, 0/8 draws clear)
+[12:25:51]     [Q75B protein s_b=0.15 amp=0.03 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:25:54]       [Q75B protein s_b=0.15 amp=0.03 c=3] 51/256 3s eta 11s
+[12:25:56]       [Q75B protein s_b=0.15 amp=0.03 c=3] 102/256 5s eta 7s
+[12:25:58]       [Q75B protein s_b=0.15 amp=0.03 c=3] 153/256 6s eta 4s
+[12:26:00]       [Q75B protein s_b=0.15 amp=0.03 c=3] 204/256 8s eta 2s
+[12:26:01]       [Q75B protein s_b=0.15 amp=0.03 c=3] 255/256 10s eta 0s
+[12:26:01]       [Q75B protein s_b=0.15 amp=0.03 c=3] 256/256 10s eta 0s
+[12:26:01]       [Q75B protein s_b=0.15 amp=0.03] c=3 -> 0.6900 (ctrl 0.4622, 0/8 draws clear)
+[12:26:01]     [Q75B protein s_b=0.15 amp=0.03 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:26:06]       [Q75B protein s_b=0.15 amp=0.03 c=5] 51/256 4s eta 18s
+[12:26:09]       [Q75B protein s_b=0.15 amp=0.03 c=5] 102/256 7s eta 11s
+[12:26:12]       [Q75B protein s_b=0.15 amp=0.03 c=5] 153/256 10s eta 7s
+[12:26:15]       [Q75B protein s_b=0.15 amp=0.03 c=5] 204/256 13s eta 3s
+[12:26:18]       [Q75B protein s_b=0.15 amp=0.03 c=5] 255/256 16s eta 0s
+[12:26:18]       [Q75B protein s_b=0.15 amp=0.03 c=5] 256/256 16s eta 0s
+[12:26:18]       [Q75B protein s_b=0.15 amp=0.03] c=5 -> 0.7171 (ctrl 0.4623, 0/8 draws clear)
+[12:26:18]     [Q75B protein s_b=0.15 amp=0.03 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:26:26]       [Q75B protein s_b=0.15 amp=0.03 c=10] 51/256 8s eta 31s
+[12:26:32]       [Q75B protein s_b=0.15 amp=0.03 c=10] 102/256 14s eta 21s
+[12:26:37]       [Q75B protein s_b=0.15 amp=0.03 c=10] 153/256 19s eta 13s
+[12:26:43]       [Q75B protein s_b=0.15 amp=0.03 c=10] 204/256 25s eta 6s
+[12:26:49]       [Q75B protein s_b=0.15 amp=0.03 c=10] 255/256 31s eta 0s
+[12:26:50]       [Q75B protein s_b=0.15 amp=0.03 c=10] 256/256 32s eta 0s
+[12:26:50]       [Q75B protein s_b=0.15 amp=0.03] c=10 -> 0.7560 (ctrl 0.4682, 0/8 draws clear)
+[12:26:50]     [Q75B protein s_b=0.15 amp=0.02 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:26:51]       [Q75B protein s_b=0.15 amp=0.02 c=1] 51/256 2s eta 6s
+[12:26:52]       [Q75B protein s_b=0.15 amp=0.02 c=1] 102/256 2s eta 3s
+[12:26:52]       [Q75B protein s_b=0.15 amp=0.02 c=1] 153/256 3s eta 2s
+[12:26:53]       [Q75B protein s_b=0.15 amp=0.02 c=1] 204/256 3s eta 1s
+[12:26:54]       [Q75B protein s_b=0.15 amp=0.02 c=1] 255/256 4s eta 0s
+[12:26:54]       [Q75B protein s_b=0.15 amp=0.02 c=1] 256/256 4s eta 0s
+[12:26:54]       [Q75B protein s_b=0.15 amp=0.02] c=1 -> 0.7927 (ctrl 0.4684, 0/8 draws clear)
+[12:26:54]     [Q75B protein s_b=0.15 amp=0.02 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:26:56]       [Q75B protein s_b=0.15 amp=0.02 c=3] 51/256 3s eta 11s
+[12:26:58]       [Q75B protein s_b=0.15 amp=0.02 c=3] 102/256 4s eta 7s
+[12:27:00]       [Q75B protein s_b=0.15 amp=0.02 c=3] 153/256 6s eta 4s
+[12:27:02]       [Q75B protein s_b=0.15 amp=0.02 c=3] 204/256 8s eta 2s
+[12:27:03]       [Q75B protein s_b=0.15 amp=0.02 c=3] 255/256 10s eta 0s
+[12:27:04]       [Q75B protein s_b=0.15 amp=0.02 c=3] 256/256 10s eta 0s
+[12:27:04]       [Q75B protein s_b=0.15 amp=0.02] c=3 -> 0.8474 (ctrl 0.4728, 0/8 draws clear)
+[12:27:04]     [Q75B protein s_b=0.15 amp=0.02 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:27:08]       [Q75B protein s_b=0.15 amp=0.02 c=5] 51/256 4s eta 17s
+[12:27:11]       [Q75B protein s_b=0.15 amp=0.02 c=5] 102/256 7s eta 11s
+[12:27:14]       [Q75B protein s_b=0.15 amp=0.02 c=5] 153/256 10s eta 7s
+[12:27:16]       [Q75B protein s_b=0.15 amp=0.02 c=5] 204/256 13s eta 3s
+[12:27:19]       [Q75B protein s_b=0.15 amp=0.02 c=5] 255/256 16s eta 0s
+[12:27:20]       [Q75B protein s_b=0.15 amp=0.02 c=5] 256/256 16s eta 0s
+[12:27:20]       [Q75B protein s_b=0.15 amp=0.02] c=5 -> 0.8773 (ctrl 0.4674, 1/8 draws clear)
+[12:27:20]     [Q75B protein s_b=0.15 amp=0.02 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:27:28]       [Q75B protein s_b=0.15 amp=0.02 c=10] 51/256 8s eta 32s
+[12:27:34]       [Q75B protein s_b=0.15 amp=0.02 c=10] 102/256 14s eta 21s
+[12:27:40]       [Q75B protein s_b=0.15 amp=0.02 c=10] 153/256 20s eta 14s
+[12:27:46]       [Q75B protein s_b=0.15 amp=0.02 c=10] 204/256 26s eta 7s
+[12:27:52]       [Q75B protein s_b=0.15 amp=0.02 c=10] 255/256 33s eta 0s
+[12:27:52]       [Q75B protein s_b=0.15 amp=0.02 c=10] 256/256 33s eta 0s
+[12:27:52]       [Q75B protein s_b=0.15 amp=0.02] c=10 -> 0.9076 (ctrl 0.4750, 7/8 draws clear)
+[12:27:52]     [Q75B protein s_b=0.15 amp=0.015 c=1] 256 cells / 256 events / 22 workers / 8 pools
+[12:27:54]       [Q75B protein s_b=0.15 amp=0.015 c=1] 51/256 2s eta 6s
+[12:27:55]       [Q75B protein s_b=0.15 amp=0.015 c=1] 102/256 2s eta 3s
+[12:27:55]       [Q75B protein s_b=0.15 amp=0.015 c=1] 153/256 3s eta 2s
+[12:27:56]       [Q75B protein s_b=0.15 amp=0.015 c=1] 204/256 3s eta 1s
+[12:27:56]       [Q75B protein s_b=0.15 amp=0.015 c=1] 255/256 4s eta 0s
+[12:27:56]       [Q75B protein s_b=0.15 amp=0.015 c=1] 256/256 4s eta 0s
+[12:27:56]       [Q75B protein s_b=0.15 amp=0.015] c=1 -> 0.8500 (ctrl 0.4688, 0/8 draws clear)
+[12:27:56]     [Q75B protein s_b=0.15 amp=0.015 c=3] 256 cells / 768 events / 22 workers / 8 pools
+[12:27:59]       [Q75B protein s_b=0.15 amp=0.015 c=3] 51/256 3s eta 12s
+[12:28:01]       [Q75B protein s_b=0.15 amp=0.015 c=3] 102/256 5s eta 7s
+[12:28:03]       [Q75B protein s_b=0.15 amp=0.015 c=3] 153/256 7s eta 5s
+[12:28:05]       [Q75B protein s_b=0.15 amp=0.015 c=3] 204/256 8s eta 2s
+[12:28:07]       [Q75B protein s_b=0.15 amp=0.015 c=3] 255/256 10s eta 0s
+[12:28:07]       [Q75B protein s_b=0.15 amp=0.015 c=3] 256/256 10s eta 0s
+[12:28:07]       [Q75B protein s_b=0.15 amp=0.015] c=3 -> 0.9066 (ctrl 0.4729, 7/8 draws clear)
+[12:28:07]     [Q75B protein s_b=0.15 amp=0.015 c=5] 256 cells / 1280 events / 22 workers / 8 pools
+[12:28:11]       [Q75B protein s_b=0.15 amp=0.015 c=5] 51/256 4s eta 17s
+[12:28:14]       [Q75B protein s_b=0.15 amp=0.015 c=5] 102/256 7s eta 11s
+[12:28:17]       [Q75B protein s_b=0.15 amp=0.015 c=5] 153/256 10s eta 7s
+[12:28:20]       [Q75B protein s_b=0.15 amp=0.015 c=5] 204/256 13s eta 3s
+[12:28:23]       [Q75B protein s_b=0.15 amp=0.015 c=5] 255/256 16s eta 0s
+[12:28:23]       [Q75B protein s_b=0.15 amp=0.015 c=5] 256/256 16s eta 0s
+[12:28:23]       [Q75B protein s_b=0.15 amp=0.015] c=5 -> 0.9305 (ctrl 0.4742, 8/8 draws clear)
+[12:28:23]     [Q75B protein s_b=0.15 amp=0.015 c=10] 256 cells / 2560 events / 22 workers / 8 pools
+[12:28:32]       [Q75B protein s_b=0.15 amp=0.015 c=10] 51/256 8s eta 33s
+[12:28:38]       [Q75B protein s_b=0.15 amp=0.015 c=10] 102/256 14s eta 22s
+[12:28:44]       [Q75B protein s_b=0.15 amp=0.015 c=10] 153/256 20s eta 14s
+[12:28:49]       [Q75B protein s_b=0.15 amp=0.015 c=10] 204/256 26s eta 7s
+[12:28:56]       [Q75B protein s_b=0.15 amp=0.015 c=10] 255/256 32s eta 0s
+[12:28:56]       [Q75B protein s_b=0.15 amp=0.015 c=10] 256/256 32s eta 0s
+[12:28:56]       [Q75B protein s_b=0.15 amp=0.015] c=10 -> 0.9533 (ctrl 0.4730, 8/8 draws clear)
+[12:28:56]     [Q75B 40b-replication amp=0.06 c=20] 256 cells / 5120 events / 22 workers / 8 pools
+[12:29:10]       [Q75B 40b-replication amp=0.06 c=20] 51/256 14s eta 58s
+[12:29:21]       [Q75B 40b-replication amp=0.06 c=20] 102/256 25s eta 38s
+[12:29:31]       [Q75B 40b-replication amp=0.06 c=20] 153/256 36s eta 24s
+[12:29:43]       [Q75B 40b-replication amp=0.06 c=20] 204/256 47s eta 12s
+[12:29:54]       [Q75B 40b-replication amp=0.06 c=20] 255/256 58s eta 0s
+[12:29:54]       [Q75B 40b-replication amp=0.06 c=20] 256/256 58s eta 0s
+[12:29:54]       [Q75B 40b-replication amp=0.06] c=20 -> 0.3889 (ctrl 0.3807, 0/8 draws clear)
+[12:29:54]     [Q75B 40b-replication amp=0.045 c=20] 256 cells / 5120 events / 22 workers / 8 pools
+[12:30:09]       [Q75B 40b-replication amp=0.045 c=20] 51/256 15s eta 61s
+[12:30:20]       [Q75B 40b-replication amp=0.045 c=20] 102/256 26s eta 39s
+[12:30:32]       [Q75B 40b-replication amp=0.045 c=20] 153/256 38s eta 25s
+[12:30:43]       [Q75B 40b-replication amp=0.045 c=20] 204/256 49s eta 12s
+[12:30:55]       [Q75B 40b-replication amp=0.045 c=20] 255/256 61s eta 0s
+[12:30:55]       [Q75B 40b-replication amp=0.045 c=20] 256/256 61s eta 0s
+[12:30:55]       [Q75B 40b-replication amp=0.045] c=20 -> 0.4311 (ctrl 0.4192, 0/8 draws clear)
+[12:30:55]     [Q75B 40b-replication amp=0.03 c=20] 256 cells / 5120 events / 22 workers / 8 pools
+[12:31:10]       [Q75B 40b-replication amp=0.03 c=20] 51/256 15s eta 60s
+[12:31:22]       [Q75B 40b-replication amp=0.03 c=20] 102/256 27s eta 41s
+[12:31:33]       [Q75B 40b-replication amp=0.03 c=20] 153/256 39s eta 26s
+[12:31:45]       [Q75B 40b-replication amp=0.03 c=20] 204/256 50s eta 13s
+[12:31:58]       [Q75B 40b-replication amp=0.03 c=20] 255/256 63s eta 0s
+[12:31:58]       [Q75B 40b-replication amp=0.03 c=20] 256/256 63s eta 0s
+[12:31:58]       [Q75B 40b-replication amp=0.03] c=20 -> 0.5649 (ctrl 0.4521, 0/8 draws clear)
+[12:31:58]     [Q75B 40b-replication amp=0.02 c=20] 256 cells / 5120 events / 22 workers / 8 pools
+[12:32:13]       [Q75B 40b-replication amp=0.02 c=20] 51/256 15s eta 61s
+[12:32:25]       [Q75B 40b-replication amp=0.02 c=20] 102/256 28s eta 42s
+[12:32:38]       [Q75B 40b-replication amp=0.02 c=20] 153/256 41s eta 27s
+[12:32:50]       [Q75B 40b-replication amp=0.02 c=20] 204/256 52s eta 13s
+[12:33:03]       [Q75B 40b-replication amp=0.02 c=20] 255/256 65s eta 0s
+[12:33:03]       [Q75B 40b-replication amp=0.02 c=20] 256/256 65s eta 0s
+[12:33:03]       [Q75B 40b-replication amp=0.02] c=20 -> 0.7982 (ctrl 0.4659, 0/8 draws clear)
+[12:33:03]       Q75B  gate none None  metric 0.9533  control 0.473  sd_pool 0.0094  -> MEASURED
+[12:33:03]   [Q75B] done in 1462s
+[12:33:03] plots13: rendering
+[12:33:03]   plot -> s13_a2_live_claim.png
+[12:33:03]   plot -> s13_a3_blockade_envelope.png
+[12:33:04]   plot -> s13_a4_ceiling.png
+[12:33:04]   plot -> s13_a7_noise_colour.png
+[12:33:04]   plot -> s13_b5_ladder.png
+[12:33:04]   plot -> s13_y2_length_window.png
+[12:33:04]   plot -> s13_z2_influence.png
+[12:33:04]   plot -> s13_p3_evi.png
+[12:33:05]   plot -> s13_s2_sobol.png
+[12:33:05]   plot -> s13_s1_lhs.png
+[12:33:05]   plot -> s13_r1_routes.png
+[12:33:05]   plot -> s13_n_architectures.png
+[12:33:05] plots13: done
+[12:33:05] report13: wrote C:\Users\adria\Downloads\DNA\report13.md (434336 bytes)
+[12:33:05] handoff13: wrote C:\Users\adria\Downloads\DNA\HANDOFF.md (86 lines)
+[12:33:06] === Q75C === (THE GATE: does any home-buildable i_white reach 0.90 on either class?)
+[12:33:06]       Q75C  gate ge 0.9  metric 0.0  control None  -> FAIL
+[12:33:06]   [Q75C] done in 0s
+[12:33:06] plots13: rendering
+[12:33:06]   plot -> s13_a2_live_claim.png
+[12:33:06]   plot -> s13_a3_blockade_envelope.png
+[12:33:06]   plot -> s13_a4_ceiling.png
+[12:33:06]   plot -> s13_a7_noise_colour.png
+[12:33:06]   plot -> s13_b5_ladder.png
+[12:33:06]   plot -> s13_y2_length_window.png
+[12:33:07]   plot -> s13_z2_influence.png
+[12:33:07]   plot -> s13_p3_evi.png
+[12:33:07]   plot -> s13_s2_sobol.png
+[12:33:07]   plot -> s13_s1_lhs.png
+[12:33:07]   plot -> s13_r1_routes.png
+[12:33:07]   plot -> s13_n_architectures.png
+[12:33:07] plots13: done
+[12:33:07] report13: wrote C:\Users\adria\Downloads\DNA\report13.md (434502 bytes)
+[12:33:07] handoff13: wrote C:\Users\adria\Downloads\DNA\HANDOFF.md (86 lines)
+[12:33:07] === Q75D === (what BOM line 14 buys at matched N -- strike or keep deferred)
+[12:33:07]       Q75D  gate le 0.00723118247591637  metric 0.2079  control None  -> FAIL
+[12:33:07]   [Q75D] done in 0s
+[12:33:07] plots13: rendering
+[12:33:08]   plot -> s13_a2_live_claim.png
+[12:33:08]   plot -> s13_a3_blockade_envelope.png
+[12:33:08]   plot -> s13_a4_ceiling.png
+[12:33:08]   plot -> s13_a7_noise_colour.png
+[12:33:08]   plot -> s13_b5_ladder.png
+[12:33:08]   plot -> s13_y2_length_window.png
+[12:33:08]   plot -> s13_z2_influence.png
+[12:33:08]   plot -> s13_p3_evi.png
+[12:33:09]   plot -> s13_s2_sobol.png
+[12:33:09]   plot -> s13_s1_lhs.png
+[12:33:09]   plot -> s13_r1_routes.png
+[12:33:09]   plot -> s13_n_architectures.png
+[12:33:09] plots13: done
+[12:33:09] report13: wrote C:\Users\adria\Downloads\DNA\report13.md (434684 bytes)
+[12:33:09] handoff13: wrote C:\Users\adria\Downloads\DNA\HANDOFF.md (86 lines)
+[12:33:09]   [Q71D] deferred -- waiting on ['Q71C']
+[12:33:09]   [Q71E] deferred -- waiting on ['Q71C']
+[12:33:09]   [Q71F] deferred -- waiting on ['Q71C']
+[12:33:09] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:33:09] driver13: queue drained (279 items); watching the manifest for 45 min
+[12:34:09]   [Q71D] deferred -- waiting on ['Q71C']
+[12:34:09]   [Q71E] deferred -- waiting on ['Q71C']
+[12:34:09]   [Q71F] deferred -- waiting on ['Q71C']
+[12:34:09] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:35:09]   [Q71D] deferred -- waiting on ['Q71C']
+[12:35:09]   [Q71E] deferred -- waiting on ['Q71C']
+[12:35:09]   [Q71F] deferred -- waiting on ['Q71C']
+[12:35:09] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:36:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:36:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:36:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:36:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:37:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:37:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:37:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:37:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:38:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:38:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:38:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:38:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:39:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:39:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:39:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:39:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:40:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:40:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:40:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:40:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:41:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:41:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:41:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:41:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:42:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:42:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:42:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:42:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:43:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:43:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:43:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:43:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:44:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:44:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:44:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:44:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:45:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:45:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:45:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:45:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:46:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:46:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:46:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:46:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:47:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:47:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:47:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:47:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:48:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:48:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:48:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:48:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:49:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:49:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:49:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:49:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:50:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:50:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:50:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:50:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:51:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:51:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:51:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:51:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:52:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:52:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:52:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:52:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:53:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:53:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:53:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:53:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:54:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:54:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:54:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:54:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:55:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:55:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:55:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:55:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:56:10]   [Q71D] deferred -- waiting on ['Q71C']
+[12:56:10]   [Q71E] deferred -- waiting on ['Q71C']
+[12:56:10]   [Q71F] deferred -- waiting on ['Q71C']
+[12:56:10] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:57:11]   [Q71D] deferred -- waiting on ['Q71C']
+[12:57:11]   [Q71E] deferred -- waiting on ['Q71C']
+[12:57:11]   [Q71F] deferred -- waiting on ['Q71C']
+[12:57:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:58:11]   [Q71D] deferred -- waiting on ['Q71C']
+[12:58:11]   [Q71E] deferred -- waiting on ['Q71C']
+[12:58:11]   [Q71F] deferred -- waiting on ['Q71C']
+[12:58:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[12:59:11]   [Q71D] deferred -- waiting on ['Q71C']
+[12:59:11]   [Q71E] deferred -- waiting on ['Q71C']
+[12:59:11]   [Q71F] deferred -- waiting on ['Q71C']
+[12:59:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:00:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:00:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:00:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:00:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:01:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:01:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:01:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:01:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:02:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:02:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:02:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:02:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:03:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:03:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:03:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:03:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:04:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:04:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:04:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:04:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:05:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:05:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:05:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:05:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:06:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:06:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:06:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:06:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:07:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:07:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:07:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:07:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:08:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:08:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:08:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:08:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:09:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:09:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:09:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:09:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:10:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:10:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:10:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:10:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:11:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:11:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:11:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:11:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:12:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:12:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:12:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:12:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:13:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:13:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:13:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:13:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:14:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:14:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:14:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:14:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:15:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:15:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:15:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:15:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:16:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:16:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:16:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:16:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:17:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:17:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:17:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:17:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:18:11]   [Q71D] deferred -- waiting on ['Q71C']
+[13:18:11]   [Q71E] deferred -- waiting on ['Q71C']
+[13:18:11]   [Q71F] deferred -- waiting on ['Q71C']
+[13:18:11] driver13: 3 item(s) deferred with no progress -- idling instead of spinning
+[13:18:11] QUEUE DRAINED -- CLEAN EXIT
+[13:18:12]   lock13: released by pid 37744
+[13:18:14] plots13: rendering
+[13:18:14]   plot -> s13_a2_live_claim.png
+[13:18:14]   plot -> s13_a3_blockade_envelope.png
+[13:18:14]   plot -> s13_a4_ceiling.png
+[13:18:15]   plot -> s13_a7_noise_colour.png
+[13:18:15]   plot -> s13_b5_ladder.png
+[13:18:15]   plot -> s13_y2_length_window.png
+[13:18:15]   plot -> s13_z2_influence.png
+[13:18:15]   plot -> s13_p3_evi.png
+[13:18:15]   plot -> s13_s2_sobol.png
+[13:18:15]   plot -> s13_s1_lhs.png
+[13:18:16]   plot -> s13_r1_routes.png
+[13:18:16]   plot -> s13_n_architectures.png
+[13:18:16] plots13: done
+[13:18:17] report13: wrote C:\Users\adria\Downloads\DNA\report13.md (434684 bytes)
+[13:18:17] handoff13: wrote C:\Users\adria\Downloads\DNA\HANDOFF.md (96 lines)

@@ -296,6 +296,79 @@ def _eleventh():
 
 
 # ---------------------------------------------------------------------------
+def _twelfth():
+    """Q75/Q76 -- the front end priced as a BUILD, and the stopper closed."""
+    out = []
+    c = _det("Q75C") or {}
+    a = _det("Q75A") or {}
+    b = _det("Q75B") or {}
+    d = _det("Q75D") or {}
+    q76 = _det("Q76") or {}
+    if c:
+        pc = c.get("per_class") or {}
+        ba = c.get("best_acc_ignoring_draw_rule")
+        out.append(f"* **Q75C THE GATE (whether to solder): "
+                   f"{c.get('VERDICT', '?')}.** No i_white >= "
+                   f"{c.get('home_build_ceiling_pA_rtHz')} pA/rtHz reaches "
+                   f"0.90 on either class at any N <= 10. "
+                   f"{c.get('n_rows_scanned')} rows scanned, "
+                   f"{c.get('n_rows_meeting_draw_rule')} met the 6-of-8 draw "
+                   f"rule; best ignoring that rule "
+                   f"{'?' if ba is None else round(ba, 4)}. KILL CONDITION "
+                   f"FIRED: build the front end to REPLACE ASSUMED ROWS WITH "
+                   f"MEASUREMENTS, not as a de-novo route.")
+    if a:
+        out.append(f"* **Q75A solid-state is INERT in the front end.** The "
+                   f"whole 8x amplifier sweep (0.120 -> 0.015) spans "
+                   f"{round(a.get('largest_span_over_the_amp_sweep') or 0, 4)} "
+                   f"= {round(a.get('largest_span_in_combined_sd') or 0, 1)} "
+                   f"combined sd; {a.get('n_rows_clearing_090')} of "
+                   f"{a.get('n_rows')} rows clear 0.90. The pore's OWN thermal "
+                   f"noise floors i_white at ~0.023 pA/rtHz, so soldering "
+                   f"cannot go below it. This class binds on s_b, not the amp.")
+    if b:
+        out.append(f"* **Q75B protein is steep, and the threshold is BELOW "
+                   f"BOM line 14's spec.** At the bracket top 0.020 pA/rtHz "
+                   f"is UNRESOLVED even at N=10 (0.9076, 7/8 draws); 0.015 "
+                   f"clears (N=3 0.9066 7/8, N=5 0.9305 8/8, N=10 0.9533 "
+                   f"8/8). HARNESS CHECK: section 40b replicated EXACTLY, "
+                   f"delta 0.0000 at all four overlapping amps.")
+    if d:
+        pcd = d.get("per_class") or {}
+        ss = (pcd.get("solid_state") or {}).get("max_gain_in_combined_sd")
+        pr = (pcd.get("protein") or {}).get("max_gain_in_combined_sd")
+        out.append(f"* **Q75D BOM line 14 ($2500): "
+                   f"{d.get('LINE_14_VERDICT', '?')}** on the registered "
+                   f"max-over-classes metric "
+                   f"({round(d.get('metric_max_gain') or 0, 4)} = "
+                   f"{round(d.get('metric_in_combined_sd') or 0, 1)} combined "
+                   f"sd). BUT IT SPLITS BY CLASS: protein "
+                   f"{'?' if pr is None else round(pr, 1)} sd vs solid-state "
+                   f"{'?' if ss is None else round(ss, 1)} sd. **On PATH C "
+                   f"(SiN, the chosen build) line 14 buys under one combined "
+                   f"sd -- i.e. nothing.** It is only a real purchase if the "
+                   f"protein path is revived.")
+    if q76:
+        out.append(f"* **Q76 CLOSED WITHOUT COMPUTE; C3 is DEAD.** Q34D "
+                   f"already measured cross-molecule 5x minus per-molecule "
+                   f"N=5 at -0.0017 +- 0.0018 and PASSED its `ge -0.01` gate, "
+                   f"which took rolling circle, recapture and shuttling OUT "
+                   f"of the BOM: N=5 is delivered by SAMPLE DEPTH. A "
+                   f"topological stopper's best case is a TIE with something "
+                   f"already free. No 0.90 gate was registered -- the item "
+                   f"was not run. Separately, C2 misread Q27E, whose "
+                   f"common-mode penalty is 0.0055 (0.76 combined sd) with "
+                   f"N=5 HIGHER at common-mode sd 0.05 than at 0.0. The "
+                   f"obelisk survives ONLY as the Tier 2 reference target; "
+                   f"the $455 BUY NOW list is unchanged.")
+        out.append("* **Q77 OPENED, NOT REGISTERED** (`Q77_BRIEF.md`): can an "
+                   "anchored molecule be SCANNED or only held? W2 motion, "
+                   "measures POSITION not passes. Its gate is a proposal and "
+                   "is deliberately not yet in prereg13.jsonl.")
+    return out or ["_Q75-Q76 have not produced results yet._"]
+
+
+# ---------------------------------------------------------------------------
 def main() -> None:
     ts = time.strftime("%Y-%m-%d %H:%M:%S")
     L = [
@@ -327,6 +400,8 @@ def main() -> None:
     L += _next_decision()
     L += ["", "## 7. Session 13, eleventh brief (Q70-Q74)", ""]
     L += _eleventh()
+    L += ["", "## 8. Session 13, twelfth brief (Q75-Q76)", ""]
+    L += _twelfth()
     L += ["", "---", "",
           "Sections in report13.md, for when a specific number is needed: "
           "(51) joint-region verdict, (52) bench protocol + EVI, (53) MoS2 "

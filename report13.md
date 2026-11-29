@@ -2,7 +2,7 @@
 
 > **DO NOT ORIENT FROM THIS FILE. Read `HANDOFF.md` (under 150 lines, regenerated after every queue item) and come back here only for a specific number, by section.** (Q66b)
 
-_Generated 2026-08-01 12:07:31 from results/s13/findings13.jsonl (285 scored findings). Figures in plots13/, numbers in results/s13/._
+_Generated 2026-11-21 13:18:16 from results/s13/findings13.jsonl (290 scored findings). Figures in plots13/, numbers in results/s13/._
 
 **External evidence this session is built on.** Lee, Ahn, Kim, Jeon, Lee, Kim, Yoon, Kim, Ha, Kim, _A Low-Noise Solid-State Nanopore Platform Based on a Highly Insulating Substrate_, Scientific Reports **4**:7448 (2014). MEASURED blockade fraction dI_B/I_0 for 40 nt ssDNA through ~2.5 nm pores: 29.5 +- 5.7% at 20 nm SiN, 25.4 +- 4.5% at 10 nm, 25.3 +- 3.3% at 5 nm -- near-independent of membrane thickness. A 1.5 nm pore in 5 nm SiN, effective thickness 2.4 nm estimated from the ionic current, discriminated poly-A40 from poly-T40. A quartz substrate held ionic-current RMS below 10 pA.
 
@@ -378,7 +378,7 @@ What it cannot settle: the level map's idiosyncratic fraction rho, the per-base 
 
 ## Appendix - coverage
 
-269/271 queued items completed.
+274/276 queued items completed.
 
 | item | status | wall (s) | note |
 |---|---|---|---|
@@ -653,6 +653,11 @@ What it cannot settle: the level map's idiosyncratic fraction rho, the per-base 
 | Q73B | done | 2975 |  |
 | Q73D | done | 7 |  |
 | Q73E | done | 464 |  |
+| Q76 | done | 0 | CLOSED WITHOUT COMPUTE (Q34D); recorded out-of-band |
+| Q75A | done | 1394 |  |
+| Q75B | done | 1462 |  |
+| Q75C | done | 0 |  |
+| Q75D | done | 0 |  |
 
 
 ---
@@ -1270,7 +1275,7 @@ _the N ladder is UNCHANGED from A2/A4: the live claim stays at N = 5. Running th
 
 ## 12. Which gates were BLIND and which were PROBE-INFORMED
 
-38 gated findings: **33 blind**, **5 probe-informed**.
+40 gated findings: **35 blind**, **5 probe-informed**.
 
 A pre-registration written after seeing a probe of the same construction is weaker evidence than one written blind, in both directions: it is less likely to be a fluke and more likely to have been placed where it was because of what the probe showed. A FAIL against a probe-informed threshold and a FAIL against a blind one are not the same claim and this table exists so they are not read as one.
 
@@ -1309,13 +1314,15 @@ A pre-registration written after seeing a probe of the same construction is weak
 | Q74C | ge 0.8 | 0.8000 | PASS | BLIND | registered by the driver before the item ran, with no probe of that construction on record |
 | Q74C | ge 0.8 | 1.0000 | PASS | BLIND | registered by the driver before the item ran, with no probe of that construction on record |
 | Q74C | ge 0.8 | 1.0000 | PASS | BLIND | registered by the driver before the item ran, with no probe of that construction on record |
+| Q75C | ge 0.9 | 0.0000 | FAIL | BLIND | registered by the driver before the item ran, with no probe of that construction on record |
+| Q75D | le 0.00723118247591637 | 0.2079 | FAIL | BLIND | registered by the driver before the item ran, with no probe of that construction on record |
 | Q24D | ge 0.03 | 0.0043 | FAIL | PROBE-INFORMED | report 13 item 7: an interactive probe of the same construction (+0.021 / +0.005) preceded |
 | Q24E | ge 0.9 | - | MISSING | PROBE-INFORMED | report 13 item 7: an interactive probe of the same construction (+0.021 / +0.005) preceded |
 | Q30E | ge 0.03 | -0.0018 | FAIL | PROBE-INFORMED | declared in its own pre-registration |
 | Q34D | ge -0.01 | -0.0017 | PASS | PROBE-INFORMED | declared in its own pre-registration |
 | Q40C | le 2.0 | 16.0205 | FAIL | PROBE-INFORMED | declared in its own pre-registration |
 
-_Classified BLIND by the default rule (registered before the item ran, no probe on record) rather than by an explicit marker: A2, B2, Q27A, Q25D, Q26E, Q44A, Q44B, Q45A, Q45E, Q47B, Q49A, Q49C, Q51D, Q55B, Q60E, Q62A, Q66A, Q66C, Q67A, Q67B, Q63B, Q74C, Q74C, Q74C, Q70A, Q70B, Q74C, Q72D, Q71B. A reader who knows otherwise about any of these should move it._
+_Classified BLIND by the default rule (registered before the item ran, no probe on record) rather than by an explicit marker: A2, B2, Q27A, Q25D, Q26E, Q44A, Q44B, Q45A, Q45E, Q47B, Q49A, Q49C, Q51D, Q55B, Q60E, Q62A, Q66A, Q66C, Q67A, Q67B, Q63B, Q74C, Q74C, Q74C, Q70A, Q70B, Q74C, Q72D, Q71B, Q75C, Q75D. A reader who knows otherwise about any of these should move it._
 
 ## 7b. The hardened N = 5 claim, audited
 

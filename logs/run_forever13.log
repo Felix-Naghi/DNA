@@ -34,3 +34,10 @@
 [2026-08-01 11:22:22] run_forever13: launch #2 of src.s13.driver13
 [2026-08-01 12:07:28] run_forever13: driver13 exited rc=0 after launch #2
 [2026-08-01 12:07:31] run_forever13: CLEAN DRAIN -- supervisor exiting after 2 launch(es)
+[2026-11-21 11:29:55] run_forever13: supervisor up (pid 2848)
+[2026-11-21 11:29:55] run_forever13: launch #1 of src.s13.driver13
+[2026-11-21 12:07:35] run_forever13: driver13 exited rc=127 after launch #1
+[2026-11-21 12:07:38] run_forever13: work remains [Q75B,Q75C,Q75D,Q71D,Q71E,Q71F]; relaunching in 60s
+[2026-11-21 12:08:38] run_forever13: launch #2 of src.s13.driver13
+[2026-11-21 13:18:13] run_forever13: driver13 exited rc=0 after launch #2
+[2026-11-21 13:18:17] run_forever13: CLEAN DRAIN -- supervisor exiting after 2 launch(es)

@@ -1,6 +1,6 @@
 # HANDOFF -- orient from this file
 
-_Regenerated 2026-08-01 12:07:31 after every queue item, from results/s13/raw/*.json. Under 150 lines by construction._
+_Regenerated 2026-11-21 13:18:17 after every queue item, from results/s13/raw/*.json. Under 150 lines by construction._
 
 **Standing rule (Q66d).** Agents orient from HANDOFF.md. Never read report13.md or findings13.jsonl to orient -- report13.md is ~330 kB and findings13.jsonl ~540 kB, both append-only. Pull specific rows with `grep`/`jq` by id; never `cat` a findings file.
 
@@ -45,11 +45,11 @@ The cheap $20 arm at N = 3 re-reads: **0.8974 +- 0.0014**, blockade 0.25 MEASURE
 
 ## 5. Queue position
 
-- Manifest 274 items: **269 done**, 2 blocked, 3 not done.
+- Manifest 279 items: **274 done**, 2 blocked, 3 not done.
 - Running now: none.
 - Next up: Q71D, Q71E, Q71F.
 - Blocked: Q71C, Q73C.
-- Driver reported CLEAN DRAIN at 2026-08-01 12:07:27.
+- Driver reported CLEAN DRAIN at 2026-11-21 13:18:11.
 
 ## 6. The single next decision
 
@@ -81,6 +81,15 @@ The cheap $20 arm at N = 3 re-reads: **0.8974 +- 0.0014**, blockade 0.25 MEASURE
 * **Q70F the 2D inversion fault:** corrected; the Q67B w = 3 survivor SURVIVES the correction.
 * **Q72 the product:** 0.796875 worst-case identification at coverage 50; {'0.001': 0, '0.0001': 0, '1e-06': 0} tags.
 * **Q73E P(useful device):** de novo 0.0008, barcode 0.575, over 5000 ledger draws.
+
+## 8. Session 13, twelfth brief (Q75-Q76)
+
+* **Q75C THE GATE (whether to solder): NO HOME-BUILDABLE FRONT END REACHES 0.90.** No i_white >= 0.03 pA/rtHz reaches 0.90 on either class at any N <= 10. 120 rows scanned, 0 met the 6-of-8 draw rule; best ignoring that rule 0.756. KILL CONDITION FIRED: build the front end to REPLACE ASSUMED ROWS WITH MEASUREMENTS, not as a de-novo route.
+* **Q75A solid-state is INERT in the front end.** The whole 8x amplifier sweep (0.120 -> 0.015) spans 0.0165 = 2.3 combined sd; 0 of 84 rows clear 0.90. The pore's OWN thermal noise floors i_white at ~0.023 pA/rtHz, so soldering cannot go below it. This class binds on s_b, not the amp.
+* **Q75B protein is steep, and the threshold is BELOW BOM line 14's spec.** At the bracket top 0.020 pA/rtHz is UNRESOLVED even at N=10 (0.9076, 7/8 draws); 0.015 clears (N=3 0.9066 7/8, N=5 0.9305 8/8, N=10 0.9533 8/8). HARNESS CHECK: section 40b replicated EXACTLY, delta 0.0000 at all four overlapping amps.
+* **Q75D BOM line 14 ($2500): KEEP line 14 DEFERRED** on the registered max-over-classes metric (0.2079 = 28.8 combined sd). BUT IT SPLITS BY CLASS: protein 28.8 sd vs solid-state 0.7 sd. **On PATH C (SiN, the chosen build) line 14 buys under one combined sd -- i.e. nothing.** It is only a real purchase if the protein path is revived.
+* **Q76 CLOSED WITHOUT COMPUTE; C3 is DEAD.** Q34D already measured cross-molecule 5x minus per-molecule N=5 at -0.0017 +- 0.0018 and PASSED its `ge -0.01` gate, which took rolling circle, recapture and shuttling OUT of the BOM: N=5 is delivered by SAMPLE DEPTH. A topological stopper's best case is a TIE with something already free. No 0.90 gate was registered -- the item was not run. Separately, C2 misread Q27E, whose common-mode penalty is 0.0055 (0.76 combined sd) with N=5 HIGHER at common-mode sd 0.05 than at 0.0. The obelisk survives ONLY as the Tier 2 reference target; the $455 BUY NOW list is unchanged.
+* **Q77 OPENED, NOT REGISTERED** (`Q77_BRIEF.md`): can an anchored molecule be SCANNED or only held? W2 motion, measures POSITION not passes. Its gate is a proposal and is deliberately not yet in prereg13.jsonl.
 
 ---
 

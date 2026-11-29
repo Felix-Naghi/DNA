@@ -26,6 +26,50 @@ import importlib
 # both read its inventory and its influence ranking. `needs` on each item is
 # the real guarantee -- this order only keeps the deferrals cheap.
 PARTS = (
+         # --- appended mid-run (session 13, TWELFTH brief) ------------------
+         # Q75 FIRST, and Q76 is a closure rather than a run.
+         #
+         # Q75 prices the front end as a component that is BUILT rather than
+         # bought. It is at the very front because it bears on a purchase
+         # decision and on whether to solder, which is the one thing on this
+         # queue that gates physical work.
+         #
+         # THREE OF THE BRIEF'S FOUR JUSTIFICATIONS FOR Q75 DID NOT SURVIVE
+         # being checked against the record, and the item is registered with
+         # the corrections rather than with the brief's text. RO10's "+0.206,
+         # the largest single gradient" is RETIRED: Q25B re-derived it at the
+         # measured blockade as +0.0458, second to corner/10's +0.1008, and
+         # Q28E voided the SNR ordering outright ("snr() does not order
+         # accuracy, so 'doubling SNR' was never a well-defined purchase").
+         # "Nobody has swept the range a careful home build reaches" is FALSE:
+         # section 40b / Q55F already swept 0.010 to 0.060 at the protein
+         # bracket mid at coverage 20, including 0.030 and 0.045, the two
+         # points that decide Q75C's gate. And "ranks 6.2 on Sobol" misreads
+         # an OAT +-50% table: i_white is RANK 5 of 11 and 6.2 is its
+         # influence expressed in combined sd. What survives is section 40b
+         # itself and the QUESTION -- so the PROTEIN arm is labelled a
+         # REPLICATION, and the SOLID-STATE arm, the 0.120/0.015 endpoints,
+         # the 6-of-8 draw criterion and the re-read axis are the blind half.
+         # All four gates were registered before either run item executed.
+         #
+         # part_q76 RUNS NO SIMULATION. Q34D already measured cross-molecule
+         # 5x minus per-molecule N=5 at -0.0017 +- 0.0018 and PASSED its
+         # `ge -0.01` gate, which by its own registered text took rolling
+         # circle, recapture and shuttling OUT of the BOM because N = 5 is
+         # delivered by SAMPLE DEPTH. A topological stopper's best case is
+         # therefore a TIE with something already free, so the item cannot
+         # return a positive even in principle and is recorded as CLOSED. Its
+         # 0.90 gate was deliberately never written, so that no later reader
+         # concludes a gate was weakened. The compute it would have spent goes
+         # to Q75. C3 -- the last proposed obelisk-to-hardware connection --
+         # is dead with it, the fourth such closure.
+         #
+         # The W2 motion question Q76 could not settle (can an anchored
+         # molecule be SCANNED rather than held at one register?) is real and
+         # is NOT folded in here. It is opened separately as Q77, on its own
+         # terms, so a new question never inherits a gate registered blind for
+         # an old one.
+         "part_q75", "part_q76",
          # --- appended mid-run (session 13, ELEVENTH brief) -----------------
          # THE ORDERING, and why this block is at the very front.
          #

@@ -32,7 +32,7 @@
  "probes": {
   "osA": {
    "pythonhashseed": "<unset>",
-   "hash_of_str": 9198373461859655933,
+   "hash_of_str": -661548021891638544,
    "pool_build_reads8": "dc450d930dadc0f5",
    "pool_s11_integer": "c5177bfc0d682d094d548d267a867ce1",
    "rng_for": 0.4832416364608701,
@@ -46,7 +46,7 @@
   },
   "osB": {
    "pythonhashseed": "<unset>",
-   "hash_of_str": 814470686428217539,
+   "hash_of_str": -3379368878646413355,
    "pool_build_reads8": "dc450d930dadc0f5",
    "pool_s11_integer": "c5177bfc0d682d094d548d267a867ce1",
    "rng_for": 0.4832416364608701,

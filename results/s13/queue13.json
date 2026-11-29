@@ -1,5 +1,64 @@
 [
  {
+  "id": "Q75A",
+  "what": "SOLID-STATE: the i_white sweep x s_b x the re-read ladder -- the blind half",
+  "max_reads": 10,
+  "est_s": 16000,
+  "gates": [
+   "Q75A"
+  ],
+  "needs": [
+   "Q49B"
+  ]
+ },
+ {
+  "id": "Q75B",
+  "what": "PROTEIN: the same sweep, plus a direct replication of section 40b",
+  "max_reads": 20,
+  "est_s": 19000,
+  "gates": [
+   "Q75B"
+  ],
+  "needs": [
+   "Q49B"
+  ]
+ },
+ {
+  "id": "Q75C",
+  "what": "THE GATE: does any home-buildable i_white reach 0.90 on either class?",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q75C"
+  ],
+  "needs": [
+   "Q75A",
+   "Q75B"
+  ]
+ },
+ {
+  "id": "Q75D",
+  "what": "what BOM line 14 buys at matched N -- strike or keep deferred",
+  "max_reads": 0,
+  "est_s": 120,
+  "gates": [
+   "Q75D"
+  ],
+  "needs": [
+   "Q75A",
+   "Q75B"
+  ]
+ },
+ {
+  "id": "Q76",
+  "what": "CLOSED WITHOUT COMPUTE: the topological stopper cannot beat free coverage (Q34D); C3 is dead",
+  "max_reads": 0,
+  "est_s": 5,
+  "gates": [
+   "Q76"
+  ]
+ },
+ {
   "id": "Q70G",
   "what": "THE AUDIT FIRST: cell70-vs-cell60 bit identity, exact-vs-beam parity, both contrast arms",
   "max_reads": 5,

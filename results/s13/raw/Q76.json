@@ -1,0 +1,88 @@
+{
+ "id": "Q76",
+ "block": "Q76",
+ "gate": [
+  "none",
+  null
+ ],
+ "gate_value_used": null,
+ "metric": null,
+ "control": null,
+ "sd_pool": null,
+ "sd_seed": null,
+ "sd_draw": null,
+ "sd_corpus": null,
+ "combined_sd": 0.00723118247591637,
+ "n_pools": null,
+ "verdict": "MEASURED",
+ "note": "Q76 CLOSED WITHOUT COMPUTE. Q34D already measured cross-molecule 5x minus per-molecule N=5 at -0.0017 +- 0.0018 and PASSED its ge -0.01 gate, which by its own registered text takes rolling circle, recapture and shuttling OUT of the BOM: N=5 is delivered by sample depth. The stopper's best case is a tie with something already free, so the item cannot return a positive. Separately, C2 misread Q27E, whose common-mode penalty is 0.0055 (0.76 combined sd) with N=5 HIGHER at common-mode sd 0.05 than at 0.0. C3 is DEAD -- the fourth obelisk-to-hardware closure. The obelisk survives as the Tier 2 reference target only; the $455 BUY NOW list is unchanged. W2 motion is NOT settled here and is opened as Q77.",
+ "artefact_check": false,
+ "determinism_harness": "PASS",
+ "hypothesis": "Q76 asked whether a topological stopper -- a closed or bulky trailing element that cannot pass the pore -- beats free recapture as a re-read mechanism, at matched nominal N with effective N reported beside it. IT IS CLOSED WITHOUT COMPUTE, and no 0.90 gate is registered for it, because the experiment is not being run and a gate that scores nothing should not exist. Two findings already on disk close it. (1) Q34D measured cross-molecule 5x minus per-molecule N=5 at -0.0017 +- 0.0018 and PASSED its `ge -0.01` gate, whose registered text says that a pass takes the exotic re-read mechanism -- rolling circle, recapture, shuttling -- OUT of the BOM because N=5 is delivered by sample depth. The stopper's best case is therefore a TIE with something already free, bought with an anchor and a protocol, which is a loss. (2) The brief's premise that RCA cannot deliver the ladder misread Q27E, which measured the common-mode penalty at 0.0055 -- below the combined sd -- with N=5 accuracy HIGHER at common-mode sd 0.05 (0.9304) than at 0.0 (0.9245), and whose note opens 'N=5 stops being worth its yield cost above a common-mode sd of None'.",
+ "prediction": "record the closure, not a measurement: cite Q34D's metric, gate and verdict and Q27E's common-mode curve from the findings on disk rather than from any brief, state that C3's idea is dead along with the last proposed obelisk-to-hardware connection, state that the obelisk's surviving role is the Tier 2 reference target and that no obelisk line joins the $455 BUY NOW list, and state that the W2 motion question is NOT settled by this and is opened separately as Q77. No compute, no sweep, no new accuracy number, and nothing in this item is scored against a gate.",
+ "param_marks": {
+  "Q34D": "MEASURED, PASS -- gate ge -0.01, metric -0.0017 +- 0.0018 sem over 8 draws",
+  "Q27E": "MEASURED -- common-mode sweep over sd 0.0 to 0.4; penalty 0.0055, below the combined sd 0.00723",
+  "retention_0.98": "would have been CHOSEN, not measured -- it was the claim under test and is now moot",
+  "recapture_retention": "would have been ASSUMED and swept over 0.40/0.60/0.80 -- moot",
+  "tier_2_reference": "MEASURED (reference-guided consensus 0.9882 at coverage 20)",
+  "BOM": "unchanged. No obelisk line is added; the $455 BUY NOW list is untouched by this closure",
+  "premise_problem": "the brief reintroduced a mechanism Q34D had already removed from the BOM, and cited Q27E for the opposite of what Q27E measured"
+ },
+ "seed": 1337,
+ "wall_s": 0.001584768295288086,
+ "t": "2026-11-21 11:22:25",
+ "detail": {
+  "STATUS": "CLOSED WITHOUT COMPUTE",
+  "no_gate_registered": "deliberate. The 0.90 stopper gate was never written because the experiment is not being run. A reader should not infer that a gate was weakened.",
+  "the_question_as_posed": "Does stopper-anchored flossing (common-mode sd 0.00, per-pass retention 0.98 CHOSEN) at nominal N = 5 clear 0.90 with at least 6 of 8 draws, and does it beat free recapture (retention 0.60 ASSUMED) by more than one combined sd?",
+  "closed_by": "Q34D",
+  "Q34D_gate": "ge -0.01",
+  "Q34D_metric": -0.0016764322916666648,
+  "Q34D_verdict": "PASS",
+  "Q34D_reading": "cross-molecule 5x minus per-molecule N=5 = -0.0017 +- 0.0018 sem over 8 draws, gate >= -0.01 -> CLEARS",
+  "Q34D_registered_consequence": "the exotic re-read mechanism -- rolling circle, recapture, shuttling -- comes OUT of the BOM, because N = 5 is delivered by SAMPLE DEPTH rather than by hardware",
+  "why_the_stopper_cannot_win": "the interval straddles zero, so five different molecules read once each is indistinguishable from one molecule read five times. Coverage costs nothing -- no anchor, no polymerase, no voltage protocol, no chemistry. The stopper's BEST case, perfect independent re-reads at retention 0.98, is therefore a TIE with something already free. A tie against free, bought with an anchor and a protocol, is a loss. The item cannot return a positive even in principle.",
+  "Q27E_common_mode_curve": {
+   "0.00": {
+    "N1": 0.8315,
+    "N5": 0.9245,
+    "gain": 0.093
+   },
+   "0.05": {
+    "N1": 0.8429,
+    "N5": 0.9304,
+    "gain": 0.0875
+   },
+   "0.10": {
+    "N1": 0.8429,
+    "N5": 0.9304,
+    "gain": 0.0875
+   },
+   "0.20": {
+    "N1": 0.8429,
+    "N5": 0.9304,
+    "gain": 0.0875
+   },
+   "0.40": {
+    "N1": 0.8429,
+    "N5": 0.9304,
+    "gain": 0.0875
+   }
+  },
+  "Q27E_penalty_from_common_mode": 0.005500000000000005,
+  "Q27E_penalty_in_combined_sd": 0.7605948291746045,
+  "Q27E_note_verbatim_opening": "N=5 stops being worth its yield cost above a common-mode sd of None",
+  "the_premise_problem": "the brief presented C2 -- 'RCA off a circle does not deliver the re-read ladder' -- as ALREADY MEASURED, citing Q27E. Q27E measured the opposite: the common-mode penalty is 0.0055, below the combined sd of 0.00723, and N=5 accuracy is HIGHER at common-mode sd 0.05 (0.9304) than at sd 0.0 (0.9245). The common-mode argument is Q27E's HYPOTHESIS field and its measurement disconfirmed it. The brief quoted the row and truncated it immediately before the refuting number.",
+  "C3_VERDICT": "DEAD",
+  "C3_what_died": "the claim that the obelisk year contributes an idea -- a closed or bulky trailing element that anchors the molecule and converts recapture from best-effort into guaranteed. There is nothing for an anchor to guarantee, because what it would guarantee is already free. It died to this project's own measurement rather than to an argument, which is the right way for it to go.",
+  "closure_count": "the fourth independent closure of the obelisk-to-hardware link: template, brake, re-read source, readout geometry. Each died to something already in these files.",
+  "what_survives": "the obelisk's role in the rig is the TIER 2 reference target and nothing else -- reference-guided consensus 0.9882 at coverage 20, which requires that you already know what you are looking at. An assembled, circularity-confirmed, RNase-R-resistant obelisk with a verified feature table is a reference almost nobody building a garage rig has. A scientific first for the instrument, not a hardware gain.",
+  "BOM_consequence": "no obelisk line is added to the BUY NOW list, which stands at $455 and is untouched by this closure. An obelisk template line belongs in the DEFERRED table gated on M3 passing, as a Tier 2 demonstration target and not as a route to de novo.",
+  "NOT_settled_by_this": "whether an anchored molecule can be flossed back and forth without a motor and still be SCANNED rather than held at one register. That is a motion question, it belongs to W2, and it is one of the two binding walls. It is opened separately as Q77, on its own terms, and is NOT run under a gate registered for this item.",
+  "compute_spent_s": 0.0,
+  "compute_reallocated_to": "Q75",
+  "reading": "Q76 CLOSED WITHOUT COMPUTE. Q34D already measured cross-molecule 5x minus per-molecule N=5 at -0.0017 +- 0.0018 and PASSED its ge -0.01 gate, which by its own registered text takes rolling circle, recapture and shuttling OUT of the BOM: N=5 is delivered by sample depth. The stopper's best case is a tie with something already free, so the item cannot return a positive. Separately, C2 misread Q27E, whose common-mode penalty is 0.0055 (0.76 combined sd) with N=5 HIGHER at common-mode sd 0.05 than at 0.0. C3 is DEAD -- the fourth obelisk-to-hardware closure. The obelisk survives as the Tier 2 reference target only; the $455 BUY NOW list is unchanged. W2 motion is NOT settled here and is opened as Q77."
+ },
+ "rows": []
+}
