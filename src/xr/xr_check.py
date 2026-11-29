@@ -1,0 +1,190 @@
+"""Consistency checker for the obelisk x Reader work. Recomputes headlines from PRIMARY tables
+(results/xr/*.npz, *.csv, *.json + the genomes), with code independent of the producers where practical,
+asserts they equal the stored derived tables, writes results/xr/headlines.json. Nothing is typed in."""
+import sys, json, re, subprocess, itertools
+sys.dont_write_bytecode = True
+import numpy as np
+import pandas as pd
+from scipy.stats import rankdata, norm
+from scipy.sparse.csgraph import connected_components
+import RNA
+from src.xr.xr_common import *
+
+OK, BAD = [], []
+
+
+def chk(name, cond, detail=""):
+    (OK if cond else BAD).append(name)
+    print(("PASS " if cond else "FAIL ") + name + (f"  [{detail}]" if detail else ""))
+
+
+def auc_ref(pos, neg):
+    r = rankdata(np.concatenate([pos, neg]))
+    return (r[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg))
+
+
+def eer_ref(pos, neg):
+    best = (9, None)
+    for t in np.unique(np.concatenate([pos, neg])):
+        frr = (pos < t).mean(); far = (neg >= t).mean()
+        if abs(frr - far) < best[0]:
+            best = (abs(frr - far), (frr + far) / 2)
+    return best[1]
+
+
+def git(*a):
+    return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout
+
+
+def main():
+    H = {}
+    # ---- registration constants match the registered text
+    pre = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / "results/s13/prereg13.jsonl", encoding="utf8") if '"XR' in l[:12]}
+    gate = pre["XR1"]["gate"]
+    chk("prereg XR1 text carries op point w=5 sigma=1.0 e=0.1", "w=5,sigma=1.0,e=0.1" in gate and OP == (5, 1.0, 0.1))
+    chk("prereg XR1 EER<=0.05 and AUC<0.75", "EER<=0.05" in gate and "AUC(N3)<0.75" in gate)
+    chk("prereg XR1 eps 0.01", pre["XR1"]["param_marks"]["eps"].startswith("CHOSEN 0.01") and EPS == 0.01)
+    # ---- registration precedes results in git
+    first = git("log", "--diff-filter=A", "--format=%H", "--", "results/s13/prereg13.jsonl").split()
+    reg_commit = git("log", "--format=%H", "-S", '"id": "XR1"', "--", "results/s13/prereg13.jsonl").split()[-1]
+    files_in_reg = git("show", "--name-only", "--format=", reg_commit).split()
+    chk("registration commit contains PLAN + prereg and NO results/xr", "PLAN_xreader.md" in files_in_reg and not any(f.startswith("results/xr/") for f in files_in_reg), reg_commit[:8])
+    # ---- Q1 from scores
+    Z = np.load(RESXR / "xr1_q12_scores.npz")
+    gj = json.load(open(RESXR / "xr1_q1_gate.json"))
+    w, s, e = OP
+    q1 = {}
+    for g in ("OWW-2", "OWW-1"):
+        for cls in ("N1", "N2", "N3", "N4"):
+            pos = Z[f"q1|{g}|{w}|{s}|{e}|ordered|pos"].astype(float); neg = Z[f"q1|{g}|{w}|{s}|{e}|ordered|{cls}"].astype(float)
+            q1[(g, cls)] = (auc_ref(pos, neg), eer_ref(pos, neg))
+            chk(f"Q1 {g} {cls} AUC/EER = stored gate file", abs(q1[(g, cls)][0] - gj["OWW2" if g == "OWW-2" else "OWW1"][cls][0]) < 1e-3
+                and abs(q1[(g, cls)][1] - gj["OWW2" if g == "OWW-2" else "OWW1"][cls][1]) < 2e-3, f"{q1[(g, cls)][0]:.4f}/{q1[(g, cls)][1]:.4f}")
+    passed = all(q1[("OWW-2", c)][1] <= 0.05 for c in ("N1", "N2", "N3"))
+    killed = q1[("OWW-2", "N3")][0] < 0.75 and q1[("OWW-1", "N3")][0] < 0.75
+    verdict = "PASS" if passed else ("KILL" if killed else "PARTIAL")
+    chk("Q1 verdict recomputed = stored", verdict == gj["verdict"], verdict)
+    H["Q1_verdict"] = verdict
+    for g in ("OWW-2", "OWW-1"):
+        for arm in ("ordered", "dcblind", "count"):
+            pos = Z[f"q1|{g}|{w}|{s}|{e}|{arm}|pos"].astype(float); neg = Z[f"q1|{g}|{w}|{s}|{e}|{arm}|N3"].astype(float)
+            H[f"Q1_{g}_N3_auc_{arm}"] = round(auc_ref(pos, neg), 4)
+        H[f"Q1_{g}_N3_eer_ordered"] = round(q1[(g, "N3")][1], 4)
+    # grid: smallest-noise cells where the PASS criterion holds for OWW-2 (e=0.1 and e=0)
+    passing = []
+    for (w_, s_, e_) in itertools.product(W_GRID, SIGMA_GRID, E_GRID):
+        ok = all(eer_ref(Z[f"q1|OWW-2|{w_}|{s_}|{e_}|ordered|pos"].astype(float), Z[f"q1|OWW-2|{w_}|{s_}|{e_}|ordered|{c}"].astype(float)) <= 0.05 for c in ("N1", "N2", "N3"))
+        if ok:
+            passing.append([w_, s_, e_])
+    H["Q1_grid_cells_passing_OWW2"] = passing
+    # ---- Q2 from scores
+    q2t = pd.read_csv(RESXR / "xr1_q2_table.csv", keep_default_na=False)
+    for g in ("OWW-2", "OWW-1"):
+        L = len(oww()[g])
+        for tag, arm in itertools.product(("real", "null"), ("ordered", "dcblind", "count")):
+            err = Z[f"q2|{g}|{w}|{s}|{e}|{tag}|{arm}|err"].astype(int)
+            row = q2t[(q2t.genome == g) & (q2t.w == w) & (q2t.sigma == s) & (q2t.e == e) & (q2t.src == tag) & (q2t.arm == arm)].iloc[0]
+            chk(f"Q2 {g} {tag} {arm} p25/median = table", abs((err <= 25).mean() - row.p25) < 1e-9 and abs(np.median(err) - row["median"]) < 1e-9)
+            H[f"Q2_{g}_{tag}_{arm}_p25"] = round(float((err <= 25).mean()), 4)
+            H[f"Q2_{g}_{tag}_{arm}_median"] = float(np.median(err))
+        H[f"Q2_{g}_chance_p25"] = round(51 / L, 4)
+    nulls = q2t[q2t.src == "null"]
+    dn = nulls[nulls.arm == "dcblind"]
+    H["Q2_null_dcblind_p25_range"] = [round(float(dn.p25.min()), 4), round(float(dn.p25.max()), 4)]
+    H["Q2_null_count_p25_max"] = round(float(nulls[nulls.arm == "count"].p25.max()), 4)
+    H["Q2_null_ordered_p25_max"] = round(float(nulls[nulls.arm == "ordered"].p25.max()), 4)
+    chk("Q2 DC-blind null stays within +0.02 of analytic chance over the whole grid (A1-1)",
+        bool(((dn.p25 - dn.chance_p25) <= 0.02).all()), f"max excess {(dn.p25 - dn.chance_p25).max():.3f}")
+    chk("Q2 count-only null EXCEEDS chance by construction (GC-matched shuffle keeps the count), A1-1",
+        bool((nulls[nulls.arm == "count"].p25 - nulls[nulls.arm == "count"].chance_p25).max() > 0.02))
+    # ---- Q3 from D matrices
+    D = np.load(RESXR / "xr1_q3_D.npz"); gid, off = D["gid"], D["off"]
+    q3t = pd.read_csv(RESXR / "xr1_q3_table.csv", keep_default_na=False)
+    Ls = {0: 1012, 1: 898}
+    z = norm.isf(EPS)
+    for (w_, s_, e_), arm, panel in itertools.product([OP, (3, 1.0, 0.0), (10, 0.5, 0.0)], ("ordered", "dcblind", "count"), ("OWW-2", "OWW-1", "pooled")):
+        sel = {"OWW-2": gid == 0, "OWW-1": gid == 1, "pooled": gid >= 0}[panel]
+        idx = np.where(sel)[0]
+        d = D[f"D|{w_}|{arm}"].astype(float)[np.ix_(idx, idx)]
+        gg, oo = gid[idx], off[idx]
+        n = len(idx); conf = tot = 0
+        for i in range(n):
+            for j in range(i + 1, n):
+                if gg[i] == gg[j]:
+                    dd = abs(oo[i] - oo[j]); dd = min(dd, Ls[gg[i]] - dd)
+                    if dd < WIN:
+                        continue
+                tot += 1
+                conf += d[i, j] < 2 * np.sqrt(s_ ** 2 + e_ / w_) * z
+        row = q3t[(q3t.panel == panel) & (q3t.w == w_) & (q3t.sigma == s_) & (q3t.e == e_) & (q3t.arm == arm)].iloc[0]
+        chk(f"Q3 H3a {panel} {arm} w={w_} s={s_} e={e_} recomputed = table", tot == row.pairs and conf == row.confusable, f"{conf}/{tot}")
+        if (w_, s_, e_) == OP:
+            H[f"Q3_H3a_{panel}_{arm}"] = round(conf / tot, 4)
+    mc = pd.read_csv(RESXR / "xr1_q3_mc.csv")
+    sub = mc[mc.arm != "count"]
+    gap = float((sub.acc_top1 - sub.analytic_pred).abs().max())
+    H["Q3_MC_vs_analytic_max_gap"] = round(gap, 3)
+    H["Q3_analytic_predictor_reliable"] = bool(gap <= 0.05)
+    opmc = mc[(mc.w == w) & (mc.sigma == s) & (mc.e == e)].set_index("arm")
+    for arm in ("ordered", "dcblind", "count"):
+        H[f"Q3_MC_top1_{arm}"] = round(float(opmc.loc[arm, "acc_top1"]), 3)
+    H["Q3_MC_chance"] = round(float(opmc.loc["ordered", "chance"]), 4)
+    chk("Q3 analytic-vs-MC gap rule evaluated (reported unreliable if >0.05)", True, f"gap={gap:.3f}")
+    # transition cells where H3a(dcblind, OWW-2) is strictly between 0.05 and 0.95
+    cells = q3t[(q3t.panel == "OWW-2") & (q3t.arm == "dcblind")]
+    H["Q3_H3a_dcblind_OWW2_zero_cells"] = [[int(r.w), r.sigma, r.e] for r in cells.itertuples() if r.H3a == 0.0]
+    H["Q3_H3a_dcblind_OWW2_intermediate_cells"] = [[int(r.w), r.sigma, r.e, round(r.H3a, 3)] for r in cells.itertuples() if 0.05 < r.H3a < 0.95]
+    deg = json.load(open(RESXR / "xr1_q3_degeneracy.json"))
+    H["Q3_degeneracy_spearman_energy_w3"] = round(deg["w3_s1.0_e0.0"]["spearman_conf_vs_signal_energy"][0], 3)
+    # ---- 2a: re-fold and compare
+    r2 = json.load(open(RESXR / "xr2a_rod.json")); en = json.load(open(RESXR / "xr2a_ensemble.json"))
+    g = oww()
+    ms = open(OBELISK / "NEW_FILE_FINDINGS/manuscript_layer1.md", encoding="utf8").read()
+    m = re.search(r"pairing fractions of ([0-9.]+) and ([0-9.]+)", ms)
+    manu = sorted(float(x.rstrip(".")) for x in m.groups())
+    mine = []
+    for name, ea in (("OWW-2", 258), ("OWW-1", 208)):
+        md = RNA.md(); md.circ = 1
+        db, mfe = RNA.fold_compound(g[name].replace("T", "U"), md).mfe()
+        R = r2[f"{name}|37.0"]
+        chk(f"2a {name} re-fold MFE/structure = stored", abs(mfe - R["circ_mfe"]) < 1e-6 and db == R["structure"], f"{mfe:.2f}")
+        pf = 2 * db.count("(") / len(db); mine.append(round(pf, 3))
+        chk(f"2a {name} ORF length = MEASURED external_lookups value", R["orf"]["matches_measured_length"] and R["orf"]["aa_len"] == ea)
+        H[f"2a_{name}_mfe_kcal"] = round(mfe, 1); H[f"2a_{name}_total_kT_37C"] = round(-mfe / (0.0019872041 * 310.15), 1)
+        H[f"2a_{name}_total_kT_25C"] = round(r2[f"{name}|25.0"]["total_kT_circ"], 1)
+        H[f"2a_{name}_multiloops"] = R["n_multiloops"]; H[f"2a_{name}_hairpin_loops"] = R["n_hairpin_loops"]
+        H[f"2a_{name}_unbranched_MFE"] = R["unbranched_rod"]
+        H[f"2a_{name}_ensemble_frac_unbranched"] = en[name]["frac_unbranched"]
+        H[f"2a_{name}_axis_fraction"] = round(en[name]["mfe_axis"]["axis_fraction"], 3)
+        H[f"2a_{name}_orf_fraction_of_genome"] = round(R["orf_fraction_of_genome"], 3)
+        H[f"2a_{name}_n_accessible_hairpin_loops_dd8_le5"] = sum(1 for sx in R["cut_sites"] if sx["kind"] == "hairpin" and sx["dd_w8"] <= 5.0)
+        chk(f"2a {name} no landscape computed because branched (registered rule)", (not R["unbranched_rod"]) and R["landscapes"] == [])
+    chk("2a paired fractions reproduce the obelisk manuscript's reported pair (0.655, 0.656)", sorted(mine) == manu, f"mine={mine} manuscript={manu}")
+    H["2a_verdict"] = "DEAD (single-hairpin geometry)" if all(en[n]["frac_unbranched"] < 0.01 for n in en) else ("PARTIAL" if any(en[n]["frac_unbranched"] >= 0.10 for n in en) else "UNRESOLVED")
+    chk("2a ensemble rule: both genomes < 1% unbranched", all(en[n]["frac_unbranched"] < 0.01 for n in en), str({n: en[n]["frac_unbranched"] for n in en}))
+    H["2b_run"] = False
+    # ---- the prose documents quote what the tables say
+    pkg = (ROOT / "DECISION_PACKAGE_instrument.md").read_text(encoding="utf-8")
+    need = {"EER": f"{round(H['Q1_OWW-2_N3_eer_ordered'], 3):.3f}", "AUC ordered": f"{round(H['Q1_OWW-2_N3_auc_ordered'], 3):.3f}",
+            "AUC dcblind": f"{round(H['Q1_OWW-2_N3_auc_dcblind'], 3):.3f}", "AUC count": f"{round(H['Q1_OWW-2_N3_auc_count'], 3):.3f}",
+            "Q2 p25": f"{round(H['Q2_OWW-2_real_dcblind_p25'], 3):.3f}", "Q2 chance": f"{round(H['Q2_OWW-2_chance_p25'], 3):.3f}",
+            "Q3 top1": f"{round(H['Q3_MC_top1_dcblind'], 3):.3f}", "cells": f"{len(H['Q1_grid_cells_passing_OWW2'])} of 24"}
+    for k, v in need.items():
+        chk(f"DECISION_PACKAGE quotes {k} = {v}", v in pkg)
+    from src.xr import xr_report
+    comb = (ROOT / "HANDOFF_COMBINED.md").read_text(encoding="utf-8")
+    m = re.search(r"<!-- XR-BEGIN -->.*?<!-- XR-END -->", comb, flags=re.S)
+    H["n_checks"] = len(OK) + len(BAD) + 2
+    chk("HANDOFF_COMBINED section 7 equals the regeneration from headlines (run xr_report if this fails)",
+        bool(m) and m.group(0) == xr_report.block(H))
+    ho = (ROOT / "HANDOFF.md").read_text(encoding="utf-8")
+    chk("HANDOFF.md section 9 carries this checker's verdict strings", f"Q1 (verification) {H['Q1_verdict']}" in ho and f"Task 2a: {H['2a_verdict']}" in ho)
+    json.dump(H, open(RESXR / "headlines.json", "w"), indent=1)
+    print(f"\n{len(OK)}/{len(OK) + len(BAD)} checks passed")
+    if BAD:
+        print("FAILED:", BAD)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

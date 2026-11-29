@@ -1,0 +1,187 @@
+{
+ "Q1_verdict": "PARTIAL",
+ "Q1_OWW-2_N3_auc_ordered": 0.8857,
+ "Q1_OWW-2_N3_auc_dcblind": 0.8899,
+ "Q1_OWW-2_N3_auc_count": 0.5029,
+ "Q1_OWW-2_N3_eer_ordered": 0.1978,
+ "Q1_OWW-1_N3_auc_ordered": 0.8848,
+ "Q1_OWW-1_N3_auc_dcblind": 0.887,
+ "Q1_OWW-1_N3_auc_count": 0.5077,
+ "Q1_OWW-1_N3_eer_ordered": 0.198,
+ "Q1_grid_cells_passing_OWW2": [
+  [
+   1,
+   0.5,
+   0.0
+  ],
+  [
+   1,
+   0.5,
+   0.1
+  ],
+  [
+   1,
+   1.0,
+   0.0
+  ],
+  [
+   1,
+   1.0,
+   0.1
+  ],
+  [
+   3,
+   0.5,
+   0.0
+  ],
+  [
+   3,
+   0.5,
+   0.1
+  ],
+  [
+   5,
+   0.5,
+   0.0
+  ]
+ ],
+ "Q2_OWW-2_real_ordered_p25": 0.1805,
+ "Q2_OWW-2_real_ordered_median": 205.0,
+ "Q2_OWW-2_real_dcblind_p25": 0.1655,
+ "Q2_OWW-2_real_dcblind_median": 209.0,
+ "Q2_OWW-2_real_count_p25": 0.071,
+ "Q2_OWW-2_real_count_median": 256.0,
+ "Q2_OWW-2_null_ordered_p25": 0.0602,
+ "Q2_OWW-2_null_ordered_median": 252.0,
+ "Q2_OWW-2_null_dcblind_p25": 0.05,
+ "Q2_OWW-2_null_dcblind_median": 251.0,
+ "Q2_OWW-2_null_count_p25": 0.0653,
+ "Q2_OWW-2_null_count_median": 248.0,
+ "Q2_OWW-2_chance_p25": 0.0504,
+ "Q2_OWW-1_real_ordered_p25": 0.1983,
+ "Q2_OWW-1_real_ordered_median": 180.5,
+ "Q2_OWW-1_real_dcblind_p25": 0.1908,
+ "Q2_OWW-1_real_dcblind_median": 183.0,
+ "Q2_OWW-1_real_count_p25": 0.0703,
+ "Q2_OWW-1_real_count_median": 209.0,
+ "Q2_OWW-1_null_ordered_p25": 0.0583,
+ "Q2_OWW-1_null_ordered_median": 221.5,
+ "Q2_OWW-1_null_dcblind_p25": 0.0527,
+ "Q2_OWW-1_null_dcblind_median": 223.0,
+ "Q2_OWW-1_null_count_p25": 0.066,
+ "Q2_OWW-1_null_count_median": 211.0,
+ "Q2_OWW-1_chance_p25": 0.0568,
+ "Q2_null_dcblind_p25_range": [
+  0.043,
+  0.0635
+ ],
+ "Q2_null_count_p25_max": 0.1125,
+ "Q2_null_ordered_p25_max": 0.077,
+ "Q3_H3a_OWW-2_ordered": 0.9997,
+ "Q3_H3a_OWW-1_ordered": 0.9996,
+ "Q3_H3a_pooled_ordered": 0.9993,
+ "Q3_H3a_OWW-2_dcblind": 1.0,
+ "Q3_H3a_OWW-1_dcblind": 0.9996,
+ "Q3_H3a_pooled_dcblind": 0.9995,
+ "Q3_H3a_OWW-2_count": 1.0,
+ "Q3_H3a_OWW-1_count": 1.0,
+ "Q3_H3a_pooled_count": 1.0,
+ "Q3_MC_vs_analytic_max_gap": 0.486,
+ "Q3_analytic_predictor_reliable": false,
+ "Q3_MC_top1_ordered": 0.212,
+ "Q3_MC_top1_dcblind": 0.204,
+ "Q3_MC_top1_count": 0.01,
+ "Q3_MC_chance": 0.0052,
+ "Q3_H3a_dcblind_OWW2_zero_cells": [
+  [
+   1,
+   0.5,
+   0.0
+  ],
+  [
+   1,
+   0.5,
+   0.1
+  ],
+  [
+   1,
+   1.0,
+   0.0
+  ],
+  [
+   1,
+   1.0,
+   0.1
+  ],
+  [
+   3,
+   0.5,
+   0.0
+  ],
+  [
+   3,
+   0.5,
+   0.1
+  ],
+  [
+   5,
+   0.5,
+   0.0
+  ],
+  [
+   5,
+   0.5,
+   0.1
+  ]
+ ],
+ "Q3_H3a_dcblind_OWW2_intermediate_cells": [
+  [
+   3,
+   1.0,
+   0.0,
+   0.395
+  ],
+  [
+   3,
+   1.0,
+   0.1,
+   0.509
+  ],
+  [
+   10,
+   0.5,
+   0.0,
+   0.406
+  ],
+  [
+   10,
+   0.5,
+   0.1,
+   0.467
+  ]
+ ],
+ "Q3_degeneracy_spearman_energy_w3": -0.973,
+ "2a_OWW-2_mfe_kcal": -298.9,
+ "2a_OWW-2_total_kT_37C": 485.0,
+ "2a_OWW-2_total_kT_25C": 650.4,
+ "2a_OWW-2_multiloops": 4,
+ "2a_OWW-2_hairpin_loops": 9,
+ "2a_OWW-2_unbranched_MFE": false,
+ "2a_OWW-2_ensemble_frac_unbranched": 0.0,
+ "2a_OWW-2_axis_fraction": 0.858,
+ "2a_OWW-2_orf_fraction_of_genome": 0.765,
+ "2a_OWW-2_n_accessible_hairpin_loops_dd8_le5": 5,
+ "2a_OWW-1_mfe_kcal": -273.9,
+ "2a_OWW-1_total_kT_37C": 444.4,
+ "2a_OWW-1_total_kT_25C": 597.7,
+ "2a_OWW-1_multiloops": 3,
+ "2a_OWW-1_hairpin_loops": 15,
+ "2a_OWW-1_unbranched_MFE": false,
+ "2a_OWW-1_ensemble_frac_unbranched": 0.001,
+ "2a_OWW-1_axis_fraction": 0.602,
+ "2a_OWW-1_orf_fraction_of_genome": 0.695,
+ "2a_OWW-1_n_accessible_hairpin_loops_dd8_le5": 11,
+ "2a_verdict": "DEAD (single-hairpin geometry)",
+ "2b_run": false,
+ "n_checks": 73
+}

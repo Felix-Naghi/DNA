@@ -369,6 +369,24 @@ def _twelfth():
 
 
 # ---------------------------------------------------------------------------
+def _xreader():
+    """Section 9: the obelisk x Reader work (PLAN_xreader.md). Every number is read from results/xr/headlines.json,
+    which src/xr/xr_check.py recomputes from primary tables; nothing is typed here."""
+    p = ROOT / "results" / "xr" / "headlines.json"
+    if not p.exists():
+        return ["* obelisk x Reader: results/xr/headlines.json not found; run `python -m src.xr.xr_check`."]
+    h = json.loads(p.read_text(encoding="utf-8"))
+    ncell = len(h["Q1_grid_cells_passing_OWW2"])
+    return [
+        f"* Plan + premise ledger: `PLAN_xreader.md` (P1-P11), rows XR0/XR1/XR2A/XR2B in prereg13.jsonl; synthesis in `HANDOFF_COMBINED.md` section 7. Checker: {h['n_checks']} checks, `python -m src.xr.xr_check`.",
+        f"* **Task 1 Q1 (verification) {h['Q1_verdict']}** at the registered operating point (w=5, sigma=1.0, e=0.1, CHOSEN): OWW-2 N3 AUC {h['Q1_OWW-2_N3_auc_ordered']}, EER {h['Q1_OWW-2_N3_eer_ordered']}; gate needs EER <= 0.05. Passes in {ncell}/24 grid cells [w, sigma, e]: {h['Q1_grid_cells_passing_OWW2']}. Idealised model (no registry/hopping), so an upper bound.",
+        f"* GC control: DC-blind AUC {h['Q1_OWW-2_N3_auc_dcblind']} vs ordered {h['Q1_OWW-2_N3_auc_ordered']}; count-only {h['Q1_OWW-2_N3_auc_count']} (chance 0.5). The information is order, not GC. OWW-1 reported separately: ordered {h['Q1_OWW-1_N3_auc_ordered']}.",
+        f"* Q2 localisation (OWW-2, op point): P(err<=25) {h['Q2_OWW-2_real_dcblind_p25']} DC-blind vs chance {h['Q2_OWW-2_chance_p25']}; median error {h['Q2_OWW-2_real_dcblind_median']:.0f} nt. DC-blind null {h['Q2_null_dcblind_p25_range'][0]}-{h['Q2_null_dcblind_p25_range'][1]} (chance).",
+        f"* Q3 discrimination: confusable non-overlapping pairs at eps 0.01 (DC-blind, op point) {h['Q3_H3a_pooled_dcblind']}; Monte Carlo 192-way top-1 {h['Q3_MC_top1_dcblind']} vs chance {h['Q3_MC_chance']}. Analytic predictor UNRELIABLE (max gap {h['Q3_MC_vs_analytic_max_gap']}). Confusability tracks trace signal energy (Spearman {h['Q3_degeneracy_spearman_energy_w3']}).",
+        f"* **Task 2a: {h['2a_verdict']}.** Circular MFE folds (md.circ=1, Turner 2004) are BRANCHED: OWW-2 {h['2a_OWW-2_multiloops']} multiloops / {h['2a_OWW-2_hairpin_loops']} hairpin loops, OWW-1 {h['2a_OWW-1_multiloops']} / {h['2a_OWW-1_hairpin_loops']}; unbranched in {h['2a_OWW-2_ensemble_frac_unbranched']} and {h['2a_OWW-1_ensemble_frac_unbranched']} of 1000 ensemble samples. Total {h['2a_OWW-2_total_kT_37C']} kT (OWW-2), {h['2a_OWW-1_total_kT_37C']} kT (OWW-1) at 37 C. XR2B not run.",
+    ]
+
+
 def main() -> None:
     ts = time.strftime("%Y-%m-%d %H:%M:%S")
     L = [
@@ -402,6 +420,8 @@ def main() -> None:
     L += _eleventh()
     L += ["", "## 8. Session 13, twelfth brief (Q75-Q76)", ""]
     L += _twelfth()
+    L += ["", "## 9. Obelisk x Reader (2026-11-28; read from results/xr/headlines.json)", ""]
+    L += _xreader()
     L += ["", "---", "",
           "Sections in report13.md, for when a specific number is needed: "
           "(51) joint-region verdict, (52) bench protocol + EVI, (53) MoS2 "
@@ -413,6 +433,9 @@ def main() -> None:
         L = L[:keep] + ["", f"_TRUNCATED at {MAX_LINES} lines by "
                             f"handoff13.MAX_LINES; {len(L) - keep} line(s) "
                             f"dropped. This file is capped on purpose._"]
+    # naming: no bare "Path C" (HANDOFF_COMBINED s2, DECISION_PACKAGE_instrument.md)
+    import re as _re
+    L = [_re.sub(r"\bPATH C\b", "SiN-BARCODE [Q69D 'Path C']", ln) for ln in L]
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
     log(f"handoff13: wrote {OUT} ({len(L)} lines)")
 

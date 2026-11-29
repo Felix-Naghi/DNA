@@ -1,6 +1,6 @@
 # HANDOFF -- orient from this file
 
-_Regenerated 2026-11-21 13:18:17 after every queue item, from results/s13/raw/*.json. Under 150 lines by construction._
+_Regenerated 2026-11-28 20:22:21 after every queue item, from results/s13/raw/*.json. Under 150 lines by construction._
 
 **Standing rule (Q66d).** Agents orient from HANDOFF.md. Never read report13.md or findings13.jsonl to orient -- report13.md is ~330 kB and findings13.jsonl ~540 kB, both append-only. Pull specific rows with `grep`/`jq` by id; never `cat` a findings file.
 
@@ -41,7 +41,7 @@ The cheap $20 arm at N = 3 re-reads: **0.8974 +- 0.0014**, blockade 0.25 MEASURE
 - **2D path:** ELECTROCHEMICAL PORE FORMATION IN MONOLAYER MoS2 IS UNVERIFIED. CBD -- the process this entire project was built around -- does not transfer to a monolayer (Q64B). Its replacement needs no new equipment, which is why the verdict is GARAGE rather than WET LAB, but this report has REASONED it from the
 - **Protein path:** the ENZYME MOTOR. Q55D measured that free coverage does not substitute for it: depth cannot recover bases that were never sampled, and without a motor an unretarded transit samples almost none of them. An enzyme means ex
 - **Joint region (Q67B):** NON-EMPTY (conditionally, and not for a monolayer)
-- **Decision (Q69D):** PATH C -- SiN coarse tasks and designed barcodes
+- **Decision (Q69D):** SiN-BARCODE [Q69D 'Path C'] -- SiN coarse tasks and designed barcodes
 
 ## 5. Queue position
 
@@ -53,7 +53,7 @@ The cheap $20 arm at N = 3 re-reads: **0.8974 +- 0.0014**, blockade 0.25 MEASURE
 
 ## 6. The single next decision
 
-**BUILD PATH C -- the $335 SiN rig, sold as a designed-barcode reader and coarse-task instrument, not as a sequencer.**
+**BUILD SiN-BARCODE [Q69D 'Path C'] -- the $335 SiN rig, sold as a designed-barcode reader and coarse-task instrument, not as a sequencer.**
 
 **Buy:** nothing new for the decision. $120 of oligos for the first measurement (one poly-dA 40-mer, one defined mixed 40-mer). The rig, the chips, the salt and the electrodes are already counted in the $335. Do NOT buy the $2500 front end, the MoS2 film or the ionic liquid until the first measurement is back.
 
@@ -87,9 +87,18 @@ The cheap $20 arm at N = 3 re-reads: **0.8974 +- 0.0014**, blockade 0.25 MEASURE
 * **Q75C THE GATE (whether to solder): NO HOME-BUILDABLE FRONT END REACHES 0.90.** No i_white >= 0.03 pA/rtHz reaches 0.90 on either class at any N <= 10. 120 rows scanned, 0 met the 6-of-8 draw rule; best ignoring that rule 0.756. KILL CONDITION FIRED: build the front end to REPLACE ASSUMED ROWS WITH MEASUREMENTS, not as a de-novo route.
 * **Q75A solid-state is INERT in the front end.** The whole 8x amplifier sweep (0.120 -> 0.015) spans 0.0165 = 2.3 combined sd; 0 of 84 rows clear 0.90. The pore's OWN thermal noise floors i_white at ~0.023 pA/rtHz, so soldering cannot go below it. This class binds on s_b, not the amp.
 * **Q75B protein is steep, and the threshold is BELOW BOM line 14's spec.** At the bracket top 0.020 pA/rtHz is UNRESOLVED even at N=10 (0.9076, 7/8 draws); 0.015 clears (N=3 0.9066 7/8, N=5 0.9305 8/8, N=10 0.9533 8/8). HARNESS CHECK: section 40b replicated EXACTLY, delta 0.0000 at all four overlapping amps.
-* **Q75D BOM line 14 ($2500): KEEP line 14 DEFERRED** on the registered max-over-classes metric (0.2079 = 28.8 combined sd). BUT IT SPLITS BY CLASS: protein 28.8 sd vs solid-state 0.7 sd. **On PATH C (SiN, the chosen build) line 14 buys under one combined sd -- i.e. nothing.** It is only a real purchase if the protein path is revived.
+* **Q75D BOM line 14 ($2500): KEEP line 14 DEFERRED** on the registered max-over-classes metric (0.2079 = 28.8 combined sd). BUT IT SPLITS BY CLASS: protein 28.8 sd vs solid-state 0.7 sd. **On SiN-BARCODE [Q69D 'Path C'] (SiN, the chosen build) line 14 buys under one combined sd -- i.e. nothing.** It is only a real purchase if the protein path is revived.
 * **Q76 CLOSED WITHOUT COMPUTE; C3 is DEAD.** Q34D already measured cross-molecule 5x minus per-molecule N=5 at -0.0017 +- 0.0018 and PASSED its `ge -0.01` gate, which took rolling circle, recapture and shuttling OUT of the BOM: N=5 is delivered by SAMPLE DEPTH. A topological stopper's best case is a TIE with something already free. No 0.90 gate was registered -- the item was not run. Separately, C2 misread Q27E, whose common-mode penalty is 0.0055 (0.76 combined sd) with N=5 HIGHER at common-mode sd 0.05 than at 0.0. The obelisk survives ONLY as the Tier 2 reference target; the $455 BUY NOW list is unchanged.
 * **Q77 OPENED, NOT REGISTERED** (`Q77_BRIEF.md`): can an anchored molecule be SCANNED or only held? W2 motion, measures POSITION not passes. Its gate is a proposal and is deliberately not yet in prereg13.jsonl.
+
+## 9. Obelisk x Reader (2026-11-28; read from results/xr/headlines.json)
+
+* Plan + premise ledger: `PLAN_xreader.md` (P1-P11), rows XR0/XR1/XR2A/XR2B in prereg13.jsonl; synthesis in `HANDOFF_COMBINED.md` section 7. Checker: 73 checks, `python -m src.xr.xr_check`.
+* **Task 1 Q1 (verification) PARTIAL** at the registered operating point (w=5, sigma=1.0, e=0.1, CHOSEN): OWW-2 N3 AUC 0.8857, EER 0.1978; gate needs EER <= 0.05. Passes in 7/24 grid cells [w, sigma, e]: [[1, 0.5, 0.0], [1, 0.5, 0.1], [1, 1.0, 0.0], [1, 1.0, 0.1], [3, 0.5, 0.0], [3, 0.5, 0.1], [5, 0.5, 0.0]]. Idealised model (no registry/hopping), so an upper bound.
+* GC control: DC-blind AUC 0.8899 vs ordered 0.8857; count-only 0.5029 (chance 0.5). The information is order, not GC. OWW-1 reported separately: ordered 0.8848.
+* Q2 localisation (OWW-2, op point): P(err<=25) 0.1655 DC-blind vs chance 0.0504; median error 209 nt. DC-blind null 0.043-0.0635 (chance).
+* Q3 discrimination: confusable non-overlapping pairs at eps 0.01 (DC-blind, op point) 0.9995; Monte Carlo 192-way top-1 0.204 vs chance 0.0052. Analytic predictor UNRELIABLE (max gap 0.486). Confusability tracks trace signal energy (Spearman -0.973).
+* **Task 2a: DEAD (single-hairpin geometry).** Circular MFE folds (md.circ=1, Turner 2004) are BRANCHED: OWW-2 4 multiloops / 9 hairpin loops, OWW-1 3 / 15; unbranched in 0.0 and 0.001 of 1000 ensemble samples. Total 485.0 kT (OWW-2), 444.4 kT (OWW-1) at 37 C. XR2B not run.
 
 ---
 

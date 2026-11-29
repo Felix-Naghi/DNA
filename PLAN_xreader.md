@@ -193,3 +193,13 @@ verdict becomes PARTIAL; < 1% means the branching is robust and the verdict stan
 single-hairpin geometry. (b) report the main axis (longest path in the loop tree) as pairs on the
 axis / total pairs, descriptively. New premise P11: "rod-like" in the obelisk repo means extended
 with ~0.66 pairing, not an unbranched hairpin.
+
+### A1-1 (2026-11-28, after the Q2 grid ran: correction to my own registered wording)
+The Q2 text above says the GC-matched-shuffle null "must return chance". That is wrong for the
+DC-aware arms: the shuffle preserves the window's S count, which is exactly the information the
+ORDERED and COUNT-ONLY decoders use, so they sit above chance on that null by construction
+(observed: count-only null p25 up to 0.112 vs chance 0.05; ordered up to 0.077). The statement
+that holds is: **the DC-BLIND arm returns chance on the shuffle null** (observed p25 0.043-0.064
+over the whole grid). The checker tests that, with a tolerance of +0.02 absolute over the analytic
+chance (a checker tolerance, CHOSEN, not a gate), and records the DC-aware excess as a finding.
+No gate, kill condition or headline moved.

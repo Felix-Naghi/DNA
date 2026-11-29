@@ -51,13 +51,13 @@ content in disguise. Task 1 (`PLAN_xreader.md`) establishes its own baselines.
 
 ## 2. The open decision that blocks everything else: which instrument?
 
-**"Path C" means three different things across these projects:**
+**"Path C" meant three different things across these projects. RENAMED 2026-11-28 (see `DECISION_PACKAGE_instrument.md`); no document should say "Path C" without a qualifier:**
 
-| Where | "Path C" / "Route C" means |
+| Where | old name -> NEW NAME and meaning |
 |---|---|
-| This repo, `HANDOFF.md` section 4 (Q69D) | The **$335 SiN nanopore rig**, sold as a designed-barcode reader, not a sequencer |
-| Tweezer line (project notes, Phase 1) | **Equilibrium fork-sampling magnetic tweezers** |
-| `obelisk/SEQUENCING_ARGUMENT.md` section 3 | Route C: Oblin-1's central third as a possible nucleic-acid channel (needs purified protein) |
+| This repo, `HANDOFF.md` section 4 (Q69D) | **SiN-BARCODE**: the **$335 SiN nanopore rig**, sold as a designed-barcode reader, not a sequencer |
+| Tweezer line (project notes, Phase 1) | **FORK-TWEEZER**: equilibrium fork-sampling magnetic tweezers |
+| `obelisk/SEQUENCING_ARGUMENT.md` section 3 | **OBLIN-CHANNEL** (was Route C): Oblin-1's central third as a possible nucleic-acid channel (needs purified protein) |
 
 And the two DNA Reader lines point opposite ways:
 
@@ -131,7 +131,7 @@ inside a stem gives a nicked stem, not a hairpin), and whether any such loop exi
 the operating force; (e) the rod is ~450-500 bp against a stated read length of ~150 bp and a
 Sinai wall of ~300 bp, and nobody has established whether that wall limits landscape
 measurement or only sequence decoding.
-**Struck: "it reuses the Path C fork simulator".** No fork simulator exists on this machine
+**Struck: "it reuses the Path C fork simulator" (i.e. a FORK-TWEEZER simulator).** No fork simulator exists on this machine
 (grep of `src/`, `registry_sim`, `build/`, `results/`: no unzipping, tweezer or
 Cocco/Monasson code; the only hits are the word "tweezers" in two BOM strings). Task 2b is a
 build from scratch. *First gate:* split into **2a** (fold the OWW circles, no spec needed) and
@@ -201,3 +201,40 @@ These are already identical in both. Keep them that way.
 - ~~This file has not been committed to git.~~ **Premise problem, corrected 2026-11-28:** it
   has been tracked since commit dc49b7ce (`git ls-files` lists it). The brief and this file
   both said otherwise; neither had checked.
+
+<!-- XR-BEGIN -->
+## 7. Obelisk x Reader run, 2026-11-28 (generated from `results/xr/headlines.json`; do not hand-edit)
+
+Plan and gates: `PLAN_xreader.md` (committed before any compute; amendments A2a-1 and A1-1 dated
+and additive). Premise ledger P1-P11 there. Checker: `python -m src.xr.xr_check` (73 checks,
+recomputes from primary tables). Decision package: `DECISION_PACKAGE_instrument.md`.
+
+**What this is NOT.** None of it makes a cheap single-base de novo sequencer (session 13; Q75C).
+Nothing here reopens single-base resolution, and no result below is evidence for the combination.
+
+| item | status | headline (MEASURED in simulation unless marked) |
+|---|---|---|
+| Task 0 premises | CLOSED | 11 premises corrected or sourced (P1-P11); `BUILD_SPEC_FORK.md` is DEAD (absent), force window is a RECONSTRUCTION (ASSUMED) |
+| Task 1 Q1 verification | **PARTIAL** | operating point (w=5, sigma=1.0, e=0.1, all CHOSEN): OWW-2 N3 AUC 0.8857, EER 0.1978 against the 0.05 EER gate. The kill (AUC<0.75 on both) did NOT fire. Passes in 7/24 cells: [[1, 0.5, 0.0], [1, 0.5, 0.1], [1, 1.0, 0.0], [1, 1.0, 0.1], [3, 0.5, 0.0], [3, 0.5, 0.1], [5, 0.5, 0.0]] as [w, sigma, e]. My blind prediction of PASS was wrong. |
+| GC control (Q1) | CLOSED | DC-blind AUC 0.8899 vs ordered 0.8857 vs count-only 0.5029 (chance 0.5): the information is order, not GC |
+| Task 1 Q2 localisation | CLOSED | OWW-2 P(err<=25) 0.1655 (DC-blind) vs chance 0.0504, median error 209 nt; OWW-1 0.1908 vs 0.0568. DC-blind shuffle null [0.043, 0.0635] |
+| Task 1 Q3 discrimination | CLOSED | confusable non-overlapping pairs (eps 0.01, DC-blind, op point): pooled 0.9995; 192-way Monte Carlo top-1 0.204 vs chance 0.0052; count-only 0.01. The analytic predictor is UNRELIABLE (max gap to Monte Carlo 0.486). Confusability tracks trace signal energy (Spearman -0.973): low-complexity windows collapse onto everything. Intermediate-H3a cells (neither 0 nor 1): [[3, 1.0, 0.0, 0.395], [3, 1.0, 0.1, 0.509], [10, 0.5, 0.0, 0.406], [10, 0.5, 0.1, 0.467]] |
+| Task 2a rod fold | **DEAD (single-hairpin geometry)** | circular MFE (md.circ=1, Turner 2004, 37 C; reproduces the manuscript's pairing fractions) is BRANCHED: OWW-2 4 multiloops / 9 hairpin loops, OWW-1 3 / 15; unbranched in 0.0 and 0.001 of 1000 ensemble samples. Total 485.0 kT / 444.4 kT at 37 C (650.4 / 597.7 at 25 C); main axis carries 0.858 / 0.602 of pairs. Accessible hairpin loops (8-nt window, cost <= 5 kcal/mol): 5 / 11. |
+| Task 2b fork simulator | NOT RUN | registered run condition (unbranched rod and a cut site) not met. Barrier positions vs the Oblin-1 ORF and long-lived intermediates are therefore UNDETERMINED, not negative. |
+| Task 3 | DELIVERED | `DECISION_PACKAGE_instrument.md`; paths renamed in section 2 and in `handoff13.py` |
+
+**H-T status after this run.** H-T2 as framed (unzip the rod as one hairpin) is DEAD at the MFE and
+ensemble level; a branch-aware or main-axis variant is untested and unregistered. H-T1 (obelisk
+windows as the Phase 5 blind target) is conditional on the instrument reaching the passing corner of
+the Q1 grid, which is a K1/K2/Gate C question this work cannot answer. H-T4 is done.
+
+**Premises the brief and handoffs got wrong, newly found here:** P4 force window unsourced; P5 OWW-1
+not read-confirmed; P6 no fork simulator; P7 registry_sim decoders/NO-CALL not reusable; P8 file was
+already tracked; P10 old study numbers do not transfer; **P11 "rod-like" means extended and ~0.66
+paired, not an unbranched hairpin**. My own errors in this run: the PASS prediction (Q1), the
+"must return chance" wording for the shuffle null (A1-1), and a 0.10 checker threshold typed in
+after the fact, which the checker now replaces with the A1-1 test.
+
+**Reported, not done (obelisk repo is read-only here):** documents there that use "rod" to imply a
+single hairpin should say "extended, branched fold, ~0.66 paired".
+<!-- XR-END -->

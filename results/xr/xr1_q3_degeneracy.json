@@ -1,0 +1,587 @@
+{
+ "w3_s1.0_e0.0": {
+  "w": 3,
+  "sigma": 1.0,
+  "e": 0.0,
+  "n_windows": 192,
+  "n_components": 1,
+  "top_component_sizes": [
+   192
+  ],
+  "mean_confusable_fraction": 0.3790223260496352,
+  "spearman_conf_vs_signal_energy": [
+   -0.9730168464188932,
+   5.820720420918021e-123
+  ],
+  "spearman_conf_vs_gc": [
+   -0.49889526568098724,
+   1.773714124663803e-13
+  ],
+  "spearman_conf_vs_run_entropy": [
+   -0.7598823089695262,
+   2.1920219663277378e-37
+  ],
+  "spearman_conf_vs_max_run": [
+   0.03065056299688664,
+   0.6730012900517531
+  ],
+  "spearman_conf_vs_ac_peak": [
+   -0.03055408733100538,
+   0.6739716074048309
+  ],
+  "spearman_conf_vs_ac_lag": [
+   -0.14134982259750611,
+   0.0505074512672281
+  ],
+  "lowest_decile_nn_dist": [
+   3.462367296218872,
+   3.6154282093048096
+  ],
+  "lowest_decile_windows": [
+   {
+    "genome": "OWW-2",
+    "offset": 910,
+    "nn_dist": 3.462367296218872,
+    "confusable_fraction": 0.5987654320987654,
+    "gc": 0.38,
+    "run_entropy": 1.8964465429660382,
+    "max_run": 11,
+    "ac_peak": 0.15173707016634777,
+    "ac_lag": 16
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 400,
+    "nn_dist": 3.462367296218872,
+    "confusable_fraction": 0.9079754601226994,
+    "gc": 0.36666666666666664,
+    "run_entropy": 1.6178955396610273,
+    "max_run": 11,
+    "ac_peak": 0.22718728639683433,
+    "ac_lag": 38
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 320,
+    "nn_dist": 3.5305402278900146,
+    "confusable_fraction": 0.4539877300613497,
+    "gc": 0.38666666666666666,
+    "run_entropy": 1.9330497911634654,
+    "max_run": 6,
+    "ac_peak": 0.22632710193480352,
+    "ac_lag": 37
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 170,
+    "nn_dist": 3.5305402278900146,
+    "confusable_fraction": 0.44785276073619634,
+    "gc": 0.36,
+    "run_entropy": 1.8271239199021965,
+    "max_run": 10,
+    "ac_peak": 0.25277777777668065,
+    "ac_lag": 25
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 410,
+    "nn_dist": 3.5586042404174805,
+    "confusable_fraction": 0.8711656441717791,
+    "gc": 0.36,
+    "run_entropy": 1.6715241265153975,
+    "max_run": 11,
+    "ac_peak": 0.26925505050388193,
+    "ac_lag": 40
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 900,
+    "nn_dist": 3.5586042404174805,
+    "confusable_fraction": 0.5185185185185185,
+    "gc": 0.37333333333333335,
+    "run_entropy": 1.9461453441854282,
+    "max_run": 11,
+    "ac_peak": 0.19175286792740867,
+    "ac_lag": 26
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 500,
+    "nn_dist": 3.5753366947174072,
+    "confusable_fraction": 0.4785276073619632,
+    "gc": 0.44,
+    "run_entropy": 1.9722662935977202,
+    "max_run": 6,
+    "ac_peak": 0.2190242190233301,
+    "ac_lag": 2
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 250,
+    "nn_dist": 3.5753366947174072,
+    "confusable_fraction": 0.6503067484662577,
+    "gc": 0.3333333333333333,
+    "run_entropy": 1.959452627174536,
+    "max_run": 10,
+    "ac_peak": 0.28048780487678654,
+    "ac_lag": 27
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 450,
+    "nn_dist": 3.5753366947174072,
+    "confusable_fraction": 0.6380368098159509,
+    "gc": 0.36666666666666664,
+    "run_entropy": 1.7665941883907563,
+    "max_run": 11,
+    "ac_peak": 0.25619834710633477,
+    "ac_lag": 40
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 550,
+    "nn_dist": 3.5753366947174072,
+    "confusable_fraction": 0.4539877300613497,
+    "gc": 0.4066666666666667,
+    "run_entropy": 1.8386819406169692,
+    "max_run": 7,
+    "ac_peak": 0.20187879904134426,
+    "ac_lag": 42
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 790,
+    "nn_dist": 3.591259717941284,
+    "confusable_fraction": 0.4294478527607362,
+    "gc": 0.31333333333333335,
+    "run_entropy": 2.0634589350132,
+    "max_run": 14,
+    "ac_peak": 0.2537036742767566,
+    "ac_lag": 33
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 390,
+    "nn_dist": 3.591259717941284,
+    "confusable_fraction": 0.9325153374233128,
+    "gc": 0.37333333333333335,
+    "run_entropy": 1.567070635395364,
+    "max_run": 11,
+    "ac_peak": 0.19167419699252666,
+    "ac_lag": 39
+   }
+  ],
+  "decile_means": {
+   "gc": [
+    0.37122807017543863,
+    0.40326388888888887
+   ],
+   "run_entropy": [
+    1.8621934977946457,
+    2.0207932701983515
+   ],
+   "max_run": [
+    9.68421052631579,
+    9.145833333333334
+   ],
+   "ac_peak": [
+    0.22817724801682693,
+    0.22732096755063155
+   ],
+   "ac_lag": [
+    29.157894736842106,
+    31.869791666666668
+   ]
+  }
+ },
+ "w10_s0.5_e0.0": {
+  "w": 10,
+  "sigma": 0.5,
+  "e": 0.0,
+  "n_windows": 192,
+  "n_components": 1,
+  "top_component_sizes": [
+   192
+  ],
+  "mean_confusable_fraction": 0.36018112203034663,
+  "spearman_conf_vs_signal_energy": [
+   -0.9667458964203713,
+   1.8109382337135513e-114
+  ],
+  "spearman_conf_vs_gc": [
+   -0.23132675934029845,
+   0.001245158749338578
+  ],
+  "spearman_conf_vs_run_entropy": [
+   -0.548016143650226,
+   1.920555399432678e-16
+  ],
+  "spearman_conf_vs_max_run": [
+   -0.317750248673869,
+   7.086656038373561e-06
+  ],
+  "spearman_conf_vs_ac_peak": [
+   -0.006958739308761301,
+   0.9236836778756691
+  ],
+  "spearman_conf_vs_ac_lag": [
+   -0.20368948662404854,
+   0.004600625474044102
+  ],
+  "lowest_decile_nn_dist": [
+   1.3684903383255005,
+   1.4592818021774292
+  ],
+  "lowest_decile_windows": [
+   {
+    "genome": "OWW-2",
+    "offset": 170,
+    "nn_dist": 1.3684903383255005,
+    "confusable_fraction": 0.4601226993865031,
+    "gc": 0.36,
+    "run_entropy": 1.8271239199021965,
+    "max_run": 10,
+    "ac_peak": 0.25277777777668065,
+    "ac_lag": 25
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 320,
+    "nn_dist": 1.3684903383255005,
+    "confusable_fraction": 0.4294478527607362,
+    "gc": 0.38666666666666666,
+    "run_entropy": 1.9330497911634654,
+    "max_run": 6,
+    "ac_peak": 0.22632710193480352,
+    "ac_lag": 37
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 270,
+    "nn_dist": 1.3755205869674683,
+    "confusable_fraction": 0.5337423312883436,
+    "gc": 0.3466666666666667,
+    "run_entropy": 1.9331537326382748,
+    "max_run": 10,
+    "ac_peak": 0.20154875136778946,
+    "ac_lag": 31
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 470,
+    "nn_dist": 1.3755205869674683,
+    "confusable_fraction": 0.4662576687116564,
+    "gc": 0.38666666666666666,
+    "run_entropy": 1.7678426107030365,
+    "max_run": 11,
+    "ac_peak": 0.30117585835054594,
+    "ac_lag": 29
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 630,
+    "nn_dist": 1.4220153093338013,
+    "confusable_fraction": 0.7055214723926381,
+    "gc": 0.44666666666666666,
+    "run_entropy": 1.8954449371413116,
+    "max_run": 6,
+    "ac_peak": 0.2181722062745613,
+    "ac_lag": 17
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 180,
+    "nn_dist": 1.4220153093338013,
+    "confusable_fraction": 0.49693251533742333,
+    "gc": 0.36666666666666664,
+    "run_entropy": 1.866084862398389,
+    "max_run": 10,
+    "ac_peak": 0.21303631657293154,
+    "ac_lag": 28
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 190,
+    "nn_dist": 1.4320545196533203,
+    "confusable_fraction": 0.17791411042944785,
+    "gc": 0.43333333333333335,
+    "run_entropy": 2.0674507041948043,
+    "max_run": 11,
+    "ac_peak": 0.21740024681112613,
+    "ac_lag": 18
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 260,
+    "nn_dist": 1.444333553314209,
+    "confusable_fraction": 0.5153374233128835,
+    "gc": 0.3333333333333333,
+    "run_entropy": 2.006081909670704,
+    "max_run": 10,
+    "ac_peak": 0.2439024390232927,
+    "ac_lag": 27
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 460,
+    "nn_dist": 1.444333553314209,
+    "confusable_fraction": 0.4601226993865031,
+    "gc": 0.37333333333333335,
+    "run_entropy": 1.7678426107030365,
+    "max_run": 11,
+    "ac_peak": 0.3119646311122338,
+    "ac_lag": 40
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 400,
+    "nn_dist": 1.4460511207580566,
+    "confusable_fraction": 0.48466257668711654,
+    "gc": 0.36666666666666664,
+    "run_entropy": 1.6178955396610273,
+    "max_run": 11,
+    "ac_peak": 0.22718728639683433,
+    "ac_lag": 38
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 100,
+    "nn_dist": 1.4460511207580566,
+    "confusable_fraction": 0.4876543209876543,
+    "gc": 0.42,
+    "run_entropy": 1.805615758438971,
+    "max_run": 7,
+    "ac_peak": 0.25145471646874934,
+    "ac_lag": 47
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 420,
+    "nn_dist": 1.4462473392486572,
+    "confusable_fraction": 0.6073619631901841,
+    "gc": 0.36666666666666664,
+    "run_entropy": 1.68552384003122,
+    "max_run": 11,
+    "ac_peak": 0.21705089169110536,
+    "ac_lag": 40
+   }
+  ],
+  "decile_means": {
+   "gc": [
+    0.3863157894736842,
+    0.40326388888888887
+   ],
+   "run_entropy": [
+    1.8854890665753643,
+    2.0207932701983515
+   ],
+   "max_run": [
+    9.210526315789474,
+    9.145833333333334
+   ],
+   "ac_peak": [
+    0.2397680897049001,
+    0.22732096755063155
+   ],
+   "ac_lag": [
+    31.473684210526315,
+    31.869791666666668
+   ]
+  }
+ },
+ "w5_s1.0_e0.1": {
+  "w": 5,
+  "sigma": 1.0,
+  "e": 0.1,
+  "n_windows": 192,
+  "n_components": 1,
+  "top_component_sizes": [
+   192
+  ],
+  "mean_confusable_fraction": 0.9994865829104498,
+  "spearman_conf_vs_signal_energy": [
+   -0.3790337548335686,
+   5.913043016919474e-08
+  ],
+  "spearman_conf_vs_gc": [
+   -0.08527966802127959,
+   0.2395560208529284
+  ],
+  "spearman_conf_vs_run_entropy": [
+   -0.19076268716666542,
+   0.008039444697696943
+  ],
+  "spearman_conf_vs_max_run": [
+   -0.05200882470805122,
+   0.4737230423450423
+  ],
+  "spearman_conf_vs_ac_peak": [
+   -0.003455622451522424,
+   0.9620589593202494
+  ],
+  "spearman_conf_vs_ac_lag": [
+   -0.09738016841821365,
+   0.17903770443577594
+  ],
+  "lowest_decile_nn_dist": [
+   2.408205270767212,
+   2.5599658489227295
+  ],
+  "lowest_decile_windows": [
+   {
+    "genome": "OWW-2",
+    "offset": 250,
+    "nn_dist": 2.408205270767212,
+    "confusable_fraction": 1.0,
+    "gc": 0.3333333333333333,
+    "run_entropy": 1.959452627174536,
+    "max_run": 10,
+    "ac_peak": 0.28048780487678654,
+    "ac_lag": 27
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 450,
+    "nn_dist": 2.408205270767212,
+    "confusable_fraction": 1.0,
+    "gc": 0.36666666666666664,
+    "run_entropy": 1.7665941883907563,
+    "max_run": 11,
+    "ac_peak": 0.25619834710633477,
+    "ac_lag": 40
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 430,
+    "nn_dist": 2.4168360233306885,
+    "confusable_fraction": 1.0,
+    "gc": 0.36,
+    "run_entropy": 1.6747629253718601,
+    "max_run": 11,
+    "ac_peak": 0.25820707070595,
+    "ac_lag": 40
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 690,
+    "nn_dist": 2.4168360233306885,
+    "confusable_fraction": 1.0,
+    "gc": 0.4266666666666667,
+    "run_entropy": 1.975072133997767,
+    "max_run": 8,
+    "ac_peak": 0.2436330889777705,
+    "ac_lag": 12
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 260,
+    "nn_dist": 2.445739984512329,
+    "confusable_fraction": 1.0,
+    "gc": 0.3333333333333333,
+    "run_entropy": 2.006081909670704,
+    "max_run": 10,
+    "ac_peak": 0.2439024390232927,
+    "ac_lag": 27
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 460,
+    "nn_dist": 2.445739984512329,
+    "confusable_fraction": 1.0,
+    "gc": 0.37333333333333335,
+    "run_entropy": 1.7678426107030365,
+    "max_run": 11,
+    "ac_peak": 0.3119646311122338,
+    "ac_lag": 40
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 320,
+    "nn_dist": 2.4515020847320557,
+    "confusable_fraction": 1.0,
+    "gc": 0.38666666666666666,
+    "run_entropy": 1.9330497911634654,
+    "max_run": 6,
+    "ac_peak": 0.22632710193480352,
+    "ac_lag": 37
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 170,
+    "nn_dist": 2.4515020847320557,
+    "confusable_fraction": 1.0,
+    "gc": 0.36,
+    "run_entropy": 1.8271239199021965,
+    "max_run": 10,
+    "ac_peak": 0.25277777777668065,
+    "ac_lag": 25
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 420,
+    "nn_dist": 2.489649772644043,
+    "confusable_fraction": 1.0,
+    "gc": 0.36666666666666664,
+    "run_entropy": 1.68552384003122,
+    "max_run": 11,
+    "ac_peak": 0.21705089169110536,
+    "ac_lag": 40
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 680,
+    "nn_dist": 2.489649772644043,
+    "confusable_fraction": 1.0,
+    "gc": 0.43333333333333335,
+    "run_entropy": 1.9451034835625705,
+    "max_run": 7,
+    "ac_peak": 0.2642140468216665,
+    "ac_lag": 12
+   },
+   {
+    "genome": "OWW-2",
+    "offset": 240,
+    "nn_dist": 2.492069721221924,
+    "confusable_fraction": 1.0,
+    "gc": 0.32666666666666666,
+    "run_entropy": 1.9574661122525496,
+    "max_run": 10,
+    "ac_peak": 0.2099581015605931,
+    "ac_lag": 29
+   },
+   {
+    "genome": "OWW-1",
+    "offset": 440,
+    "nn_dist": 2.492069721221924,
+    "confusable_fraction": 1.0,
+    "gc": 0.35333333333333333,
+    "run_entropy": 1.7678426107030365,
+    "max_run": 11,
+    "ac_peak": 0.23184382238939402,
+    "ac_lag": 40
+   }
+  ],
+  "decile_means": {
+   "gc": [
+    0.3680701754385965,
+    0.40326388888888887
+   ],
+   "run_entropy": [
+    1.8608324565999215,
+    2.0207932701983515
+   ],
+   "max_run": [
+    9.842105263157896,
+    9.145833333333334
+   ],
+   "ac_peak": [
+    0.24408551280770685,
+    0.22732096755063155
+   ],
+   "ac_lag": [
+    30.210526315789473,
+    31.869791666666668
+   ]
+  }
+ }
+}
