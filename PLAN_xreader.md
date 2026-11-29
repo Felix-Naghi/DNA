@@ -360,3 +360,24 @@ re-reads is ASSUMED (systematic, molecule-specific error is not modelled; Q27E f
   depending on a_neg, i.e. between the two Tier 2 endpoints for the lower a_neg values, which means the SiN verdict flips somewhere inside the unmeasured s_b bracket.
 - Not a gate: nothing here can PASS or KILL a line. Its job is to stop the question being answered with a point value that neither side has.
 **Marks:** a_neg stress range CHOSEN; Tier 2 endpoints MEASURED in simulation (ASSUMED inputs); 8 min/molecule ASSUMED; capture band ASSUMED; $15/run ASSUMED; K\* SIMULATED.
+
+## X3. The 0.015 pA/rtHz sourcing question (row `XR5`), registered 2026-11-28
+**NOT BLIND, stated plainly.** Before this registration I had already seen, via search results: the Axopatch 200B datasheet text "open-circuit noise of 0.13 pA rms (10 kHz)", one used-listing
+snippet ($250, unverified, power-on only), no Tecella or Elements price. The registered rule below is nevertheless fixed before the sourcing is completed, and the datasheet figure is not used to choose it.
+
+**Scope correction (P13, recorded above).** 0.015 pA/rtHz is the protein-pore requirement (Q75B), not an SiN requirement; on SiN the amplifier is inert (Q75A, Q75D) because the pore's own thermal
+floor is ~0.023 and SiN binds on s_b. So this item answers "can the PROTEIN-class front end be sourced", and a SOURCEABLE verdict does NOT reopen SiN de novo. The model parameter is `i_white_amp`
+(amplifier white-noise density, `cell50.py`); the channel adds the pore's thermal term in quadrature, so the amplifier-only figure is the right comparison.
+
+**Quantity (registered).** In-band input-referred current-noise density of the amplifier at 8 kHz. Vendor datasheets give rms noise (pA) over a stated bandwidth B (Hz), open circuit. Two derived numbers:
+d_white = rms / sqrt(B) (white-equivalent), and d_edge = sqrt(3) * d_white (the value at the band edge if the noise is the f^2-rising capacitor-feedback kind, the worst plausible shape). **A configuration meets 0.015 iff d_edge <= 0.015 pA/rtHz.**
+Open-circuit headstage is NOT the system: input capacitance of chip, holder and cell adds noise that datasheets quote only for specific holders, so a PASS here is "the amplifier is not the limit", not "the system reaches 0.015".
+
+**GATE (the user's, with scope per above).** SOURCEABLE iff at least one configuration has d_edge <= 0.015 AND an all-in price (headstage + amplifier + digitiser) <= $5000.
+**KILL iff none does on ASSUMED-or-better evidence.** Consequence, pre-committed: protein-class de novo is closed at every price reachable here and that is the project's answer (the enzyme motor, Q55D, is a separate blocker that this item does not touch). If a configuration meets the density but its price rests only on ASSUMED evidence the verdict is
+**SOURCEABLE (price ASSUMED)**, never a bare SOURCEABLE.
+
+**Price marks (registered).** MEASURED = a price I read on a fetched vendor or listing page (URL and date recorded, asking price, not a transaction). ASSUMED = anything from a search snippet, memory, a range, or a page I could not read. No price is called MEASURED on the strength of a search result alone.
+**Candidates:** (1) used Axopatch 200B (capacitor feedback); (2) Tecella Pico 2; (3) Elements eONE / Chimera class; (4) integrated CMOS TIA (user's range $2000-20000; check against the 2025 review arXiv 2504.07734); (5) home-built discrete TIA (Q75C ceiling >= 0.03, ASSUMED); (6) BOM line 14 as written ($2500, spec 0.020, ASSUMED).
+**PREDICTION:** SOURCEABLE (price ASSUMED) via (1), because a capacitor-feedback headstage has no feedback-resistor thermal noise; a price I can read and mark MEASURED will be hard to get; (2) and (3) specs will not be retrievable from public pages; (4) will not be pinned below $5000 on public evidence.
+**Marks:** every number below tagged in the report row, not in a footnote.
