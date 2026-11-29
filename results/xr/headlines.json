@@ -259,5 +259,63 @@
   "3|0.5|0.0": 0.0315,
   "5|0.5|0.0": 0.045
  },
- "n_checks": 98
+ "X2_verdict": "CONDITIONALLY COMPARABLE",
+ "X2_kstar_WA": {
+  "5|1.0|0.1": 8,
+  "3|0.5|0.0": 1,
+  "5|0.5|0.0": 1,
+  "3|0.5|0.1": 2,
+  "5|0.5|0.1": 2
+ },
+ "X2_kstar_MM": {
+  "5|1.0|0.1": 8,
+  "3|0.5|0.0": 1,
+  "5|0.5|0.0": 2,
+  "3|0.5|0.1": 2,
+  "5|0.5|0.1": 2
+ },
+ "X2_a_pos_star": {
+  "chance": 0.387,
+  "0.35": 0.482,
+  "0.50": 0.633
+ },
+ "X2_sin_low_end_eer": {
+  "chance": 0.415,
+  "0.35": 0.83,
+  "0.50": 0.998
+ },
+ "X2_tier2_interval": [
+  0.2776,
+  0.9882
+ ],
+ "X2_budget_op": {
+  "noise+flips only": 0.197,
+  "+ slip 0.01": 0.235,
+  "+ hop 1.0": 0.255,
+  "+ slip and hop (realistic)": 0.254
+ },
+ "X2_budget_survivor": {
+  "noise only": 0.002,
+  "+ slip 0.01": 0.006,
+  "+ hop 1.0": 0.025,
+  "+ slip and hop (realistic)": 0.029
+ },
+ "X2_wall": {
+  "fork_serial_min_op": 64.0,
+  "fork_parallel_min": 8.0,
+  "sin_capture_s": [
+   2.0,
+   200.0
+  ]
+ },
+ "X3_verdict": "SOURCEABLE (price ASSUMED)",
+ "X3_axopatch_d_edge": 0.00225,
+ "X3_axopatch_margin_x": 6.7,
+ "X3_e16_d_edge": 0.0071,
+ "X3_density_pass": [
+  "used Axopatch 200B (capacitor-feedback headstage)",
+  "Elements e16 (16-channel)"
+ ],
+ "X3_cmos_d_edge": 0.06,
+ "n_checks": 117
 }

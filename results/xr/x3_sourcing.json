@@ -1,0 +1,123 @@
+{
+ "target_pA_rtHz": 0.015,
+ "price_cap_usd": 5000,
+ "rows": [
+  {
+   "cfg": "used Axopatch 200B (capacitor-feedback headstage)",
+   "rms_pA": 0.13,
+   "B_Hz": 10000,
+   "noise_src": "Molecular Devices Axopatch 200B datasheet rev B text: 'open-circuit noise of 0.13 pA rms (10 kHz)'; same figure quoted in arXiv 2504.07734 s4.1.8.2",
+   "noise_mark": "MEASURED (vendor spec, open circuit; not a system figure)",
+   "price_usd": 2500,
+   "price_src": "project BOM line 14 / part_q62.py AMP_PRICES ('Axopatch-class instrument, used'); equipnet listing page returned 403 so the one $250 search snippet is unverified",
+   "price_mark": "ASSUMED",
+   "d_white": 0.0013,
+   "d_edge": 0.0022516660498395403,
+   "meets_density": true,
+   "price_ok_le_5000_lowest_case": true,
+   "margin_x": 6.661733875264913
+  },
+  {
+   "cfg": "Elements e16 (16-channel)",
+   "rms_pA": 0.41,
+   "B_Hz": 10000,
+   "noise_src": "nanoscalelabs.com/current-amplifiers: 'Open input noise of 0.41 pA rms at 10 kHz, 100 kHz bandwidth, 200 ksps'",
+   "noise_mark": "MEASURED (vendor spec, open input)",
+   "price_usd": null,
+   "price_src": "request-a-quote only; no price on page",
+   "price_mark": "NOT AVAILABLE",
+   "d_white": 0.0040999999999999995,
+   "d_edge": 0.007101408311032395,
+   "meets_density": true,
+   "price_ok_le_5000_lowest_case": false,
+   "margin_x": 2.1122570824010705
+  },
+  {
+   "cfg": "Elements ePatch",
+   "rms_pA": 1.5,
+   "B_Hz": 10000,
+   "noise_src": "nanoscalelabs.com: 'Open input noise of 1.5 pA rms at 10 kHz'",
+   "noise_mark": "MEASURED (vendor spec, open input)",
+   "price_usd": null,
+   "price_src": "request-a-quote only",
+   "price_mark": "NOT AVAILABLE",
+   "d_white": 0.015,
+   "d_edge": 0.025980762113533156,
+   "meets_density": false,
+   "price_ok_le_5000_lowest_case": false,
+   "margin_x": 0.5773502691896258
+  },
+  {
+   "cfg": "integrated CMOS TIA, one design in the 2025 review",
+   "rms_pA": 3.46,
+   "B_Hz": 10000,
+   "noise_src": "arXiv 2504.07734: 'low noise level of 3.46pA RMS ... within a 10 kHz bandwidth'",
+   "noise_mark": "MEASURED (published design, input-referred)",
+   "price_usd": [
+    2000,
+    20000
+   ],
+   "price_src": "part_q39.py cost_usd [2000, 20000] (the project's own range, 'Venta et al. route'); no price in the review",
+   "price_mark": "ASSUMED",
+   "d_white": 0.0346,
+   "d_edge": 0.059928957941883146,
+   "meets_density": false,
+   "price_ok_le_5000_lowest_case": true,
+   "margin_x": 0.2502963594752713
+  },
+  {
+   "cfg": "home-built discrete TIA (Q75C ceiling)",
+   "rms_pA": null,
+   "B_Hz": null,
+   "d_white_given": 0.03,
+   "noise_src": "Q75C: i_white >= 0.030 pA/rtHz is 'the plausible ceiling of a careful home build'",
+   "noise_mark": "ASSUMED",
+   "price_usd": 150,
+   "price_src": "Q62 / BOM 'the $150 TIA'",
+   "price_mark": "ASSUMED",
+   "d_white": 0.03,
+   "d_edge": 0.03,
+   "meets_density": false,
+   "price_ok_le_5000_lowest_case": true,
+   "margin_x": 0.5
+  },
+  {
+   "cfg": "Tecella Pico 2",
+   "rms_pA": null,
+   "B_Hz": null,
+   "noise_src": "datasheet not retrievable (medicalexpo PDF 403; Elliot page has no spec)",
+   "noise_mark": "NOT AVAILABLE",
+   "price_usd": null,
+   "price_src": "Elliot Scientific page shows 0.00 GBP placeholder, 'Request Quote'",
+   "price_mark": "NOT AVAILABLE",
+   "d_white": null,
+   "d_edge": null,
+   "meets_density": false,
+   "price_ok_le_5000_lowest_case": false,
+   "margin_x": null
+  },
+  {
+   "cfg": "Elements eONE",
+   "rms_pA": null,
+   "B_Hz": null,
+   "noise_src": "page gives no noise figure",
+   "noise_mark": "NOT AVAILABLE",
+   "price_usd": null,
+   "price_src": "request-a-quote only",
+   "price_mark": "NOT AVAILABLE",
+   "d_white": null,
+   "d_edge": null,
+   "meets_density": false,
+   "price_ok_le_5000_lowest_case": false,
+   "margin_x": null
+  }
+ ],
+ "verdict": "SOURCEABLE (price ASSUMED)",
+ "passing": [
+  "used Axopatch 200B (capacitor-feedback headstage)"
+ ],
+ "density_only_pass": [
+  "used Axopatch 200B (capacitor-feedback headstage)",
+  "Elements e16 (16-channel)"
+ ]
+}

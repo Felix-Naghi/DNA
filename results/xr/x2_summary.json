@@ -1,0 +1,79 @@
+{
+ "kstar": {
+  "5|1.0|0.1|WA": 8,
+  "5|1.0|0.1|MM": 8,
+  "3|0.5|0.0|WA": 1,
+  "3|0.5|0.0|MM": 1,
+  "5|0.5|0.0|WA": 1,
+  "5|0.5|0.0|MM": 2,
+  "3|0.5|0.1|WA": 2,
+  "3|0.5|0.1|MM": 2,
+  "5|0.5|0.1|WA": 2,
+  "5|0.5|0.1|MM": 2
+ },
+ "error_budget_op_cell_N3_WA": {
+  "noise+flips only": 0.197,
+  "+ slip 0.01": 0.2355,
+  "+ hop 1.0": 0.2545,
+  "+ slip and hop (realistic)": 0.254
+ },
+ "error_budget_survivor_w3_s0p5_e0_N3_WA": {
+  "noise only": 0.002,
+  "+ slip 0.01": 0.006,
+  "+ hop 1.0": 0.0255,
+  "+ slip and hop (realistic)": 0.0295
+ },
+ "sin": {
+  "genome_composition": {
+   "A": 0.31126482213438733,
+   "C": 0.20355731225296442,
+   "G": 0.18774703557312253,
+   "T": 0.2974308300395257
+  },
+  "chance_agreement": 0.26203541689449916,
+  "ends": {
+   "LOW (s_b 0.0141, boost 0.2962)": {
+    "chance": 0.4147915297610549,
+    "0.35": 0.830475942794975,
+    "0.50": 0.9977367559309385
+   },
+   "HIGH (s_b 0.0266, boost 0.5598)": {
+    "chance": 3.966334699156338e-37,
+    "0.35": 3.256166228477459e-29,
+    "0.50": 3.3493053259955825e-19
+   }
+  },
+  "a_pos_star": {
+   "chance": 0.387,
+   "0.35": 0.48200000000000004,
+   "0.50": 0.633
+  }
+ },
+ "wall": {
+  "fork_serial_min": {
+   "5|1.0|0.1|WA": 64.0,
+   "3|0.5|0.0|WA": 8.0,
+   "5|0.5|0.0|WA": 8.0,
+   "3|0.5|0.1|WA": 16.0,
+   "5|0.5|0.1|WA": 16.0
+  },
+  "fork_parallel_min": 8.0,
+  "sin_capture_s_range": [
+   2.0,
+   200.0
+  ],
+  "sin_translocation": "unmeasured (bench step M4)"
+ },
+ "flags": {
+  "sin_s_b_measured": false,
+  "sin_basis": "bracket [0.0141, 0.0266] from published pores (Q49B)",
+  "fork_sigma_z_measured": false,
+  "fork_w_measured": false,
+  "fork_slip_hop_measured": false,
+  "basis": "K1-K5 unpassed"
+ },
+ "verdict": "CONDITIONALLY COMPARABLE",
+ "t_read_min": 8.0,
+ "sin_events": 20,
+ "conc_nM": 1.0
+}

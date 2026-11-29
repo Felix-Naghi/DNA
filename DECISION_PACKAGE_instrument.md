@@ -18,7 +18,7 @@ Q75C: no home-buildable front end reaches 0.90).**
 - **OBLIN-CHANNEL:** not buildable; needs a bench collaborator and purified protein (`SEQUENCING_ARGUMENT.md`).
 
 ## What each can do at its ceiling
-- **SiN-BARCODE (MEASURED in simulation):** Tier 1 designed barcodes, 4 tags, vote accuracy 1.0000 at coverage 20; Tier 2 reference-guided 0.9882 at coverage 20; Tier 3 de novo NOT: 0.7148 +- 0.0085. P(useful device): barcode 0.575, de novo 0.0008 (`HANDOFF.md` s6-7).
+- **SiN-BARCODE (MEASURED in simulation):** Tier 1 designed barcodes, 4 tags, vote accuracy 1.0000 at coverage 20; Tier 2 reference-guided **0.9882 at coverage 20 is the HIGH end of an interval [0.2776, 0.9882] set by the unmeasured s_b** (`report13.md` s38.1; correction P12, 2026-11-28); Tier 3 de novo NOT: 0.7148 +- 0.0085. P(useful device): barcode 0.575, de novo 0.0008 (`HANDOFF.md` s6-7).
 - **FORK-TWEEZER:** nothing is measured; K1-K5 are all unpassed. What this session adds, **in an idealised read model with no registry slip or fork hopping (so an upper bound)**:
   - verification of a 150 nt obelisk window (OWW-2 and OWW-1 each): gate PARTIAL at the registered operating point (w=5, sigma=1.0, e=0.1; **UPPER BOUND** EER 0.198, AUC 0.886 vs the 0.05 EER gate; **REALISTIC with registry slip + fork hopping (X1, slip 0.01/base, hop sd 1.0 base, both CHOSEN and ASSUMED, warp-aware decoder): EER 0.261, AUC 0.818**); at the upper bound it passes in 7 of 24 grid cells, all with fork-blur w <= 3 (or w=5 at sigma=0.5, e=0); **with slip and hopping it passes in 2 of 24 (w=3 and w=5, both sigma=0.5, e=0), and the gate is SURVIVES only narrowly** (`results/xr/headlines.json`, `results/xr/x1_summary.json`);
   - the information is order, not GC (UPPER BOUND DC-blind AUC 0.890 vs count-only 0.503; **REALISTIC DC-blind AUC 0.823 vs count-only 0.501**);
@@ -51,3 +51,8 @@ Observation from the files, not a recommendation: the two gates do not share a p
 
 ## Where the obelisk work now stands (for this decision)
 OWW-2 is the primary target (read-level circularity); OWW-1 rests on the 55 nt terminal repeat and is a re-detection. Obelisk windows can serve as the Phase 5 blind target only if the instrument reaches the passing corner above. A rod unzip would need a branch-aware landscape, a cut site on a defined axis, and an instrument configuration that is not equilibrium single-fork sampling; none of that is registered or run.
+
+
+## Queue 2 results (2026-11-28; `PLAN_xreader.md` QUEUE 2, rows XR3-XR5)
+- **Matched task, CONDITIONALLY COMPARABLE only (X2).** Verify "OWW-2 at offset Y". FORK-TWEEZER at the X1 realistic channel needs K*=8 re-reads at the operating cell (1-2 in the sigma=0.5 corner); the serial wall-clock is 64 min at the ASSUMED 8 min per molecule. SiN-BARCODE verifies iff its Tier 2 accuracy at coverage 20 exceeds 0.387 (unbiased negatives) to 0.633 (strongly biased negatives), which lies between the two Tier 2 endpoints, so the answer depends on the unmeasured s_b. Neither is shown better. The first measurement that settles the SiN side is the bench blocked-level histogram (M3); the first that settles the tweezer side is K1 plus fork localisation (Gate C).
+- **Front-end sourcing, SOURCEABLE (price ASSUMED) (X3), protein class only.** A used Axopatch-class headstage already sits ~6.7x under 0.015 pA/rtHz at the datasheet level; no price could be read. SiN-BARCODE does not need it.

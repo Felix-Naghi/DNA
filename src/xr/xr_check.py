@@ -272,12 +272,78 @@ def main():
                                   for c in ("3|0.5|0.0", "5|0.5|0.0")}
     H["X1_realistic_point"] = [0.01, 1.0]
     H["X1_survivor_N_eer_worst"] = {f"{c['w']}|{c['sigma']}|{c['e']}": round(max(c['eer'].values()), 4) for c in X1S["realistic_cells_WA"] if c["clears"]}
+    # ---- X2 (XR4): matched-task comparison
+    from math import comb
+    pre4 = pre["XR4"]
+    chk("prereg XR4 carries the registered metric (reads per verified claim, EER<=0.05) and 'NONE (comparison, not a gate)'", "reads per verified claim" in pre4["gate"] and "EER<=0.05" in pre4["gate"] and "NONE" in pre4["gate"])
+    rc4 = git("log", "--format=%H", "-S", '"id": "XR4"', "--", "results/s13/prereg13.jsonl").split()[-1]
+    fin4 = git("show", "--name-only", "--format=", rc4).split()
+    chk("XR4 registration commit contains no X2 result or code", not any(("x2_" in f) for f in fin4), rc4[:8])
+    X2S = json.load(open(RESXR / "x2_summary.json")); X2Z = np.load(RESXR / "x2_fork_scores.npz"); x2m = json.load(open(RESXR / "x2_fork_meta.json"))
+    ks_re = {}
+    for (w_, s_, e_) in [tuple(c) for c in x2m["CELLS"]]:
+        for dec in ("WA", "MM"):
+            ks_re[f"{w_}|{s_}|{e_}|{dec}"] = None
+            for k in x2m["KS"]:
+                pos = X2Z[f"{w_}|{s_}|{e_}|{k}|{dec}|pos"].astype(float)
+                if all(eer_fast(pos, X2Z[f"{w_}|{s_}|{e_}|{k}|{dec}|{c}"].astype(float)) <= 0.05 for c in ("N1", "N2", "N3")):
+                    ks_re[f"{w_}|{s_}|{e_}|{dec}"] = k; break
+    chk("X2 K* recomputed independently from the score file = stored summary (all 5 cells x 2 decoders)", ks_re == X2S["kstar"], str({k: v for k, v in ks_re.items() if k.endswith("WA")}))
+    chk("X2 channel was the registered REALISTIC POINT (0.01, 1.0)", x2m["realistic"] == [0.01, 1.0])
+    # SiN: independent binomial EER and a_pos*; Tier 2 endpoints read from findings13.jsonl (not typed)
+    q53 = [json.loads(l) for l in open(ROOT / "results/s13/findings13.jsonl", encoding="utf8") if '"id": "Q53B"' in l[:20]][0]
+    mm_ = re.search(r"Reference-guided at coverage 20: \[([0-9.]+), ([0-9.]+)\]", q53["note"])
+    lo_t, hi_t = float(mm_.group(1)), float(mm_.group(2))
+    chk("X2 Tier 2 endpoints in the derivation = Q53B interval in findings13.jsonl", abs(lo_t - 0.2776) < 1e-4 and abs(hi_t - 0.9882) < 1e-4, f"[{lo_t}, {hi_t}]")
+    def eerb(ap, an, n=150):
+        pm_p = np.array([comb(n, k) * ap ** k * (1 - ap) ** (n - k) for k in range(n + 1)]); pm_n = np.array([comb(n, k) * an ** k * (1 - an) ** (n - k) for k in range(n + 1)])
+        frr = np.concatenate([[0], np.cumsum(pm_p)]); far = np.concatenate([[1], 1 - np.cumsum(pm_n)])
+        i = np.argmin(np.abs(frr - far)); return float((frr[i] + far[i]) / 2)
+    gg = oww()["OWW-2"]; chance_re = sum((gg.count(c) / len(gg)) ** 2 for c in "ACGT")
+    anegs = {"chance": chance_re, "0.35": 0.35, "0.50": 0.50}
+    sres = X2S["sin"]; ok_star = True
+    for an, v in anegs.items():
+        a = np.arange(0.20, 1.0005, 0.001); first = next(float(x) for x in a if eerb(float(x), v) <= 0.05)
+        ok_star &= abs(first - sres["a_pos_star"][an]) < 0.0025
+    chk("X2 SiN a_pos* (smallest Tier 2 accuracy giving EER<=0.05) recomputed independently for each a_neg", ok_star, str({k: round(v, 3) for k, v in sres["a_pos_star"].items()}))
+    chk("X2 SiN LOW-end EER at chance a_neg recomputed", abs(eerb(lo_t, chance_re) - sres["ends"]["LOW (s_b 0.0141, boost 0.2962)"]["chance"]) < 5e-3)
+    chk("X2 verdict string follows the registered rule (parameters unmeasured, common units available)", X2S["verdict"] == "CONDITIONALLY COMPARABLE" and not all(v for k, v in X2S["flags"].items() if k.endswith("measured")))
+    H["X2_verdict"] = X2S["verdict"]; H["X2_kstar_WA"] = {k.rsplit("|", 1)[0]: v for k, v in ks_re.items() if k.endswith("WA")}
+    H["X2_kstar_MM"] = {k.rsplit("|", 1)[0]: v for k, v in ks_re.items() if k.endswith("MM")}
+    H["X2_a_pos_star"] = {k: round(v, 3) for k, v in sres["a_pos_star"].items()}
+    H["X2_sin_low_end_eer"] = {k: round(v, 3) for k, v in sres["ends"]["LOW (s_b 0.0141, boost 0.2962)"].items()}
+    H["X2_tier2_interval"] = [lo_t, hi_t]
+    H["X2_budget_op"] = {k: round(v, 3) for k, v in X2S["error_budget_op_cell_N3_WA"].items()}
+    H["X2_budget_survivor"] = {k: round(v, 3) for k, v in X2S["error_budget_survivor_w3_s0p5_e0_N3_WA"].items()}
+    H["X2_wall"] = dict(fork_serial_min_op=X2S["wall"]["fork_serial_min"]["5|1.0|0.1|WA"], fork_parallel_min=X2S["wall"]["fork_parallel_min"], sin_capture_s=X2S["wall"]["sin_capture_s_range"])
+    # ---- X3 (XR5): sourcing
+    pre5 = pre["XR5"]
+    chk("prereg XR5 carries 0.015, $5000 and the SOURCEABLE (price ASSUMED) rule", "0.015" in pre5["gate"] and "5000" in pre5["gate"] and "SOURCEABLE (price ASSUMED)" in pre5["gate"])
+    rc5 = git("log", "--format=%H", "-S", '"id": "XR5"', "--", "results/s13/prereg13.jsonl").split()[-1]
+    fin5 = git("show", "--name-only", "--format=", rc5).split()
+    chk("XR5 registration commit contains no X3 result or code", not any(("x3_" in f) for f in fin5), rc5[:8])
+    X3 = json.load(open(RESXR / "x3_sourcing.json"))
+    import math
+    bad3 = 0
+    for r in X3["rows"]:
+        if r.get("rms_pA"):
+            dw = r["rms_pA"] / math.sqrt(r["B_Hz"]); de = math.sqrt(3) * dw
+            bad3 += not (abs(dw - r["d_white"]) < 1e-9 and abs(de - r["d_edge"]) < 1e-9 and (de <= 0.015) == r["meets_density"])
+    chk("X3 d_white and d_edge recomputed from rms and bandwidth; meets-density flags consistent", bad3 == 0)
+    pas = [r for r in X3["rows"] if r["meets_density"] and ((r["price_usd"] if isinstance(r["price_usd"], (int, float)) else (min(r["price_usd"]) if r["price_usd"] else 1e9)) <= 5000)]
+    v3 = "KILL" if not pas else ("SOURCEABLE" if any(r["price_mark"] == "MEASURED" for r in pas) else "SOURCEABLE (price ASSUMED)")
+    chk("X3 verdict recomputed from the registered rule", v3 == X3["verdict"], v3)
+    chk("X3 no price is marked MEASURED (no price page was readable; 403 / quote-only)", all(r["price_mark"] != "MEASURED" for r in X3["rows"]))
+    ax = [r for r in X3["rows"] if r["cfg"].startswith("used Axopatch")][0]; e16 = [r for r in X3["rows"] if "e16" in r["cfg"]][0]
+    H["X3_verdict"] = v3; H["X3_axopatch_d_edge"] = round(ax["d_edge"], 5); H["X3_axopatch_margin_x"] = round(0.015 / ax["d_edge"], 1)
+    H["X3_e16_d_edge"] = round(e16["d_edge"], 4); H["X3_density_pass"] = X3["density_only_pass"]
+    H["X3_cmos_d_edge"] = round([r for r in X3["rows"] if "CMOS" in r["cfg"]][0]["d_edge"], 3)
     # ---- the prose documents quote what the tables say
     pkg =(ROOT / "DECISION_PACKAGE_instrument.md").read_text(encoding="utf-8")
     need = {"EER": f"{round(H['Q1_OWW-2_N3_eer_ordered'], 3):.3f}", "AUC ordered": f"{round(H['Q1_OWW-2_N3_auc_ordered'], 3):.3f}",
             "AUC dcblind": f"{round(H['Q1_OWW-2_N3_auc_dcblind'], 3):.3f}", "AUC count": f"{round(H['Q1_OWW-2_N3_auc_count'], 3):.3f}",
             "Q2 p25": f"{round(H['Q2_OWW-2_real_dcblind_p25'], 3):.3f}", "Q2 chance": f"{round(H['Q2_OWW-2_chance_p25'], 3):.3f}",
-            "Q3 top1": f"{round(H['Q3_MC_top1_dcblind'], 3):.3f}", "cells": f"{len(H['Q1_grid_cells_passing_OWW2'])} of 24", "XR2BM frac": f"{round(H['XR2BM_frac_ok_OWW2'], 3):.3f}", "X1 EER": f"EER {H['X1_OWW-2_N3_eer_ordered_WA']:.3f}", "X1 AUC": f"AUC {H['X1_OWW-2_N3_auc_ordered_WA']:.3f}", "X1 dcblind": f"DC-blind AUC {H['X1_OWW-2_N3_auc_dcblind_WA']:.3f}", "X1 count": f"count-only {H['X1_OWW-2_N3_auc_count']:.3f}", "X1 cells": f"passes in {H['X1_n_cells_WA']} of 24", "XR2BM sens n": f"{len(json.load(open(RESXR / 'xr2bm_landscape.json'))['results']['OWW-2|A_to_B']['sens'])} other sensitivity"}
+            "Q3 top1": f"{round(H['Q3_MC_top1_dcblind'], 3):.3f}", "cells": f"{len(H['Q1_grid_cells_passing_OWW2'])} of 24", "XR2BM frac": f"{round(H['XR2BM_frac_ok_OWW2'], 3):.3f}", "X1 EER": f"EER {H['X1_OWW-2_N3_eer_ordered_WA']:.3f}", "X1 AUC": f"AUC {H['X1_OWW-2_N3_auc_ordered_WA']:.3f}", "X1 dcblind": f"DC-blind AUC {H['X1_OWW-2_N3_auc_dcblind_WA']:.3f}", "X1 count": f"count-only {H['X1_OWW-2_N3_auc_count']:.3f}", "X1 cells": f"passes in {H['X1_n_cells_WA']} of 24", "X2 K*": f"K*={H['X2_kstar_WA']['5|1.0|0.1']} re-reads", "X2 wall": f"{H['X2_wall']['fork_serial_min_op']:.0f} min", "X2 a* lo": f"{H['X2_a_pos_star']['chance']:.3f}", "X2 a* hi": f"{H['X2_a_pos_star']['0.50']:.3f}", "X3 margin": f"~{H['X3_axopatch_margin_x']}x", "P12 interval": "[0.2776, 0.9882]", "XR2BM sens n": f"{len(json.load(open(RESXR / 'xr2bm_landscape.json'))['results']['OWW-2|A_to_B']['sens'])} other sensitivity"}
     for k, v in need.items():
         chk(f"DECISION_PACKAGE quotes {k} = {v}", v in pkg)
     from src.xr import xr_report

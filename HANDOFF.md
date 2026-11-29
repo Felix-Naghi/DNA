@@ -1,6 +1,6 @@
 # HANDOFF -- orient from this file
 
-_Regenerated 2026-11-28 21:39:48 after every queue item, from results/s13/raw/*.json. Under 150 lines by construction._
+_Regenerated 2026-11-28 21:48:11 after every queue item, from results/s13/raw/*.json. Under 150 lines by construction._
 
 **Standing rule (Q66d).** Agents orient from HANDOFF.md. Never read report13.md or findings13.jsonl to orient -- report13.md is ~330 kB and findings13.jsonl ~540 kB, both append-only. Pull specific rows with `grep`/`jq` by id; never `cat` a findings file.
 
@@ -93,10 +93,12 @@ The cheap $20 arm at N = 3 re-reads: **0.8974 +- 0.0014**, blockade 0.25 MEASURE
 
 ## 9. Obelisk x Reader (2026-11-28; read from results/xr/headlines.json)
 
-* Plan + premise ledger: `PLAN_xreader.md` (P1-P14, amendments dated), rows XR0/XR1/XR2A/XR2B/XR2BM/XR3 in prereg13.jsonl; synthesis `HANDOFF_COMBINED.md` s7; decision package `DECISION_PACKAGE_instrument.md`. Checker: 98 checks, `python -m src.xr.xr_check`.
+* Plan + premise ledger: `PLAN_xreader.md` (P1-P14, amendments dated), rows XR0/XR1/XR2A/XR2B/XR2BM/XR3/XR4/XR5 in prereg13.jsonl; synthesis `HANDOFF_COMBINED.md` s7; decision package `DECISION_PACKAGE_instrument.md`. Checker: 117 checks, `python -m src.xr.xr_check`.
 * **Order, not GC (model statement):** DC-blind verification AUC 0.8899 vs count-only 0.5029 (chance 0.5), OWW-2; OWW-1 0.887. Idealised read model (no slip, no hopping), so an UPPER BOUND. **REALISTIC (X1, slip 0.01/base + hop 1.0 base, CHOSEN/ASSUMED, warp-aware decoder): DC-blind 0.8227 (OWW-1 0.8284) vs count-only 0.5007.**
 * **Task 1 Q1 (verification) PARTIAL** at the registered operating point (w=5, sigma=1.0, e=0.1, CHOSEN): OWW-2 EER 0.1978 (UPPER BOUND) vs gate 0.05; REALISTIC with slip+hopping EER 0.2605 (warp-aware) / 0.269 (mismatched). Passes in 7/24 cells at the upper bound [w, sigma, e]: [[1, 0.5, 0.0], [1, 0.5, 0.1], [1, 1.0, 0.0], [1, 1.0, 0.1], [3, 0.5, 0.0], [3, 0.5, 0.1], [5, 0.5, 0.0]].
 * **X1 (XR3): SURVIVES, narrowly.** At the REALISTIC POINT (slip 0.01/base, hop sd 1.0 base; CHOSEN, ASSUMED) the warp-aware decoder clears EER<=0.05 in 2/24 cells [[3, 0.5, 0.0], [5, 0.5, 0.0]] (mismatched: [[3, 0.5, 0.0]]); all need sigma=0.5 and e=0. Tolerance and caveats in HANDOFF_COMBINED s7.
+* **X2 (XR4) CONDITIONALLY COMPARABLE.** FORK-TWEEZER at the X1 realistic channel needs K*=8 re-reads at the operating cell (K* by cell {'5|1.0|0.1': 8, '3|0.5|0.0': 1, '5|0.5|0.0': 1, '3|0.5|0.1': 2, '5|0.5|0.1': 2}); SiN-BARCODE verifies iff its Tier 2 accuracy at coverage 20 exceeds a*={'chance': 0.387, '0.35': 0.482, '0.50': 0.633} (negatives at chance / 0.35 / 0.50 agreement), and the Tier 2 figure 0.9882 is only the HIGH end of [0.2776, 0.9882]. No point comparison exists; neither line is shown better.
+* **X3 (XR5) SOURCEABLE (price ASSUMED)**, protein-class only. Used Axopatch 200B d_edge 0.00225 pA/rtHz (6.7x under 0.015, vendor spec, open circuit); no price readable, all prices ASSUMED. Does not reopen SiN de novo (amplifier inert, Q75A).
 * Q2 (OWW-2, op point): P(err<=25) 0.1655 DC-blind vs chance 0.0504. Q3: 192-way top-1 0.204 vs chance 0.0052; analytic pairwise rows e=0 only (A1-2).
 * **Task 2a: DEAD (single-hairpin geometry).** Circular MFE folds (md.circ=1, Turner 2004) are BRANCHED: OWW-2 4 multiloops / 9 hairpin loops, OWW-1 3 / 15. Total 485.0 kT (OWW-2), 444.4 kT (OWW-1) at 37 C.
 * **Task 2b-main-axis (XR2BM): KILL.** OWW-2 0.024 of fork positions under the RECONSTRUCTED 3 kT ceiling (gate 0.60); mean balance force 3.83 pN (RECONSTRUCTED operating point 15 pN). FORK-TWEEZER x obelisk-rod unzipping closed under the zipper model.

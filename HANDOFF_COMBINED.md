@@ -219,7 +219,7 @@ unfavourable direction (below). This is a statement about the model; whether the
 the noise and blur of the passing cells is K1 / K2 / Gate C and is not answered here.
 
 Plan and gates: `PLAN_xreader.md` (committed before any compute; amendments A2a-1, A1-1, A2b-1, A2b-2, A1-2 dated and
-additive). Premise ledger P1-P11 there. Checker: `python -m src.xr.xr_check` (98 checks, recomputes from primary
+additive). Premise ledger P1-P11 there. Checker: `python -m src.xr.xr_check` (117 checks, recomputes from primary
 tables). Decision package: `DECISION_PACKAGE_instrument.md`.
 
 **What this is NOT.** None of it makes a cheap single-base de novo sequencer (session 13; Q75C). Nothing here reopens
@@ -235,6 +235,8 @@ single-base resolution, and no result below is evidence for the combination beyo
 | Task 2a rod fold | **DEAD (single-hairpin geometry)** | circular MFE (md.circ=1, Turner 2004, 37 C; reproduces the manuscript's pairing fractions) is BRANCHED: OWW-2 4 multiloops / 9 hairpin loops, OWW-1 3 / 15; unbranched in 0.0 and 0.0 of 1000 ensemble samples. Total 485.0 kT / 444.4 kT at 37 C. Main axis 0.858 / 0.599 of pairs. |
 | Task 2b-main-axis (XR2BM) | **KILL** | OWW-2, only eligible direction (cut loop dd 3.6 kcal/mol): **0.024** of fork positions have a local barrier at or under the **RECONSTRUCTED** 3 kT ceiling; gate needed 0.60. Every sensitivity setting also KILLs (range [0.024, 0.1411]). Median local barrier 11.2 kT, p90 16.3, max 20.5. Metric control: uniform helix 1.0, 5-pair AU/GC blocks 0.015. The ceiling was not relaxed. |
 | Task 2b full-rod simulator (XR2B) | NOT RUN | superseded in scope by XR2BM |
+| X2 matched-task comparison (XR4) | **CONDITIONALLY COMPARABLE** | Task: verify an OWW-2 150 nt window against N1-N3. FORK-TWEEZER (X1 realistic channel, K independent re-reads, CHOSEN/ASSUMED): reads needed for EER<=0.05 K* = {'5|1.0|0.1': 8, '3|0.5|0.0': 1, '5|0.5|0.0': 1, '3|0.5|0.1': 2, '5|0.5|0.1': 2} as {w|sigma|e: K*}; at the operating cell K*=8 (about 64 min serial at the ASSUMED 8 min/molecule, 8 min if the reads run in parallel on one field). SiN-BARCODE: 20 reads; the Tier 2 figure 0.9882 is the HIGH end of the interval [0.2776, 0.9882] set by the unmeasured s_b, and it is a per-base accuracy, not a verification rate; verification at EER<=0.05 needs Tier 2 accuracy a* = {'chance': 0.387, '0.35': 0.482, '0.50': 0.633} for a negative-class agreement of chance / 0.35 / 0.50 (CHOSEN stress range). The LOW end has EER {'chance': 0.415, '0.35': 0.83, '0.50': 0.998} (>0.5 means the negatives look MORE like the reference than the positives). No winner can be named: the SiN verdict flips somewhere inside an unmeasured s_b bracket, and FORK-TWEEZER's depends on unmeasured sigma_z, w, slip and hop. |
+| X3 0.015 pA/rtHz sourcing (XR5) | **SOURCEABLE (price ASSUMED)** | PROTEIN-class requirement only (the SiN amplifier is inert, Q75A). A used Axopatch 200B has d_edge 0.00225 pA/rtHz (vendor 0.13 pA rms at 10 kHz, open circuit; 6.7x under 0.015); Elements e16 0.0071 (price quote-only); one published CMOS TIA 0.06 (fails). No price could be read (pages 403 or quote-only), so every price is ASSUMED ($2500 project line). Not a system figure: chip and holder capacitance add noise. |
 | Task 3 | DELIVERED | `DECISION_PACKAGE_instrument.md`; paths renamed in section 2 and in `handoff13.py` |
 
 **2b-main-axis, reported regardless.** (R1) Under the ASSUMED model the molecule balances at a mean force of
@@ -257,6 +259,14 @@ at the operating cell the realistic EER is 0.2605 against the 0.05 gate, so the 
 (ii) the slip rate (0.01/base) and hop sd (1.0 base) are CHOSEN, not measured, and so is the idea that a decoder knows the slip rate; (iii) the w=1 cells, which cleared at the upper bound, are gone: hopping scrambles single-base samples;
 (iv) worst-class EER of the survivors is {'3|0.5|0.0': 0.0315, '5|0.5|0.0': 0.045}, one of them within 0.005 of the gate; (v) under the K1-reading-A conversion in `DECISION_PACKAGE_instrument.md` (ASSUMED 1 nm per unit of contrast) sigma=0.5 means ~0.5 nm per frame against K1's 3 nm.
 Registered prediction accuracy: operating-cell EER predicted WA 0.23 / MM 0.25, observed 0.2605 / 0.269 (inside my stated ranges, worse than my point values); survivors predicted at w in {1,3}, observed w in {3,5} (wrong); MM survivors predicted 0, observed 1 (wrong); P(SURVIVES)=0.5 and it did.
+
+**X2 and X3 in plain words.** (X2) The two instruments cannot be compared at a point. SiN-BARCODE's number is one end of an interval whose width is the unmeasured pore parameter s_b,
+and it was never simulated as a verification test; FORK-TWEEZER's number depends on four unmeasured instrument parameters. What can be said is conditional: FORK-TWEEZER at the realistic channel needs about
+8 re-reads to verify at the operating cell, 1-2 in the sigma=0.5 corner; SiN-BARCODE verifies if and only if its reference-guided accuracy at coverage 20 exceeds 0.387
+(unbiased negatives) to 0.633 (strongly biased negatives), which the measured bracket straddles (it spans 0.2776 to 0.9882). Neither line is shown to be better. This result does not support the combination.
+Error sources: FORK-TWEEZER operating-cell N3 EER {'noise+flips only': 0.197, '+ slip 0.01': 0.235, '+ hop 1.0': 0.255, '+ slip and hop (realistic)': 0.254}; at the best survivor {'noise only': 0.002, '+ slip 0.01': 0.006, '+ hop 1.0': 0.025, '+ slip and hop (realistic)': 0.029} (hopping, not slip, dominates once the decoder is slip-aware). SiN-BARCODE's de novo error is 97.8-113.9% systematic (`report13.md` s38.1), set by s_b, not by sampling.
+(X3) The sourcing gate says SOURCEABLE (price ASSUMED), but that answers a protein-class question. It does not reopen SiN de novo (solid-state is inert to the amplifier and floored by the pore's own noise), and it does not touch the enzyme motor (Q55D). The project's own BOM line 14 ("0.020 pA/rtHz, $2500") was already
+priced as "Axopatch-class instrument, used" (`part_q62.py`), whose datasheet noise implies ~0.00225 pA/rtHz, so the 0.020 spec understates that hardware and BOM line 7 already assumes one is owned.
 
 **Deleted, so nobody quotes it (A1-2).** The analytic accuracy predictor disagreed with Monte Carlo by up to 0.49 and was
 removed. The Gaussian pairwise formula behind H3a, H3b and H3c matches simulation at e=0 (max gap
