@@ -132,10 +132,10 @@ def _filt(x, base):
     return y
 
 
-def make_record(rng, n_events, s_b, v_bps, homopolymer, blockade=0.25, noise_scale=1.0, bimodal=False, dwell_gsd=1.6):
+def make_record(rng, n_events, s_b, v_bps, homopolymer, blockade=0.25, noise_scale=1.0, bimodal=False, dwell_gsd=1.6, gap_s=0.02):
     """Events at 400 kHz, 4-pole Bessel 10 kHz low-pass, sampled at 100 kHz. Same event model as synth.make_events plus the filter."""
     sd_hi = synth.I_WHITE * np.sqrt(FHI / 2.0) * noise_scale
-    gap = int(FHI * 0.02)
+    gap = int(FHI * gap_s)
     segs = []
     for _ in range(n_events):
         if bimodal and rng.random() < 0.3:
@@ -171,9 +171,10 @@ def session_files(args):
     elif kind == "deeper":
         bl_poly = 0.275
     bim = kind == "bimodal"
+    gap_s = 0.2 if kind == "gap200" else 0.02
     n_ev = 100
-    xp = make_record(rng, n_ev, s_b, v, True, blockade=bl_poly, noise_scale=ns_poly, bimodal=False)
-    xm = make_record(rng, n_ev, s_b, v, False, blockade=0.25, bimodal=bim)
+    xp = make_record(rng, n_ev, s_b, v, True, blockade=bl_poly, noise_scale=ns_poly, bimodal=False, gap_s=gap_s)
+    xm = make_record(rng, n_ev, s_b, v, False, blockade=0.25, bimodal=bim, gap_s=gap_s)
     for lab, x in (("polyA", xp), ("mixed", xm)):
         np.savez(d / f"{lab}_V150.npz", current_pA=x, fs_Hz=FS, V_mV=V_MV, label=lab)
     L = fit_levels.main(str(d))
@@ -191,7 +192,7 @@ def session_files(args):
     return out
 
 
-def run_m34(reps=100, procs=8):
+def run_m34(reps=100, procs=5):
     jobs = []
     for sb in (0.0141, 0.0266, 0.06, 0.10, 0.15):
         for v in (1e3, 1e4, 1e5):
@@ -331,12 +332,43 @@ def run_k1(reps=200):
     return out
 
 
+def run_m34gap(reps=100, procs=5):
+    jobs = []
+    for sb in (0.0141, 0.0266, 0.06, 0.10, 0.15):
+        for v in (1e3, 1e4):
+            for r in range(reps):
+                jobs.append((f"gap200_sb{sb}_v{v:g}", sb, v, "gap200", SEED + 50000 + int(sb * 1e5) + int(v) + r))
+    res = []; t0 = time.time()
+    with Pool(procs) as pool:
+        for i, r in enumerate(pool.imap_unordered(session_files, jobs, chunksize=2)):
+            res.append(r)
+            if i % 100 == 0:
+                print("m34gap", i, "/", len(jobs), round(time.time() - t0), "s", flush=True)
+    json.dump(dict(reps=reps, sessions=res), open(RESXR / "a3_m34gap_sessions.json", "w"))
+    by = {}
+    for r in res:
+        by.setdefault(r["key"], []).append(r)
+    S = {}
+    for k, rs in by.items():
+        sb = [r["s_b_est"] for r in rs if r.get("s_b_est") is not None]
+        bp = [r["bps_est"] for r in rs if r.get("bps_est") is not None]
+        verd = {}
+        for r in rs:
+            verd[r["verdict"]] = verd.get(r["verdict"], 0) + 1
+        S[k] = dict(s_b_true=rs[0]["s_b_true"], v_true=rs[0]["v_true"], n_sessions=len(rs), s_b_est=q(sb), frac_s_b_no_estimate=1 - len(sb) / len(rs), s_b_verdicts=verd,
+                    bases_per_s_est=q(bp), frac_dwell_no_events=1 - len(bp) / len(rs), median_events_detected_mixed=float(np.median([r.get("n_mixed", 0) for r in rs])))
+    json.dump(S, open(RESXR / "a3_m34gap.json", "w"), indent=1)
+    return S
+
+
 if __name__ == "__main__":
     w = sys.argv[1]
     if w == "m1":
         run_m1()
     elif w == "m34":
         run_m34(reps=int(sys.argv[2]) if len(sys.argv) > 2 else 100)
+    elif w == "m34gap":
+        run_m34gap()
     elif w == "k1":
         run_k1()
     print("done", w)
