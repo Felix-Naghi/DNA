@@ -1,0 +1,305 @@
+{
+ "corner_5000Hz": {
+  "hypotheses": {
+   "H1a": {
+    "n": {
+     "n": 200,
+     "median": 1.9618479604017123,
+     "lo": 1.9253178358906597,
+     "hi": 2.009857915026608
+    },
+    "beta": {
+     "n": 200,
+     "median": 1.0212594990222348,
+     "lo": 1.01837675385374,
+     "hi": 1.0240652921253521
+    },
+    "protocol_verdict_fraction": {
+     "MULTIPLICATIVE": 1.0,
+     "ADDITIVE": 0.0,
+     "MIXED": 0.0
+    }
+   },
+   "H1b": {
+    "n": {
+     "n": 200,
+     "median": 0.0003440552924424003,
+     "lo": -0.012685881515672681,
+     "hi": 0.010917138331368106
+    },
+    "beta": {
+     "n": 200,
+     "median": 1.0193895755762807,
+     "lo": 1.0178302996318496,
+     "hi": 1.0206969002292583
+    },
+    "protocol_verdict_fraction": {
+     "MULTIPLICATIVE": 0.0,
+     "ADDITIVE": 1.0,
+     "MIXED": 0.0
+    }
+   },
+   "H1c": {
+    "n": {
+     "n": 200,
+     "median": 0.7519811847683455,
+     "lo": 0.7368276482511332,
+     "hi": 0.765943220853175
+    },
+    "beta": {
+     "n": 200,
+     "median": 1.0191712824718486,
+     "lo": 1.018036828043522,
+     "hi": 1.0205326637249152
+    },
+    "protocol_verdict_fraction": {
+     "MULTIPLICATIVE": 0.0,
+     "ADDITIVE": 0.0,
+     "MIXED": 1.0
+    }
+   },
+   "H1d": {
+    "n": {
+     "n": 200,
+     "median": 1.2171830087142732,
+     "lo": 1.2023069247402054,
+     "hi": 1.2304103003475444
+    },
+    "beta": {
+     "n": 200,
+     "median": 1.0192845757736444,
+     "lo": 1.0178719493016488,
+     "hi": 1.0204863733476286
+    },
+    "protocol_verdict_fraction": {
+     "MULTIPLICATIVE": 0.0,
+     "ADDITIVE": 0.0,
+     "MIXED": 1.0
+    }
+   },
+   "H1e": {
+    "n": {
+     "n": 200,
+     "median": 0.9950840767872322,
+     "lo": 0.9785650930183578,
+     "hi": 1.0083424738811715
+    },
+    "beta": {
+     "n": 200,
+     "median": 1.0194345848099262,
+     "lo": 1.0180153425011649,
+     "hi": 1.0207043632297774
+    },
+    "protocol_verdict_fraction": {
+     "MULTIPLICATIVE": 0.0,
+     "ADDITIVE": 0.0,
+     "MIXED": 1.0
+    }
+   }
+  },
+  "matrix": {
+   "H1a | H1b": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1a | H1c": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1a | H1d": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1a | H1e": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1b | H1c": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1b | H1d": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1b | H1e": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1c | H1d": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1c | H1e": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1d | H1e": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   }
+  }
+ },
+ "corner_500Hz": {
+  "hypotheses": {
+   "H1a": {
+    "n": {
+     "n": 200,
+     "median": 2.341277754070832,
+     "lo": 2.1778927207857204,
+     "hi": 2.4939870095198997
+    },
+    "beta": {
+     "n": 200,
+     "median": 1.0076753777321432,
+     "lo": 0.9967978486321867,
+     "hi": 1.018579405298264
+    },
+    "protocol_verdict_fraction": {
+     "MULTIPLICATIVE": 0.325,
+     "ADDITIVE": 0.0,
+     "MIXED": 0.675
+    }
+   },
+   "H1b": {
+    "n": {
+     "n": 200,
+     "median": 0.00023650486562979732,
+     "lo": -0.030663204506694523,
+     "hi": 0.02989348714482581
+    },
+    "beta": {
+     "n": 200,
+     "median": 1.0259488176731768,
+     "lo": 1.022265339609411,
+     "hi": 1.0303100461420784
+    },
+    "protocol_verdict_fraction": {
+     "MULTIPLICATIVE": 0.0,
+     "ADDITIVE": 1.0,
+     "MIXED": 0.0
+    }
+   },
+   "H1c": {
+    "n": {
+     "n": 200,
+     "median": 0.7066345199034066,
+     "lo": 0.6551390001552863,
+     "hi": 0.7548652495019681
+    },
+    "beta": {
+     "n": 200,
+     "median": 1.0275012082606603,
+     "lo": 1.023290241689723,
+     "hi": 1.0315003409987047
+    },
+    "protocol_verdict_fraction": {
+     "MULTIPLICATIVE": 0.0,
+     "ADDITIVE": 0.0,
+     "MIXED": 1.0
+    }
+   },
+   "H1d": {
+    "n": {
+     "n": 200,
+     "median": 1.1261964177554025,
+     "lo": 1.0357069350577532,
+     "hi": 1.2004642721930603
+    },
+    "beta": {
+     "n": 200,
+     "median": 1.02951025861715,
+     "lo": 1.023962204192383,
+     "hi": 1.0341147124272256
+    },
+    "protocol_verdict_fraction": {
+     "MULTIPLICATIVE": 0.0,
+     "ADDITIVE": 0.0,
+     "MIXED": 1.0
+    }
+   },
+   "H1e": {
+    "n": {
+     "n": 200,
+     "median": 0.8870359120283979,
+     "lo": 0.7831824646151005,
+     "hi": 0.9798410236460469
+    },
+    "beta": {
+     "n": 200,
+     "median": 1.032371115829601,
+     "lo": 1.0259487158690876,
+     "hi": 1.040764368900364
+    },
+    "protocol_verdict_fraction": {
+     "MULTIPLICATIVE": 0.0,
+     "ADDITIVE": 0.0,
+     "MIXED": 1.0
+    }
+   }
+  },
+  "matrix": {
+   "H1a | H1b": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1a | H1c": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1a | H1d": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1a | H1e": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1b | H1c": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1b | H1d": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1b | H1e": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1c | H1d": {
+    "misclass": 0.0,
+    "verdict": "EXCLUDES"
+   },
+   "H1c | H1e": {
+    "misclass": 0.005,
+    "verdict": "EXCLUDES"
+   },
+   "H1d | H1e": {
+    "misclass": 0.0025,
+    "verdict": "EXCLUDES"
+   }
+  }
+ },
+ "control_file_level": {
+  "K_eff_2s": 36.93181818181818,
+  "psd_level_n_99pct": [
+   1.9062912833967667,
+   2.296911561432456
+  ],
+  "file_level_n": [
+   2.473742251441804,
+   2.444873772194928,
+   2.614949452100733,
+   2.282690568435563,
+   2.4815844995366105,
+   2.665709759051006,
+   2.527713248206255,
+   2.2792946287581075,
+   2.179003310705324,
+   2.5278629782994777
+  ],
+  "n_inside": 3,
+  "note": "synth.py spectrum has a different 1/f amplitude and corner; only n is compared"
+ }
+}
