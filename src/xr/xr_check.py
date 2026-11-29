@@ -349,9 +349,12 @@ def main():
     from src.xr import xr_report
     comb = (ROOT / "HANDOFF_COMBINED.md").read_text(encoding="utf-8")
     m = re.search(r"<!-- XR-BEGIN -->.*?<!-- XR-END -->", comb, flags=re.S)
-    H["n_checks"] = len(OK) + len(BAD) + 2
+    H["n_checks"] = len(OK) + len(BAD) + 3
     chk("HANDOFF_COMBINED section 7 equals the regeneration from headlines (run xr_report if this fails)",
         bool(m) and m.group(0) == xr_report.block(H))
+    from src.xr import xr_final
+    chk("OBELISK_X_READER.md equals its regeneration from headlines and HANDOFF.md (run xr_final if this fails)",
+        (ROOT / "OBELISK_X_READER.md").read_text(encoding="utf-8") == xr_final.block(H, (ROOT / "HANDOFF.md").read_text(encoding="utf-8")))
     ho = (ROOT / "HANDOFF.md").read_text(encoding="utf-8")
     chk("HANDOFF.md section 9 carries this checker's verdict strings", f"Q1 (verification) {H['Q1_verdict']}" in ho and f"Task 2a: {H['2a_verdict']}" in ho)
     json.dump(H, open(RESXR / "headlines.json", "w"), indent=1)

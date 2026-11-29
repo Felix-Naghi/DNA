@@ -219,7 +219,7 @@ unfavourable direction (below). This is a statement about the model; whether the
 the noise and blur of the passing cells is K1 / K2 / Gate C and is not answered here.
 
 Plan and gates: `PLAN_xreader.md` (committed before any compute; amendments A2a-1, A1-1, A2b-1, A2b-2, A1-2 dated and
-additive). Premise ledger P1-P11 there. Checker: `python -m src.xr.xr_check` (117 checks, recomputes from primary
+additive). Premise ledger P1-P11 there. Checker: `python -m src.xr.xr_check` (118 checks, recomputes from primary
 tables). Decision package: `DECISION_PACKAGE_instrument.md`.
 
 **What this is NOT.** None of it makes a cheap single-base de novo sequencer (session 13; Q75C). Nothing here reopens
