@@ -260,3 +260,64 @@ flips act on the signal and the decoder is mismatched. So the H3a/H3b/H3c rows a
 Q1, Q2 and the Monte Carlo identification rows are simulation, unaffected, and keep both e. The registered Q3 headline at the operating
 point (e=0.1) therefore cannot be delivered analytically; it is reported as the Monte Carlo top-1 at e=0.1 and as H3a at e=0, w=5, sigma=1.
 No gate moved: Q3 had none.
+
+---
+
+# QUEUE 2 (X1-X4), registered 2026-11-28, item by item BEFORE each item's compute
+
+Standing authority from Felix: register, run, report, commit, next. Stop only for (a) irreversible or outside these repos,
+(b) a premise conflict that changes an already-registered gate, (c) a kill that makes a later item pointless, (d) a request to
+edit the obelisk repo. The obelisk repo is read-only here.
+
+## Premise ledger, queue 2 (established from files, no compute; added before X1 compute)
+| # | premise in the queue | truth, with file | effect on registered gates |
+|---|---|---|---|
+| P12 | "SiN-BARCODE Tier 2 reference-guided, 0.9882 at coverage 20" is a point value | 0.9882 is the **HIGH (best) end of an interval [0.2776, 0.9882]** over the MEASURED solid-state s_b bracket (boost 0.5598 at s_b 0.0266; the LOW end, boost 0.2962, is 0.2776). `report13.md` s37.6 / s38.1, `findings13.jsonl` ids Q52E, Q53B, Q56C. It is also a per-base **consensus accuracy given a reference**, which "biases toward the reference" (s37.6), not a verification statistic. DECISION_PACKAGE and HANDOFF quote 0.9882 without the interval. | none registered yet; binds X2 |
+| P13 | the 0.015 pA/rtHz sourcing question is about SiN-BARCODE | The 0.015 threshold is a **protein-pore** result (Q75B: s_b bracket top 0.15, N=10; 0.020 gives 0.9076 at 7/8 draws, 0.015 gives 0.9533 at N=10). For the SOLID-STATE / SiN class Q75A found the front end INERT (0 of 84 rows clear 0.90; the whole 8x sweep spans 2.3 combined sd; the pore's own thermal noise floors i_white at ~0.023 pA/rtHz) and Q75D says line 14 "buys under one combined sd -- i.e. nothing" on SiN-BARCODE. `findings13.jsonl` Q75A/B/D, `build/BOM.md` s5. So 0.015 is not a requirement of the chosen line, and a failed sourcing gate cannot by itself close "de novo at every price" (the protein path is also blocked by the enzyme motor, Q55D, which no amplifier touches). | none registered yet; binds X3 |
+| P14 | BOM line 14 is the only route to a good front end | BOM line 7 already assumes a used Axopatch 200B / Tecella Pico is OWNED ($0). Whether that class already reaches 0.015 in-band is exactly what X3 must establish from datasheets; it is not known from files. | binds X3 |
+
+## X1. Registry slip + fork hopping in the Task 1 verification model (row `XR3`)
+**Question.** Task 1 Q1 is an UPPER BOUND because the read model has no registry slip and no fork hopping. Turn it into an estimate.
+
+**Channel model (all CHOSEN or ASSUMED; no tweezer measurement exists, K1/K2 unpassed):**
+- *Registry slip* (accumulating): at each base advance of the read, with probability p_slip the registry slips by one base, +1
+  (skip) or -1 (repeat) with equal probability. The cumulative offset d_i is clipped to +-12 (CHOSEN margin; the read may draw
+  on up to 12 genome bases beyond the 150 nt window). Forward read: genome index claim + i + d_i; reverse read: claim + 149 - i - d_i.
+- *Fork hopping* (stationary, non-accumulating): after the sliding mean (width w), sample j is taken at start position
+  j + h_j instead of j, h_j i.i.d. rounded Normal(0, s_hop^2), clipped to the valid range.
+- Per-base flips e applied to the slipped bit stream, as before. Noise sigma as before.
+- Hop and w are both expressions of position uncertainty (w = blur from averaging, hop = residual sample-to-sample jitter). The
+  model double-counts if both are large; the grid below lets the reader see each alone.
+
+**Grid:** p_slip in {0, 0.005, 0.01, 0.02} per base (0.75 / 1.5 / 3 expected slips per 150 nt window at the three nonzero values),
+s_hop in {0, 0.5, 1, 2} bases, crossed with the 24 (w, sigma, e) cells of Task 1. **REALISTIC POINT (CHOSEN, ASSUMED, not
+measured): p_slip = 0.01, s_hop = 1.0.** Rationale: Gate C asks whether the fork localises to ~1 bp, so a residual position
+uncertainty of ~1 base is the natural anchor; slip at 1.5 per window is a middle value. Neither is evidence; they are fixed now so they cannot be tuned.
+
+**Decoders (the same registered ordered matched-filter family; Q1 statistic T = max over orientation of LL(claim) - LL(null), null = constant trace at genome mean):**
+- **MM** (mismatched): the Task 1 matched filter unchanged (assumes no slip, no hop). Pessimistic.
+- **WA** (warp-aware): forward algorithm over a drift state d in [-8, +8] (CHOSEN), start d=0, transitions stay (1-p), +-1 (p/2 each),
+  where the decoder knows p_slip, w and sigma but NOT e and NOT s_hop (hopping is unmodelled noise). Emission uses the contiguous
+  template starting at claim + d (forward) or claim - d (reverse). This is the best a competent pipeline does with a calibrated slip rate.
+  At p_slip = 0 WA is identical to MM by construction.
+- **VERDICT USES WA** (the more generous decoder), so a KILL cannot be an artefact of a deliberately blind decoder. MM is reported alongside.
+- DC-blind and count-only arms are reported at the operating point only. DC-blind WA centres each drift template on the drift-0 template mean (approximation, stated).
+
+**Metric and sampling:** same as Task 1 Q1 (AUC, EER on N1, N2, N3, N4; PASS needs OWW-2 EER <= 0.05 on each of N1, N2, N3). n = 4000 per
+class at the realistic point and at p=0,s=0 (both genomes); n = 2000 per class on the rest of the channel grid (OWW-2 only, WA and MM). Fixed seeds, disjoint from Task 1.
+
+**GATE (registered now).** At the REALISTIC POINT, with the WA decoder, over the 24 (w, sigma, e) cells for OWW-2:
+- **SURVIVES iff at least one cell has EER <= 0.05 on each of N1, N2, N3.**
+- **KILL iff no cell does.** Consequence, pre-committed: obelisk verification on FORK-TWEEZER is CLOSED; HANDOFF_COMBINED section 7 and
+  DECISION_PACKAGE say so; X2 still runs (its FORK-TWEEZER arm then reports its own EER, not a pass).
+- The REALISTIC EER everywhere the 0.886 and 0.890 appear is the WA value at the realistic point (operating cell w=5, sigma=1, e=0.1); the upper bound stays beside it.
+- Reported regardless: the TOLERANCE MAP: for every cell, the largest (p_slip, s_hop) on the grid at which it still clears. That turns the kill into a hardware requirement.
+
+**Control (checker, CHOSEN tolerance):** at p_slip = 0, s_hop = 0 the new generator must reproduce the stored Task 1 EERs within +-0.02 for all 24 cells (both decoders).
+
+**PREDICTIONS, registered blind (NOT gates):** (1) Operating-point N3 EER at the realistic point: WA 0.23 (range 0.19-0.30), MM 0.25 (0.20-0.32). I expect a modest degradation at w=5 because the signal is
+already weak against sigma=1, so the loss is small in absolute terms. (2) The cells most hurt are w=1 (a single slip desynchronises a matched filter; hopping sd 1 scrambles single-base samples).
+(3) P(SURVIVES) = 0.5; if any cell survives it is at sigma=0.5, e=0, w in {1,3}. MM survives in 0 cells. (4) The tolerance map will show slip is the binding term for MM and hop for WA.
+My Q1 prediction in Task 1 was wrong in the unfavourable direction; this one leans toward degradation on purpose.
+
+**Marks:** p_slip, s_hop, slip/hop model, drift clip, D=8: CHOSEN/ASSUMED. All EERs SIMULATED.
