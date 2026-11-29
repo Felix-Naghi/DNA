@@ -395,6 +395,21 @@
  "A2_surv_e_gt_0.02": 81,
  "A2_wide_P": 0.315,
  "A2_tight_P": 0.0115,
+ "A3_m1_n_by_record_s": {
+  "2.0": 2.406,
+  "6.0": 2.171,
+  "20.0": 1.967,
+  "60.0": 1.903
+ },
+ "A3_m1_registered_control_inside_of_10": 3,
+ "A3_m4_bps_ratio_at_sb0.10_0.15_v1e4": [
+  1.78,
+  3.96
+ ],
+ "A3_m3_reads_for_true_0.15_at_1e4_1e5": [
+  0.1112,
+  0.0655
+ ],
  "A4_registered_verdict": "INCONCLUSIVE",
  "A4_amended_verdict": "NEGATIVE",
  "A4_comparators_groove_central": [
@@ -423,5 +438,5 @@
  "Y0_protein_fe_allin_high": 6778.37,
  "Y0_daq_sin": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
  "Y0_daq_protein": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
- "n_checks": 170
+ "n_checks": 181
 }
