@@ -1,0 +1,28 @@
+{
+ "n": 974,
+ "confusion_true_to_predicted": {
+  "LOW": {
+   "LOW": 332,
+   "MID": 42,
+   "HIGH": 0
+  },
+  "MID": {
+   "LOW": 1,
+   "MID": 199,
+   "HIGH": 0
+  },
+  "HIGH": {
+   "LOW": 0,
+   "MID": 26,
+   "HIGH": 374
+  }
+ },
+ "accuracy": 0.9291581108829569,
+ "high_pore_reopen_fraction": {
+  "s_b=0.1 v=10000": 0.0,
+  "s_b=0.15 v=10000": 1.0,
+  "s_b=0.1 v=100000": 0.0,
+  "s_b=0.15 v=100000": 0.0
+ },
+ "note": "v=1e3 sessions are excluded (NO ESTIMATE for low s_b under synth.py's 20 ms gap); classes LOW <=0.0266, MID 0.06, HIGH >=0.10"
+}
