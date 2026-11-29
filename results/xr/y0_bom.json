@@ -426,19 +426,7 @@
      "high": 48.5,
      "mark": "MEASURED",
      "src": "https://www.robotshop.com/products/raspberry-pi-high-precision-ad-da-expansion-board read 2026-11-28: '36.79 USD', backorder; $48.50 high from a search snippet",
-     "note": "needs a Raspberry Pi-class SPI host ($60 ASSUMED, $0 if owned) and a scaling/anti-alias stage ($15 ASSUMED) to take a +-10 V amplifier output into the 0-5 V input; the board's DAC8552 (snippet-level) can also supply the 200 mV bias"
-    },
-    {
-     "path": "sin",
-     "id": "daq.host",
-     "part": "SPI host (Raspberry Pi class), $0 if owned",
-     "qty": 1,
-     "low": 0,
-     "point": 60,
-     "high": 100,
-     "mark": "ASSUMED",
-     "src": "memory; not read",
-     "note": ""
+     "note": "needs a Raspberry Pi-class SPI host (OWNED by Felix, stated 2026-11-28, so $0 and no line; amendment Y0-1) and a scaling/anti-alias stage ($15 ASSUMED) to take a +-10 V amplifier output into the 0-5 V input; the board's DAC8552 (snippet-level) can also supply the 200 mV bias"
     },
     {
      "path": "sin",
@@ -455,8 +443,8 @@
    ],
    "totals": {
     "low": 603.6899999999999,
-    "point": 762.9699999999999,
-    "high": 978.08,
+    "point": 702.9699999999999,
+    "high": 878.08,
     "measured_point": 36.79
    },
    "daq_chosen": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
@@ -529,7 +517,7 @@
       "low": 36.79,
       "point": 36.79,
       "high": 48.5,
-      "extra": 75
+      "extra": 15
      },
      "mark": "MEASURED",
      "src": "https://www.robotshop.com/products/raspberry-pi-high-precision-ad-da-expansion-board read 2026-11-28: '36.79 USD', backorder; $48.50 high from a search snippet",
@@ -818,19 +806,7 @@
      "high": 48.5,
      "mark": "MEASURED",
      "src": "https://www.robotshop.com/products/raspberry-pi-high-precision-ad-da-expansion-board read 2026-11-28: '36.79 USD', backorder; $48.50 high from a search snippet",
-     "note": "needs a Raspberry Pi-class SPI host ($60 ASSUMED, $0 if owned) and a scaling/anti-alias stage ($15 ASSUMED) to take a +-10 V amplifier output into the 0-5 V input; the board's DAC8552 (snippet-level) can also supply the 200 mV bias"
-    },
-    {
-     "path": "protein",
-     "id": "daq.host",
-     "part": "SPI host (Raspberry Pi class), $0 if owned",
-     "qty": 1,
-     "low": 0,
-     "point": 60,
-     "high": 100,
-     "mark": "ASSUMED",
-     "src": "memory; not read",
-     "note": ""
+     "note": "needs a Raspberry Pi-class SPI host (OWNED by Felix, stated 2026-11-28, so $0 and no line; amendment Y0-1) and a scaling/anti-alias stage ($15 ASSUMED) to take a +-10 V amplifier output into the 0-5 V input; the board's DAC8552 (snippet-level) can also supply the 200 mV bias"
     },
     {
      "path": "protein",
@@ -847,8 +823,8 @@
    ],
    "totals": {
     "low": 4849.79,
-    "point": 5916.79,
-    "high": 7333.37,
+    "point": 5856.79,
+    "high": 7233.37,
     "measured_point": 3886.79
    },
    "daq_chosen": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
@@ -921,7 +897,7 @@
       "low": 36.79,
       "point": 36.79,
       "high": 48.5,
-      "extra": 75
+      "extra": 15
      },
      "mark": "MEASURED",
      "src": "https://www.robotshop.com/products/raspberry-pi-high-precision-ad-da-expansion-board read 2026-11-28: '36.79 USD', backorder; $48.50 high from a search snippet",
@@ -1051,8 +1027,8 @@
  "delta_measured_only": 3850.0,
  "protein_fe_allin": {
   "low": 4394.79,
-  "point": 5461.79,
-  "high": 6878.37,
+  "point": 5401.79,
+  "high": 6778.37,
   "measured_point": 3886.79
  },
  "x3_cap": 5000,
@@ -1083,21 +1059,21 @@
  ],
  "original_total": 455.0,
  "headlines": {
-  "sin_total": 762.97,
+  "sin_total": 702.97,
   "sin_low": 603.69,
-  "sin_high": 978.08,
-  "protein_total": 5916.79,
+  "sin_high": 878.08,
+  "protein_total": 5856.79,
   "protein_low": 4849.79,
-  "protein_high": 7333.37,
+  "protein_high": 7233.37,
   "delta_point": 5153.82,
   "delta_low": 4246.1,
   "delta_high": 6355.29,
-  "sin_measured_frac": 0.048,
-  "protein_measured_frac": 0.657,
+  "sin_measured_frac": 0.052,
+  "protein_measured_frac": 0.664,
   "delta_measured_only": 3850.0,
-  "protein_fe_allin_point": 5461.79,
+  "protein_fe_allin_point": 5401.79,
   "protein_fe_allin_low": 4394.79,
-  "protein_fe_allin_high": 6878.37,
+  "protein_fe_allin_high": 6778.37,
   "daq_sin": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
   "daq_protein": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)"
  }

@@ -4,18 +4,20 @@
 
 **Correction (premise P15).** `build/BOM.md` lines 7 (amplifier) and 8 (DAQ) say "$0, ASSUMED already owned". Felix owns neither, so those lines are false and the **$455 BUY NOW** total is wrong. `build/BOM.md` itself is a generated session-13 file and is left as it was except for an erratum banner pointing here.
 
+**Amendment Y0-1 (Felix, 2026-11-28).** Felix owns a Raspberry Pi, so the SPI-host line ($60 ASSUMED, $0 if owned) is dropped from both totals (it cancels in the delta). The Pi is OWNED, not priced; nothing else changed.
+
 ## 0. The two totals
 | | BOM-SiN (built front end) | BOM-PROTEIN (purchased front end) | DELTA (PROTEIN - SiN) |
 |---|---:|---:|---:|
-| **point** | **$762.97** | **$5,916.79** | **$5,153.82** |
-| range [low, high] | [$603.69, $978.08] | [$4,849.79, $7,333.37] | [$4,246.10, $6,355.29] |
-| share of the point that is MEASURED | 4.8% | 65.7% | |
+| **point** | **$702.97** | **$5,856.79** | **$5,153.82** |
+| range [low, high] | [$603.69, $878.08] | [$4,849.79, $7,233.37] | [$4,246.10, $6,355.29] |
+| share of the point that is MEASURED | 5.2% | 66.4% | |
 | delta from MEASURED lines only (both sides) | | | $3,850 |
 
 * The old "BUY NOW" total was $455. Both new totals include that $455 (all of it ASSUMED price) plus the amplifier and DAQ the old total left at $0.
 * **DELTA = the cost of single-base resolution on the amplifier-plus-DAQ side only.** Chips, flow cell, reagents and oligos are carried identically in both columns so they cancel. It does **not** include what the protein path additionally needs: a protein pore, a bilayer, and the enzyme motor (Q55D; `BOM.md` s4 already excluded it). The delta is therefore a floor on the real cost of the protein route.
 * The delta rests mostly on one MEASURED asking price ($3,850 to $4,160 for a used Axopatch 200B main unit) and one placeholder (the headstage, ASSUMED, the widest range in this file). **Whether the listed Axopatch includes a headstage is not stated on the page.** Without a headstage the 200B does not work.
-* **Effect on X3 (recorded, X3's registered verdict is not edited):** X3 priced the Axopatch-class front end at an ASSUMED $2,500. The lowest price read here is $3,850 for the amplifier alone. Amplifier + headstage + DAQ chain is $5,461.79 at the point, [$4,394.79, $6,878.37] over the range, against X3's $5,000 all-in cap. Under X3's own rule (lowest case) it still clears, only because the headstage placeholder is at its low end; at the point it does not.
+* **Effect on X3 (recorded, X3's registered verdict is not edited):** X3 priced the Axopatch-class front end at an ASSUMED $2,500. The lowest price read here is $3,850 for the amplifier alone. Amplifier + headstage + DAQ chain is $5,401.79 at the point, [$4,394.79, $6,778.37] over the range, against X3's $5,000 all-in cap. Under X3's own rule (lowest case) it still clears, only because the headstage placeholder is at its low end; at the point it does not.
 * Priced-but-not-owned does not mean a quote exists: the e16, eONE, ePatch, Tecella Pico 2 and new Axopatch 200B prices are NOT AVAILABLE (quote-only); drafts of the quote requests are in `build/QUOTE_REQUESTS_Y0.md` and **have not been sent**.
 
 ## 1. BOM-SiN (SiN-BARCODE; built front end)
@@ -39,10 +41,9 @@ Requirement: amplifier input noise <= 1 pA/rtHz (BOM line 7's own spec); Q75A/Q7
 | s7.4 | guard-ring PCB, 5 boards | 1 | $30 [$15, $60] | $30 | **ASSUMED** | memory (fab-service minimum order) |
 | s7.5 | die-cast Al enclosures (headstage + gain box) | 2 | $14 [$8, $25] | $28 | **ASSUMED** | no page read (Digi-Key 403); memory |
 | s7.6 | battery supply, BNC, standoffs, caps, misc | 1 | $40 [$20, $80] | $40 | **ASSUMED** | memory |
-| daq | Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS) | 1 | $36.79 [$36.79, $48.50] | $36.79 | **MEASURED** | https://www.robotshop.com/products/raspberry-pi-high-precision-ad-da-expansion-board read 2026-11-28: '36.79 USD', backorder; $48.50 high from a search snippet -- needs a Raspberry Pi-class SPI host ($60 ASSUMED, $0 if owned) and a scaling/anti-alias stage ($15 ASSUMED) to take a +-10 V amplifier output into the 0-5 V input; the board's DAC8552 (snippet-level) can also supply the 200 mV bias |
-| daq.host | SPI host (Raspberry Pi class), $0 if owned | 1 | $60 [$0, $100] | $60 | **ASSUMED** | memory; not read |
+| daq | Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS) | 1 | $36.79 [$36.79, $48.50] | $36.79 | **MEASURED** | https://www.robotshop.com/products/raspberry-pi-high-precision-ad-da-expansion-board read 2026-11-28: '36.79 USD', backorder; $48.50 high from a search snippet -- needs a Raspberry Pi-class SPI host (OWNED by Felix, stated 2026-11-28, so $0 and no line; amendment Y0-1) and a scaling/anti-alias stage ($15 ASSUMED) to take a +-10 V amplifier output into the 0-5 V input; the board's DAC8552 (snippet-level) can also supply the 200 mV bias |
 | daq.cond | input scaling + anti-alias RC stage | 1 | $15 [$8, $30] | $15 | **ASSUMED** | memory; not read |
-| **TOTAL** | | | | **$762.97** [$603.69, $978.08] | | |
+| **TOTAL** | | | | **$702.97** [$603.69, $878.08] | | |
 
 Front end itemised: **$196.18** (point of rows s7.1-s7.6) against RO10's lump "$150" (ASSUMED, no parts list existed). Neither is an instrument noise measurement: building it and measuring it is the point (Q75C: the build "replaces four ASSUMED rows with measurements").
 
@@ -63,10 +64,9 @@ Requirement: d_edge <= 0.015 pA/rtHz (X3 / XR5; a used Axopatch 200B's open-circ
 | c13 | defined mixed 40-mer (BOM line 13) | 1 | $60 [$60, $60] | $60 | **ASSUMED** | project BOM.md line (session 13, ASSUMED price carried unchanged) |
 | p7.1 | used Axopatch 200B (amplifier main unit) | 1 | $3,850 [$3,850, $4,199.87] | $3,850 | **MEASURED** | https://spwindustrial.com/axon-instruments-axopatch-200b-integrating-patch-clamp/ read 2026-11-28: 'Now: $4,159.92', Used, in stock, 1 yr replacement warranty, shipping $39.95 (high = 4159.92+39.95). Point/low $3,850.00 = 'Axon Instrument Axopatch 200B' (SKU BZ10130576) in that page's related-products block; its own page (spwindustrial.com/axon-instrument-axopatch-200b-integrating-patch-clamp/) NOT opened -- listing does NOT say a headstage is included |
 | p7.2 | headstage (CV 203BU class) -- inclusion unknown, no price read | 1 | $1,500 [$500, $2,500] | $1,500 | **ASSUMED** | no page read; Boston Industries bundle page lists 'Headstage: CV 203BU' only inside a $20,995-22,995 package. PLACEHOLDER, widest-range line in this BOM |
-| daq | Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS) | 1 | $36.79 [$36.79, $48.50] | $36.79 | **MEASURED** | https://www.robotshop.com/products/raspberry-pi-high-precision-ad-da-expansion-board read 2026-11-28: '36.79 USD', backorder; $48.50 high from a search snippet -- needs a Raspberry Pi-class SPI host ($60 ASSUMED, $0 if owned) and a scaling/anti-alias stage ($15 ASSUMED) to take a +-10 V amplifier output into the 0-5 V input; the board's DAC8552 (snippet-level) can also supply the 200 mV bias |
-| daq.host | SPI host (Raspberry Pi class), $0 if owned | 1 | $60 [$0, $100] | $60 | **ASSUMED** | memory; not read |
+| daq | Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS) | 1 | $36.79 [$36.79, $48.50] | $36.79 | **MEASURED** | https://www.robotshop.com/products/raspberry-pi-high-precision-ad-da-expansion-board read 2026-11-28: '36.79 USD', backorder; $48.50 high from a search snippet -- needs a Raspberry Pi-class SPI host (OWNED by Felix, stated 2026-11-28, so $0 and no line; amendment Y0-1) and a scaling/anti-alias stage ($15 ASSUMED) to take a +-10 V amplifier output into the 0-5 V input; the board's DAC8552 (snippet-level) can also supply the 200 mV bias |
 | daq.cond | input scaling + anti-alias RC stage | 1 | $15 [$8, $30] | $15 | **ASSUMED** | memory; not read |
-| **TOTAL** | | | | **$5,916.79** [$4,849.79, $7,333.37] | | |
+| **TOTAL** | | | | **$5,856.79** [$4,849.79, $7,233.37] | | |
 
 Other front ends (not summed; nothing to read):
 * Elements e16 / eONE / ePatch (nanoscaleLABS, US supplier): **NOT AVAILABLE** -- nanoscalelabs.com/current-amplifiers read 2026-11-28: 'Request a quote' only; info@nanoscalelabs.com, (703) 662-3276
@@ -84,7 +84,7 @@ Smallest in-band noise rms over the passing cells (model `class_noise`): protein
 |---|---:|---|---|---|---:|---|
 | generic 24-bit USB audio interface (AC-coupled line input) | $150 | ASSUMED | True | False (ASSUMED) | n/a | FAILS (b: AC-coupled) |
 | Expert Sleepers ES-9 (DC-coupled 24-bit Eurorack/USB audio interface) | $679 | ASSUMED | True | True (ASSUMED) | n/a | UNDETERMINED (c: noise spec unreadable); a, b, d met |
-| Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS) | $111.79 | MEASURED | True | True (datasheet) | 0.033 pA | MEETS |
+| Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS) | $51.79 | MEASURED | True | True (datasheet) | 0.033 pA | MEETS |
 | NI USB-6421, new (16-bit, 250 kS/s, +-10 V) | $1,465 | MEASURED | True | True (ASSUMED) | 0.067 pA | MEETS |
 | NI USB-6211, used (16-bit, 250 kS/s, +-10 V) | $250 | ASSUMED | True | True (ASSUMED) | 0.067 pA | MEETS |
 | LabJack T7 (16-bit, 100 kS/s stream, +-10 V) | $570 | ASSUMED | True | True (ASSUMED) | 0.067 pA | MEETS |
