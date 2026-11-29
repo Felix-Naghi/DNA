@@ -217,12 +217,67 @@ def main():
     H["XR2BM_OWW2_other_direction_frac_ok_ineligible"] = round(L2["OWW-2|B_to_A"]["frac_ok"], 3)
     H["XR2BM_cut_loop_dd_w8"] = round(P["cut_loop"]["dd_w8"], 2)
     H["2b_full_rod_run"] = False
+    # ---- X1 (XR3): slip + hopping. Recompute from the primary score files with an independent EER.
+    def eer_fast(pos, neg):
+        t = np.unique(np.concatenate([pos, neg]))
+        frr = (pos[None, :] < t[:, None]).mean(1); far = (neg[None, :] >= t[:, None]).mean(1)
+        i = np.argmin(np.abs(frr - far)); return float((frr[i] + far[i]) / 2)
+    pre3 = pre["XR3"]
+    chk("prereg XR3 carries realistic point 0.01/1.0, WA verdict, N1-N3 EER<=0.05 text",
+        "p_slip=0.01" in pre3["gate"] and "s_hop=1.0" in pre3["gate"] and "WA decoder" in pre3["gate"] and "EER<=0.05" in pre3["gate"])
+    rc3 = git("log", "--format=%H", "-S", '"id": "XR3"', "--", "results/s13/prereg13.jsonl").split()[-1]
+    fin3 = git("show", "--name-only", "--format=", rc3).split()
+    chk("XR3 registration commit contains no X1 result or code", not any(("x1_" in f) or ("results/xr/" in f) for f in fin3), rc3[:8])
+    RZ = np.load(RESXR / "x1_scores_p0.01_h1.0_point.npz"); NZ = np.load(RESXR / "x1_scores_p0.0_h0.0_point.npz")
+    x1t = pd.read_csv(RESXR / "x1_table.csv")
+    surv = {"WA": [], "MM": []}; gap = 0.0
+    for (w_, s_, e_) in itertools.product(W_GRID, SIGMA_GRID, E_GRID):
+        for dec in ("WA", "MM"):
+            ee = {}
+            for c in ("N1", "N2", "N3"):
+                pos = RZ[f"OWW-2|{w_}|{s_}|{e_}|{dec}|pos"].astype(float); neg = RZ[f"OWW-2|{w_}|{s_}|{e_}|{dec}|{c}"].astype(float)
+                ee[c] = eer_fast(pos, neg)
+                row = x1t[(x1t.genome == "OWW-2") & (x1t.w == w_) & (x1t.sigma == s_) & (x1t.e == e_) & (x1t.p_slip == 0.01) & (x1t.s_hop == 1.0) & (x1t.n == 4000) & (x1t.decoder == dec) & (x1t.cls == c)].iloc[0]
+                gap = max(gap, abs(row.eer - ee[c]))
+            if all(v <= 0.05 for v in ee.values()):
+                surv[dec].append([w_, s_, e_])
+    chk("X1 realistic-point EERs recomputed independently = stored table (every cell, both decoders)", gap < 2e-3, f"max gap {gap:.5f}")
+    X1S = json.load(open(RESXR / "x1_summary.json"))
+    chk("X1 verdict recomputed from the registered rule (WA, any cell EER<=0.05 on N1,N2,N3)", ("SURVIVES" if surv["WA"] else "KILL") == X1S["realistic_verdict"], str(surv["WA"]))
+    chk("X1 survivors WA/MM recomputed = stored summary", surv["WA"] == X1S["realistic_WA_survivors"] and surv["MM"] == X1S["realistic_MM_survivors"])
+    cgap = 0.0
+    for (w_, s_, e_) in itertools.product(W_GRID, SIGMA_GRID, E_GRID):
+        for g_ in ("OWW-2", "OWW-1"):
+            for c in ("N1", "N2", "N3"):
+                for dec in ("MM", "WA"):
+                    n0 = eer_fast(NZ[f"{g_}|{w_}|{s_}|{e_}|{dec}|pos"].astype(float), NZ[f"{g_}|{w_}|{s_}|{e_}|{dec}|{c}"].astype(float))
+                    old = eer_fast(Z[f"q1|{g_}|{w_}|{s_}|{e_}|ordered|pos"].astype(float), Z[f"q1|{g_}|{w_}|{s_}|{e_}|ordered|{c}"].astype(float))
+                    cgap = max(cgap, abs(n0 - old))
+    chk("X1 control: p=0,s_hop=0 reproduces Task 1 EER within 0.02 in all 24 cells x 2 genomes x N1-N3 x 2 decoders (registered tolerance)", cgap < 0.02, f"max gap {cgap:.4f}")
+    H["X1_control_max_gap"] = round(cgap, 4)
+    chk("X1 WA and MM are identical at p=0 (registered by construction)", bool(np.allclose(NZ["OWW-2|5|1.0|0.1|WA|N3"], NZ["OWW-2|5|1.0|0.1|MM|N3"], atol=1e-3)))
+    for g_ in ("OWW-2", "OWW-1"):
+        for dec, key in (("WA", "ordered_WA"), ("MM", "ordered_MM"), ("WA_dc", "dcblind_WA"), ("MM_dc", "dcblind_MM"), ("count", "count")):
+            pos = RZ[f"{g_}|5|1.0|0.1|{dec}|pos"].astype(float); neg = RZ[f"{g_}|5|1.0|0.1|{dec}|N3"].astype(float)
+            H[f"X1_{g_}_N3_auc_{key}"] = round(auc_ref(pos, neg), 4)
+            H[f"X1_{g_}_N3_eer_{key}"] = round(eer_fast(pos, neg), 4)
+    H["X1_verdict"] = X1S["realistic_verdict"]
+    H["X1_survivors_WA"] = surv["WA"]; H["X1_survivors_MM"] = surv["MM"]
+    H["X1_n_cells_WA"] = len(surv["WA"])
+    tm = X1S["tolerance_map"]
+    H["X1_tolerance_WA"] = {k.split("|", 1)[1]: max(v, key=lambda t: (t[0], t[1])) if v else None for k, v in tm.items() if k.startswith("WA") and k.split("|", 1)[1] in ("3|0.5|0.0", "5|0.5|0.0")}
+    # tolerance of the two survivors: largest slip with hop 1.0, and largest hop with slip 0.01
+    H["X1_survivor_tolerance"] = {c: {"max_hop_at_slip_0.01": max([t[1] for t in tm["WA|" + c] if t[0] == 0.01] or [None]),
+                                      "max_slip_at_hop_1.0": max([t[0] for t in tm["WA|" + c] if t[1] == 1.0] or [None])}
+                                  for c in ("3|0.5|0.0", "5|0.5|0.0")}
+    H["X1_realistic_point"] = [0.01, 1.0]
+    H["X1_survivor_N_eer_worst"] = {f"{c['w']}|{c['sigma']}|{c['e']}": round(max(c['eer'].values()), 4) for c in X1S["realistic_cells_WA"] if c["clears"]}
     # ---- the prose documents quote what the tables say
-    pkg = (ROOT / "DECISION_PACKAGE_instrument.md").read_text(encoding="utf-8")
+    pkg =(ROOT / "DECISION_PACKAGE_instrument.md").read_text(encoding="utf-8")
     need = {"EER": f"{round(H['Q1_OWW-2_N3_eer_ordered'], 3):.3f}", "AUC ordered": f"{round(H['Q1_OWW-2_N3_auc_ordered'], 3):.3f}",
             "AUC dcblind": f"{round(H['Q1_OWW-2_N3_auc_dcblind'], 3):.3f}", "AUC count": f"{round(H['Q1_OWW-2_N3_auc_count'], 3):.3f}",
             "Q2 p25": f"{round(H['Q2_OWW-2_real_dcblind_p25'], 3):.3f}", "Q2 chance": f"{round(H['Q2_OWW-2_chance_p25'], 3):.3f}",
-            "Q3 top1": f"{round(H['Q3_MC_top1_dcblind'], 3):.3f}", "cells": f"{len(H['Q1_grid_cells_passing_OWW2'])} of 24", "XR2BM frac": f"{round(H['XR2BM_frac_ok_OWW2'], 3):.3f}", "XR2BM sens n": f"{len(json.load(open(RESXR / 'xr2bm_landscape.json'))['results']['OWW-2|A_to_B']['sens'])} other sensitivity"}
+            "Q3 top1": f"{round(H['Q3_MC_top1_dcblind'], 3):.3f}", "cells": f"{len(H['Q1_grid_cells_passing_OWW2'])} of 24", "XR2BM frac": f"{round(H['XR2BM_frac_ok_OWW2'], 3):.3f}", "X1 EER": f"EER {H['X1_OWW-2_N3_eer_ordered_WA']:.3f}", "X1 AUC": f"AUC {H['X1_OWW-2_N3_auc_ordered_WA']:.3f}", "X1 dcblind": f"DC-blind AUC {H['X1_OWW-2_N3_auc_dcblind_WA']:.3f}", "X1 count": f"count-only {H['X1_OWW-2_N3_auc_count']:.3f}", "X1 cells": f"passes in {H['X1_n_cells_WA']} of 24", "XR2BM sens n": f"{len(json.load(open(RESXR / 'xr2bm_landscape.json'))['results']['OWW-2|A_to_B']['sens'])} other sensitivity"}
     for k, v in need.items():
         chk(f"DECISION_PACKAGE quotes {k} = {v}", v in pkg)
     from src.xr import xr_report

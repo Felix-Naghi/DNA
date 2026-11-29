@@ -1,0 +1,1 @@
+{"p_slip": 0.02, "s_hop": 0.0, "N": 2000, "mode": "grid", "seed_rule": "700000+100000*[grid]+1000*gi+ci+1e4*p+100*s_hop", "M": 12, "DEC": 8}

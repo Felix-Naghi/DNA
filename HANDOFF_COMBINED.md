@@ -206,17 +206,20 @@ These are already identical in both. Keep them that way.
 ## 7. Obelisk x Reader run, 2026-11-28 (generated from `results/xr/headlines.json`; do not hand-edit)
 
 ### Headline: an SW read carries genuine ORDER information about an obelisk, not just GC content
-In the idealised read model (an ordered 150-sample trace, no registry slip or fork hopping), with the GC signal removed
+In the idealised read model (an ordered 150-sample trace, no registry slip or fork hopping: an UPPER BOUND) with the GC signal removed
 the verification AUC is **0.8899** (OWW-2; OWW-1 0.887) against
 **0.5029** for a decoder that sees GC content only (chance 0.5), and 0.8857
-with everything. The control (a GC-matched shuffle of the same window, which a composition-only reader cannot tell apart)
-was built to kill the line and did not. The prediction I registered blind on this point (Q3 not weak for ordered and
+with everything. **With registry slip and fork hopping added (X1, REALISTIC POINT 0.01/base and 1.0 base, both CHOSEN and
+ASSUMED; warp-aware decoder) the same three numbers are 0.8227 DC-blind (OWW-1 0.8284),
+0.5007 GC-only and 0.8183 with everything; the mismatched decoder gives 0.8102 ordered.**
+The control (a GC-matched shuffle of the same window, which a composition-only reader cannot tell apart)
+was built to kill the line and did not, before or after slip and hopping. The prediction I registered blind on this point (Q3 not weak for ordered and
 DC-blind decoders) was right in direction. The prediction that the registered gate would pass was wrong, in the
 unfavourable direction (below). This is a statement about the model; whether the instrument delivers an ordered trace at
 the noise and blur of the passing cells is K1 / K2 / Gate C and is not answered here.
 
 Plan and gates: `PLAN_xreader.md` (committed before any compute; amendments A2a-1, A1-1, A2b-1, A2b-2, A1-2 dated and
-additive). Premise ledger P1-P11 there. Checker: `python -m src.xr.xr_check` (86 checks, recomputes from primary
+additive). Premise ledger P1-P11 there. Checker: `python -m src.xr.xr_check` (98 checks, recomputes from primary
 tables). Decision package: `DECISION_PACKAGE_instrument.md`.
 
 **What this is NOT.** None of it makes a cheap single-base de novo sequencer (session 13; Q75C). Nothing here reopens
@@ -225,7 +228,8 @@ single-base resolution, and no result below is evidence for the combination beyo
 | item | status | headline (MEASURED in simulation unless marked) |
 |---|---|---|
 | Task 0 premises | CLOSED | 11 premises corrected or sourced (P1-P11); `BUILD_SPEC_FORK.md` is DEAD (absent); the force window and the 3 kT ceiling are RECONSTRUCTIONS (ASSUMED) |
-| Task 1 Q1 verification | **PARTIAL** | operating point (w=5, sigma=1.0, e=0.1, all CHOSEN): OWW-2 N3 AUC 0.8857, EER 0.1978 against the 0.05 EER gate; the kill (AUC<0.75 on both) did NOT fire. Passes in 7/24 cells: [[1, 0.5, 0.0], [1, 0.5, 0.1], [1, 1.0, 0.0], [1, 1.0, 0.1], [3, 0.5, 0.0], [3, 0.5, 0.1], [5, 0.5, 0.0]] as [w, sigma, e]. |
+| Task 1 Q1 verification | **PARTIAL** | operating point (w=5, sigma=1.0, e=0.1, all CHOSEN): OWW-2 N3 AUC 0.8857, EER 0.1978 (UPPER BOUND, no slip/hopping; REALISTIC with slip+hopping: AUC 0.8183, EER 0.2605, see X1) against the 0.05 EER gate; the kill (AUC<0.75 on both) did NOT fire. Passes in 7/24 cells UPPER BOUND: [[1, 0.5, 0.0], [1, 0.5, 0.1], [1, 1.0, 0.0], [1, 1.0, 0.1], [3, 0.5, 0.0], [3, 0.5, 0.1], [5, 0.5, 0.0]] as [w, sigma, e]. |
+| X1 slip + hopping (XR3) | **SURVIVES** (narrowly) | REALISTIC POINT slip 0.01/base, hop sd 1.0 base (CHOSEN, ASSUMED, no measurement). Warp-aware decoder clears EER<=0.05 on N1,N2,N3 in **2/24** cells [[3, 0.5, 0.0], [5, 0.5, 0.0]] as [w, sigma, e] (mismatched decoder: [[3, 0.5, 0.0]]), against 7/24 in the upper bound. Every survivor needs sigma=0.5 AND e=0 (no base-flip error). Worst-class EER of the survivors {'3|0.5|0.0': 0.0315, '5|0.5|0.0': 0.045}. Operating cell N3 EER: upper bound 0.1978 -> realistic 0.2605 (warp-aware) / 0.269 (mismatched). Tolerance of the survivors (largest hop at slip 0.01 / largest slip at hop 1.0): {'3|0.5|0.0': {'max_hop_at_slip_0.01': 1.0, 'max_slip_at_hop_1.0': 0.02}, '5|0.5|0.0': {'max_hop_at_slip_0.01': 1.0, 'max_slip_at_hop_1.0': 0.01}}. |
 | Task 1 Q2 localisation | CLOSED | OWW-2 P(err<=25) 0.1655 (DC-blind) vs chance 0.0504, median error 209 nt; OWW-1 0.1908 vs 0.0568. DC-blind shuffle null [0.043, 0.0635] (chance). Count-only and ordered nulls sit above chance by construction (A1-1). |
 | Task 1 Q3 discrimination | CLOSED | simulation (reliable at every e): 192-way top-1 0.204 DC-blind vs chance 0.0052, count-only 0.01, at the operating point. Pairwise confusability (eps 0.01) exists for **e=0 only**: pooled DC-blind 0.9989 at (w=5, sigma=1.0), i.e. almost no pair is individually distinguishable at 1% error even though identification is far above chance. Confusability tracks trace signal energy (Spearman -0.973): low-complexity windows collapse onto everything. |
 | Task 2a rod fold | **DEAD (single-hairpin geometry)** | circular MFE (md.circ=1, Turner 2004, 37 C; reproduces the manuscript's pairing fractions) is BRANCHED: OWW-2 4 multiloops / 9 hairpin loops, OWW-1 3 / 15; unbranched in 0.0 and 0.0 of 1000 ensemble samples. Total 485.0 kT / 444.4 kT at 37 C. Main axis 0.858 / 0.599 of pairs. |
@@ -246,6 +250,13 @@ else, so they are not special candidate intermediates here. (R4) OWW-1, ungated 
 **Consequence, as registered:** under the zipper model with native contacts only (no refolded intermediates), equilibrium
 fork sampling cannot traverse this molecule and FORK-TWEEZER x obelisk-rod unzipping is CLOSED. A refolding-aware model is
 unregistered and untested.
+
+**X1 in plain words (slip + hopping).** The registered gate says SURVIVES, because 2 of 24 cells still clear EER<=0.05 on all three negative classes
+with a warp-aware decoder. That is a narrow survival and it does **not** support the combination by itself: (i) both survivors need sigma=0.5 AND e=0, the least noisy corner of the grid;
+at the operating cell the realistic EER is 0.2605 against the 0.05 gate, so the registered PARTIAL is unchanged and slightly worse than the upper bound (0.1978);
+(ii) the slip rate (0.01/base) and hop sd (1.0 base) are CHOSEN, not measured, and so is the idea that a decoder knows the slip rate; (iii) the w=1 cells, which cleared at the upper bound, are gone: hopping scrambles single-base samples;
+(iv) worst-class EER of the survivors is {'3|0.5|0.0': 0.0315, '5|0.5|0.0': 0.045}, one of them within 0.005 of the gate; (v) under the K1-reading-A conversion in `DECISION_PACKAGE_instrument.md` (ASSUMED 1 nm per unit of contrast) sigma=0.5 means ~0.5 nm per frame against K1's 3 nm.
+Registered prediction accuracy: operating-cell EER predicted WA 0.23 / MM 0.25, observed 0.2605 / 0.269 (inside my stated ranges, worse than my point values); survivors predicted at w in {1,3}, observed w in {3,5} (wrong); MM survivors predicted 0, observed 1 (wrong); P(SURVIVES)=0.5 and it did.
 
 **Deleted, so nobody quotes it (A1-2).** The analytic accuracy predictor disagreed with Monte Carlo by up to 0.49 and was
 removed. The Gaussian pairwise formula behind H3a, H3b and H3c matches simulation at e=0 (max gap

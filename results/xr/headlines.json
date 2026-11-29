@@ -189,5 +189,75 @@
  "XR2BM_OWW2_other_direction_frac_ok_ineligible": 0.036,
  "XR2BM_cut_loop_dd_w8": 3.6,
  "2b_full_rod_run": false,
- "n_checks": 86
+ "X1_control_max_gap": 0.017,
+ "X1_OWW-2_N3_auc_ordered_WA": 0.8183,
+ "X1_OWW-2_N3_eer_ordered_WA": 0.2605,
+ "X1_OWW-2_N3_auc_ordered_MM": 0.8102,
+ "X1_OWW-2_N3_eer_ordered_MM": 0.269,
+ "X1_OWW-2_N3_auc_dcblind_WA": 0.8227,
+ "X1_OWW-2_N3_eer_dcblind_WA": 0.2525,
+ "X1_OWW-2_N3_auc_dcblind_MM": 0.8141,
+ "X1_OWW-2_N3_eer_dcblind_MM": 0.266,
+ "X1_OWW-2_N3_auc_count": 0.5007,
+ "X1_OWW-2_N3_eer_count": 0.493,
+ "X1_OWW-1_N3_auc_ordered_WA": 0.826,
+ "X1_OWW-1_N3_eer_ordered_WA": 0.2547,
+ "X1_OWW-1_N3_auc_ordered_MM": 0.8199,
+ "X1_OWW-1_N3_eer_ordered_MM": 0.2607,
+ "X1_OWW-1_N3_auc_dcblind_WA": 0.8284,
+ "X1_OWW-1_N3_eer_dcblind_WA": 0.253,
+ "X1_OWW-1_N3_auc_dcblind_MM": 0.8218,
+ "X1_OWW-1_N3_eer_dcblind_MM": 0.2575,
+ "X1_OWW-1_N3_auc_count": 0.5,
+ "X1_OWW-1_N3_eer_count": 0.5032,
+ "X1_verdict": "SURVIVES",
+ "X1_survivors_WA": [
+  [
+   3,
+   0.5,
+   0.0
+  ],
+  [
+   5,
+   0.5,
+   0.0
+  ]
+ ],
+ "X1_survivors_MM": [
+  [
+   3,
+   0.5,
+   0.0
+  ]
+ ],
+ "X1_n_cells_WA": 2,
+ "X1_tolerance_WA": {
+  "3|0.5|0.0": [
+   0.02,
+   1.0
+  ],
+  "5|0.5|0.0": [
+   0.02,
+   0.5
+  ]
+ },
+ "X1_survivor_tolerance": {
+  "3|0.5|0.0": {
+   "max_hop_at_slip_0.01": 1.0,
+   "max_slip_at_hop_1.0": 0.02
+  },
+  "5|0.5|0.0": {
+   "max_hop_at_slip_0.01": 1.0,
+   "max_slip_at_hop_1.0": 0.01
+  }
+ },
+ "X1_realistic_point": [
+  0.01,
+  1.0
+ ],
+ "X1_survivor_N_eer_worst": {
+  "3|0.5|0.0": 0.0315,
+  "5|0.5|0.0": 0.045
+ },
+ "n_checks": 98
 }

@@ -1,0 +1,22 @@
+p0.0_h0.0_point OWW-2 done 43 s
+p0.0_h0.0_point OWW-1 done 87 s
+p0.01_h1.0_point OWW-2 done 46 s
+p0.01_h1.0_point OWW-1 done 92 s
+p0.0_h0.0_grid OWW-2 done 20 s
+p0.0_h0.5_grid OWW-2 done 21 s
+p0.0_h1.0_grid OWW-2 done 21 s
+p0.0_h2.0_grid OWW-2 done 22 s
+p0.005_h0.0_grid OWW-2 done 21 s
+p0.005_h0.5_grid OWW-2 done 22 s
+p0.005_h1.0_grid OWW-2 done 22 s
+p0.005_h2.0_grid OWW-2 done 22 s
+p0.01_h0.0_grid OWW-2 done 21 s
+p0.01_h0.5_grid OWW-2 done 22 s
+p0.01_h1.0_grid OWW-2 done 22 s
+p0.01_h2.0_grid OWW-2 done 22 s
+p0.02_h0.0_grid OWW-2 done 21 s
+p0.02_h0.5_grid OWW-2 done 22 s
+p0.02_h1.0_grid OWW-2 done 22 s
+p0.02_h2.0_grid OWW-2 done 21 s
+3888 rows
+realistic verdict: SURVIVES [[3, 0.5, 0.0], [5, 0.5, 0.0]] | MM: [[3, 0.5, 0.0]]
