@@ -180,4 +180,16 @@ asserts equality with `results/xr/headlines.json` and with the numbers `handoff1
 `handoff13.py` is patched (not `HANDOFF.md`) to add the x-reader section from those files.
 
 ## AMENDMENTS (additive, dated)
-_none yet_
+### A2a-1 (2026-11-28, POST HOC: registered after the 2a MFE run showed both circular folds branched)
+Task 1 and the 2a MFE run are done; the 2a MFE result is: OWW-2 4 multiloops / 9 hairpin loops,
+OWW-1 3 / 15, paired fractions 0.656 / 0.655 (these reproduce the obelisk manuscript's 0.655 and
+0.656, `manuscript_layer1.md` L320, which validates the fold convention). Under the plan's own
+rule the zipper landscape is therefore NOT computed and XR2B does not run. This amendment adds,
+without changing any gate, a robustness question so that the DEAD is not an artefact of a single
+MFE structure: (a) draw 1000 stochastic-backtrack structures from the circular ensemble at 37 C
+(`md.circ=1`); report the fraction with zero multiloops and exactly two leaf loops (an unbranched
+chain). Reading, CHOSEN in advance: >= 10% unbranched means MFE branching is not decisive and the
+verdict becomes PARTIAL; < 1% means the branching is robust and the verdict stands as DEAD for the
+single-hairpin geometry. (b) report the main axis (longest path in the loop tree) as pairs on the
+axis / total pairs, descriptively. New premise P11: "rod-like" in the obelisk repo means extended
+with ~0.66 pairing, not an unbranched hairpin.
