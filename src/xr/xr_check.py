@@ -1,7 +1,7 @@
 """Consistency checker for the obelisk x Reader work. Recomputes headlines from PRIMARY tables
 (results/xr/*.npz, *.csv, *.json + the genomes), with code independent of the producers where practical,
 asserts they equal the stored derived tables, writes results/xr/headlines.json. Nothing is typed in."""
-import sys, json, re, subprocess, itertools
+import sys, json, re, subprocess, itertools, math
 sys.dont_write_bytecode = True
 import numpy as np
 import pandas as pd
@@ -338,6 +338,72 @@ def main():
     H["X3_verdict"] = v3; H["X3_axopatch_d_edge"] = round(ax["d_edge"], 5); H["X3_axopatch_margin_x"] = round(0.015 / ax["d_edge"], 1)
     H["X3_e16_d_edge"] = round(e16["d_edge"], 4); H["X3_density_pass"] = X3["density_only_pass"]
     H["X3_cmos_d_edge"] = round([r for r in X3["rows"] if "CMOS" in r["cfg"]][0]["d_edge"], 3)
+    # ---- Y0: honest BOM re-price (two paths) + DAQ spec test
+    pre_y = None
+    for l in open(ROOT / "results/s13/prereg13.jsonl", encoding="utf8"):
+        if l.startswith('{"id": "Y0"'):
+            pre_y = json.loads(l)
+    chk("prereg Y0 row carries the registered gate, the DC-coupling clause and the 16 kS/s basis", pre_y is not None and "DC-coupled" in pre_y["gate"] and "16kS_8kHz" in str(pre_y["param_marks"]) and "NOT AVAILABLE" in str(pre_y["param_marks"]))
+    rcy = git("log", "--format=%H", "-S", '"id": "Y0"', "--", "results/s13/prereg13.jsonl").split()[-1]
+    finy = git("show", "--name-only", "--format=", rcy).split()
+    chk("Y0 registration commit contains PLAN + prereg and no Y0 code, result or BOM_Y0", "PLAN_xreader.md" in finy and not any(("y0_" in f.lower() or "bom_y0" in f.lower()) for f in finy), rcy[:8])
+    Y = json.load(open(RESXR / "y0_bom.json"))
+    def tot(lines):
+        return {k: sum(l["qty"] * l[k] for l in lines) for k in ("low", "point", "high")}, sum(l["qty"] * l["point"] for l in lines if l["mark"] == "MEASURED")
+    okt = True
+    for cls in ("sin", "protein"):
+        t, mp = tot(Y["paths"][cls]["lines"])
+        okt &= all(abs(t[k] - Y["paths"][cls]["totals"][k]) < 1e-6 for k in t) and abs(mp - Y["paths"][cls]["totals"]["measured_point"]) < 1e-6
+    chk("Y0 path totals recomputed from the stored lines (independent sum)", okt)
+    ts, tp = tot(Y["paths"]["sin"]["lines"])[0], tot(Y["paths"]["protein"]["lines"])[0]
+    chk("Y0 delta = PROTEIN - SiN at low, point and high", all(abs((tp[k] - ts[k]) - Y["delta"][k]) < 1e-6 for k in ts))
+    chk("Y0 every line carries a mark in {MEASURED, ASSUMED, NOT AVAILABLE}", all(l["mark"] in ("MEASURED", "ASSUMED", "NOT AVAILABLE") for c in ("sin", "protein") for l in Y["paths"][c]["lines"]))
+    meas = [l for c in ("sin", "protein") for l in Y["paths"][c]["lines"] if l["mark"] == "MEASURED"]
+    chk("Y0 every MEASURED line cites a URL and a read date", len(meas) >= 2 and all("http" in l["src"] and "read 2026-11-28" in l["src"] for l in meas), f"{len(meas)} lines")
+    chk("Y0 low <= point <= high on every line", all(l["low"] <= l["point"] <= l["high"] for c in ("sin", "protein") for l in Y["paths"][c]["lines"]))
+    chk("Y0 lines 7 and 8 are no longer priced $0 'owned': both paths carry a front end and a DAQ row", all(any(l["id"].startswith(("s7", "p7")) for l in Y["paths"][c]["lines"]) and any(l["id"] == "daq" for l in Y["paths"][c]["lines"]) for c in ("sin", "protein")))
+    chk("Y0 original total recorded as 455 and both new totals exceed it", Y["original_total"] == 455 and ts["point"] > 455 and tp["point"] > ts["point"])
+    c50 = (ROOT / "src/s13/cell50.py").read_text(encoding="utf-8")
+    chk("Y0 passing-cell acquisition: SOLID_STATE f_sample 16000 and protein_pore_kw inherits it", re.search(r'SOLID_STATE = \{.*?"f_sample": 16000\.0', c50, flags=re.S) is not None and 'SOLID_STATE["f_sample"] if f_sample is None' in c50 and Y["fs_req"] == 16000.0)
+    badq = 0
+    for cls in ("sin", "protein"):
+        mn = Y["model"][cls]["min_total_pA"]; io = Y["model"][cls]["i_open_pA"]
+        badq += abs(min(r["total_pA"] for r in Y["model"][cls]["rows"]) - mn) > 1e-9
+        for c in Y["paths"][cls]["daq_all"]:
+            e = c["eval"]; lim = math.sqrt(1.05 ** 2 - 1) * mn
+            badq += abs(e["limit_pA"] - lim) > 1e-9 or abs(e["span_I_pA"] - 4 * io) > 1e-6
+            if e["adc_noise_pA"] is not None and e["noise_basis"] == "ideal q/sqrt(12)":
+                bits = int(re.search(r"(\d+)-bit", c["name"]).group(1))
+                badq += abs(e["adc_noise_pA"] - 4 * io / 2 ** bits / math.sqrt(12)) > 1e-9
+            if e["adc_noise_pA"] is not None:
+                badq += (e["adc_noise_pA"] <= lim) != e["c_quant"]
+    chk("Y0 DAQ noise limit (<=5% in quadrature), full scale (+-2x open current) and quantisation noise recomputed", badq == 0)
+    v_ok = True
+    for cls in ("sin", "protein"):
+        for c in Y["paths"][cls]["daq_all"]:
+            e = c["eval"]
+            if not e["b_dc"]:
+                exp = "FAILS (b: AC-coupled)"
+            elif e["c_quant"] is None:
+                exp = "UNDETERMINED (c: noise spec unreadable); a, b, d met"
+            else:
+                exp = "MEETS" if (e["a_fs"] and e["c_quant"]) else None
+            v_ok &= (exp is not None and e["verdict"] == exp) or (exp is None and e["verdict"].startswith("FAILS"))
+    chk("Y0 DAQ verdicts recomputed from the four clauses", v_ok)
+    gen = [c for c in Y["paths"]["sin"]["daq_all"] if c["name"].startswith("generic")][0]
+    chk("Y0 a generic AC-coupled audio ADC FAILS on DC coupling although it meets the sample rate", gen["eval"]["a_fs"] and not gen["eval"]["b_dc"] and gen["eval"]["verdict"].startswith("FAILS (b"))
+    chk("Y0 ADS1256 numbers carried from the datasheet text read (10.728 uV rms noise; -3 dB 6106 Hz at 30 kSPS)", any(c["name"].startswith("Waveshare") and "10.728" in c["noise_note"] and "6106" in c["noise_note"] for c in Y["paths"]["sin"]["daq_all"]))
+    from src.xr import y0_bom
+    md_y, q_y = y0_bom.render(Y)
+    chk("build/BOM_Y0.md and QUOTE_REQUESTS_Y0.md equal their regeneration from y0_bom.json", (ROOT / "build/BOM_Y0.md").read_text(encoding="utf-8") == md_y and (ROOT / "build/QUOTE_REQUESTS_Y0.md").read_text(encoding="utf-8") == q_y)
+    bomt = (ROOT / "build/BOM.md").read_text(encoding="utf-8")
+    chk("build/BOM.md carries the erratum, marks lines 7 and 8 NOT OWNED and quotes the corrected totals",
+        "ERRATUM (Y0" in bomt and bomt.count("NOT OWNED") >= 2 and f"~${round(Y['headlines']['sin_total']):,}" in bomt and f"~${round(Y['headlines']['protein_total']):,}" in bomt)
+    for fn in ("DECISION_PACKAGE_instrument.md", "HANDOFF_COMBINED.md", "build/README.md"):
+        chk(f"{fn} points to BOM_Y0 beside the $455", "BOM_Y0" in (ROOT / fn).read_text(encoding="utf-8"))
+    chk("Y0 unobtainable quotes are marked NOT AVAILABLE, never given a number", all((q["mark"] == "NOT AVAILABLE") != bool(q.get("price")) for q in Y["other_quotes"]) and sum(q["mark"] == "NOT AVAILABLE" for q in Y["other_quotes"]) == 3)
+    for k, v in Y["headlines"].items():
+        H["Y0_" + k] = v
     # ---- the prose documents quote what the tables say
     pkg =(ROOT / "DECISION_PACKAGE_instrument.md").read_text(encoding="utf-8")
     need = {"EER": f"{round(H['Q1_OWW-2_N3_eer_ordered'], 3):.3f}", "AUC ordered": f"{round(H['Q1_OWW-2_N3_auc_ordered'], 3):.3f}",

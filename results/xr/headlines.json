@@ -317,5 +317,22 @@
   "Elements e16 (16-channel)"
  ],
  "X3_cmos_d_edge": 0.06,
- "n_checks": 118
+ "Y0_sin_total": 762.97,
+ "Y0_sin_low": 603.69,
+ "Y0_sin_high": 978.08,
+ "Y0_protein_total": 5916.79,
+ "Y0_protein_low": 4849.79,
+ "Y0_protein_high": 7333.37,
+ "Y0_delta_point": 5153.82,
+ "Y0_delta_low": 4246.1,
+ "Y0_delta_high": 6355.29,
+ "Y0_sin_measured_frac": 0.048,
+ "Y0_protein_measured_frac": 0.657,
+ "Y0_delta_measured_only": 3850.0,
+ "Y0_protein_fe_allin_point": 5461.79,
+ "Y0_protein_fe_allin_low": 4394.79,
+ "Y0_protein_fe_allin_high": 6878.37,
+ "Y0_daq_sin": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
+ "Y0_daq_protein": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
+ "n_checks": 138
 }

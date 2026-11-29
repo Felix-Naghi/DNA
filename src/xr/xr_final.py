@@ -22,7 +22,7 @@ Nothing measured so far shows that obelisks can be a **part** of a DNA sequencer
 ## 2. Names (never say "Path C" unqualified)
 | name | what it is | where |
 |---|---|---|
-| **SiN-BARCODE** | a $335 silicon-nitride nanopore rig sold as a designed-barcode and reference-guided reader; **not** a sequencer | `HANDOFF.md` s6; `build/` |
+| **SiN-BARCODE** | a silicon-nitride nanopore rig sold as a designed-barcode and reference-guided reader; **not** a sequencer. Honest buy price with no amplifier or DAQ owned: **${h['Y0_sin_total']:,.0f}** (the older "$335" / "$455" figures omitted both; `build/BOM_Y0.md`) | `HANDOFF.md` s6; `build/` |
 | **FORK-TWEEZER** | equilibrium fork-sampling magnetic-tweezer DNA unzipping, read by a camera | `PROJECT_SUMMARY_cheap_dna_sequencer.md` s7-8 (the original spec `BUILD_SPEC_FORK.md` is lost) |
 | **OBLIN-CHANNEL** | Oblin-1's central third as a possible nucleic-acid channel; needs purified protein | `obelisk/SEQUENCING_ARGUMENT.md` s3 |
 Targets: **OWW-2** (1012 nt, read-level circularity: primary) and **OWW-1** (898 nt, terminal repeat only, a re-detection: always reported separately, never pooled).
@@ -71,6 +71,7 @@ Marks: **MEASURED** = a file or a published measurement; **ASSUMED** = reasoned,
 | decoder knows the slip rate | assumed | ASSUMED | the warp-aware result; the mismatched decoder survives in {len(h['X1_survivors_MM'])} cell(s) |
 | re-reads independent | assumed | ASSUMED | X2: K*={h['X2_kstar_WA']['5|1.0|0.1']} reads at the operating cell, serial {h['X2_wall']['fork_serial_min_op']:.0f} min at the ASSUMED 8 min per molecule |
 | force window: 15 pN operating point, 2-3 pN sweep, 3 kT barrier ceiling | | **RECONSTRUCTED**, ASSUMED | the XR2BM kill (which does not depend on 15 pN) |
+| purchase price of single-base resolution (amplifier + DAQ side, delta PROTEIN - SiN) | **${h['Y0_delta_point']:,.0f}** (range ${h['Y0_delta_low']:,.0f}-${h['Y0_delta_high']:,.0f}); BOM-SiN ${h['Y0_sin_total']:,.0f}, BOM-PROTEIN ${h['Y0_protein_total']:,.0f} | MEASURED asking price for the amplifier ($3,850-$4,160, used Axopatch 200B, headstage inclusion not stated); everything else ASSUMED ({h['Y0_protein_measured_frac']:.0%} of the PROTEIN total MEASURED) | the instrument decision; excludes pore, bilayer and motor |
 | front end for protein-class de novo | needs <= 0.015 pA/rtHz (Q75B; 0.020 gives {u020} at {d020} draws) | MEASURED in simulation | **not** needed by SiN-BARCODE; a used Axopatch-class headstage has d_edge {h['X3_axopatch_d_edge']} pA/rtHz at the datasheet level (vendor spec, open circuit); price ASSUMED |
 
 ## 7. What a result would have to look like to reopen anything

@@ -13,7 +13,7 @@ Q75C: no home-buildable front end reaches 0.90).**
 | **OBLIN-CHANNEL** | "Route C" (obelisk) | Oblin-1 central third as a nucleic-acid channel; needs purified protein | `obelisk/SEQUENCING_ARGUMENT.md` s3 |
 
 ## What each costs
-- **SiN-BARCODE:** $455 BUY NOW = $335 rig + $120 oligos; $3,610 deferred behind named gates (`HANDOFF.md` s0, s6). MEASURED list, not re-opened.
+- **SiN-BARCODE:** $455 BUY NOW = $335 rig + $120 oligos; $3,610 deferred behind named gates (`HANDOFF.md` s0, s6). **CORRECTION (Y0, 2026-11-28): that $455 left the amplifier and DAQ at "$0, already owned", and Felix owns neither. Honest two-path totals (BOM-SiN built front end, BOM-PROTEIN purchased front end, each line marked MEASURED/ASSUMED): `build/BOM_Y0.md`.** The list itself is ASSUMED prices, not MEASURED.
 - **FORK-TWEEZER:** instrument $190-530, all-in $400-900 (`PROJECT_SUMMARY` s7; ASSUMED, summary-level, part prices unverified). Hard part is sample prep (hairpin + digoxigenin + biotin + length control), not electronics. Phases 0-1 cost only time; "do not order beads or oligos before Phase 1 passes" (s8).
 - **OBLIN-CHANNEL:** not buildable; needs a bench collaborator and purified protein (`SEQUENCING_ARGUMENT.md`).
 

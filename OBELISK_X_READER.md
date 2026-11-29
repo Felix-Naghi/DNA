@@ -8,7 +8,7 @@ Nothing measured so far shows that obelisks can be a **part** of a DNA sequencer
 ## 2. Names (never say "Path C" unqualified)
 | name | what it is | where |
 |---|---|---|
-| **SiN-BARCODE** | a $335 silicon-nitride nanopore rig sold as a designed-barcode and reference-guided reader; **not** a sequencer | `HANDOFF.md` s6; `build/` |
+| **SiN-BARCODE** | a silicon-nitride nanopore rig sold as a designed-barcode and reference-guided reader; **not** a sequencer. Honest buy price with no amplifier or DAQ owned: **$763** (the older "$335" / "$455" figures omitted both; `build/BOM_Y0.md`) | `HANDOFF.md` s6; `build/` |
 | **FORK-TWEEZER** | equilibrium fork-sampling magnetic-tweezer DNA unzipping, read by a camera | `PROJECT_SUMMARY_cheap_dna_sequencer.md` s7-8 (the original spec `BUILD_SPEC_FORK.md` is lost) |
 | **OBLIN-CHANNEL** | Oblin-1's central third as a possible nucleic-acid channel; needs purified protein | `obelisk/SEQUENCING_ARGUMENT.md` s3 |
 Targets: **OWW-2** (1012 nt, read-level circularity: primary) and **OWW-1** (898 nt, terminal repeat only, a re-detection: always reported separately, never pooled).
@@ -57,6 +57,7 @@ Marks: **MEASURED** = a file or a published measurement; **ASSUMED** = reasoned,
 | decoder knows the slip rate | assumed | ASSUMED | the warp-aware result; the mismatched decoder survives in 1 cell(s) |
 | re-reads independent | assumed | ASSUMED | X2: K*=8 reads at the operating cell, serial 64 min at the ASSUMED 8 min per molecule |
 | force window: 15 pN operating point, 2-3 pN sweep, 3 kT barrier ceiling | | **RECONSTRUCTED**, ASSUMED | the XR2BM kill (which does not depend on 15 pN) |
+| purchase price of single-base resolution (amplifier + DAQ side, delta PROTEIN - SiN) | **$5,154** (range $4,246-$6,355); BOM-SiN $763, BOM-PROTEIN $5,917 | MEASURED asking price for the amplifier ($3,850-$4,160, used Axopatch 200B, headstage inclusion not stated); everything else ASSUMED (66% of the PROTEIN total MEASURED) | the instrument decision; excludes pore, bilayer and motor |
 | front end for protein-class de novo | needs <= 0.015 pA/rtHz (Q75B; 0.020 gives 0.9076 at 7/8 draws) | MEASURED in simulation | **not** needed by SiN-BARCODE; a used Axopatch-class headstage has d_edge 0.00225 pA/rtHz at the datasheet level (vendor spec, open circuit); price ASSUMED |
 
 ## 7. What a result would have to look like to reopen anything
@@ -70,4 +71,4 @@ P1 "SW keeps ~99% of four-letter performance" (task-dependent; classification is
 Errors made inside this work, as recorded: the Q1 PASS prediction (wrong); the wording of the shuffle null (A1-2 era); an off-by-one in the OWW-1 axis count (A2b-2); the e>0 pairwise formula (A1-2); the X1 prediction that w=1 cells would survive and the mismatched decoder would not (both wrong); X3 was registered after I had seen the Axopatch figure (stated on the row).
 
 ## 9. Where everything is
-`PLAN_xreader.md` (every gate, kill and amendment, committed before compute) and rows XR0-XR5 in `results/s13/prereg13.jsonl`; primary tables in `results/xr/`; the checker `python -m src.xr.xr_check` (118 checks, recomputing from the primary tables and the git order of registration and results); the decision package `DECISION_PACKAGE_instrument.md`; the synthesis `HANDOFF_COMBINED.md` s7; orientation `HANDOFF.md` s9.
+`PLAN_xreader.md` (every gate, kill and amendment, committed before compute) and rows XR0-XR5 in `results/s13/prereg13.jsonl`; primary tables in `results/xr/`; the checker `python -m src.xr.xr_check` (138 checks, recomputing from the primary tables and the git order of registration and results); the decision package `DECISION_PACKAGE_instrument.md`; the synthesis `HANDOFF_COMBINED.md` s7; orientation `HANDOFF.md` s9.

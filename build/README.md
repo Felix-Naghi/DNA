@@ -5,14 +5,16 @@ offline. The report is what to read; this is what to do._
 
 | file | what it is | act on it by |
 |---|---|---|
-| `BOM.md` | exact parts, quantities, vendors, prices, total | putting $455 in a cart |
+| `BOM.md` | exact parts, quantities, vendors, prices; **its $455 total omits the amplifier and DAQ (erratum inside)** | read `BOM_Y0.md` instead |
+| `BOM_Y0.md` | the corrected two-path BOM (SiN built front end vs protein purchased front end), MEASURED/ASSUMED marks, DAQ specification test | what to actually budget |
+| `QUOTE_REQUESTS_Y0.md` | drafts, NOT SENT, of the quote requests that no public page can answer | sending them yourself |
 | `BENCH_PROTOCOL.md` | four measurements in EVI order, with pass/fail | following it at a bench |
 | `DECISION_TREE.md` | what each outcome selects, and the kill criterion | reading it after each measurement |
 | `analysis/` | fitters that ingest raw traces, TESTED against synthetic data | `python build/analysis/run_all.py <dir>` |
 
 ## Order of operations
 
-1. `BOM.md` -- buy the $455 list. Buy nothing from the deferred list.
+1. `BOM_Y0.md` (not `BOM.md`'s $455, which assumed an amplifier and DAQ you do not own) -- budget BOM-SiN. Buy nothing from the deferred list.
 2. `BENCH_PROTOCOL.md` -- one session: chip screen, M2, M1, M3, M4.
 3. `analysis/run_all.py` -- run it on the raw records the same day.
 4. `DECISION_TREE.md` -- read the branch you landed on. Act on it.

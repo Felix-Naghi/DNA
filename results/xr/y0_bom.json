@@ -1,0 +1,1104 @@
+{
+ "date": "2026-11-28",
+ "rule": "point = lowest MEASURED listing else midpoint of ASSUMED range (CHOSEN, registered)",
+ "model": {
+  "protein": {
+   "rows": [
+    {
+     "spec": {
+      "pore_class": "protein",
+      "s_b": 0.0833,
+      "i_white_amp": 0.015
+     },
+     "total_pA": 1.7117431913286703,
+     "white_pA": 1.7117431913286703,
+     "pink_pA": 0.0,
+     "i_open_pA": 220.0,
+     "i_dc_pA": 77.0,
+     "f_sample": 16000.0,
+     "v_bases": 1000.0,
+     "band_Hz": [
+      null,
+      8000.0
+     ]
+    },
+    {
+     "spec": {
+      "pore_class": "protein",
+      "s_b": 0.0833,
+      "i_white_amp": 0.02
+     },
+     "total_pA": 2.244838312212484,
+     "white_pA": 2.244838312212484,
+     "pink_pA": 0.0,
+     "i_open_pA": 220.0,
+     "i_dc_pA": 77.0,
+     "f_sample": 16000.0,
+     "v_bases": 1000.0,
+     "band_Hz": [
+      null,
+      8000.0
+     ]
+    },
+    {
+     "spec": {
+      "pore_class": "protein",
+      "s_b": 0.1118,
+      "i_white_amp": 0.015
+     },
+     "total_pA": 1.7117431913286703,
+     "white_pA": 1.7117431913286703,
+     "pink_pA": 0.0,
+     "i_open_pA": 220.0,
+     "i_dc_pA": 77.0,
+     "f_sample": 16000.0,
+     "v_bases": 1000.0,
+     "band_Hz": [
+      null,
+      8000.0
+     ]
+    },
+    {
+     "spec": {
+      "pore_class": "protein",
+      "s_b": 0.1118,
+      "i_white_amp": 0.02
+     },
+     "total_pA": 2.244838312212484,
+     "white_pA": 2.244838312212484,
+     "pink_pA": 0.0,
+     "i_open_pA": 220.0,
+     "i_dc_pA": 77.0,
+     "f_sample": 16000.0,
+     "v_bases": 1000.0,
+     "band_Hz": [
+      null,
+      8000.0
+     ]
+    },
+    {
+     "spec": {
+      "pore_class": "protein",
+      "s_b": 0.15,
+      "i_white_amp": 0.015
+     },
+     "total_pA": 1.7117431913286703,
+     "white_pA": 1.7117431913286703,
+     "pink_pA": 0.0,
+     "i_open_pA": 220.0,
+     "i_dc_pA": 77.0,
+     "f_sample": 16000.0,
+     "v_bases": 1000.0,
+     "band_Hz": [
+      null,
+      8000.0
+     ]
+    },
+    {
+     "spec": {
+      "pore_class": "protein",
+      "s_b": 0.15,
+      "i_white_amp": 0.02
+     },
+     "total_pA": 2.244838312212484,
+     "white_pA": 2.244838312212484,
+     "pink_pA": 0.0,
+     "i_open_pA": 220.0,
+     "i_dc_pA": 77.0,
+     "f_sample": 16000.0,
+     "v_bases": 1000.0,
+     "band_Hz": [
+      null,
+      8000.0
+     ]
+    }
+   ],
+   "min_total_pA": 1.7117431913286703,
+   "i_open_pA": 220.0,
+   "f_sample": 16000.0,
+   "v_bases": 1000.0
+  },
+  "sin": {
+   "rows": [
+    {
+     "spec": {
+      "pore_class": "solid_state",
+      "s_b": 0.0141,
+      "i_white_amp": 0.06
+     },
+     "total_pA": 19.081404167412053,
+     "white_pA": 5.594628287580057,
+     "pink_pA": 18.242810072023968,
+     "i_open_pA": 3827.2298659816784,
+     "i_dc_pA": 2870.4223994862587,
+     "f_sample": 16000.0,
+     "v_bases": 1000.0,
+     "band_Hz": [
+      null,
+      8000.0
+     ]
+    },
+    {
+     "spec": {
+      "pore_class": "solid_state",
+      "s_b": 0.0141,
+      "i_white_amp": 0.03
+     },
+     "total_pA": 18.50711984616002,
+     "white_pA": 3.1166272918318216,
+     "pink_pA": 18.242810072023968,
+     "i_open_pA": 3827.2298659816784,
+     "i_dc_pA": 2870.4223994862587,
+     "f_sample": 16000.0,
+     "v_bases": 1000.0,
+     "band_Hz": [
+      null,
+      8000.0
+     ]
+    },
+    {
+     "spec": {
+      "pore_class": "solid_state",
+      "s_b": 0.0266,
+      "i_white_amp": 0.06
+     },
+     "total_pA": 19.081404167412053,
+     "white_pA": 5.594628287580057,
+     "pink_pA": 18.242810072023968,
+     "i_open_pA": 3827.2298659816784,
+     "i_dc_pA": 2870.4223994862587,
+     "f_sample": 16000.0,
+     "v_bases": 1000.0,
+     "band_Hz": [
+      null,
+      8000.0
+     ]
+    },
+    {
+     "spec": {
+      "pore_class": "solid_state",
+      "s_b": 0.0266,
+      "i_white_amp": 0.03
+     },
+     "total_pA": 18.50711984616002,
+     "white_pA": 3.1166272918318216,
+     "pink_pA": 18.242810072023968,
+     "i_open_pA": 3827.2298659816784,
+     "i_dc_pA": 2870.4223994862587,
+     "f_sample": 16000.0,
+     "v_bases": 1000.0,
+     "band_Hz": [
+      null,
+      8000.0
+     ]
+    }
+   ],
+   "min_total_pA": 18.50711984616002,
+   "i_open_pA": 3827.2298659816784,
+   "f_sample": 16000.0,
+   "v_bases": 1000.0
+  }
+ },
+ "fs_req": 16000.0,
+ "band_hz": 8000.0,
+ "adc_add_max": 0.05,
+ "droop_150ms": {
+  "20 Hz": 0.0,
+  "5 Hz": 0.009,
+  "1 Hz": 0.3897,
+  "0.1 Hz": 0.9101
+ },
+ "event_s": 0.15,
+ "paths": {
+  "sin": {
+   "lines": [
+    {
+     "path": "both",
+     "id": "c1",
+     "part": "SiN membrane chips, 5 nm window (BOM line 1)",
+     "qty": 5,
+     "low": 24,
+     "point": 24,
+     "high": 24,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c2",
+     "part": "PTFE/PEEK flow cell (BOM line 2)",
+     "qty": 1,
+     "low": 45,
+     "point": 45,
+     "high": 45,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c3",
+     "part": "Ag/AgCl pellet electrodes 1 mm (BOM line 3)",
+     "qty": 2,
+     "low": 18,
+     "point": 18,
+     "high": 18,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": "Warner E-205 (64-1309) 'Starting at $37.50' on warneronline.com listing page 2026-11-28 is a group minimum, per-item price behind login; BOM unit left at $18 ASSUMED"
+    },
+    {
+     "path": "both",
+     "id": "c4",
+     "part": "KCl ACS 500 g (BOM line 4)",
+     "qty": 1,
+     "low": 32,
+     "point": 32,
+     "high": 32,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c5",
+     "part": "HEPES 25 g (BOM line 5)",
+     "qty": 1,
+     "low": 28,
+     "point": 28,
+     "high": 28,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c6",
+     "part": "EDTA 100 g (BOM line 6)",
+     "qty": 1,
+     "low": 22,
+     "point": 22,
+     "high": 22,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c9",
+     "part": "Faraday cage (BOM line 9)",
+     "qty": 1,
+     "low": 25,
+     "point": 25,
+     "high": 25,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c10",
+     "part": "Vibration isolation (BOM line 10)",
+     "qty": 1,
+     "low": 15,
+     "point": 15,
+     "high": 15,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c11",
+     "part": "Syringes, tubing, filters (BOM line 11)",
+     "qty": 1,
+     "low": 12,
+     "point": 12,
+     "high": 12,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c12",
+     "part": "poly-dA 40-mer (BOM line 12)",
+     "qty": 1,
+     "low": 60,
+     "point": 60,
+     "high": 60,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c13",
+     "part": "defined mixed 40-mer (BOM line 13)",
+     "qty": 1,
+     "low": 60,
+     "point": 60,
+     "high": 60,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "sin",
+     "id": "s7.1",
+     "part": "ADA4530-1ARZ electrometer op amp (headstage + spare)",
+     "qty": 2,
+     "low": 17.45,
+     "point": 31.09,
+     "high": 37.29,
+     "mark": "ASSUMED",
+     "src": "search-result snippets only: findchips/Mouser $31.09 qty 1, LCSC $17.45, flux.ai/Mouser $37.29; Digi-Key page 403, Mouser page timed out",
+     "note": ""
+    },
+    {
+     "path": "sin",
+     "id": "s7.2",
+     "part": "feedback resistors 100 MOhm / 1 GOhm (4)",
+     "qty": 4,
+     "low": 3,
+     "point": 6,
+     "high": 15,
+     "mark": "ASSUMED",
+     "src": "no page read (Mouser timeout); memory",
+     "note": ""
+    },
+    {
+     "path": "sin",
+     "id": "s7.3",
+     "part": "second-stage low-noise op amp",
+     "qty": 2,
+     "low": 3,
+     "point": 6,
+     "high": 10,
+     "mark": "ASSUMED",
+     "src": "no page read (Digi-Key 403); memory",
+     "note": ""
+    },
+    {
+     "path": "sin",
+     "id": "s7.4",
+     "part": "guard-ring PCB, 5 boards",
+     "qty": 1,
+     "low": 15,
+     "point": 30,
+     "high": 60,
+     "mark": "ASSUMED",
+     "src": "memory (fab-service minimum order)",
+     "note": ""
+    },
+    {
+     "path": "sin",
+     "id": "s7.5",
+     "part": "die-cast Al enclosures (headstage + gain box)",
+     "qty": 2,
+     "low": 8,
+     "point": 14,
+     "high": 25,
+     "mark": "ASSUMED",
+     "src": "no page read (Digi-Key 403); memory",
+     "note": ""
+    },
+    {
+     "path": "sin",
+     "id": "s7.6",
+     "part": "battery supply, BNC, standoffs, caps, misc",
+     "qty": 1,
+     "low": 20,
+     "point": 40,
+     "high": 80,
+     "mark": "ASSUMED",
+     "src": "memory",
+     "note": ""
+    },
+    {
+     "path": "sin",
+     "id": "daq",
+     "part": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
+     "qty": 1,
+     "low": 36.79,
+     "point": 36.79,
+     "high": 48.5,
+     "mark": "MEASURED",
+     "src": "https://www.robotshop.com/products/raspberry-pi-high-precision-ad-da-expansion-board read 2026-11-28: '36.79 USD', backorder; $48.50 high from a search snippet",
+     "note": "needs a Raspberry Pi-class SPI host ($60 ASSUMED, $0 if owned) and a scaling/anti-alias stage ($15 ASSUMED) to take a +-10 V amplifier output into the 0-5 V input; the board's DAC8552 (snippet-level) can also supply the 200 mV bias"
+    },
+    {
+     "path": "sin",
+     "id": "daq.host",
+     "part": "SPI host (Raspberry Pi class), $0 if owned",
+     "qty": 1,
+     "low": 0,
+     "point": 60,
+     "high": 100,
+     "mark": "ASSUMED",
+     "src": "memory; not read",
+     "note": ""
+    },
+    {
+     "path": "sin",
+     "id": "daq.cond",
+     "part": "input scaling + anti-alias RC stage",
+     "qty": 1,
+     "low": 8,
+     "point": 15,
+     "high": 30,
+     "mark": "ASSUMED",
+     "src": "memory; not read",
+     "note": ""
+    }
+   ],
+   "totals": {
+    "low": 603.6899999999999,
+    "point": 762.9699999999999,
+    "high": 978.08,
+    "measured_point": 36.79
+   },
+   "daq_chosen": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
+   "daq_eval": {
+    "a_fs": true,
+    "b_dc": true,
+    "c_quant": true,
+    "d_range": "needs scaling stage",
+    "adc_noise_pA": 0.03284681760180115,
+    "noise_basis": "datasheet rms noise",
+    "limit_pA": 5.925169382601087,
+    "span_I_pA": 15308.919463926713,
+    "min_total_pA": 18.50711984616002,
+    "verdict": "MEETS"
+   },
+   "daq_all": [
+    {
+     "name": "generic 24-bit USB audio interface (AC-coupled line input)",
+     "price": {
+      "low": 100,
+      "point": 150,
+      "high": 250,
+      "extra": 0.0
+     },
+     "mark": "ASSUMED",
+     "src": "no page read; memory (typical consumer/prosumer interface)",
+     "dc_mark": "ASSUMED (line inputs are normally AC-coupled; not looked up for a specific model)",
+     "noise_note": "AC coupling is the failing clause; noise not needed",
+     "eval": {
+      "a_fs": true,
+      "b_dc": false,
+      "c_quant": null,
+      "d_range": "needs scaling stage",
+      "adc_noise_pA": null,
+      "noise_basis": "not retrievable",
+      "limit_pA": 5.925169382601087,
+      "span_I_pA": 15308.919463926713,
+      "min_total_pA": 18.50711984616002,
+      "verdict": "FAILS (b: AC-coupled)"
+     }
+    },
+    {
+     "name": "Expert Sleepers ES-9 (DC-coupled 24-bit Eurorack/USB audio interface)",
+     "price": {
+      "low": 569,
+      "point": 679,
+      "high": 679,
+      "extra": 0.0
+     },
+     "mark": "ASSUMED",
+     "src": "perfectcircuit.com page 403; $679 from search snippets of Perfect Circuit/Ctrl-Mod/Big City Music, $569 launch price from a MusicRadar snippet; 'DC-coupled, +-10 V' from retailer snippets",
+     "dc_mark": "ASSUMED (retailer snippets, not the vendor page)",
+     "noise_note": "ES-9 noise spec not retrievable -> clause (c) UNDETERMINED",
+     "eval": {
+      "a_fs": true,
+      "b_dc": true,
+      "c_quant": null,
+      "d_range": true,
+      "adc_noise_pA": null,
+      "noise_basis": "not retrievable",
+      "limit_pA": 5.925169382601087,
+      "span_I_pA": 15308.919463926713,
+      "min_total_pA": 18.50711984616002,
+      "verdict": "UNDETERMINED (c: noise spec unreadable); a, b, d met"
+     }
+    },
+    {
+     "name": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
+     "price": {
+      "low": 36.79,
+      "point": 36.79,
+      "high": 48.5,
+      "extra": 75
+     },
+     "mark": "MEASURED",
+     "src": "https://www.robotshop.com/products/raspberry-pi-high-precision-ad-da-expansion-board read 2026-11-28: '36.79 USD', backorder; $48.50 high from a search snippet",
+     "dc_mark": "datasheet (DC-accurate delta-sigma converter)",
+     "noise_note": "TI ADS1256 datasheet (SBAS288K) Table 1: input-referred noise 10.728 uV rms, PGA=1, buffer on, 30 kSPS; Table 4 (buffer off) 7.017 uV; -3 dB bandwidth 6106 Hz at 30 kSPS (Table 12), 4807 Hz at 15 kSPS",
+     "eval": {
+      "a_fs": true,
+      "b_dc": true,
+      "c_quant": true,
+      "d_range": "needs scaling stage",
+      "adc_noise_pA": 0.03284681760180115,
+      "noise_basis": "datasheet rms noise",
+      "limit_pA": 5.925169382601087,
+      "span_I_pA": 15308.919463926713,
+      "min_total_pA": 18.50711984616002,
+      "verdict": "MEETS"
+     }
+    },
+    {
+     "name": "NI USB-6421, new (16-bit, 250 kS/s, +-10 V)",
+     "price": {
+      "low": 1465.0,
+      "point": 1465.0,
+      "high": 1465.0,
+      "extra": 0.0
+     },
+     "mark": "MEASURED",
+     "src": "https://www.ni.com/en/shop/hardware/voltage/model-usb-6421 read 2026-11-28: 'Starting at $1,465.00', status Active, lead time 4-5 or 12-13 weeks",
+     "dc_mark": "ASSUMED (the ni.com page does not list coupling; NI M/X-series inputs are DC-coupled)",
+     "noise_note": "ideal-ADC q/sqrt(12) only (a lower bound; real M/X-series noise is higher)",
+     "eval": {
+      "a_fs": true,
+      "b_dc": true,
+      "c_quant": true,
+      "d_range": true,
+      "adc_noise_pA": 0.06743323344040214,
+      "noise_basis": "ideal q/sqrt(12)",
+      "limit_pA": 5.925169382601087,
+      "span_I_pA": 15308.919463926713,
+      "min_total_pA": 18.50711984616002,
+      "verdict": "MEETS"
+     }
+    },
+    {
+     "name": "NI USB-6211, used (16-bit, 250 kS/s, +-10 V)",
+     "price": {
+      "low": 250,
+      "point": 250,
+      "high": 1111.5,
+      "extra": 0.0
+     },
+     "mark": "ASSUMED",
+     "src": "ni.com page read 2026-11-28: product DISCONTINUED for purchase, no price. $250 = UCSD surplus snippet (listing page now 'not found'); $1,111.50 = eBay open-box snippet (page 403)",
+     "dc_mark": "ASSUMED",
+     "noise_note": "ideal-ADC q/sqrt(12) only",
+     "eval": {
+      "a_fs": true,
+      "b_dc": true,
+      "c_quant": true,
+      "d_range": true,
+      "adc_noise_pA": 0.06743323344040214,
+      "noise_basis": "ideal q/sqrt(12)",
+      "limit_pA": 5.925169382601087,
+      "span_I_pA": 15308.919463926713,
+      "min_total_pA": 18.50711984616002,
+      "verdict": "MEETS"
+     }
+    },
+    {
+     "name": "LabJack T7 (16-bit, 100 kS/s stream, +-10 V)",
+     "price": {
+      "low": 570,
+      "point": 570,
+      "high": 570,
+      "extra": 0.0
+     },
+     "mark": "ASSUMED",
+     "src": "labjack.com pages returned HTTP 429 twice; $570 from search snippets of labjack.com",
+     "dc_mark": "ASSUMED",
+     "noise_note": "ideal-ADC q/sqrt(12) only",
+     "eval": {
+      "a_fs": true,
+      "b_dc": true,
+      "c_quant": true,
+      "d_range": true,
+      "adc_noise_pA": 0.06743323344040214,
+      "noise_basis": "ideal q/sqrt(12)",
+      "limit_pA": 5.925169382601087,
+      "span_I_pA": 15308.919463926713,
+      "min_total_pA": 18.50711984616002,
+      "verdict": "MEETS"
+     }
+    },
+    {
+     "name": "MCC USB-1808X (18-bit, 200 kS/s/ch)",
+     "price": {
+      "low": 989,
+      "point": 989,
+      "high": 989,
+      "extra": 0.0
+     },
+     "mark": "ASSUMED",
+     "src": "digilent.com page 403; $989 from search snippets (Digilent, RobotShop, TEquipment)",
+     "dc_mark": "ASSUMED",
+     "noise_note": "ideal-ADC q/sqrt(12) only",
+     "eval": {
+      "a_fs": true,
+      "b_dc": true,
+      "c_quant": true,
+      "d_range": true,
+      "adc_noise_pA": 0.016858308360100535,
+      "noise_basis": "ideal q/sqrt(12)",
+      "limit_pA": 5.925169382601087,
+      "span_I_pA": 15308.919463926713,
+      "min_total_pA": 18.50711984616002,
+      "verdict": "MEETS"
+     }
+    }
+   ]
+  },
+  "protein": {
+   "lines": [
+    {
+     "path": "both",
+     "id": "c1",
+     "part": "SiN membrane chips, 5 nm window (BOM line 1)",
+     "qty": 5,
+     "low": 24,
+     "point": 24,
+     "high": 24,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c2",
+     "part": "PTFE/PEEK flow cell (BOM line 2)",
+     "qty": 1,
+     "low": 45,
+     "point": 45,
+     "high": 45,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c3",
+     "part": "Ag/AgCl pellet electrodes 1 mm (BOM line 3)",
+     "qty": 2,
+     "low": 18,
+     "point": 18,
+     "high": 18,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": "Warner E-205 (64-1309) 'Starting at $37.50' on warneronline.com listing page 2026-11-28 is a group minimum, per-item price behind login; BOM unit left at $18 ASSUMED"
+    },
+    {
+     "path": "both",
+     "id": "c4",
+     "part": "KCl ACS 500 g (BOM line 4)",
+     "qty": 1,
+     "low": 32,
+     "point": 32,
+     "high": 32,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c5",
+     "part": "HEPES 25 g (BOM line 5)",
+     "qty": 1,
+     "low": 28,
+     "point": 28,
+     "high": 28,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c6",
+     "part": "EDTA 100 g (BOM line 6)",
+     "qty": 1,
+     "low": 22,
+     "point": 22,
+     "high": 22,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c9",
+     "part": "Faraday cage (BOM line 9)",
+     "qty": 1,
+     "low": 25,
+     "point": 25,
+     "high": 25,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c10",
+     "part": "Vibration isolation (BOM line 10)",
+     "qty": 1,
+     "low": 15,
+     "point": 15,
+     "high": 15,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c11",
+     "part": "Syringes, tubing, filters (BOM line 11)",
+     "qty": 1,
+     "low": 12,
+     "point": 12,
+     "high": 12,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c12",
+     "part": "poly-dA 40-mer (BOM line 12)",
+     "qty": 1,
+     "low": 60,
+     "point": 60,
+     "high": 60,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "both",
+     "id": "c13",
+     "part": "defined mixed 40-mer (BOM line 13)",
+     "qty": 1,
+     "low": 60,
+     "point": 60,
+     "high": 60,
+     "mark": "ASSUMED",
+     "src": "project BOM.md line (session 13, ASSUMED price carried unchanged)",
+     "note": ""
+    },
+    {
+     "path": "protein",
+     "id": "p7.1",
+     "part": "used Axopatch 200B (amplifier main unit)",
+     "qty": 1,
+     "low": 3850.0,
+     "point": 3850.0,
+     "high": 4199.87,
+     "mark": "MEASURED",
+     "src": "https://spwindustrial.com/axon-instruments-axopatch-200b-integrating-patch-clamp/ read 2026-11-28: 'Now: $4,159.92', Used, in stock, 1 yr replacement warranty, shipping $39.95 (high = 4159.92+39.95). Point/low $3,850.00 = 'Axon Instrument Axopatch 200B' (SKU BZ10130576) in that page's related-products block; its own page (spwindustrial.com/axon-instrument-axopatch-200b-integrating-patch-clamp/) NOT opened",
+     "note": "listing does NOT say a headstage is included"
+    },
+    {
+     "path": "protein",
+     "id": "p7.2",
+     "part": "headstage (CV 203BU class) -- inclusion unknown, no price read",
+     "qty": 1,
+     "low": 500,
+     "point": 1500,
+     "high": 2500,
+     "mark": "ASSUMED",
+     "src": "no page read; Boston Industries bundle page lists 'Headstage: CV 203BU' only inside a $20,995-22,995 package. PLACEHOLDER, widest-range line in this BOM",
+     "note": ""
+    },
+    {
+     "path": "protein",
+     "id": "daq",
+     "part": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
+     "qty": 1,
+     "low": 36.79,
+     "point": 36.79,
+     "high": 48.5,
+     "mark": "MEASURED",
+     "src": "https://www.robotshop.com/products/raspberry-pi-high-precision-ad-da-expansion-board read 2026-11-28: '36.79 USD', backorder; $48.50 high from a search snippet",
+     "note": "needs a Raspberry Pi-class SPI host ($60 ASSUMED, $0 if owned) and a scaling/anti-alias stage ($15 ASSUMED) to take a +-10 V amplifier output into the 0-5 V input; the board's DAC8552 (snippet-level) can also supply the 200 mV bias"
+    },
+    {
+     "path": "protein",
+     "id": "daq.host",
+     "part": "SPI host (Raspberry Pi class), $0 if owned",
+     "qty": 1,
+     "low": 0,
+     "point": 60,
+     "high": 100,
+     "mark": "ASSUMED",
+     "src": "memory; not read",
+     "note": ""
+    },
+    {
+     "path": "protein",
+     "id": "daq.cond",
+     "part": "input scaling + anti-alias RC stage",
+     "qty": 1,
+     "low": 8,
+     "point": 15,
+     "high": 30,
+     "mark": "ASSUMED",
+     "src": "memory; not read",
+     "note": ""
+    }
+   ],
+   "totals": {
+    "low": 4849.79,
+    "point": 5916.79,
+    "high": 7333.37,
+    "measured_point": 3886.79
+   },
+   "daq_chosen": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
+   "daq_eval": {
+    "a_fs": true,
+    "b_dc": true,
+    "c_quant": true,
+    "d_range": "needs scaling stage",
+    "adc_noise_pA": 0.0018881279999999998,
+    "noise_basis": "datasheet rms noise",
+    "limit_pA": 0.5480252158328632,
+    "span_I_pA": 880.0,
+    "min_total_pA": 1.7117431913286703,
+    "verdict": "MEETS"
+   },
+   "daq_all": [
+    {
+     "name": "generic 24-bit USB audio interface (AC-coupled line input)",
+     "price": {
+      "low": 100,
+      "point": 150,
+      "high": 250,
+      "extra": 0.0
+     },
+     "mark": "ASSUMED",
+     "src": "no page read; memory (typical consumer/prosumer interface)",
+     "dc_mark": "ASSUMED (line inputs are normally AC-coupled; not looked up for a specific model)",
+     "noise_note": "AC coupling is the failing clause; noise not needed",
+     "eval": {
+      "a_fs": true,
+      "b_dc": false,
+      "c_quant": null,
+      "d_range": "needs scaling stage",
+      "adc_noise_pA": null,
+      "noise_basis": "not retrievable",
+      "limit_pA": 0.5480252158328632,
+      "span_I_pA": 880.0,
+      "min_total_pA": 1.7117431913286703,
+      "verdict": "FAILS (b: AC-coupled)"
+     }
+    },
+    {
+     "name": "Expert Sleepers ES-9 (DC-coupled 24-bit Eurorack/USB audio interface)",
+     "price": {
+      "low": 569,
+      "point": 679,
+      "high": 679,
+      "extra": 0.0
+     },
+     "mark": "ASSUMED",
+     "src": "perfectcircuit.com page 403; $679 from search snippets of Perfect Circuit/Ctrl-Mod/Big City Music, $569 launch price from a MusicRadar snippet; 'DC-coupled, +-10 V' from retailer snippets",
+     "dc_mark": "ASSUMED (retailer snippets, not the vendor page)",
+     "noise_note": "ES-9 noise spec not retrievable -> clause (c) UNDETERMINED",
+     "eval": {
+      "a_fs": true,
+      "b_dc": true,
+      "c_quant": null,
+      "d_range": true,
+      "adc_noise_pA": null,
+      "noise_basis": "not retrievable",
+      "limit_pA": 0.5480252158328632,
+      "span_I_pA": 880.0,
+      "min_total_pA": 1.7117431913286703,
+      "verdict": "UNDETERMINED (c: noise spec unreadable); a, b, d met"
+     }
+    },
+    {
+     "name": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
+     "price": {
+      "low": 36.79,
+      "point": 36.79,
+      "high": 48.5,
+      "extra": 75
+     },
+     "mark": "MEASURED",
+     "src": "https://www.robotshop.com/products/raspberry-pi-high-precision-ad-da-expansion-board read 2026-11-28: '36.79 USD', backorder; $48.50 high from a search snippet",
+     "dc_mark": "datasheet (DC-accurate delta-sigma converter)",
+     "noise_note": "TI ADS1256 datasheet (SBAS288K) Table 1: input-referred noise 10.728 uV rms, PGA=1, buffer on, 30 kSPS; Table 4 (buffer off) 7.017 uV; -3 dB bandwidth 6106 Hz at 30 kSPS (Table 12), 4807 Hz at 15 kSPS",
+     "eval": {
+      "a_fs": true,
+      "b_dc": true,
+      "c_quant": true,
+      "d_range": "needs scaling stage",
+      "adc_noise_pA": 0.0018881279999999998,
+      "noise_basis": "datasheet rms noise",
+      "limit_pA": 0.5480252158328632,
+      "span_I_pA": 880.0,
+      "min_total_pA": 1.7117431913286703,
+      "verdict": "MEETS"
+     }
+    },
+    {
+     "name": "NI USB-6421, new (16-bit, 250 kS/s, +-10 V)",
+     "price": {
+      "low": 1465.0,
+      "point": 1465.0,
+      "high": 1465.0,
+      "extra": 0.0
+     },
+     "mark": "MEASURED",
+     "src": "https://www.ni.com/en/shop/hardware/voltage/model-usb-6421 read 2026-11-28: 'Starting at $1,465.00', status Active, lead time 4-5 or 12-13 weeks",
+     "dc_mark": "ASSUMED (the ni.com page does not list coupling; NI M/X-series inputs are DC-coupled)",
+     "noise_note": "ideal-ADC q/sqrt(12) only (a lower bound; real M/X-series noise is higher)",
+     "eval": {
+      "a_fs": true,
+      "b_dc": true,
+      "c_quant": true,
+      "d_range": true,
+      "adc_noise_pA": 0.003876253028006521,
+      "noise_basis": "ideal q/sqrt(12)",
+      "limit_pA": 0.5480252158328632,
+      "span_I_pA": 880.0,
+      "min_total_pA": 1.7117431913286703,
+      "verdict": "MEETS"
+     }
+    },
+    {
+     "name": "NI USB-6211, used (16-bit, 250 kS/s, +-10 V)",
+     "price": {
+      "low": 250,
+      "point": 250,
+      "high": 1111.5,
+      "extra": 0.0
+     },
+     "mark": "ASSUMED",
+     "src": "ni.com page read 2026-11-28: product DISCONTINUED for purchase, no price. $250 = UCSD surplus snippet (listing page now 'not found'); $1,111.50 = eBay open-box snippet (page 403)",
+     "dc_mark": "ASSUMED",
+     "noise_note": "ideal-ADC q/sqrt(12) only",
+     "eval": {
+      "a_fs": true,
+      "b_dc": true,
+      "c_quant": true,
+      "d_range": true,
+      "adc_noise_pA": 0.003876253028006521,
+      "noise_basis": "ideal q/sqrt(12)",
+      "limit_pA": 0.5480252158328632,
+      "span_I_pA": 880.0,
+      "min_total_pA": 1.7117431913286703,
+      "verdict": "MEETS"
+     }
+    },
+    {
+     "name": "LabJack T7 (16-bit, 100 kS/s stream, +-10 V)",
+     "price": {
+      "low": 570,
+      "point": 570,
+      "high": 570,
+      "extra": 0.0
+     },
+     "mark": "ASSUMED",
+     "src": "labjack.com pages returned HTTP 429 twice; $570 from search snippets of labjack.com",
+     "dc_mark": "ASSUMED",
+     "noise_note": "ideal-ADC q/sqrt(12) only",
+     "eval": {
+      "a_fs": true,
+      "b_dc": true,
+      "c_quant": true,
+      "d_range": true,
+      "adc_noise_pA": 0.003876253028006521,
+      "noise_basis": "ideal q/sqrt(12)",
+      "limit_pA": 0.5480252158328632,
+      "span_I_pA": 880.0,
+      "min_total_pA": 1.7117431913286703,
+      "verdict": "MEETS"
+     }
+    },
+    {
+     "name": "MCC USB-1808X (18-bit, 200 kS/s/ch)",
+     "price": {
+      "low": 989,
+      "point": 989,
+      "high": 989,
+      "extra": 0.0
+     },
+     "mark": "ASSUMED",
+     "src": "digilent.com page 403; $989 from search snippets (Digilent, RobotShop, TEquipment)",
+     "dc_mark": "ASSUMED",
+     "noise_note": "ideal-ADC q/sqrt(12) only",
+     "eval": {
+      "a_fs": true,
+      "b_dc": true,
+      "c_quant": true,
+      "d_range": true,
+      "adc_noise_pA": 0.0009690632570016302,
+      "noise_basis": "ideal q/sqrt(12)",
+      "limit_pA": 0.5480252158328632,
+      "span_I_pA": 880.0,
+      "min_total_pA": 1.7117431913286703,
+      "verdict": "MEETS"
+     }
+    }
+   ]
+  }
+ },
+ "delta": {
+  "low": 4246.1,
+  "point": 5153.82,
+  "high": 6355.29
+ },
+ "delta_measured_only": 3850.0,
+ "protein_fe_allin": {
+  "low": 4394.79,
+  "point": 5461.79,
+  "high": 6878.37,
+  "measured_point": 3886.79
+ },
+ "x3_cap": 5000,
+ "sin_fe_itemised_point": 196.18,
+ "ro10_fe": 150.0,
+ "other_quotes": [
+  {
+   "cfg": "Elements e16 / eONE / ePatch (nanoscaleLABS, US supplier)",
+   "mark": "NOT AVAILABLE",
+   "src": "nanoscalelabs.com/current-amplifiers read 2026-11-28: 'Request a quote' only; info@nanoscalelabs.com, (703) 662-3276"
+  },
+  {
+   "cfg": "Tecella Pico 2 (via Elliot Scientific)",
+   "mark": "NOT AVAILABLE",
+   "src": "elliotscientific.com/Tecella-Amplifiers read 2026-11-28: GBP 0.00 placeholder, 'Request Quote'; sales@elliotscientific.com"
+  },
+  {
+   "cfg": "Molecular Devices Axopatch 200B, new",
+   "mark": "NOT AVAILABLE",
+   "src": "moleculardevices.com 200B page read 2026-11-28: 'Request Pricing' only"
+  },
+  {
+   "cfg": "Axopatch 200B + Digidata 1550B + CV 203BU headstage + pCLAMP 10, refurbished (Boston Industries)",
+   "mark": "MEASURED",
+   "price": 22995.0,
+   "src": "https://www.bostonind.com/laboratory/microscopes-and-imaging/patch-clamp-amplifiers read 2026-11-28: $22,995.00; same page: with Digidata 1440A $20,995.00. Includes the digitiser, so not additive"
+  }
+ ],
+ "original_total": 455.0,
+ "headlines": {
+  "sin_total": 762.97,
+  "sin_low": 603.69,
+  "sin_high": 978.08,
+  "protein_total": 5916.79,
+  "protein_low": 4849.79,
+  "protein_high": 7333.37,
+  "delta_point": 5153.82,
+  "delta_low": 4246.1,
+  "delta_high": 6355.29,
+  "sin_measured_frac": 0.048,
+  "protein_measured_frac": 0.657,
+  "delta_measured_only": 3850.0,
+  "protein_fe_allin_point": 5461.79,
+  "protein_fe_allin_low": 4394.79,
+  "protein_fe_allin_high": 6878.37,
+  "daq_sin": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
+  "daq_protein": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)"
+ }
+}

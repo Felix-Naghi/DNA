@@ -30,7 +30,7 @@ All paths are on Felix's laptop (`C:\Users\adria\`).
 | Line | What it is | Location | Last active | Orient from |
 |---|---|---|---|---|
 | **Obelisk** | Biology of ~1 kb circular RNA elements (7,202-genome catalogue), aimed at a sequencing-relevant finding | `Documents\obelisk` (repo `Felix-Naghi/obelisk`, branch `phase14`, holds phases 1-37) | 2026-11-28 | `obelisk\HANDOFF.md`, then `SEQUENCING_ARGUMENT.md` |
-| **DNA Reader: nanopore** | Session-13 simulator for a home-built nanopore; ends in a $455 SiN buy list | This repo, `Felix-Naghi/DNA` (`main`), `src/s13/`, `build/` | 2026-11-21 | `HANDOFF.md` (this folder), then `build/` |
+| **DNA Reader: nanopore** | Session-13 simulator for a home-built nanopore; ends in a $455 SiN buy list (**$455 omitted the amplifier and DAQ, not owned; honest totals in `build/BOM_Y0.md`**) | This repo, `Felix-Naghi/DNA` (`main`), `src/s13/`, `build/` | 2026-11-21 | `HANDOFF.md` (this folder), then `build/` |
 | **DNA Reader: tweezers** | Equilibrium fork-sampling hairpin unzipping, read by a camera. Phase 1 optical rig under construction | Spec: `BUILD_SPEC_FORK.md` (not found on disk, see section 6). Summary: `Downloads\PROJECT_SUMMARY_cheap_dna_sequencer.md` sections 7-8. CAD: STEP files in `Downloads` | Phase 1 hardware, Nov 2026 | Project summary sections 7-8 |
 | Earlier nanopore registry | Phases 0-9, front-end and registry simulation | `C:\Users\adria\registry_sim` (`Felix-Naghi/registry_sim`) | 2026-08-17 | `PROGRESS.md`, `FINDINGS_PHASE9.md` |
 
@@ -219,7 +219,7 @@ unfavourable direction (below). This is a statement about the model; whether the
 the noise and blur of the passing cells is K1 / K2 / Gate C and is not answered here.
 
 Plan and gates: `PLAN_xreader.md` (committed before any compute; amendments A2a-1, A1-1, A2b-1, A2b-2, A1-2 dated and
-additive). Premise ledger P1-P11 there. Checker: `python -m src.xr.xr_check` (118 checks, recomputes from primary
+additive). Premise ledger P1-P11 there. Checker: `python -m src.xr.xr_check` (138 checks, recomputes from primary
 tables). Decision package: `DECISION_PACKAGE_instrument.md`.
 
 **What this is NOT.** None of it makes a cheap single-base de novo sequencer (session 13; Q75C). Nothing here reopens
@@ -237,6 +237,7 @@ single-base resolution, and no result below is evidence for the combination beyo
 | Task 2b full-rod simulator (XR2B) | NOT RUN | superseded in scope by XR2BM |
 | X2 matched-task comparison (XR4) | **CONDITIONALLY COMPARABLE** | Task: verify an OWW-2 150 nt window against N1-N3. FORK-TWEEZER (X1 realistic channel, K independent re-reads, CHOSEN/ASSUMED): reads needed for EER<=0.05 K* = {'5|1.0|0.1': 8, '3|0.5|0.0': 1, '5|0.5|0.0': 1, '3|0.5|0.1': 2, '5|0.5|0.1': 2} as {w|sigma|e: K*}; at the operating cell K*=8 (about 64 min serial at the ASSUMED 8 min/molecule, 8 min if the reads run in parallel on one field). SiN-BARCODE: 20 reads; the Tier 2 figure 0.9882 is the HIGH end of the interval [0.2776, 0.9882] set by the unmeasured s_b, and it is a per-base accuracy, not a verification rate; verification at EER<=0.05 needs Tier 2 accuracy a* = {'chance': 0.387, '0.35': 0.482, '0.50': 0.633} for a negative-class agreement of chance / 0.35 / 0.50 (CHOSEN stress range). The LOW end has EER {'chance': 0.415, '0.35': 0.83, '0.50': 0.998} (>0.5 means the negatives look MORE like the reference than the positives). No winner can be named: the SiN verdict flips somewhere inside an unmeasured s_b bracket, and FORK-TWEEZER's depends on unmeasured sigma_z, w, slip and hop. |
 | X3 0.015 pA/rtHz sourcing (XR5) | **SOURCEABLE (price ASSUMED)** | PROTEIN-class requirement only (the SiN amplifier is inert, Q75A). A used Axopatch 200B has d_edge 0.00225 pA/rtHz (vendor 0.13 pA rms at 10 kHz, open circuit; 6.7x under 0.015); Elements e16 0.0071 (price quote-only); one published CMOS TIA 0.06 (fails). No price could be read (pages 403 or quote-only), so every price is ASSUMED ($2500 project line). Not a system figure: chip and holder capacitance add noise. |
+| Y0 honest BOM re-price (premise P15: no amplifier, no DAQ owned) | **BOM-SiN $763, BOM-PROTEIN $5,917, delta $5,154** | The old $455 BUY NOW omitted both. Delta = amplifier + DAQ side only (excludes pore, bilayer, motor). Only 66% of the PROTEIN total and 5% of the SiN total is MEASURED (asking prices read 2026-11-28); the lowest MEASURED used Axopatch 200B is $3,850 (headstage inclusion not stated), not X3's ASSUMED $2,500. A DC-coupled converter meets the passing cells' 16 kS/s; an AC-coupled audio interface does not. `build/BOM_Y0.md`. |
 | Task 3 | DELIVERED | `DECISION_PACKAGE_instrument.md`; paths renamed in section 2 and in `handoff13.py` |
 
 **2b-main-axis, reported regardless.** (R1) Under the ASSUMED model the molecule balances at a mean force of
