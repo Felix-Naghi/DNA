@@ -321,3 +321,42 @@ already weak against sigma=1, so the loss is small in absolute terms. (2) The ce
 My Q1 prediction in Task 1 was wrong in the unfavourable direction; this one leans toward degradation on purpose.
 
 **Marks:** p_slip, s_hop, slip/hop model, drift clip, D=8: CHOSEN/ASSUMED. All EERs SIMULATED.
+
+## X2. Matched-task comparison, SiN-BARCODE vs FORK-TWEEZER (row `XR4`), registered 2026-11-28 before any X2 compute
+Registered AFTER X1's result was in hand (X1 numbers are inputs here, so this registration is blind to X2's outcome but not to X1's).
+
+**Task (the same on both).** "This molecule is the 150 nt window of OWW-2 at offset Y." Decision against the Task 1 negative classes N2 (the other OWW genome) and N3
+(GC-matched shuffle of the true window), plus N1 reported. Threshold-free metric: EER.
+
+**Premise P12 applies (recorded above):** the SiN-BARCODE Tier 2 figure 0.9882 is the HIGH end of the interval [0.2776, 0.9882] set by the unmeasured s_b, and it is a per-base
+consensus accuracy against a reference, not a verification statistic. No SiN verification EER exists on file and none is simulated here (the s13 simulator takes ~300 s per finding and
+was never run on non-matching molecules for this purpose). So the SiN side can only be DERIVED, with an ASSUMED negative-class model. Registered derivation:
+- SiN verification statistic = number of agreements between the reference-guided consensus and the claimed 150 nt reference. True molecule: Binomial(150, a_pos), a_pos = the Tier 2 per-base
+  accuracy at coverage 20 (MEASURED in simulation: 0.2776 at the LOW s_b end, 0.9882 at the HIGH end). Negative molecule: Binomial(150, a_neg), a_neg = chance agreement for a composition-matched
+  molecule (0.26 for OWW-2's base composition, computed from the genome) PLUS a bias toward the reference that was never measured for a mismatched molecule. a_neg is therefore a
+  STRESS RANGE, **CHOSEN**: {chance, 0.35, 0.50}. (The only measured reference effect, the +0.063 "leak", is a lift on matching molecules and is NOT used as a negative-class rate.)
+- Reported: (a) the EER at the LOW and HIGH ends for each a_neg; (b) **a_pos\*** = the smallest a_pos giving EER <= 0.05 for each a_neg, which is the SiN-side requirement stated in the same units as Tier 2.
+
+**FORK-TWEEZER side (simulation, X1 channel, REALISTIC POINT slip 0.01/base + hop sd 1.0 base, warp-aware decoder, CHOSEN/ASSUMED):** K independent reads of the same molecule (fresh noise, flips, slip and
+hops each read; same orientation per molecule), log-likelihoods summed per orientation, then the registered statistic. K in {1,2,3,4,6,8,12,16,20}. Cells: the operating cell (5, 1.0, 0.1) and the cells that
+cleared in X1 or came within 2x of the gate: (3, 0.5, 0.0), (5, 0.5, 0.0), (3, 0.5, 0.1), (5, 0.5, 0.1). n = 4000 per class. **K\*** = smallest K with EER <= 0.05 on N1, N2 and N3. Independence across
+re-reads is ASSUMED (systematic, molecule-specific error is not modelled; Q27E found such common-mode terms on the nanopore side).
+
+**THE COMPARISON METRIC (registered): reads per verified claim at EER <= 0.05, and wall-clock per verified claim.**
+- Events: SiN-BARCODE = 20 (coverage 20, the Tier 2 definition); FORK-TWEEZER = K\* from the simulation.
+- Per-read time: FORK-TWEEZER ~8 min per molecule (`PROJECT_SUMMARY` s11, ASSUMED, K2 unmeasured; serial figure; if several beads are in one field the wall-clock is the single-read time, ASSUMED parallelism).
+  SiN-BARCODE: capture rate 0.1-10 events/s/nM (ASSUMED literature band, `part_q41.py`), translocation time unmeasured (bench step M4), so wall-clock is stated as a range with its basis, not a point.
+- Per-molecule cost: SiN-BARCODE consumables $15 per run (`build/BOM.md` s3, ASSUMED); FORK-TWEEZER per-construct consumables (hairpin + digoxigenin + biotin + beads) are NOT in any file and will be reported as such.
+- Error budget. FORK-TWEEZER: EER at the operating cell with each channel term removed in turn (noise only; + slip; + hop; + both), read from the X1 grid (n=2000, OWW-2). SiN-BARCODE: from files, the
+  de novo per-read error is 97.8-113.9% SYSTEMATIC (`report13.md` s38.1; coverage cannot remove it) and the interval width is set by the s_b parameter (0.0141-0.0266), not by sampling.
+
+**COMPARABILITY RULE (registered).**
+- COMPARABLE AT A POINT iff both sides yield a point EER (or K\*) from files and simulation with a MEASURED (not bracketed) value of the parameter that dominates each side's error
+  (SiN: s_b; FORK-TWEEZER: sigma_z, w, slip, hop).
+- COMPARABLE CONDITIONALLY iff the sides can be put in common units (here: reads and hours per verified claim at EER <= 0.05) as a function of the unmeasured parameter. Then report the conditional table and name the measurement that resolves it. No winner is declared.
+- NOT COMPARABLE otherwise, and say so.
+- **BLIND PREDICTION:** CONDITIONALLY COMPARABLE (P=0.7); NOT COMPARABLE (0.25); AT A POINT (0.05). Neither parameter has been measured on either line, so no point comparison is possible. K\* at the operating cell = 7 (range 5-10: from
+  AUC 0.818 -> d' ~1.3, needing d' ~3.3 for EER 0.05, so K ~ (3.3/1.3)^2 ~ 6.5 if reads were independent); K\* = 1 at (3,0.5,0) and (5,0.5,0); K\* = 2 at (3,0.5,0.1) and (5,0.5,0.1). a_pos\* between ~0.35 and ~0.6
+  depending on a_neg, i.e. between the two Tier 2 endpoints for the lower a_neg values, which means the SiN verdict flips somewhere inside the unmeasured s_b bracket.
+- Not a gate: nothing here can PASS or KILL a line. Its job is to stop the question being answered with a point value that neither side has.
+**Marks:** a_neg stress range CHOSEN; Tier 2 endpoints MEASURED in simulation (ASSUMED inputs); 8 min/molecule ASSUMED; capture band ASSUMED; $15/run ASSUMED; K\* SIMULATED.
