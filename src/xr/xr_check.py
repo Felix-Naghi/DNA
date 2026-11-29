@@ -421,6 +421,14 @@ def main():
     H["n_checks"] = len(OK) + len(BAD) + 3
     chk("HANDOFF_COMBINED section 7 equals the regeneration from headlines (run xr_report if this fails)",
         bool(m) and m.group(0) == xr_report.block(H))
+    from src.xr import a5_writeup
+    a5 = (ROOT / "OBELISK_RESULTS_FOR_REPO.md").read_text(encoding="utf-8")
+    chk("OBELISK_RESULTS_FOR_REPO.md equals its regeneration from the primary tables (run a5_writeup if this fails)", a5 == a5_writeup.block())
+    chk("A5 write-up states the unbranched counts, both genomes' loop counts, kT totals and the 11.4-13.0 kT branch-point range from the headlines",
+        f"**{round(H['2a_OWW-2_ensemble_frac_unbranched']*1000)} of 1000 (OWW-2) and {round(H['2a_OWW-1_ensemble_frac_unbranched']*1000)} of 1000 (OWW-1)" in a5
+        and f"{H['2a_OWW-2_total_kT_37C']:.1f}" in a5 and f"{H['2a_OWW-1_total_kT_37C']:.1f}" in a5
+        and f"{min(H['XR2BM_branch_points_B_loc']):.1f}-{max(H['XR2BM_branch_points_B_loc']):.1f} kT" in a5
+        and f"{H['2a_OWW-2_multiloops']} multiloops and {H['2a_OWW-2_hairpin_loops']} hairpin loops" in a5)
     from src.xr import xr_final
     chk("OBELISK_X_READER.md equals its regeneration from headlines and HANDOFF.md (run xr_final if this fails)",
         (ROOT / "OBELISK_X_READER.md").read_text(encoding="utf-8") == xr_final.block(H, (ROOT / "HANDOFF.md").read_text(encoding="utf-8")))
