@@ -1,0 +1,1612 @@
+{
+ "step1_models": {
+  "oblin1_af.pdb": {
+   "n_res": 230,
+   "bfactor_all_zero": true,
+   "plddt_range": [
+    0.0,
+    0.0
+   ],
+   "identical_to_OWW-1": 55,
+   "len_OWW-1": 208,
+   "contains_OWW-1_exactly": false,
+   "identical_to_OWW-2": 62,
+   "len_OWW-2": 258,
+   "contains_OWW-2_exactly": false
+  },
+  "OWW1_oblin_rank_001.pdb": {
+   "n_res": 222,
+   "bfactor_all_zero": false,
+   "plddt_range": [
+    30.64,
+    95.31
+   ],
+   "identical_to_OWW-1": 208,
+   "len_OWW-1": 208,
+   "contains_OWW-1_exactly": true,
+   "identical_to_OWW-2": 76,
+   "len_OWW-2": 258,
+   "contains_OWW-2_exactly": false,
+   "exact_offset_of_208aa": 14
+  }
+ },
+ "sequence": {
+  "OWW-1_Oblin-1": {
+   "length": 208,
+   "central_range": [
+    63,
+    125
+   ],
+   "whole": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "central": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "null_central_P_ge1_hit": {
+    "WA_strict": 0.0002,
+    "WA_relaxed": 0.0593,
+    "WB_strict": 0.0015,
+    "WB_relaxed": 0.0166
+   },
+   "null_whole_P_ge1_hit": {
+    "WA_strict": 0.0013333333333333333,
+    "WA_relaxed": 0.20633333333333334,
+    "WB_strict": 0.018,
+    "WB_relaxed": 0.138
+   }
+  },
+  "OWW-2_Oblin-1": {
+   "length": 258,
+   "central_range": [
+    78,
+    155
+   ],
+   "whole": {
+    "WA_strict": [],
+    "WA_relaxed": [
+     [
+      160,
+      "GYRDKGTT"
+     ]
+    ],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "central": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "null_central_P_ge1_hit": {
+    "WA_strict": 0.0,
+    "WA_relaxed": 0.0208,
+    "WB_strict": 0.0064,
+    "WB_relaxed": 0.0297
+   },
+   "null_whole_P_ge1_hit": {
+    "WA_strict": 0.002,
+    "WA_relaxed": 0.18466666666666667,
+    "WB_strict": 0.017,
+    "WB_relaxed": 0.122
+   }
+  },
+  "control_5P21": {
+   "length": 166,
+   "central_range": [
+    51,
+    100
+   ],
+   "whole": {
+    "WA_strict": [
+     [
+      9,
+      "GAGGVGKS"
+     ]
+    ],
+    "WA_relaxed": [
+     [
+      9,
+      "GAGGVGKS"
+     ]
+    ],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "central": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": []
+   }
+  },
+  "control_2REB": {
+   "length": 303,
+   "central_range": [
+    92,
+    182
+   ],
+   "whole": {
+    "WA_strict": [
+     [
+      63,
+      "GPESSGKT"
+     ]
+    ],
+    "WA_relaxed": [
+     [
+      63,
+      "GPESSGKT"
+     ],
+     [
+      79,
+      "AAQREGKT"
+     ]
+    ],
+    "WB_strict": [],
+    "WB_relaxed": [
+     [
+      137,
+      "VIVVDS"
+     ],
+     [
+      138,
+      "IVVDS"
+     ]
+    ]
+   },
+   "central": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": [
+     [
+      46,
+      "VIVVDS"
+     ],
+     [
+      47,
+      "IVVDS"
+     ]
+    ]
+   }
+  },
+  "hsObl_c1": {
+   "length": 322,
+   "central_range": [
+    98,
+    193
+   ],
+   "whole": {
+    "WA_strict": [],
+    "WA_relaxed": [
+     [
+      296,
+      "TSHSPGKS"
+     ]
+    ],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "central": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "null_central_P_ge1_hit": {
+    "WA_strict": 0.0002,
+    "WA_relaxed": 0.0222,
+    "WB_strict": 0.0073,
+    "WB_relaxed": 0.0567
+   },
+   "null_whole_P_ge1_hit": {
+    "WA_strict": 0.0023333333333333335,
+    "WA_relaxed": 0.205,
+    "WB_strict": 0.008333333333333333,
+    "WB_relaxed": 0.08233333333333333
+   }
+  },
+  "hsObl_c2": {
+   "length": 257,
+   "central_range": [
+    78,
+    154
+   ],
+   "whole": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "central": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "null_central_P_ge1_hit": {
+    "WA_strict": 0.0027,
+    "WA_relaxed": 0.1163,
+    "WB_strict": 0.0128,
+    "WB_relaxed": 0.0629
+   },
+   "null_whole_P_ge1_hit": {
+    "WA_strict": 0.005333333333333333,
+    "WA_relaxed": 0.30533333333333335,
+    "WB_strict": 0.009666666666666667,
+    "WB_relaxed": 0.091
+   }
+  },
+  "hsObl_c3": {
+   "length": 217,
+   "central_range": [
+    66,
+    130
+   ],
+   "whole": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "central": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "null_central_P_ge1_hit": {
+    "WA_strict": 0.0,
+    "WA_relaxed": 0.0231,
+    "WB_strict": 0.0226,
+    "WB_relaxed": 0.13
+   },
+   "null_whole_P_ge1_hit": {
+    "WA_strict": 0.003,
+    "WA_relaxed": 0.192,
+    "WB_strict": 0.016666666666666666,
+    "WB_relaxed": 0.148
+   }
+  },
+  "hsObl_o13": {
+   "length": 225,
+   "central_range": [
+    68,
+    135
+   ],
+   "whole": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "central": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "null_central_P_ge1_hit": {
+    "WA_strict": 0.0,
+    "WA_relaxed": 0.0,
+    "WB_strict": 0.0031,
+    "WB_relaxed": 0.037
+   },
+   "null_whole_P_ge1_hit": {
+    "WA_strict": 0.0033333333333333335,
+    "WA_relaxed": 0.21833333333333332,
+    "WB_strict": 0.011,
+    "WB_relaxed": 0.128
+   }
+  },
+  "hsObl_o18": {
+   "length": 211,
+   "central_range": [
+    64,
+    127
+   ],
+   "whole": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "central": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "null_central_P_ge1_hit": {
+    "WA_strict": 0.0013,
+    "WA_relaxed": 0.1181,
+    "WB_strict": 0.0,
+    "WB_relaxed": 0.0
+   },
+   "null_whole_P_ge1_hit": {
+    "WA_strict": 0.006333333333333333,
+    "WA_relaxed": 0.2816666666666667,
+    "WB_strict": 0.005,
+    "WB_relaxed": 0.064
+   }
+  },
+  "hsObl_o": {
+   "length": 202,
+   "central_range": [
+    62,
+    121
+   ],
+   "whole": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "central": {
+    "WA_strict": [],
+    "WA_relaxed": [],
+    "WB_strict": [],
+    "WB_relaxed": []
+   },
+   "null_central_P_ge1_hit": {
+    "WA_strict": 0.0002,
+    "WA_relaxed": 0.0169,
+    "WB_strict": 0.012,
+    "WB_relaxed": 0.0959
+   },
+   "null_whole_P_ge1_hit": {
+    "WA_strict": 0.005,
+    "WA_relaxed": 0.245,
+    "WB_strict": 0.021666666666666667,
+    "WB_relaxed": 0.138
+   }
+  }
+ },
+ "controls": {
+  "7AHL": {
+   "label": "7AHL",
+   "path": "C:\\Users\\adria\\AppData\\Local\\Temp\\ctrl_pdb\\7AHL.pdb",
+   "n_res": 2051,
+   "n_atoms": 16389,
+   "plddt_cut": null,
+   "channel_r4.0": {
+    "found": true,
+    "n_components": 20,
+    "n_candidate_components": 2,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 29348,
+      "max_depth": 19.713001251220703,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 2,
+      "n_points": 18279,
+      "max_depth": 45.56866455078125,
+      "n_mouth_groups": 2,
+      "max_mouth_separation": 92.66361555738732,
+      "is_channel": true
+     }
+    ],
+    "lining_central": 0,
+    "lining_total": 0
+   },
+   "channel_r5.0": {
+    "found": false,
+    "n_components": 16,
+    "n_candidate_components": 9,
+    "components": [
+     {
+      "label": 2,
+      "n_points": 16198,
+      "max_depth": 18.433652877807617,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 13,
+      "n_points": 11160,
+      "max_depth": 45.56866455078125,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 3,
+      "n_points": 1650,
+      "max_depth": 42.740238189697266,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 12,
+      "n_points": 602,
+      "max_depth": 8.828850746154785,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 5,
+      "n_points": 474,
+      "max_depth": 8.22081184387207,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r6.0": {
+    "found": false,
+    "n_components": 23,
+    "n_candidate_components": 13,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 9708,
+      "max_depth": 13.44316291809082,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 16,
+      "n_points": 8005,
+      "max_depth": 45.091339111328125,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 3,
+      "n_points": 793,
+      "max_depth": 37.695396423339844,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 22,
+      "n_points": 238,
+      "max_depth": 7.981806755065918,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 17,
+      "n_points": 207,
+      "max_depth": 7.750397682189941,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   }
+  },
+  "1PLQ": {
+   "label": "1PLQ",
+   "path": "C:\\Users\\adria\\AppData\\Local\\Temp\\ctrl_pdb\\1PLQ.pdb",
+   "n_res": 258,
+   "n_atoms": 2030,
+   "plddt_cut": null,
+   "channel_r4.0": {
+    "found": false,
+    "n_components": 7,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 5,
+      "n_points": 104,
+      "max_depth": 6.095870018005371,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r5.0": {
+    "found": false,
+    "n_components": 1,
+    "n_candidate_components": 0,
+    "components": []
+   },
+   "channel_r6.0": {
+    "found": false,
+    "n_components": 1,
+    "n_candidate_components": 0,
+    "components": []
+   }
+  },
+  "5P21": {
+   "label": "5P21",
+   "path": "C:\\Users\\adria\\AppData\\Local\\Temp\\ctrl_pdb\\5P21.pdb",
+   "n_res": 166,
+   "n_atoms": 1323,
+   "plddt_cut": null,
+   "channel_r4.0": {
+    "found": false,
+    "n_components": 0,
+    "n_candidate_components": 0,
+    "components": []
+   },
+   "channel_r5.0": {
+    "found": false,
+    "n_components": 0,
+    "n_candidate_components": 0,
+    "components": []
+   },
+   "channel_r6.0": {
+    "found": false,
+    "n_components": 0,
+    "n_candidate_components": 0,
+    "components": []
+   },
+   "groove": {
+    "n_clusters": 3,
+    "clusters": [
+     {
+      "n_points": 1451,
+      "extent1": 42.39042580805163,
+      "extent2": 37.855923238402895,
+      "lining_residues": 68,
+      "lining_KR": 12,
+      "lining_central": 11,
+      "is_groove": false,
+      "counts_against_closure": false
+     },
+     {
+      "n_points": 659,
+      "extent1": 41.86940973674034,
+      "extent2": 21.09792247171319,
+      "lining_residues": 33,
+      "lining_KR": 6,
+      "lining_central": 16,
+      "is_groove": false,
+      "counts_against_closure": false
+     },
+     {
+      "n_points": 237,
+      "extent1": 21.037270913387623,
+      "extent2": 14.804410454343355,
+      "lining_residues": 13,
+      "lining_KR": 1,
+      "lining_central": 7,
+      "is_groove": false,
+      "counts_against_closure": false
+     }
+    ],
+    "any_groove": false,
+    "any_groove_central": false
+   }
+  },
+  "1CDW": {
+   "label": "1CDW",
+   "path": "C:\\Users\\adria\\AppData\\Local\\Temp\\ctrl_pdb\\1CDW.pdb",
+   "n_res": 179,
+   "n_atoms": 1421,
+   "plddt_cut": null,
+   "channel_r4.0": {
+    "found": false,
+    "n_components": 1,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 1574,
+      "max_depth": 10.189970970153809,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r5.0": {
+    "found": false,
+    "n_components": 1,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 1098,
+      "max_depth": 9.797672271728516,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r6.0": {
+    "found": false,
+    "n_components": 1,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 729,
+      "max_depth": 9.036995887756348,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "groove": {
+    "n_clusters": 3,
+    "clusters": [
+     {
+      "n_points": 2457,
+      "extent1": 62.94390133896452,
+      "extent2": 34.36663185534893,
+      "lining_residues": 105,
+      "lining_KR": 18,
+      "lining_central": 29,
+      "is_groove": false,
+      "counts_against_closure": false
+     },
+     {
+      "n_points": 211,
+      "extent1": 15.8316076900626,
+      "extent2": 9.339527740804332,
+      "lining_residues": 8,
+      "lining_KR": 5,
+      "lining_central": 4,
+      "is_groove": false,
+      "counts_against_closure": false
+     },
+     {
+      "n_points": 157,
+      "extent1": 25.205862791427677,
+      "extent2": 14.033219527231811,
+      "lining_residues": 16,
+      "lining_KR": 6,
+      "lining_central": 0,
+      "is_groove": true,
+      "counts_against_closure": false
+     }
+    ],
+    "any_groove": true,
+    "any_groove_central": false
+   }
+  },
+  "2POL": {
+   "label": "2POL",
+   "path": "C:\\Users\\adria\\AppData\\Local\\Temp\\ctrl_pdb\\2POL.pdb",
+   "n_res": 732,
+   "n_atoms": 5688,
+   "plddt_cut": null,
+   "channel_r4.0": {
+    "found": true,
+    "n_components": 8,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 2,
+      "n_points": 18449,
+      "max_depth": 21.111011505126953,
+      "n_mouth_groups": 2,
+      "max_mouth_separation": 33.38502690107644,
+      "is_channel": true
+     }
+    ],
+    "lining_central": 0,
+    "lining_total": 0
+   },
+   "channel_r5.0": {
+    "found": true,
+    "n_components": 5,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 14458,
+      "max_depth": 21.085294723510742,
+      "n_mouth_groups": 2,
+      "max_mouth_separation": 33.51325038157832,
+      "is_channel": true
+     }
+    ],
+    "lining_central": 0,
+    "lining_total": 0
+   },
+   "channel_r6.0": {
+    "found": true,
+    "n_components": 1,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 11283,
+      "max_depth": 21.056602478027344,
+      "n_mouth_groups": 2,
+      "max_mouth_separation": 33.59298655438847,
+      "is_channel": true
+     }
+    ],
+    "lining_central": 0,
+    "lining_total": 0
+   }
+  }
+ },
+ "structures": {
+  "OWW-1_model": {
+   "label": "OWW-1_model",
+   "path": "C:\\Users\\adria\\Documents\\obelisk\\OWW1_oblin_rank_001.pdb",
+   "n_res": 222,
+   "n_atoms": 1824,
+   "plddt_cut": null,
+   "channel_r4.0": {
+    "found": false,
+    "n_components": 10,
+    "n_candidate_components": 2,
+    "components": [
+     {
+      "label": 4,
+      "n_points": 22978,
+      "max_depth": 16.46242332458496,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 9,
+      "n_points": 44,
+      "max_depth": 8.090743064880371,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r5.0": {
+    "found": false,
+    "n_components": 4,
+    "n_candidate_components": 2,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 17064,
+      "max_depth": 16.46242332458496,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 2,
+      "n_points": 52,
+      "max_depth": 5.957301139831543,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r6.0": {
+    "found": false,
+    "n_components": 6,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 2,
+      "n_points": 12329,
+      "max_depth": 15.983622550964355,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "groove": {
+    "n_clusters": 1,
+    "clusters": [
+     {
+      "n_points": 6517,
+      "extent1": 91.70927899878626,
+      "extent2": 47.29255502039136,
+      "lining_residues": 170,
+      "lining_KR": 33,
+      "lining_central": 45,
+      "is_groove": false,
+      "counts_against_closure": false
+     }
+    ],
+    "any_groove": false,
+    "any_groove_central": false
+   }
+  },
+  "OWW-1_model_plddt50": {
+   "label": "OWW-1_model (pLDDT>=50)",
+   "path": "C:\\Users\\adria\\Documents\\obelisk\\OWW1_oblin_rank_001.pdb",
+   "n_res": 222,
+   "n_atoms": 1241,
+   "plddt_cut": 50.0,
+   "channel_r4.0": {
+    "found": false,
+    "n_components": 6,
+    "n_candidate_components": 4,
+    "components": [
+     {
+      "label": 2,
+      "n_points": 1095,
+      "max_depth": 10.284063339233398,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 4,
+      "n_points": 840,
+      "max_depth": 9.404178619384766,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 5,
+      "n_points": 226,
+      "max_depth": 7.318776607513428,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 1,
+      "n_points": 124,
+      "max_depth": 7.035416126251221,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r5.0": {
+    "found": false,
+    "n_components": 5,
+    "n_candidate_components": 4,
+    "components": [
+     {
+      "label": 2,
+      "n_points": 637,
+      "max_depth": 9.56167221069336,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 3,
+      "n_points": 480,
+      "max_depth": 9.05599594116211,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 5,
+      "n_points": 72,
+      "max_depth": 5.2132039070129395,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 1,
+      "n_points": 31,
+      "max_depth": 5.173943519592285,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r6.0": {
+    "found": false,
+    "n_components": 6,
+    "n_candidate_components": 2,
+    "components": [
+     {
+      "label": 3,
+      "n_points": 320,
+      "max_depth": 8.300572395324707,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 4,
+      "n_points": 260,
+      "max_depth": 7.689920902252197,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "groove": {
+    "n_clusters": 2,
+    "clusters": [
+     {
+      "n_points": 2775,
+      "extent1": 76.72684351000689,
+      "extent2": 39.53679659987401,
+      "lining_residues": 99,
+      "lining_KR": 19,
+      "lining_central": 32,
+      "is_groove": false,
+      "counts_against_closure": false
+     },
+     {
+      "n_points": 392,
+      "extent1": 27.0856966560468,
+      "extent2": 24.781225546763537,
+      "lining_residues": 22,
+      "lining_KR": 5,
+      "lining_central": 22,
+      "is_groove": false,
+      "counts_against_closure": false
+     }
+    ],
+    "any_groove": false,
+    "any_groove_central": false
+   }
+  }
+ },
+ "comparators": {
+  "hsObl_c1": {
+   "label": "hsObl_c1",
+   "path": "C:\\Users\\adria\\Documents\\obelisk\\external_data\\Supplement_hsObl\\representative_structures_obl1\\c1__4413033_model.pdb",
+   "n_res": 322,
+   "n_atoms": 2660,
+   "plddt_cut": null,
+   "channel_r4.0": {
+    "found": false,
+    "n_components": 9,
+    "n_candidate_components": 3,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 76906,
+      "max_depth": 23.051231384277344,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 4,
+      "n_points": 65,
+      "max_depth": 6.35882568359375,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 7,
+      "n_points": 58,
+      "max_depth": 5.032688617706299,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r5.0": {
+    "found": false,
+    "n_components": 3,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 63412,
+      "max_depth": 22.276771545410156,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r6.0": {
+    "found": true,
+    "n_components": 5,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 51529,
+      "max_depth": 21.5023136138916,
+      "n_mouth_groups": 2,
+      "max_mouth_separation": 52.36342894444809,
+      "is_channel": true
+     }
+    ],
+    "lining_central": 0,
+    "lining_total": 0
+   },
+   "groove": {
+    "n_clusters": 3,
+    "clusters": [
+     {
+      "n_points": 7672,
+      "extent1": 79.78445139676766,
+      "extent2": 46.24527355382412,
+      "lining_residues": 183,
+      "lining_KR": 29,
+      "lining_central": 60,
+      "is_groove": false,
+      "counts_against_closure": false
+     },
+     {
+      "n_points": 522,
+      "extent1": 44.00512996729874,
+      "extent2": 19.299853572123347,
+      "lining_residues": 25,
+      "lining_KR": 8,
+      "lining_central": 0,
+      "is_groove": true,
+      "counts_against_closure": false
+     },
+     {
+      "n_points": 194,
+      "extent1": 32.25499604394136,
+      "extent2": 14.728380207087792,
+      "lining_residues": 15,
+      "lining_KR": 6,
+      "lining_central": 0,
+      "is_groove": true,
+      "counts_against_closure": false
+     }
+    ],
+    "any_groove": true,
+    "any_groove_central": false
+   }
+  },
+  "hsObl_c2": {
+   "label": "hsObl_c2",
+   "path": "C:\\Users\\adria\\Documents\\obelisk\\external_data\\Supplement_hsObl\\representative_structures_obl1\\c2__1528390_model.pdb",
+   "n_res": 257,
+   "n_atoms": 2117,
+   "plddt_cut": null,
+   "channel_r4.0": {
+    "found": false,
+    "n_components": 2,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 46238,
+      "max_depth": 21.89214324951172,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r5.0": {
+    "found": false,
+    "n_components": 3,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 37357,
+      "max_depth": 21.492605209350586,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r6.0": {
+    "found": true,
+    "n_components": 2,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 29716,
+      "max_depth": 21.044328689575195,
+      "n_mouth_groups": 2,
+      "max_mouth_separation": 38.15114137582028,
+      "is_channel": true
+     }
+    ],
+    "lining_central": 0,
+    "lining_total": 0
+   },
+   "groove": {
+    "n_clusters": 2,
+    "clusters": [
+     {
+      "n_points": 6185,
+      "extent1": 79.85034071610599,
+      "extent2": 49.43168327697218,
+      "lining_residues": 175,
+      "lining_KR": 22,
+      "lining_central": 58,
+      "is_groove": false,
+      "counts_against_closure": false
+     },
+     {
+      "n_points": 231,
+      "extent1": 24.393005988305553,
+      "extent2": 13.770049364781219,
+      "lining_residues": 15,
+      "lining_KR": 3,
+      "lining_central": 0,
+      "is_groove": true,
+      "counts_against_closure": false
+     }
+    ],
+    "any_groove": true,
+    "any_groove_central": false
+   }
+  },
+  "hsObl_c3": {
+   "label": "hsObl_c3",
+   "path": "C:\\Users\\adria\\Documents\\obelisk\\external_data\\Supplement_hsObl\\representative_structures_obl1\\c3__1158319_model.pdb",
+   "n_res": 217,
+   "n_atoms": 1767,
+   "plddt_cut": null,
+   "channel_r4.0": {
+    "found": false,
+    "n_components": 3,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 2,
+      "n_points": 38470,
+      "max_depth": 16.80605697631836,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r5.0": {
+    "found": false,
+    "n_components": 3,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 33028,
+      "max_depth": 16.600461959838867,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r6.0": {
+    "found": false,
+    "n_components": 1,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 28247,
+      "max_depth": 15.950681686401367,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "groove": {
+    "n_clusters": 4,
+    "clusters": [
+     {
+      "n_points": 4115,
+      "extent1": 71.74095025868208,
+      "extent2": 37.83099212079547,
+      "lining_residues": 128,
+      "lining_KR": 23,
+      "lining_central": 45,
+      "is_groove": false,
+      "counts_against_closure": false
+     },
+     {
+      "n_points": 250,
+      "extent1": 19.04224442388059,
+      "extent2": 14.070442779779107,
+      "lining_residues": 14,
+      "lining_KR": 5,
+      "lining_central": 0,
+      "is_groove": false,
+      "counts_against_closure": false
+     },
+     {
+      "n_points": 165,
+      "extent1": 22.018792534551267,
+      "extent2": 12.083352996678952,
+      "lining_residues": 13,
+      "lining_KR": 3,
+      "lining_central": 13,
+      "is_groove": true,
+      "counts_against_closure": true
+     },
+     {
+      "n_points": 164,
+      "extent1": 19.855934330041947,
+      "extent2": 9.859037151680276,
+      "lining_residues": 11,
+      "lining_KR": 0,
+      "lining_central": 0,
+      "is_groove": false,
+      "counts_against_closure": false
+     }
+    ],
+    "any_groove": true,
+    "any_groove_central": true
+   }
+  },
+  "hsObl_o13": {
+   "label": "hsObl_o13",
+   "path": "C:\\Users\\adria\\Documents\\obelisk\\external_data\\Supplement_hsObl\\representative_structures_obl1\\o13__2066730_model.pdb",
+   "n_res": 225,
+   "n_atoms": 1847,
+   "plddt_cut": null,
+   "channel_r4.0": {
+    "found": true,
+    "n_components": 5,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 60852,
+      "max_depth": 16.765520095825195,
+      "n_mouth_groups": 2,
+      "max_mouth_separation": 66.07974163475313,
+      "is_channel": true
+     }
+    ],
+    "lining_central": 0,
+    "lining_total": 0
+   },
+   "channel_r5.0": {
+    "found": false,
+    "n_components": 4,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 52083,
+      "max_depth": 15.93496036529541,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r6.0": {
+    "found": false,
+    "n_components": 1,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 43913,
+      "max_depth": 15.293572425842285,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "groove": {
+    "n_clusters": 4,
+    "clusters": [
+     {
+      "n_points": 3441,
+      "extent1": 62.17184051466454,
+      "extent2": 39.063525677690876,
+      "lining_residues": 116,
+      "lining_KR": 23,
+      "lining_central": 45,
+      "is_groove": false,
+      "counts_against_closure": false
+     },
+     {
+      "n_points": 504,
+      "extent1": 26.742715363009737,
+      "extent2": 18.56833712868753,
+      "lining_residues": 22,
+      "lining_KR": 2,
+      "lining_central": 0,
+      "is_groove": false,
+      "counts_against_closure": false
+     },
+     {
+      "n_points": 287,
+      "extent1": 24.624145756888318,
+      "extent2": 12.718028992916754,
+      "lining_residues": 16,
+      "lining_KR": 4,
+      "lining_central": 14,
+      "is_groove": true,
+      "counts_against_closure": true
+     },
+     {
+      "n_points": 245,
+      "extent1": 19.44543308186005,
+      "extent2": 15.330599440065429,
+      "lining_residues": 13,
+      "lining_KR": 1,
+      "lining_central": 11,
+      "is_groove": false,
+      "counts_against_closure": false
+     }
+    ],
+    "any_groove": true,
+    "any_groove_central": true
+   }
+  },
+  "hsObl_o18": {
+   "label": "hsObl_o18",
+   "path": "C:\\Users\\adria\\Documents\\obelisk\\external_data\\Supplement_hsObl\\representative_structures_obl1\\o18__1472336_model.pdb",
+   "n_res": 211,
+   "n_atoms": 1739,
+   "plddt_cut": null,
+   "channel_r4.0": {
+    "found": true,
+    "n_components": 3,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 16545,
+      "max_depth": 14.460956573486328,
+      "n_mouth_groups": 2,
+      "max_mouth_separation": 44.54574640491376,
+      "is_channel": true
+     }
+    ],
+    "lining_central": 0,
+    "lining_total": 0
+   },
+   "channel_r5.0": {
+    "found": true,
+    "n_components": 4,
+    "n_candidate_components": 2,
+    "components": [
+     {
+      "label": 2,
+      "n_points": 7146,
+      "max_depth": 14.240824699401855,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 1,
+      "n_points": 5137,
+      "max_depth": 13.736459732055664,
+      "n_mouth_groups": 2,
+      "max_mouth_separation": 17.219087241554895,
+      "is_channel": true
+     }
+    ],
+    "lining_central": 0,
+    "lining_total": 0
+   },
+   "channel_r6.0": {
+    "found": true,
+    "n_components": 3,
+    "n_candidate_components": 2,
+    "components": [
+     {
+      "label": 2,
+      "n_points": 5557,
+      "max_depth": 13.306670188903809,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     },
+     {
+      "label": 1,
+      "n_points": 3294,
+      "max_depth": 13.64958381652832,
+      "n_mouth_groups": 2,
+      "max_mouth_separation": 16.890627096288604,
+      "is_channel": true
+     }
+    ],
+    "lining_central": 0,
+    "lining_total": 0
+   },
+   "groove": {
+    "n_clusters": 2,
+    "clusters": [
+     {
+      "n_points": 3556,
+      "extent1": 53.63662709840405,
+      "extent2": 57.53218508989674,
+      "lining_residues": 114,
+      "lining_KR": 24,
+      "lining_central": 45,
+      "is_groove": false,
+      "counts_against_closure": false
+     },
+     {
+      "n_points": 441,
+      "extent1": 25.092064617322485,
+      "extent2": 23.59427802426424,
+      "lining_residues": 24,
+      "lining_KR": 3,
+      "lining_central": 4,
+      "is_groove": false,
+      "counts_against_closure": false
+     }
+    ],
+    "any_groove": false,
+    "any_groove_central": false
+   }
+  },
+  "hsObl_o": {
+   "label": "hsObl_o",
+   "path": "C:\\Users\\adria\\Documents\\obelisk\\external_data\\Supplement_hsObl\\representative_structures_obl1\\o__origob_0_model.pdb",
+   "n_res": 202,
+   "n_atoms": 1655,
+   "plddt_cut": null,
+   "channel_r4.0": {
+    "found": false,
+    "n_components": 3,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 33402,
+      "max_depth": 15.980391502380371,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r5.0": {
+    "found": false,
+    "n_components": 2,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 30116,
+      "max_depth": 15.980391502380371,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "channel_r6.0": {
+    "found": false,
+    "n_components": 1,
+    "n_candidate_components": 1,
+    "components": [
+     {
+      "label": 1,
+      "n_points": 27041,
+      "max_depth": 15.980391502380371,
+      "n_mouth_groups": 1,
+      "max_mouth_separation": 0.0,
+      "is_channel": false
+     }
+    ]
+   },
+   "groove": {
+    "n_clusters": 2,
+    "clusters": [
+     {
+      "n_points": 2248,
+      "extent1": 54.25562051495626,
+      "extent2": 35.072869264143435,
+      "lining_residues": 87,
+      "lining_KR": 12,
+      "lining_central": 40,
+      "is_groove": false,
+      "counts_against_closure": false
+     },
+     {
+      "n_points": 374,
+      "extent1": 28.598750931538873,
+      "extent2": 18.65372374809306,
+      "lining_residues": 23,
+      "lining_KR": 4,
+      "lining_central": 6,
+      "is_groove": true,
+      "counts_against_closure": true
+     }
+    ],
+    "any_groove": true,
+    "any_groove_central": true
+   }
+  }
+ },
+ "sequence_controls_pass": true,
+ "control_verdicts": {
+  "channel_positive_7AHL": false,
+  "channel_positive_1PLQ": false,
+  "channel_negative_5P21": true,
+  "groove_positive_1CDW": true,
+  "groove_negative_5P21": true
+ },
+ "channel_arm_validated": false,
+ "groove_arm_status": "VALIDATED",
+ "verdict": "INCONCLUSIVE",
+ "verdict_inputs": {
+  "sequence_controls_pass": true,
+  "strict_motif_in_central_third": {
+   "OWW-1_Oblin-1": false,
+   "OWW-2_Oblin-1": false
+  },
+  "channel_with_central_lining": false,
+  "groove_with_central_lining": false,
+  "groove_arm_status": "VALIDATED",
+  "channel_arm_validated": false
+ },
+ "amendment_A4_1": {
+  "control_verdicts_r4": {
+   "channel_positive_7AHL_r4": true,
+   "channel_positive_2POL_r4": true,
+   "channel_negative_5P21_r4": true
+  },
+  "channel_arm_validated_r4": true,
+  "amended_verdict": "NEGATIVE",
+  "comparators": {
+   "hsObl_c1": {
+    "channel_r4": false,
+    "channel_r4_central_lining": null,
+    "groove_any": true,
+    "groove_with_central_lining": false,
+    "strict_motif_central": false
+   },
+   "hsObl_c2": {
+    "channel_r4": false,
+    "channel_r4_central_lining": null,
+    "groove_any": true,
+    "groove_with_central_lining": false,
+    "strict_motif_central": false
+   },
+   "hsObl_c3": {
+    "channel_r4": false,
+    "channel_r4_central_lining": null,
+    "groove_any": true,
+    "groove_with_central_lining": true,
+    "strict_motif_central": false
+   },
+   "hsObl_o13": {
+    "channel_r4": true,
+    "channel_r4_central_lining": 0,
+    "groove_any": true,
+    "groove_with_central_lining": true,
+    "strict_motif_central": false
+   },
+   "hsObl_o18": {
+    "channel_r4": true,
+    "channel_r4_central_lining": 0,
+    "groove_any": false,
+    "groove_with_central_lining": false,
+    "strict_motif_central": false
+   },
+   "hsObl_o": {
+    "channel_r4": false,
+    "channel_r4_central_lining": null,
+    "groove_any": true,
+    "groove_with_central_lining": true,
+    "strict_motif_central": false
+   }
+  },
+  "registered_verdict_unchanged": "INCONCLUSIVE"
+ }
+}

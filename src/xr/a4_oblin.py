@@ -322,5 +322,39 @@ def main(ctrl_dir):
     print(json.dumps(dict(verdict=v, **out["verdict_inputs"], control_verdicts=cv), indent=1))
 
 
+def amend(ctrl_dir):
+    """A4-1 (post hoc, registered in PLAN before this ran): add the 2POL ring control and read the channel at r0 = 4.0."""
+    ctrl = Path(ctrl_dir)
+    out = json.load(open(RESXR / "a4_oblin.json"))
+    r = analyse_structure(ctrl / "2POL.pdb", None, None, False, None, "2POL")
+    out["controls"]["2POL"] = strip(r)
+    C = out["controls"]
+    cv = dict(channel_positive_7AHL_r4=C["7AHL"]["channel_r4.0"]["found"], channel_positive_2POL_r4=C["2POL"]["channel_r4.0"]["found"],
+              channel_negative_5P21_r4=not C["5P21"]["channel_r4.0"]["found"])
+    valid = bool(all(cv.values()))
+    st = out["structures"]
+    ch4 = any(m["channel_r4.0"].get("found") and m["channel_r4.0"].get("lining_central", 0) >= 3 for m in (st["OWW-1_model"], st["OWW-1_model_plddt50"]))
+    gr = any(m["groove"]["any_groove_central"] for m in (st["OWW-1_model"], st["OWW-1_model_plddt50"]))
+    strict = out["verdict_inputs"]["strict_motif_in_central_third"]
+    if not out["sequence_controls_pass"] or not valid:
+        v = "INCONCLUSIVE"
+    elif any(strict.values()) or ch4 or (gr and out["groove_arm_status"] == "VALIDATED"):
+        v = "POSITIVE"
+    else:
+        v = "NEGATIVE"
+    comp = {}
+    for k, m in out["comparators"].items():
+        comp[k] = dict(channel_r4=m["channel_r4.0"]["found"], channel_r4_central_lining=m["channel_r4.0"].get("lining_central"),
+                       groove_any=m["groove"]["any_groove"], groove_with_central_lining=m["groove"]["any_groove_central"],
+                       strict_motif_central=bool(out["sequence"][k]["central"]["WA_strict"] or out["sequence"][k]["central"]["WB_strict"]))
+    out["amendment_A4_1"] = dict(control_verdicts_r4=cv, channel_arm_validated_r4=valid, amended_verdict=v, comparators=comp,
+                                 registered_verdict_unchanged=out["verdict"])
+    json.dump(out, open(RESXR / "a4_oblin.json", "w"), indent=1)
+    print(json.dumps(out["amendment_A4_1"], indent=1))
+
+
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1] == "amend":
+        amend(sys.argv[2])
+    else:
+        main(sys.argv[1])
