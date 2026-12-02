@@ -1,0 +1,298 @@
+{
+ "params": {
+  "Rf_ohm": {
+   "v": 1000000000.0,
+   "mark": "CHOSEN",
+   "note": "the brief's 1 Gohm feedback resistor"
+  },
+  "Cf_pF": {
+   "v": 0.15,
+   "mark": "ASSUMED",
+   "note": "parasitic capacitance of a 1 Gohm high-value SMD/axial resistor, typically 0.05-0.25 pF; guarded layout; trimmed in B5"
+  },
+  "Cin_amp_pF": {
+   "v": 8,
+   "mark": "MEASURED",
+   "note": "ADA4530-1 input capacitance"
+  },
+  "Cstray_pF": {
+   "v": 3.0,
+   "mark": "ASSUMED",
+   "note": "PCB + connector + 50 mm of guarded lead to the electrode, guard-driven"
+  },
+  "en_white_nV": {
+   "v": 14,
+   "mark": "MEASURED",
+   "note": "ADA4530-1 at 10 kHz"
+  },
+  "en_corner_Hz": {
+   "v": 3266.666666666668,
+   "mark": "DERIVED",
+   "note": "from the 16 nV/rtHz at 1 kHz and 14 at 10 kHz points; checked against 80 nV at 10 Hz"
+  },
+  "in_fA": {
+   "v": 0.07,
+   "mark": "MEASURED",
+   "note": "ADA4530-1 current noise"
+  },
+  "Ib_fA": {
+   "v": 20,
+   "mark": "MEASURED",
+   "note": "max bias current: shot noise sqrt(2 q Ib), an upper bound"
+  },
+  "e_bias_nV": {
+   "v": 10.0,
+   "mark": "ASSUMED",
+   "note": "noise of the bias path (DAC8552 divided 10:1, RC-filtered, buffered); acts across the chip capacitance like en"
+  },
+  "adc_divider": {
+   "v": 3.5,
+   "mark": "CHOSEN",
+   "note": "divider between the +-4.4 V stage-2 output and the ADS1256 input (buffer-on common-mode range is 0.1-3.0 V: VCM 1.5 V +- 1.25 V at full scale)"
+  },
+  "e_stage2_nV": {
+   "v": 10.0,
+   "mark": "ASSUMED",
+   "note": "second-stage op amp (OPA2192-class)"
+  },
+  "tan_delta": {
+   "v": 0.001,
+   "mark": "ASSUMED",
+   "note": "dielectric loss factor of the SiN/Si chip capacitance"
+  },
+  "oring_id_mm": {
+   "v": 1.0,
+   "mark": "ASSUMED",
+   "note": "front-face wetted diameter (the micro o-ring inner diameter; fluid wets the chip up to the o-ring)"
+  },
+  "back_opening_um": {
+   "v": 332.7967463144141,
+   "mark": "DERIVED",
+   "note": "KOH-etched pyramid opening on the back: window + 2 x 200 um / tan(54.74 deg)"
+  },
+  "G_pore_nS": {
+   "v": 6.076784675775087,
+   "mark": "DERIVED",
+   "note": "cylinder-plus-access model of synth.py, d = 5 nm, L = 30 nm (NT005X), 1 M KCl"
+  }
+ },
+ "chip_geometry": {
+  "A_front_mm2": 0.7828981633974482,
+  "A_walls_mm2": 0.18752118240378984,
+  "open_back_um": 332.7967463144141,
+  "C_front_pF": 1732.9818442542974,
+  "C_walls_pF": 415.08694197037045,
+  "C_window_pF": 5.533867382999999
+ },
+ "chip_geometry_small": {
+  "A_front_mm2": 0.06818583470577033,
+  "A_walls_mm2": 0.18752118240378984,
+  "open_back_um": 332.7967463144141,
+  "C_front_pF": 150.93254666435672,
+  "C_walls_pF": 415.08694197037045,
+  "C_window_pF": 5.533867382999999
+ },
+ "pore_thermal_pA_rtHz": 0.010000384377363924,
+ "NEB_sinc5_Hz": 6442.498733986098,
+ "scenarios": {
+  "LOW (insulated frame, 20 pF)": {
+   "C_chip_pF": 20.0,
+   "C_total_pF": 31.0,
+   "i_white_eff_pA_rtHz": 0.020282140175613243,
+   "rms_pA_sinc5_weighted": 1.627852852992094,
+   "tia_bw_minus3dB_Hz": 1460.586967598896,
+   "tia_bw_rolloff_Cf_only_Hz": 1061.032953945969,
+   "terms_pA_rtHz": {
+    "100 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 0.0015941740884130337,
+     "chip dielectric loss": 0.00045476255838222316,
+     "stage 2 / ADC (referred to input)": 0.0004699797751918015,
+     "TOTAL front end": 0.004408823628168767
+    },
+    "1000 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 0.005959932526793724,
+     "chip dielectric loss": 0.0014380854790531229,
+     "stage 2 / ADC (referred to input)": 0.0006429693132168197,
+     "TOTAL front end": 0.007380443068899846
+    },
+    "6106 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 0.023811895596917654,
+     "chip dielectric loss": 0.0035535554862640636,
+     "stage 2 / ADC (referred to input)": 0.002733043999789316,
+     "TOTAL front end": 0.024567708537911796
+    },
+    "15000 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 0.053768812661734285,
+     "chip dielectric loss": 0.0055696811107954595,
+     "stage 2 / ADC (referred to input)": 0.006631396880419099,
+     "TOTAL front end": 0.054612733241441024
+    }
+   },
+   "total_with_pore_thermal_eff_pA_rtHz": 0.02261355562042929,
+   "vs_1pA": "PASS",
+   "vs_0p030_home_ceiling": "BELOW",
+   "vs_0p015_protein": "ABOVE"
+  },
+  "MID (model, o-ring ID 1 mm, floating Si)": {
+   "C_chip_pF": 340.4105430438199,
+   "C_total_pF": 351.4105430438199,
+   "i_white_eff_pA_rtHz": 0.22175606375044574,
+   "rms_pA_sinc5_weighted": 17.798232233820222,
+   "tia_bw_minus3dB_Hz": 577.3780153705625,
+   "tia_bw_rolloff_Cf_only_Hz": 1061.032953945969,
+   "terms_pA_rtHz": {
+    "100 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 0.01807127684243906,
+     "chip dielectric loss": 0.0018761657539000363,
+     "stage 2 / ADC (referred to input)": 0.0004699797751918015,
+     "TOTAL front end": 0.01862204528046817
+    },
+    "1000 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 0.06756074599177771,
+     "chip dielectric loss": 0.00593295705033105,
+     "stage 2 / ADC (referred to input)": 0.0006429693132168197,
+     "TOTAL front end": 0.06794509866539937
+    },
+    "6106 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 0.269927456858567,
+     "chip dielectric loss": 0.014660527752393883,
+     "stage 2 / ADC (referred to input)": 0.002733043999789316,
+     "TOTAL front end": 0.2703695641421267
+    },
+    "15000 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 0.6095137953639184,
+     "chip dielectric loss": 0.022978243849696035,
+     "stage 2 / ADC (referred to input)": 0.006631396880419099,
+     "TOTAL front end": 0.6099963200698155
+    }
+   },
+   "total_with_pore_thermal_eff_pA_rtHz": 0.2219814395344502,
+   "vs_1pA": "PASS",
+   "vs_0p030_home_ceiling": "ABOVE",
+   "vs_0p015_protein": "ABOVE"
+  },
+  "MID-small (wetted dia 0.3 mm)": {
+   "C_chip_pF": 116.21933051046919,
+   "C_total_pF": 127.21933051046919,
+   "i_white_eff_pA_rtHz": 0.08058389951874412,
+   "rms_pA_sinc5_weighted": 6.467696682943844,
+   "tia_bw_minus3dB_Hz": 919.3775944840934,
+   "tia_bw_rolloff_Cf_only_Hz": 1061.032953945969,
+   "terms_pA_rtHz": {
+    "100 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 0.00654225033048528,
+     "chip dielectric loss": 0.0010962481863811089,
+     "stage 2 / ADC (referred to input)": 0.0004699797751918015,
+     "TOTAL front end": 0.007790527918472789
+    },
+    "1000 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 0.02445866535310538,
+     "chip dielectric loss": 0.0034666411497930824,
+     "stage 2 / ADC (referred to input)": 0.0006429693132168197,
+     "TOTAL front end": 0.02504248322433122
+    },
+    "6106 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 0.09772043277500173,
+     "chip dielectric loss": 0.008566181813383644,
+     "stage 2 / ADC (referred to input)": 0.002733043999789316,
+     "TOTAL front end": 0.09821710964432265
+    },
+    "15000 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 0.22065910803769925,
+     "chip dielectric loss": 0.01342624344042594,
+     "stage 2 / ADC (referred to input)": 0.006631396880419099,
+     "TOTAL front end": 0.22120386534210196
+    }
+   },
+   "total_with_pore_thermal_eff_pA_rtHz": 0.08120204769180438,
+   "vs_1pA": "PASS",
+   "vs_0p030_home_ceiling": "ABOVE",
+   "vs_0p015_protein": "ABOVE"
+  },
+  "HIGH (1000 pF)": {
+   "C_chip_pF": 1000.0,
+   "C_total_pF": 1011.0,
+   "i_white_eff_pA_rtHz": 0.6372680541543548,
+   "rms_pA_sinc5_weighted": 51.147394263806824,
+   "tia_bw_minus3dB_Hz": 345.48012695025903,
+   "tia_bw_rolloff_Cf_only_Hz": 1061.032953945969,
+   "terms_pA_rtHz": {
+    "100 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 0.051990645270502484,
+     "chip dielectric loss": 0.003215656888618132,
+     "stage 2 / ADC (referred to input)": 0.0004699797751918015,
+     "TOTAL front end": 0.052249949001354684
+    },
+    "1000 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 0.19437070272865986,
+     "chip dielectric loss": 0.010168799941643677,
+     "stage 2 / ADC (referred to input)": 0.0006429693132168197,
+     "TOTAL front end": 0.19467988243732456
+    },
+    "6106 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 0.7765750467252822,
+     "chip dielectric loss": 0.025127431816599783,
+     "stage 2 / ADC (referred to input)": 0.002733043999789316,
+     "TOTAL front end": 0.7769968656309776
+    },
+    "15000 Hz": {
+     "Rf Johnson 4kT/Rf": 0.004056764237665285,
+     "amp current noise": 0.00010634240234262156,
+     "en x 2 pi f C_in (amp + bias path)": 1.753557083903657,
+     "chip dielectric loss": 0.03938359282490092,
+     "stage 2 / ADC (referred to input)": 0.006631396880419099,
+     "TOTAL front end": 1.7540165215760846
+    }
+   },
+   "total_with_pore_thermal_eff_pA_rtHz": 0.6373465152751466,
+   "vs_1pA": "PASS",
+   "vs_0p030_home_ceiling": "ABOVE",
+   "vs_0p015_protein": "ABOVE"
+  }
+ },
+ "requirements": {
+  "sin_requirement_pA_rtHz": 1.0,
+  "q75_home_ceiling_pA_rtHz": 0.03,
+  "protein_class_requirement_pA_rtHz": 0.015,
+  "axopatch_d_edge_pA_rtHz": 0.00225
+ },
+ "sinc5_attenuation_dB": {
+  "6106": -3.0000915787364733,
+  "15000": -19.607627350637507,
+  "24000": -63.090954587317675,
+  "30000": -1640.8964596369094,
+  "36000": -80.68612531386049,
+  "54000": -98.26384550530749
+ },
+ "sinc5_minus3dB_Hz_check": 6116.234133492421
+}
