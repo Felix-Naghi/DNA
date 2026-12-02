@@ -1,0 +1,55 @@
+{
+  "_about": "Facts read from vendor pages / datasheets in the 2026-12-02 session. Every Part B document and script reads its numbers from here. mark: MEASURED = read from the named source this session; ASSUMED = not read, reasoned or remembered, verify before ordering.",
+  "NT005X": {
+    "source": "https://www.norcada.com/silicon-nitride-round-frames/ (table 'Round Frame (TEM) nitride windows on 200um thick silicon frame'), read by a fetch agent 2026-12-02",
+    "frame_diameter_mm": {"v": 3.0, "mark": "MEASURED", "note": "'fits within a 3.0 mm diameter circle'; frame circular or octagonal"},
+    "frame_thickness_um": {"v": 200, "mark": "MEASURED"},
+    "membrane_nm": {"v": 30, "mark": "MEASURED", "note": "low-stress SiNx, 30 nm. NOT the 5 nm class that BENCH_PROTOCOL M2 (L_eff 2.4 nm) and the s_b bracket assume"},
+    "window_um": {"v": 50, "mark": "MEASURED", "note": "0.05 x 0.05 mm, square"},
+    "price_usd_per_pack10": {"v": 190, "mark": "MEASURED", "note": "$190 per pack of 10; siblings NT005Y 20 nm $210, NT005Z 10 nm $300 per 10"},
+    "bevel_data": {"v": null, "mark": "ASSUMED", "note": "no bevel/chamfer geometry on any page read; holder assumes a 0.15 mm edge exclusion"}
+  },
+  "NBPX5000.5Z-HR": {
+    "source": "https://www.norcada.com/nanopore-products/ (read by fetch agent 2026-12-02)",
+    "membrane_nm": {"v": 12, "mark": "MEASURED"}, "window_um": {"v": 5, "mark": "MEASURED"}, "frame_mm": {"v": 5.0, "mark": "MEASURED", "note": "5 x 5 mm square frame"},
+    "price_usd_per_pack5": {"v": 260, "mark": "MEASURED"},
+    "note": "closest thin-membrane nanopore-ready part; the holder insert has a 5 x 5 mm square option for it"
+  },
+  "AM550015": {
+    "source": "https://www.a-msystems.com/p-384-disk-pellet-agagcl-electrode.aspx (read by fetch agent 2026-12-02)",
+    "pellet_diameter_mm": {"v": 2.0, "mark": "MEASURED"}, "pellet_length_mm": {"v": 4.0, "mark": "MEASURED"}, "wire_mm": {"v": 70, "mark": "MEASURED"},
+    "price_usd_qty1_4": {"v": 36.00, "mark": "MEASURED"}, "price_usd_qty5plus": {"v": 34.20, "mark": "MEASURED"},
+    "note": "page says pure silver wire embedded in the matrix, reusable, 'never need chloriding' (the page's own wording; B5 still chlorides as a cleaning step)"
+  },
+  "ADA4530-1": {
+    "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADA4530-1.pdf Rev. B, text extracted locally 2026-12-02 (Electrical Characteristics, 5 V / 10 V / 16 V tables)",
+    "ib_max_fA": {"v": 20, "mark": "MEASURED", "note": "+-20 fA max at 25 C, RH < 50%"},
+    "en_nV_rtHz_10Hz": {"v": 80, "mark": "MEASURED"}, "en_nV_rtHz_1kHz": {"v": 16, "mark": "MEASURED"}, "en_nV_rtHz_10kHz": {"v": 14, "mark": "MEASURED"},
+    "en_pp_0p1_10Hz_uV": {"v": 4, "mark": "MEASURED"},
+    "in_fA_rtHz_0p1Hz": {"v": 0.07, "mark": "MEASURED", "note": "datasheet quotes it at f = 0.1 Hz; the datasheet text treats it as the shot-noise floor of Ib"},
+    "cin_pF": {"v": 8, "mark": "MEASURED"}, "gbp_MHz": {"v": 2, "mark": "MEASURED"}, "isy_mA_typ": {"v": 0.9, "mark": "MEASURED"},
+    "rin_TOhm_min": {"v": 100, "mark": "MEASURED"}, "guard_offset_uV_max": {"v": 100, "mark": "MEASURED"}, "guard_bw_MHz": {"v": 5.5, "mark": "MEASURED"},
+    "pins_SOIC8": {"v": "1 +IN, 2 GRD, 3 IC (to V- or open), 4 V-, 5 V+, 6 OUT, 7 GRD, 8 -IN", "mark": "MEASURED"},
+    "guarding_notes": {"v": "Guard ring is a filled copper shape around the high-impedance node, driven by the on-chip guard buffer; the data sheet's Cleaning and Handling section requires IPA cleaning and bake after soldering (flux and body-oil residue form leakage paths); see its Layout Guidelines (Guard Ring, Guard Plane) sections", "mark": "MEASURED"},
+    "price_usd": {"v": 31.09, "mark": "ASSUMED", "note": "BOM_Y0 search-snippet price, qty 1; range 17.45-37.29"}
+  },
+  "ADS1256": {
+    "source": "TI SBAS288K (Sept 2013) ADS1255/ADS1256, text extracted locally 2026-12-02 (Table 1, Table 11, Table 12, Equation 2, Timing Characteristics)",
+    "fclkin_Hz": {"v": 7680000, "mark": "MEASURED", "note": "datasheet condition; the Waveshare board's own crystal is ASSUMED to be 7.68 MHz"},
+    "filter": {"v": "fixed 5th-order sinc, decimation 64, output fCLKIN/256 = 30 kHz; followed by a programmable averager (1st-order sinc) with Num_Ave set by DRATE", "mark": "MEASURED"},
+    "response_formula": {"v": "|H(f)| = |sin(256 pi f/fCLKIN) / (64 sin(4 pi f/fCLKIN))|^5 * |sin(256 pi Num_Ave f/fCLKIN) / (Num_Ave sin(256 pi f/fCLKIN))|", "mark": "MEASURED"},
+    "bw_minus3dB_Hz": {"v": {"30000": 6106, "15000": 4807, "7500": 3003, "3750": 1615, "2000": 878, "1000": 441, "500": 221, "100": 44.2}, "mark": "MEASURED", "note": "Table 12; first notch = the data rate"},
+    "drate_codes": {"v": {"30000": "0xF0", "15000": "0xE0", "7500": "0xD0", "3750": "0xC0", "2000": "0xB0", "1000": "0xA1", "500": "0x92", "100": "0x82"}, "mark": "MEASURED", "note": "Table 11"},
+    "noise_uVrms_buffer_on_pga1": {"v": {"30000": 10.728, "15000": 9.074, "7500": 7.249, "3750": 5.394, "2000": 4.173, "1000": 2.931}, "mark": "MEASURED", "note": "Table 1, VREF 2.5 V"},
+    "noise_uVrms_buffer_on_pga2_30000": {"v": 6.705, "mark": "MEASURED"},
+    "full_scale_V": {"v": "+-2*VREF/PGA = +-5 V at PGA 1, VREF 2.5 V (differential)", "mark": "MEASURED"},
+    "zeff_buffer_on_MOhm_30000": {"v": 10, "mark": "MEASURED", "note": "Table 7; with buffer off the input is a switched-capacitor load, driven from a low-impedance stage"},
+    "spi": {"v": {"mode": "CPOL 0 CPHA 1 (SPI mode 1), MSB first", "sclk_min_period": "4 tCLKIN (<= 1.92 MHz at 7.68 MHz)", "t6_RDATAC_to_first_DOUT": "50 tCLKIN (6.5 us)", "t11_after_RDATAC": "24 tCLKIN", "read": "RDATAC then, on every DRDY falling edge, clock 24 bits out; SDATAC to stop"}, "mark": "MEASURED", "note": "SPI mode 1 is from the data sheet's serial interface description (SCLK idle low, data shifted on falling edge), consistent with the timing diagram"}
+  },
+  "WAVESHARE_ADDA": {
+    "source": "robotshop.com listing as read in Y0 (BOM_Y0), not re-read",
+    "price_usd": {"v": 36.79, "mark": "MEASURED", "note": "backorder at the Y0 read"},
+    "note": "board pinout and jumpers NOT read in this session: ASSUMED standard Waveshare High-Precision AD/DA header (DRDY and CS on BCM GPIO 17 and 22, RST BCM 18, CS-DAC BCM 23; SPI0); verify against the board silkscreen"
+  },
+  "constants": {"kB": 1.380649e-23, "T_K": 298.0, "q": 1.602176634e-19, "eps0": 8.8541878128e-12, "eps_SiN": 7.5, "sigma_1M_KCl_S_per_m": 10.5}
+}

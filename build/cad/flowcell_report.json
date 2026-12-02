@@ -1,0 +1,249 @@
+{
+ "params": {
+  "chip_shape": 0.0,
+  "chip_d": 3.0,
+  "chip_sq": 5.0,
+  "chip_t": 0.2,
+  "chip_clear": 0.05,
+  "chamber_uL": 100.0,
+  "chamber_d": 4.0,
+  "mo_id": 1.0,
+  "mo_cs": 0.5,
+  "mo_depth_frac": 0.8,
+  "mo_width_frac": 1.4,
+  "hole_d": 0.8,
+  "puck_d": 16.0,
+  "puck_t": 3.0,
+  "lo_id": 7.65,
+  "lo_cs": 1.78,
+  "lo_depth_frac": 0.8,
+  "lo_width_frac": 1.4,
+  "block_w": 30.0,
+  "recess_depth": 3.0,
+  "recess_clear": 0.2,
+  "screw_pitch": 11.5,
+  "m3_clear": 3.4,
+  "m3_head_d": 6.0,
+  "nut_af": 5.6,
+  "nut_t": 2.6,
+  "tube_od": 1.6,
+  "tube_bore": 1.65,
+  "elec_d": 2.0,
+  "elec_len": 4.0,
+  "elec_clear": 0.15,
+  "elec_wire_d": 1.0,
+  "roof": 3.0,
+  "print_tol": 0.0
+ },
+ "marks": {
+  "chip_shape": [
+   "A",
+   "0 = round 3.0 mm (Norcada NT005X), 1 = square (Norcada NBPX 5 x 5 mm)"
+  ],
+  "chip_d": [
+   "M",
+   "NT005X frame diameter (round); square option uses chip_sq"
+  ],
+  "chip_sq": [
+   "M",
+   "NBPX5000.5Z-HR frame 5 x 5 mm"
+  ],
+  "chip_t": [
+   "M",
+   "frame thickness 200 um"
+  ],
+  "chip_clear": [
+   "A",
+   "radial/side clearance of the pocket"
+  ],
+  "chamber_uL": [
+   "A",
+   "chamber volume per side, microlitres (design target; chamber_d fixes the depth)"
+  ],
+  "chamber_d": [
+   "A",
+   "chamber bore (4 mm so the 100 uL chamber is 8 mm tall and the 1.65 mm ports clear the puck recess)"
+  ],
+  "mo_id": [
+   "A",
+   "micro o-ring inner diameter: generic FKM 1.0 x 0.5 mm (metric); verify availability"
+  ],
+  "mo_cs": [
+   "A",
+   "micro o-ring cross-section"
+  ],
+  "mo_depth_frac": [
+   "A",
+   "groove depth = frac x CS  (20 % squeeze, static face seal rule of thumb)"
+  ],
+  "mo_width_frac": [
+   "A",
+   "groove width = frac x CS"
+  ],
+  "hole_d": [
+   "A",
+   "fluid hole through each puck (smaller than the o-ring ID)"
+  ],
+  "puck_d": [
+   "A",
+   "cartridge diameter"
+  ],
+  "puck_t": [
+   "A",
+   "thickness of each puck half"
+  ],
+  "lo_id": [
+   "A",
+   "large o-ring AS568-109: ID 0.301 in = 7.65 mm (remembered, verify)"
+  ],
+  "lo_cs": [
+   "A",
+   "AS568-109 cross-section 0.070 in"
+  ],
+  "lo_depth_frac": [
+   "A",
+   ""
+  ],
+  "lo_width_frac": [
+   "A",
+   ""
+  ],
+  "block_w": [
+   "A",
+   "half-cell footprint (square)"
+  ],
+  "recess_depth": [
+   "A",
+   "puck registration recess in each block (= puck_t so the two blocks meet at the interface plane)"
+  ],
+  "recess_clear": [
+   "A",
+   "diametral clearance of the recess around the puck"
+  ],
+  "screw_pitch": [
+   "A",
+   "M3 bolt positions at +-screw_pitch"
+  ],
+  "m3_clear": [
+   "A",
+   "M3 clearance hole"
+  ],
+  "m3_head_d": [
+   "A",
+   "counterbore for an M3 socket head (cis block)"
+  ],
+  "nut_af": [
+   "A",
+   "M3 hex nut across flats (trans block pocket)"
+  ],
+  "nut_t": [
+   "A",
+   "M3 hex nut thickness"
+  ],
+  "tube_od": [
+   "A",
+   "1/16 in = 1.5875 mm PTFE/PEEK tubing, press fit with epoxy"
+  ],
+  "tube_bore": [
+   "A",
+   "port bore for it"
+  ],
+  "elec_d": [
+   "M",
+   "A-M Systems 550015 pellet diameter"
+  ],
+  "elec_len": [
+   "M",
+   "pellet length"
+  ],
+  "elec_clear": [
+   "A",
+   ""
+  ],
+  "elec_wire_d": [
+   "A",
+   "wire channel (the 70 mm Ag wire)"
+  ],
+  "roof": [
+   "A",
+   "solid above the chamber"
+  ],
+  "print_tol": [
+   "A",
+   "global XY offset for compensation (mm), set after a test print"
+  ]
+ },
+ "derived": {
+  "chamber_h_mm": 7.957747154594767,
+  "block_h_mm": 13.957747154594767,
+  "micro_groove_depth_mm": 0.4,
+  "micro_groove_width_mm": 0.7,
+  "micro_groove_in_d_mm": 1.0,
+  "micro_groove_out_d_mm": 2.4,
+  "large_groove_depth_mm": 1.4240000000000002,
+  "large_groove_width_mm": 2.492,
+  "large_groove_in_d_mm": 7.65,
+  "large_groove_out_d_mm": 12.634,
+  "pocket_d_mm": 3.1,
+  "pocket_h_mm": 0.25,
+  "micro_oring_protrusion_each_mm": 0.09999999999999998,
+  "micro_oring_total_compression_mm": 0.14999999999999997,
+  "micro_oring_squeeze_each_frac": 0.14999999999999997,
+  "large_oring_protrusion_mm": 0.35599999999999987,
+  "large_oring_squeeze_frac": 0.19999999999999993
+ },
+ "parts": {
+  "block_cis": {
+   "volume_mm3": 10955.513447776648,
+   "watertight": true,
+   "bbox_mm": [
+    30.0,
+    30.0,
+    13.957747459411621
+   ]
+  },
+  "block_trans": {
+   "volume_mm3": 11044.68089890595,
+   "watertight": true,
+   "bbox_mm": [
+    30.0,
+    30.0,
+    13.957747459411621
+   ]
+  },
+  "puck_upper": {
+   "volume_mm3": 487.90270789228776,
+   "watertight": true,
+   "bbox_mm": [
+    16.0,
+    16.0,
+    4.0
+   ]
+  },
+  "puck_lower": {
+   "volume_mm3": 482.317691162754,
+   "watertight": true,
+   "bbox_mm": [
+    16.0,
+    16.0,
+    3.0
+   ]
+  },
+  "assembly": {
+   "bbox_mm": [
+    30.0,
+    30.0,
+    27.915494918823242
+   ]
+  }
+ },
+ "checks": {
+  "chamber_volume_uL": 100.0,
+  "tubing_ports_clear_of_recess": true,
+  "electrode_bore_mm": 2.15,
+  "micro_groove_inside_chip": true,
+  "large_groove_inside_puck": true,
+  "chamber_inside_large_oring": true,
+  "hole_smaller_than_micro_oring_id": true
+ }
+}
