@@ -1,0 +1,107 @@
+{
+ "checks": [
+  {
+   "name": "sinc5 -3 dB, Num_Ave 1, within 0.5 % of datasheet Table 12 (6106 Hz)",
+   "ok": true,
+   "detail": "6116.3 Hz"
+  },
+  {
+   "name": "sinc5 -3 dB, Num_Ave 2, within 0.5 % of datasheet Table 12 (4807 Hz)",
+   "ok": true,
+   "detail": "4815.2 Hz"
+  },
+  {
+   "name": "sinc5 -3 dB, Num_Ave 4, within 0.5 % of datasheet Table 12 (3003 Hz)",
+   "ok": true,
+   "detail": "3008.1 Hz"
+  },
+  {
+   "name": "sinc5 -3 dB, Num_Ave 8, within 0.5 % of datasheet Table 12 (1615 Hz)",
+   "ok": true,
+   "detail": "1617.8 Hz"
+  },
+  {
+   "name": "time-domain FIR (osr 16) equals Eq. 2 to 0.003 absolute below 24 kHz",
+   "ok": true,
+   "detail": "max diff 0.0013"
+  },
+  {
+   "name": "ADC code -> pA round trip within one LSB of current",
+   "ok": true,
+   "detail": "max err 0.0006 pA; LSB = 0.002 pA"
+  },
+  {
+   "name": "AC coupling disqualified: a 150 ms held level keeps ~0 % at a 20 Hz corner and 39 % at 1 Hz (the brief's numbers)",
+   "ok": true,
+   "detail": "20 Hz 6.51e-09, 1 Hz 0.390"
+  },
+  {
+   "name": "DC-coupled chain: a 150 ms held level is reproduced to < 0.01 % at its end",
+   "ok": true,
+   "detail": "675.000 vs 675"
+  },
+  {
+   "name": "event detection recall >= 0.95 at s_b 0.0266, 1e3 b/s, i_white 0.22",
+   "ok": true,
+   "detail": "60/60; false events 0; baseline 915.0 pA (true 915.0)"
+  },
+  {
+   "name": "event duration error small (median |err| < 4 samples = 133 us)",
+   "ok": true,
+   "detail": "median 0.4 samples"
+  },
+  {
+   "name": "false events <= 2 per 60",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "streaming in chunks of 3000 gives the same events as the whole record (+-2 samples)",
+   "ok": true,
+   "detail": "60 vs 60"
+  },
+  {
+   "name": "streaming in chunks of 777 gives the same events as the whole record (+-2 samples)",
+   "ok": true,
+   "detail": "60 vs 60"
+  },
+  {
+   "name": "streaming in chunks of 100 gives the same events as the whole record (+-2 samples)",
+   "ok": true,
+   "detail": "60 vs 60"
+  },
+  {
+   "name": "a record whose 5-sigma floor exceeds the 15 % rule is flagged NOISY",
+   "ok": true,
+   "detail": "noisy=True"
+  },
+  {
+   "name": "run_all reads the acquired records: M2 conductance within 2 % of the simulated G",
+   "ok": true,
+   "detail": "6.100389190673829 vs 6.1"
+  },
+  {
+   "name": "M1 exponent n (sealed-control subtracted, sinc5-corrected) within 0.3 of the simulated 2.0",
+   "ok": true,
+   "detail": "naive 1.971, corrected 1.859"
+  },
+  {
+   "name": "M3 s_b from the acquired polyA/mixed records within 25 % of the simulated 0.0266 (the project's own estimator is biased low at 1e4 b/s: A3)",
+   "ok": true,
+   "detail": "0.02312935415523003"
+  },
+  {
+   "name": "M4 bases/s within a factor 2 of the simulated 1e4 (A3: the estimator reads fast for a high-contrast pore)",
+   "ok": true,
+   "detail": "9919.314413898219"
+  }
+ ],
+ "session": {
+  "M2": 6.100389190673829,
+  "n_naive": 1.9707091838674324,
+  "n_corrected": 1.8588264245777846,
+  "s_b": 0.02312935415523003,
+  "bases_per_s": 9919.314413898219,
+  "secs": 30.18523144721985
+ }
+}
