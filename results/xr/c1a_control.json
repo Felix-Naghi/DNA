@@ -1,0 +1,18 @@
+{
+ "noiseless_sigma0.02_w1": {
+  "DR": 1.0,
+  "presence": 1.0,
+  "placement": 1.0
+ },
+ "sigma0.5_w1_clean": {
+  "DR": 1.0,
+  "presence": 1.0,
+  "placement": 1.0
+ },
+ "sigma1.0_w3_slip0.01_hop1_e0.05_r1": {
+  "DR": 0.058,
+  "presence": 0.095,
+  "placement": 0.372
+ },
+ "control_passes": true
+}
