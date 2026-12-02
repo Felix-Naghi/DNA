@@ -37,6 +37,8 @@ def load():
     rows = {}
     for f in glob.glob(str(A1DIR / "*.json")):
         r = json.load(open(f))
+        if "_c2U_" in r["key"] or "_c2M_" in r["key"] or "_c2F_" in r["key"]:      # C2 (XR14) rows live in the same directory; A1's own analysis excludes them
+            continue
         rows[r["key"]] = r
     return rows
 
@@ -220,6 +222,13 @@ def block(S):
         if d["arm"] == "no_motor_1e4":
             L.append(f"| {d['amp']:g} | {d['s_b']:.4f} | " + " | ".join(f"{a:.3f}" for a in d["acc"]) + " |")
     L.append("")
+    c2p = A1DIR.parent / "c2_summary.json"
+    if c2p.exists():
+        C2 = json.load(open(c2p))
+        L.append("**C2 amendment (XR14, 2026-12-02; the table above is unchanged).** The control above is a free-dwell transit at 1e4 b/s, 1.6 samples/base, the SLOWEST point of the project's own unbraked range (1e4-1e9 b/s; EXTERNAL EVIDENCE RANGE ONLY): it is not 'unretarded'. Run at an unretarded 1e5 b/s (0.16 samples/base) the same arm reaches "
+                 + ", ".join(f"c={c}: {a}" for c, a in sorted((int(c), a) for c, a in {t['best_c']: t['best_acc'] for t in C2['table'] if t['kind'] == 'U' and t['v'] == 1e5 and t['fs'] == 16000.0 and abs(t['s_b'] - 0.0833) < 1e-6}.items()))
+                 + f" at best (s_b 0.0833) and does not pass; **the claim 'a motor is not needed' is withdrawn**. The braked arm passes up to {C2['v_max_motor_low_end']:g} b/s ({C2['spb_at_v_max']:.1f} samples/base at 16 kS/s) and fails at 3e4 b/s. Full table: `results/xr/c2_summary.json`.")
+        L.append("")
     L.append("## 4. Accuracy per dollar (amplifier + DAQ side only; pore, bilayer chamber and motor are NOT PRICED anywhere in the project)")
     c = S["cost"]
     L.append(f"BOM-SiN (built front end, the Q75C 0.030 ceiling) **${c['BOM_SiN']:,.2f}**; BOM-PROTEIN (purchased Axopatch-class; delivers 0.0023, and is also the only identified route to 0.015 and 0.020) **${c['BOM_PROTEIN']:,.2f}**; delta **${c['delta']:,.2f}** (range ${c['delta_low']:,.2f}-${c['delta_high']:,.2f}). Prices per `build/BOM_Y0.md` with the Raspberry Pi owned; only the amplifier asking price is MEASURED. Amplifiers 0.015 and 0.020 share the $5,857 price because no cheaper route to them has been identified, so the cost axis has two points, not four.")

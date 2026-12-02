@@ -115,21 +115,35 @@ def draws(prior, n, seed):
     return out
 
 
-def run(prior, n, procs):
+def run(prior, n, procs, block=200):
+    """Blocks of `block` draws are checkpointed to results/xr/c1_parts/ so a crash loses at most one block (the first attempt lost 1300 draws to a memory error)."""
     D = draws(prior, n, SEED + {"primary": 0, "wide": 1, "tight": 2}[prior])
     base = {"primary": 4000000, "wide": 5000000, "tight": 6000000}[prior]
     args = [(i, float(D["p"][i]), float(D["h"][i]), float(D["sigma"][i]), float(D["e"][i]), int(D["w"][i]), float(D["r"][i]), base + i) for i in range(n)]
+    parts_dir = RESXR / "c1_parts"; parts_dir.mkdir(exist_ok=True)
     t0 = time.time(); out = []
-    with Pool(procs, initializer=_init) as pool:
-        for j, r in enumerate(pool.imap(one, args, chunksize=4)):
-            out.append(r)
-            if j % 100 == 0:
-                print(prior, j, round(time.time() - t0), "s", flush=True)
+    for b0 in range(0, n, block):
+        f = parts_dir / f"{prior}_{b0:05d}.npz"
+        if f.exists():
+            z = np.load(f)
+            out += [dict(i=int(i), p=float(a), h=float(b), sigma=float(c), e=float(d), w=int(w), r=float(r), Spos=sp, SU=su, SS=ss, dist=di) for i, a, b, c, d, w, r, sp, su, ss, di in
+                    zip(z["i"], z["p"], z["h"], z["sigma"], z["e"], z["w"], z["r"], z["Spos"], z["SU"], z["SS"], z["dist"])]
+            continue
+        chunk = []
+        with Pool(procs, initializer=_init) as pool:
+            for r in pool.imap(one, args[b0:b0 + block], chunksize=2):
+                chunk.append(r)
+        np.savez_compressed(f, i=np.array([c["i"] for c in chunk]), p=np.array([c["p"] for c in chunk]), h=np.array([c["h"] for c in chunk]), sigma=np.array([c["sigma"] for c in chunk]),
+                            e=np.array([c["e"] for c in chunk]), w=np.array([c["w"] for c in chunk]), r=np.array([c["r"] for c in chunk]), Spos=np.stack([c["Spos"] for c in chunk]),
+                            SU=np.stack([c["SU"] for c in chunk]), SS=np.stack([c["SS"] for c in chunk]), dist=np.stack([c["dist"] for c in chunk]))
+        out += chunk
+        print(prior, b0 + len(chunk), round(time.time() - t0), "s", flush=True)
     par = {k: np.array([o[k] for o in out]) for k in ("p", "h", "sigma", "e", "w", "r")}
     np.savez_compressed(RESXR / f"c1_{prior}_scores.npz", Spos=np.stack([o["Spos"] for o in out]), SU=np.stack([o["SU"] for o in out]),
                         SS=np.stack([o["SS"] for o in out]), dist=np.stack([o["dist"] for o in out]), **par)
     json.dump(dict(prior=prior, n=n, N_per_class=N_PER, seed=SEED, claims=CLAIMS.tolist(), ranges={k: list(v) for k, v in PRIORS[prior].items()},
                    secs=time.time() - t0), open(RESXR / f"c1_{prior}.json", "w"))
+    return out
 
 
 if __name__ == "__main__":

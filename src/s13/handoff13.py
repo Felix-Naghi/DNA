@@ -377,7 +377,7 @@ def _xreader():
         return ["* obelisk x Reader: results/xr/headlines.json not found; run `python -m src.xr.xr_check`."]
     h = json.loads(p.read_text(encoding="utf-8"))
     ncell = len(h["Q1_grid_cells_passing_OWW2"])
-    return [
+    L = [
         f"* Plan + premise ledger: `PLAN_xreader.md` (P1-P15, amendments dated), rows XR0/XR1/XR2A/XR2B/XR2BM/XR3/XR4/XR5/Y0 in prereg13.jsonl; synthesis `HANDOFF_COMBINED.md` s7; decision package `DECISION_PACKAGE_instrument.md`. Checker: {h['n_checks']} checks, `python -m src.xr.xr_check`.",
         f"* **Order, not GC (model statement):** DC-blind verification AUC {h['Q1_OWW-2_N3_auc_dcblind']} vs count-only {h['Q1_OWW-2_N3_auc_count']} (chance 0.5), OWW-2; OWW-1 {h['Q1_OWW-1_N3_auc_dcblind']}. Idealised read model (no slip, no hopping), so an UPPER BOUND. **REALISTIC (X1, slip 0.01/base + hop 1.0 base, CHOSEN/ASSUMED, warp-aware decoder): DC-blind {h['X1_OWW-2_N3_auc_dcblind_WA']} (OWW-1 {h['X1_OWW-1_N3_auc_dcblind_WA']}) vs count-only {h['X1_OWW-2_N3_auc_count']}.**",
         f"* **Task 1 Q1 (verification) {h['Q1_verdict']}** at the registered operating point (w=5, sigma=1.0, e=0.1, CHOSEN): OWW-2 EER {h['Q1_OWW-2_N3_eer_ordered']} (UPPER BOUND) vs gate 0.05; REALISTIC with slip+hopping EER {h['X1_OWW-2_N3_eer_ordered_WA']} (warp-aware) / {h['X1_OWW-2_N3_eer_ordered_MM']} (mismatched). Passes in {ncell}/24 cells at the upper bound [w, sigma, e]: {h['Q1_grid_cells_passing_OWW2']}.",
@@ -389,6 +389,13 @@ def _xreader():
         f"* **Task 2a: {h['2a_verdict']}.** Circular MFE folds (md.circ=1, Turner 2004) are BRANCHED: OWW-2 {h['2a_OWW-2_multiloops']} multiloops / {h['2a_OWW-2_hairpin_loops']} hairpin loops, OWW-1 {h['2a_OWW-1_multiloops']} / {h['2a_OWW-1_hairpin_loops']}. Total {h['2a_OWW-2_total_kT_37C']} kT (OWW-2), {h['2a_OWW-1_total_kT_37C']} kT (OWW-1) at 37 C.",
         f"* **Task 2b-main-axis (XR2BM): {h['XR2BM_verdict']}.** OWW-2 {h['XR2BM_frac_ok_OWW2']} of fork positions under the RECONSTRUCTED 3 kT ceiling (gate 0.60); mean balance force {h['XR2BM_f_bar_pN']} pN (RECONSTRUCTED operating point 15 pN). FORK-TWEEZER x obelisk-rod unzipping closed under the zipper model.",
     ]
+    # A1-A8, C1, C2 and Part B bullets: results/xr/handoff_xr_addenda.md (placeholders {key} are filled from headlines.json). Patched 2026-12-02 so that
+    # HANDOFF.md is regenerated, not hand-edited.
+    ap = ROOT / "results" / "xr" / "handoff_xr_addenda.md"
+    if ap.exists():
+        L += [ln.format_map(h) for ln in ap.read_text(encoding="utf-8").split("
+") if ln.strip()]
+    return L
 
 
 def main() -> None:

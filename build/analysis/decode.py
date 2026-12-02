@@ -17,8 +17,8 @@ NO-CALL RULE (code: nocall_reasons). A symbol is 'N' if ANY holds:
   R1 event-level: truncated, flagged noisy, blockade outside [0.15, 0.40], duration outside [dur_lo, dur_hi] seconds, or it overlaps an acquisition gap;
   R2 record-level: the resolvability test fails: median segment separation Delta / (sigma sqrt(kappa / n_med)) < `res_min` (the pore does not resolve the two classes at this
      noise and dwell: say so instead of calling coin flips);
-  R3 segment-level: the segment has fewer than `n_min` samples, or its distance to the nearer class level, in standard errors, is below `z_min`
-     (the level sits between the classes), or the two class levels of the event are closer than `sep_min` standard errors (one-class event: nothing to decide);
+  R3 segment-level: the segment has fewer than `n_min` samples, or its distance from the decision threshold (midpoint of the class levels), in standard errors, is below `z_min`
+     (the level sits too close to the decision threshold, the midpoint of the two class levels), or the two class levels of the event are closer than `sep_min` standard errors (one-class event: nothing to decide);
   R4 symbol-level: the symbol was allocated by time proportion to a run whose length rounds to 0 or whose allocation is ambiguous (fractional part within 0.2 of 0.5).
 `decode_trace` returns, for every event, the symbol string, the reasons, and the per-segment levels, so every N can be audited.
 C1 (coarse detection of a known circular RNA) is wired in ONLY if it survived its registered gate: the hook `detector_hook` (default None) receives each event's
@@ -46,6 +46,7 @@ class Params:
     lo: float = 0.15
     hi: float = 0.40
     frac_ambig: float = 0.2
+    edge_trim: int = 3             # samples dropped at each end of an event (the detector's smoothing lag puts open-pool samples at the edges)
 
 
 def noise_from_open_pool(x, fs, events, guard=30, maxlag=12):
@@ -111,8 +112,9 @@ def alloc(durs, n_sym, frac_ambig):
     return cnt, amb, q
 
 
-def nocall_reasons(ev, sigma, kappa, P: Params, resolvable, gaps=()):
+def nocall_reasons(ev, sigma, kappa, P: Params, resolvable, gaps=(), noisy=False):
     r = []
+    if noisy: r.append("R1:noisy-record")
     if ev.truncated: r.append("R1:truncated")
     if not (P.lo <= ev.blockade <= P.hi): r.append("R1:blockade")
     if not (P.dur_lo <= ev.duration_s <= P.dur_hi): r.append("R1:duration")
@@ -135,9 +137,11 @@ def decode_trace(x, fs, n_symbols=8, P: Params = None, gaps=(), detector_hook=No
     s2k = sigma ** 2 * kappa
     segs_all = []
     for e in events:
-        seg = x[e.start:e.end]
+        a0, b0 = e.start + P.edge_trim, e.end - P.edge_trim
+        seg = x[a0:b0] if b0 - a0 >= 2 * P.min_seg else x[e.start:e.end]
         pieces = segment(seg, s2k, P.split_thr, P.min_seg)
-        segs_all.append([(a, b, float(seg[a:b].mean()), b - a) for a, b in pieces])
+        # segments shorter than n_min carry no usable level (transition residue): they are kept out of the class clustering and the run structure
+        segs_all.append([(a, b, float(seg[a:b].mean()), b - a) for a, b in pieces if b - a >= P.n_min] or [(a, b, float(seg[a:b].mean()), b - a) for a, b in pieces])
     # R2 record-level resolvability: the class separation of the median event against the standard error of its median segment
     seps, nmeds = [], []
     for sl in segs_all:
@@ -152,15 +156,16 @@ def decode_trace(x, fs, n_symbols=8, P: Params = None, gaps=(), detector_hook=No
     else:
         res["resolvability"] = 0.0; resolvable = False
     for e, sl in zip(events, segs_all):
-        rec = dict(start=e.start, end=e.end, duration_s=e.duration_s, blockade=e.blockade, n_levels=len(sl), levels=[dict(start=e.start + a, end=e.start + b, mean=m, n=n) for a, b, m, n in sl])
-        reasons = nocall_reasons(e, sigma, kappa, P, resolvable, gaps)
+        off = e.start + (P.edge_trim if (e.end - e.start - 2 * P.edge_trim) >= 2 * P.min_seg else 0)
+        rec = dict(start=e.start, end=e.end, duration_s=e.duration_s, blockade=e.blockade, n_levels=len(sl), levels=[dict(start=off + a, end=off + b, mean=m, n=n) for a, b, m, n in sl])
+        reasons = nocall_reasons(e, sigma, kappa, P, resolvable, gaps, noisy=bool(det.noisy))
         lv = np.array([s[2] for s in sl]); nn = np.array([s[3] for s in sl], float)
         lo, hi = two_means(lv, nn) if len(sl) >= 2 else (lv[0], lv[0])
         se_med = sigma * np.sqrt(kappa / max(np.median(nn), 1.0))
         if hi - lo < P.sep_min * se_med:
             reasons.append("R3:one-class event")
         cls = np.where(np.abs(lv - hi) < np.abs(lv - lo), "H", "L")
-        z = np.minimum(np.abs(lv - lo), np.abs(lv - hi)) / (sigma * np.sqrt(kappa / nn))
+        z = np.abs(lv - 0.5 * (lo + hi)) / (sigma * np.sqrt(kappa / nn))      # distance from the decision threshold (midpoint), in standard errors
         # merge adjacent equal-class segments into runs
         runs = []
         for c, zz, n_, s_ in zip(cls, z, nn, sl):

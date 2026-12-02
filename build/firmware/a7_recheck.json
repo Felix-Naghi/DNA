@@ -1,0 +1,177 @@
+{
+ "rows": [
+  {
+   "s_b": 0.0266,
+   "v": 1000.0,
+   "i_white": 0.03,
+   "n_events": 80,
+   "true": {
+    "fs": 30000.0,
+    "recall": 1.0,
+    "n_true_symbols": 640,
+    "called": 399,
+    "correct": 373,
+    "call_rate": 0.6234375,
+    "acc_called": 0.9348370927318296,
+    "recovery": 0.5828125,
+    "all_called_events": 17,
+    "exact_among_all_called": 0.9411764705882353
+   },
+   "raw": {
+    "fs": 30000.0,
+    "recall": 1.0,
+    "n_true_symbols": 640,
+    "called": 403,
+    "correct": 377,
+    "call_rate": 0.6296875,
+    "acc_called": 0.9354838709677419,
+    "recovery": 0.5890625,
+    "all_called_events": 18,
+    "exact_among_all_called": 0.9444444444444444
+   },
+   "proxy": {
+    "fs": 12307.692307692309,
+    "recall": 1.0,
+    "n_true_symbols": 640,
+    "called": 399,
+    "correct": 371,
+    "call_rate": 0.6234375,
+    "acc_called": 0.9298245614035088,
+    "recovery": 0.5796875,
+    "all_called_events": 16,
+    "exact_among_all_called": 0.9375
+   }
+  },
+  {
+   "s_b": 0.0266,
+   "v": 10000.0,
+   "i_white": 0.03,
+   "n_events": 80,
+   "true": {
+    "fs": 30000.0,
+    "recall": 1.0,
+    "n_true_symbols": 640,
+    "called": 407,
+    "correct": 346,
+    "call_rate": 0.6359375,
+    "acc_called": 0.8501228501228502,
+    "recovery": 0.540625,
+    "all_called_events": 18,
+    "exact_among_all_called": 0.3333333333333333
+   },
+   "raw": {
+    "fs": 30000.0,
+    "recall": 1.0,
+    "n_true_symbols": 640,
+    "called": 404,
+    "correct": 341,
+    "call_rate": 0.63125,
+    "acc_called": 0.844059405940594,
+    "recovery": 0.5328125,
+    "all_called_events": 22,
+    "exact_among_all_called": 0.4090909090909091
+   },
+   "proxy": {
+    "fs": 12307.692307692309,
+    "recall": 1.0,
+    "n_true_symbols": 640,
+    "called": 327,
+    "correct": 230,
+    "call_rate": 0.5109375,
+    "acc_called": 0.7033639143730887,
+    "recovery": 0.359375,
+    "all_called_events": 31,
+    "exact_among_all_called": 0.0967741935483871
+   }
+  },
+  {
+   "s_b": 0.1,
+   "v": 1000.0,
+   "i_white": 0.03,
+   "n_events": 80,
+   "true": {
+    "fs": 30000.0,
+    "recall": 0.9875,
+    "n_true_symbols": 640,
+    "called": 418,
+    "correct": 374,
+    "call_rate": 0.653125,
+    "acc_called": 0.8947368421052632,
+    "recovery": 0.584375,
+    "all_called_events": 16,
+    "exact_among_all_called": 0.375
+   },
+   "raw": {
+    "fs": 30000.0,
+    "recall": 0.9875,
+    "n_true_symbols": 640,
+    "called": 422,
+    "correct": 377,
+    "call_rate": 0.659375,
+    "acc_called": 0.8933649289099526,
+    "recovery": 0.5890625,
+    "all_called_events": 18,
+    "exact_among_all_called": 0.3888888888888889
+   },
+   "proxy": {
+    "fs": 12307.692307692309,
+    "recall": 0.9875,
+    "n_true_symbols": 640,
+    "called": 414,
+    "correct": 363,
+    "call_rate": 0.646875,
+    "acc_called": 0.8768115942028986,
+    "recovery": 0.5671875,
+    "all_called_events": 19,
+    "exact_among_all_called": 0.42105263157894735
+   }
+  },
+  {
+   "s_b": 0.1,
+   "v": 10000.0,
+   "i_white": 0.03,
+   "n_events": 80,
+   "true": {
+    "fs": 30000.0,
+    "recall": 1.0,
+    "n_true_symbols": 640,
+    "called": 399,
+    "correct": 350,
+    "call_rate": 0.6234375,
+    "acc_called": 0.8771929824561403,
+    "recovery": 0.546875,
+    "all_called_events": 19,
+    "exact_among_all_called": 0.631578947368421
+   },
+   "raw": {
+    "fs": 30000.0,
+    "recall": 1.0,
+    "n_true_symbols": 640,
+    "called": 410,
+    "correct": 364,
+    "call_rate": 0.640625,
+    "acc_called": 0.8878048780487805,
+    "recovery": 0.56875,
+    "all_called_events": 23,
+    "exact_among_all_called": 0.6086956521739131
+   },
+   "proxy": {
+    "fs": 12307.692307692309,
+    "recall": 1.0,
+    "n_true_symbols": 640,
+    "called": 323,
+    "correct": 238,
+    "call_rate": 0.5046875,
+    "acc_called": 0.7368421052631579,
+    "recovery": 0.371875,
+    "all_called_events": 35,
+    "exact_among_all_called": 0.05714285714285714
+   }
+  }
+ ],
+ "verdict": {
+  "true_costs_no_accuracy": true,
+  "proxy_costs_no_accuracy": false
+ },
+ "secs": 34.39270257949829
+}

@@ -348,6 +348,8 @@ def main():
     a3_check.run(chk, H, git, pre)
     from src.xr import a4_check
     a4_check.run(chk, H, git, pre)
+    from src.xr import c_check
+    c_check.run(chk, H, git, pre)
     # ---- Y0: honest BOM re-price (two paths) + DAQ spec test
     pre_y = None
     for l in open(ROOT / "results/s13/prereg13.jsonl", encoding="utf8"):

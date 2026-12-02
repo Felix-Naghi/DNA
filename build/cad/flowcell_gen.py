@@ -155,7 +155,7 @@ def main():
     # chamber volume check: cavity volume of one block = chamber cylinder
     rep["checks"] = dict(
         chamber_volume_uL=float(math.pi * (P["chamber_d"] / 2) ** 2 * c.chamber_h),
-        tubing_ports_clear_of_recess=bool(c.chamber_h * 0.10 > 0),
+        tubing_ports_clear_of_recess=bool(0.20 * c.chamber_h - P["tube_bore"] / 2 > 0.3 and 0.85 * c.chamber_h + P["tube_bore"] / 2 < c.chamber_h),
         electrode_bore_mm=P["elec_d"] + P["elec_clear"],
         micro_groove_inside_chip=bool(c.mo_g_out < P["chip_d"] - 0.3),
         large_groove_inside_puck=bool(c.lo_g_out < P["puck_d"] - 2.0),
