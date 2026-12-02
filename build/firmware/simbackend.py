@@ -61,7 +61,7 @@ class SimSession:
         truth = dict(barcode=[int(b) for b in barcode], levels_pA=levels, bounds_hi=bounds, base_pA=base, dur_s=t_hi / self.fs_hi)
         return np.concatenate(segs), truth
 
-    def trace(self, n_events, barcodes=None, lead_s=0.3):
+    def trace(self, n_events, barcodes=None, lead_s=0.3, return_hi=False):
         """Open-pore lead, then n_events separated by gap_s. Returns x30k (float32 pA), events truth with out-sample indices."""
         c = self.cfg
         parts, evs = [], []
@@ -79,6 +79,8 @@ class SimSession:
         clean = np.concatenate(parts)
         x = clean + self._noise(len(clean))
         y = sinc5.apply(x, c.osr)
+        if return_hi:
+            return y.astype(np.float32), evs, x
         return y.astype(np.float32), evs
 
     def open_record(self, secs, V_mV=None, sealed=False):
