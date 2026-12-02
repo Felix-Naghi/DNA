@@ -505,6 +505,117 @@
   "hsObl_o13",
   "hsObl_o18"
  ],
+ "C1_step1_verdict": "PROPERTY OF THE SIGNAL",
+ "C1_step1_far_dev": {
+  "protein_amp0.0023_sb0.15_live_c20": [
+   0.05,
+   0.002
+  ],
+  "SiN_HIGH_sb0.0266_c20": [
+   0.059,
+   0.01
+  ]
+ },
+ "C1_P": 0.0,
+ "C1_n": 2000,
+ "C1_verdict": "KILL",
+ "C1_wilson": [
+  0.0,
+  0.0019
+ ],
+ "C1_ambiguity": [
+  0.0,
+  0.0
+ ],
+ "C1_P_wide": null,
+ "C1_P_tight": null,
+ "C1_spearman": {
+  "p": 0.034,
+  "h": -0.222,
+  "sigma": -0.831,
+  "e": -0.147,
+  "w": -0.092,
+  "r": 0.032
+ },
+ "C1_P_presence_only": 0.0,
+ "C1_P_tol60": 0.0,
+ "C1_P_tol150": 0.0,
+ "C1A_P": 0.002,
+ "C1A_n": 2000,
+ "C1A_verdict": "KILL",
+ "C1A_wilson": [
+  0.0008,
+  0.0051
+ ],
+ "C1A_ambiguity": [
+  0.002,
+  0.003
+ ],
+ "C1A_P_wide": 0.078,
+ "C1A_P_tight": 0.0,
+ "C1A_spearman": {
+  "p": 0.009,
+  "h": -0.255,
+  "sigma": -0.846,
+  "e": -0.175,
+  "w": -0.173,
+  "r": 0.012
+ },
+ "C1A_survivors_box": {
+  "p": [
+   0.001,
+   0.013
+  ],
+  "h": [
+   0.056,
+   0.258
+  ],
+  "sigma": [
+   0.525,
+   0.603
+  ],
+  "e": [
+   0.004,
+   0.061
+  ],
+  "w": [
+   1.0,
+   1.0
+  ],
+  "r": [
+   0.061,
+   1.412
+  ]
+ },
+ "C1A_P_presence_only": 0.002,
+ "C1A_P_tol60": 0.002,
+ "C1A_P_tol150": 0.002,
+ "C1A_control_DR": 1.0,
+ "C1_registered_P": 0.0,
+ "C2_verdict": "A1's UNBRAKED pass does NOT survive at 1e5 b/s",
+ "C2_vmax": 10000.0,
+ "C2_spb_at_vmax": 1.6,
+ "C2_unbraked_1e5_acc": {
+  "1": 0.265,
+  "20": 0.166,
+  "50": 0.036,
+  "5": 0.283
+ },
+ "C2_motor_fail_3e4": true,
+ "B4_acceptance": {
+  "A1": true,
+  "A2": false,
+  "A3": false,
+  "A4": true
+ },
+ "B4_design_point": {
+  "recall": 1.0,
+  "call_rate": 0.631,
+  "acc_called": 0.95,
+  "recovery": 0.6
+ },
+ "B3_a7_true_costs_no_accuracy": true,
+ "B7_total": 903.47,
  "Y0_sin_total": 702.97,
  "Y0_sin_low": 603.69,
  "Y0_sin_high": 878.08,
@@ -522,5 +633,5 @@
  "Y0_protein_fe_allin_high": 6778.37,
  "Y0_daq_sin": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
  "Y0_daq_protein": "Waveshare High-Precision AD/DA board (TI ADS1256, 24-bit, 30 kSPS)",
- "n_checks": 203
+ "n_checks": 236
 }

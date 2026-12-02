@@ -225,9 +225,10 @@ def block(S):
     c2p = A1DIR.parent / "c2_summary.json"
     if c2p.exists():
         C2 = json.load(open(c2p))
-        L.append("**C2 amendment (XR14, 2026-12-02; the table above is unchanged).** The control above is a free-dwell transit at 1e4 b/s, 1.6 samples/base, the SLOWEST point of the project's own unbraked range (1e4-1e9 b/s; EXTERNAL EVIDENCE RANGE ONLY): it is not 'unretarded'. Run at an unretarded 1e5 b/s (0.16 samples/base) the same arm reaches "
-                 + ", ".join(f"c={c}: {a}" for c, a in sorted((int(c), a) for c, a in {t['best_c']: t['best_acc'] for t in C2['table'] if t['kind'] == 'U' and t['v'] == 1e5 and t['fs'] == 16000.0 and abs(t['s_b'] - 0.0833) < 1e-6}.items()))
-                 + f" at best (s_b 0.0833) and does not pass; **the claim 'a motor is not needed' is withdrawn**. The braked arm passes up to {C2['v_max_motor_low_end']:g} b/s ({C2['spb_at_v_max']:.1f} samples/base at 16 kS/s) and fails at 3e4 b/s. Full table: `results/xr/c2_summary.json`.")
+        t1e5 = [t for t in C2["table"] if t["kind"] == "U" and t["v"] == 1e5 and t["fs"] == 16000.0 and abs(t["s_b"] - 0.0833) < 1e-6][0]
+        L.append("**C2 amendment (XR14, 2026-12-02; the table above is unchanged).** The control above is a free-dwell transit at 1e4 b/s, 1.6 samples/base, the SLOWEST point of the project's own unbraked range (1e4-1e9 b/s; EXTERNAL EVIDENCE RANGE ONLY): it is not 'unretarded'. "
+                 f"Run at an unretarded 1e5 b/s (0.16 samples/base) the same arm reaches {t1e5['best_acc']} at best (coverage {t1e5['best_c']}, s_b 0.0833; accuracy by coverage {t1e5['acc_by_c']}) and does not pass; **the claim 'a motor is not needed' is withdrawn**. "
+                 f"The braked arm passes up to {C2['v_max_motor_low_end']:g} b/s ({C2['spb_at_v_max']:.1f} samples/base at 16 kS/s) and fails at 3e4 b/s. Full table: `results/xr/c2_summary.json`.")
         L.append("")
     L.append("## 4. Accuracy per dollar (amplifier + DAQ side only; pore, bilayer chamber and motor are NOT PRICED anywhere in the project)")
     c = S["cost"]

@@ -121,6 +121,13 @@ def exploded():
 
 
 def system_diagram():
+    c1p = HERE.parent.parent / "results" / "xr" / "c1a_summary.json"
+    if c1p.exists():
+        c1 = json.load(open(c1p))["primary"]
+        C1TXT = (f"C1 detector hook:NL NOT wired: C1 {c1['verdict']}NL(P {c1['P']:.4f} vs 0.25;NLobelisk: no role)" if c1["verdict"] == "KILL" else f"C1 hook: not wiredNL(C1 {c1['verdict']},NLtweezer model only)")
+    else:
+        C1TXT = "C1 detector hook:NLNOT wired (C1 not run)"
+    C1TXT = C1TXT.replace("NL", chr(10))
     S = NB["scenarios"]; mid = [k for k in S if k.startswith("MID (")][0]
     T = S[mid]["terms_pA_rtHz"]["6106 Hz"]; T1 = S[mid]["terms_pA_rtHz"]["1000 Hz"]
     fig, ax = plt.subplots(figsize=(17, 10)); ax.set_xlim(0, 34); ax.set_ylim(0, 20); ax.axis("off")
@@ -161,7 +168,7 @@ def system_diagram():
     ax.add_patch(plt.Rectangle((0.3, 0.6), 33.4, 7.7, fc="#f6f1fb", ec="#7a4fa3", ls="--", lw=1.2)); ax.text(0.5, 7.9, "HOST SOFTWARE (build/firmware, build/analysis)", fontsize=8, color="#7a4fa3")
     block(1.0, 4.2, 4.6, 2.6, "acquire.py\ncode -> pA (cal.json),\nrecords .npz + meta.json", "white"); block(6.6, 4.2, 4.6, 2.6, "detect.py (online)\n15-40 % blockade,\nhysteresis, NOISY flag", "white")
     block(12.2, 4.2, 4.6, 2.6, "run_all.py fitters\nM1 PSD, M2 G, M3 s_b,\nM4 dwell", "white"); block(17.8, 4.2, 5.0, 2.6, "decode.py\nevents -> levels -> calls,\nNO-CALL rule (R1-R4)", "white")
-    block(23.8, 4.2, 4.6, 2.6, "C1 detector hook:\nNOT wired (C1 DEAD or\nstatus in DECODER.md)", "#f0f0f0", ec="gray"); block(29.0, 4.2, 4.2, 2.6, "bench decisions:\nPASS/FAIL per M1-M4", "#fffbe6")
+    block(23.8, 4.2, 4.6, 2.6, C1TXT, "#f0f0f0", ec="gray"); block(29.0, 4.2, 4.2, 2.6, "bench decisions:\nPASS/FAIL per M1-M4", "#fffbe6")
     for x in (5.6, 11.2, 16.8, 22.8, 28.4):
         arrow(x, 5.5, x + 1.0, 5.5, "#7a4fa3", 1.8)
     arrow(26.2, 9.6, 3.3, 6.8, "#1f4e9c", 2.4, None); ax.text(14.0, 8.6, "raw 30 kS/s stream (DC coupled, timestamps, gap log)", fontsize=7.5, color="#1f4e9c", ha="center")

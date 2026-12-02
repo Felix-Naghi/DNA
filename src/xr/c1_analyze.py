@@ -26,8 +26,8 @@ def per_draw(Z, tol=TOL):
                 faU=(SU >= tau[:, None]).mean(1), faS=(SS >= tau[:, None]).mean(1), tau=tau)
 
 
-def summarize(name):
-    Z = np.load(RESXR / f"c1_{name}_scores.npz")
+def summarize(name, pre="c1"):
+    Z = np.load(RESXR / f"{pre}_{name}_scores.npz")
     n = len(Z["p"])
     pd = per_draw(Z)
     clear = pd["DR"] >= THR
@@ -56,27 +56,34 @@ def summarize(name):
     return out, pd
 
 
-def main():
-    P, pdp = summarize("primary")
-    gate_kill = P["P"] < 0.25
+def verdict_of(P):
     flips = (P["ambiguity_bounds"][0] < 0.25) != (P["ambiguity_bounds"][1] < 0.25)
-    P["verdict"] = ("NOISE-LIMITED (the ambiguity bounds straddle the 0.25 gate)" if flips else ("KILL" if gate_kill else "SURVIVES"))
+    return "NOISE-LIMITED (the ambiguity bounds straddle the 0.25 gate)" if flips else ("KILL" if P["P"] < 0.25 else "SURVIVES")
+
+
+def main(pre="c1"):
+    P, pdp = summarize("primary", pre)
+    P["verdict"] = verdict_of(P)
     S = dict(primary=P)
     for nm in ("wide", "tight"):
-        if (RESXR / f"c1_{nm}_scores.npz").exists():
-            S[nm], _ = summarize(nm)
-    # A2 comparison on the same draws is not possible (different seeds): reported against A2's own file
-    a2 = json.load(open(RESXR / "a2_summary.json"))
-    S["a2_primary_P_survive"] = a2.get("P_survive") or a2.get("primary", {}).get("P")
-    json.dump(S, open(RESXR / "c1_summary.json", "w"), indent=1)
-    print("PRIMARY n", P["n"], "clear", P["n_clear"], "P", round(P["P"], 4), "Wilson", [round(x, 4) for x in P["wilson95"]], "ambiguity", [round(x, 4) for x in P["ambiguity_bounds"]], "->", P["verdict"])
+        if (RESXR / f"{pre}_{nm}_scores.npz").exists():
+            S[nm], _ = summarize(nm, pre)
+    if pre == "c1":
+        a2 = json.load(open(RESXR / "a2_summary.json"))
+        S["a2_primary_P_survive"] = a2.get("P_survive") or a2.get("primary", {}).get("P")
+    json.dump(S, open(RESXR / ("c1_summary.json" if pre == "c1" else f"{pre}_summary.json"), "w"), indent=1)
+    print(pre, "PRIMARY n", P["n"], "clear", P["n_clear"], "P", round(P["P"], 4), "Wilson", [round(x, 4) for x in P["wilson95"]], "ambiguity", [round(x, 4) for x in P["ambiguity_bounds"]], "->", P["verdict"])
     print("presence-only P", round(P["P_clear_presence_only"], 4), "placement>=0.95 P", round(P["P_clear_placement_ge_0p95_among_all"], 4), "tol60", round(P["P_tol_60"], 4), "tol150", round(P["P_tol_150"], 4))
+    print("mean presence", round(P["mean_presence_only"], 3), "mean placement", round(P["mean_placement_accuracy"], 3))
     print("spearman", {k: round(v, 3) for k, v in P["spearman_with_DR"].items()})
     print("survivors box", P["survivors_box"])
+    print("P by quintile", {k: [round(x, 3) for x in v] for k, v in P["P_by_quintile"].items()})
+    print("P|sigma<=0.7", P["P_given_sigma_le_0p7"], "P|sigma<=1.0", P["P_given_sigma_le_1p0"], "P|w<=3", P["P_given_w_le_3"])
     for nm in ("wide", "tight"):
         if nm in S:
             print(nm, "P", round(S[nm]["P"], 4), "n", S[nm]["n"])
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1] if len(sys.argv) > 1 else "c1")

@@ -11,8 +11,9 @@ def block(h, ho):
     q75 = re.search(r"0\.020 pA/rtHz is UNRESOLVED even at N=10 \((0\.\d+), (\d/8) draws\)", ho)
     u020, d020 = q75.group(1), q75.group(2)
     c = len(h["Q1_grid_cells_passing_OWW2"])
-    c1 = h["C1_verdict"]
-    c1_nums = f"P(gate cleared) = {h['C1_P']} over {h['C1_n']} draws of the A2 prior (Wilson {h['C1_wilson']}; ambiguity bounds {h['C1_ambiguity']}; reported-only WIDE prior {h['C1_P_wide']}, TIGHT-REALISTIC {h['C1_P_tight']}; presence-only {h['C1_P_presence_only']}; placement tolerance +-60 {h['C1_P_tol60']}, +-150 {h['C1_P_tol150']})"
+    c1 = h["C1A_verdict"]
+    c1_nums = (f"the REGISTERED run (30-base claim grid) cleared 0 of {h['C1_n']} draws, which exposed a detector defect (a noiseless positive control reached only DR 0.10); the AMENDED run (C1-1, XR13A: step-1 matched-filter scan, control DR {h['C1A_control_DR']}, same {h['C1A_n']} paired draws) gives P(gate cleared) = {h['C1A_P']} "
+               f"(Wilson {h['C1A_wilson']}; ambiguity bounds {h['C1A_ambiguity']}; reported-only WIDE prior {h['C1A_P_wide']}, TIGHT-REALISTIC {h['C1A_P_tight']}; presence-only {h['C1A_P_presence_only']}; placement tolerance +-60 {h['C1A_P_tol60']}, +-150 {h['C1A_P_tol150']}; Spearman with DR {h['C1A_spearman']})")
     if c1 == "KILL":
         c1blk = (f"**C1 (XR13, registered 2026-12-02) KILLED: the obelisk has no role in this instrument at all, and this question is closed permanently.** The one obelisk question that had never been gated was COARSE DETECTION: can a rig establish the PRESENCE of a molecule matching OWW-2 and place it to within +-120 bases, against a negative class of unrelated catalogue obelisks, shuffles and shifts of 120 bases or more? (A detection claim, never sequencing.) Registered with a KILL at P(gate cleared) < 0.25 under the A2 prior: measured {c1_nums}. "
                  f"Scope of the evidence, for the record: the gate ran on the A2 tweezer channel prior; the A8 boundary at 120 bases is window geometry at the HIGH nanopore operating ends only ({h['C1_step1_verdict']}); the SiN rig itself was not separately measured, so the section 3 rows that said 'survives, unmeasured' are closed by this pre-commitment, not by a SiN measurement. Do not reopen it.\n\n")

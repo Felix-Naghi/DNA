@@ -58,6 +58,8 @@ Unbraked control (`no_motor_1e4`, 1e4 b/s, free dwells) at amp 0.0023 and 0.030:
 | 0.03 | 0.1118 | 0.456 | 0.461 | 0.415 | 0.168 |
 | 0.03 | 0.1500 | 0.482 | 0.483 | 0.448 | 0.206 |
 
+**C2 amendment (XR14, 2026-12-02; the table above is unchanged).** The control above is a free-dwell transit at 1e4 b/s, 1.6 samples/base, the SLOWEST point of the project's own unbraked range (1e4-1e9 b/s; EXTERNAL EVIDENCE RANGE ONLY): it is not 'unretarded'. Run at an unretarded 1e5 b/s (0.16 samples/base) the same arm reaches 0.2833 at best (coverage 5, s_b 0.0833; accuracy by coverage {'1': 0.2647, '5': 0.2833, '20': 0.1661, '50': 0.0357}) and does not pass; **the claim 'a motor is not needed' is withdrawn**. The braked arm passes up to 10000 b/s (1.6 samples/base at 16 kS/s) and fails at 3e4 b/s. Full table: `results/xr/c2_summary.json`.
+
 ## 4. Accuracy per dollar (amplifier + DAQ side only; pore, bilayer chamber and motor are NOT PRICED anywhere in the project)
 BOM-SiN (built front end, the Q75C 0.030 ceiling) **$702.97**; BOM-PROTEIN (purchased Axopatch-class; delivers 0.0023, and is also the only identified route to 0.015 and 0.020) **$5,856.79**; delta **$5,153.82** (range $4,246.10-$6,355.29). Prices per `build/BOM_Y0.md` with the Raspberry Pi owned; only the amplifier asking price is MEASURED. Amplifiers 0.015 and 0.020 share the $5,857 price because no cheaper route to them has been identified, so the cost axis has two points, not four.
 | s_b | arm | accuracy c=20 at 0.030 ($703) | at 0.020 | at 0.015 | at 0.0023 ($5,857) | gain 0.030 -> 0.0023 | gain per $1,000 of delta | dollars per +0.1 (range) |

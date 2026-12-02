@@ -393,8 +393,7 @@ def _xreader():
     # HANDOFF.md is regenerated, not hand-edited.
     ap = ROOT / "results" / "xr" / "handoff_xr_addenda.md"
     if ap.exists():
-        L += [ln.format_map(h) for ln in ap.read_text(encoding="utf-8").split("
-") if ln.strip()]
+        L += [ln.format_map(h) for ln in ap.read_text(encoding="utf-8").split(chr(10)) if ln.strip()]
     return L
 
 

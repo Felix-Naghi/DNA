@@ -8,7 +8,7 @@ ROOT = HERE.parent
 V = json.load(open(HERE / "analysis" / "b4_validation.json"))
 T = json.load(open(HERE / "firmware" / "test_firmware.json"))
 A7 = json.load(open(HERE / "firmware" / "a7_recheck.json"))
-c1p = ROOT / "results" / "xr" / "c1_summary.json"
+c1p = ROOT / "results" / "xr" / "c1a_summary.json"
 C1 = json.load(open(c1p))["primary"] if c1p.exists() else None
 rows = V["rows"]; acc = V["acceptance"]; pred = V["predictions"]
 A1c = [r for r in rows if r["s_b"] == 0.0266 and r["v"] == 1e3 and r["i_white"] == 0.22][0]
@@ -18,7 +18,7 @@ viol3 = [(r["s_b"], r["v"], r["i_white"], a(r), r["record_unresolvable"]) for r 
 if C1 is None:
     c1txt = "C1 has not been run when this file was generated: the detector hook is NOT wired."
 elif C1["verdict"] == "KILL":
-    c1txt = f"C1 (coarse detection of a known circular RNA) was KILLED (P(gate cleared) = {C1['P']:.3f} < 0.25 over {C1['n']} draws, `results/xr/c1_summary.json`): **the obelisk has no role in this instrument, so the C1 detector is not wired into the decoder** (`detector_hook = None`)."
+    c1txt = f"C1 (coarse detection of a known circular RNA) was KILLED (amended detector C1-1, valid positive control: P(gate cleared) = {C1['P']:.4f} < 0.25 over {C1['n']} draws, `results/xr/c1a_summary.json`; the registered detector also gave 0 of 2000, by a grid defect): **the obelisk has no role in this instrument, so the C1 detector is not wired into the decoder** (`detector_hook = None`)."
 else:
     c1txt = f"C1 verdict {C1['verdict']} (P = {C1['P']:.3f}); see RUN_LOG. The hook is left unwired because the C1 detector was validated on the TWEEZER channel model, not on this instrument's current trace."
 tab = ["| s_b | bases/s | i_white | recall | false ev. | resolvability | call rate | acc. among called | forced acc. | recovery (correct / all true symbols) | exact barcode among all-called events |", "|---|---|---|---|---|---|---|---|---|---|---|"]

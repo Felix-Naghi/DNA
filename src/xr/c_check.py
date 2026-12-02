@@ -70,6 +70,31 @@ def run(chk, H, git, pre):
     H["C1_P_tight"] = round(json.load(open(RESXR / "c1_summary.json"))["tight"]["P"], 4) if "tight" in json.load(open(RESXR / "c1_summary.json")) else None
     H["C1_spearman"] = {k: round(v, 3) for k, v in S["spearman_with_DR"].items()}
     H["C1_P_presence_only"] = round(S["P_clear_presence_only"], 4); H["C1_P_tol60"] = round(S["P_tol_60"], 4); H["C1_P_tol150"] = round(S["P_tol_150"], 4)
+    # ------------------------------------------------------------------ C1-1 (XR13A): amended detector
+    chk("prereg XR13A present, with the positive-control validity condition and the unchanged gate", "XR13A" in pre and "positive control" in pre["XR13A"]["gate"] and "DR>=0.95" in pre["XR13A"]["gate"])
+    ra = git("log", "--format=%H", "-S", '"id": "XR13A"', "--", "results/s13/prereg13.jsonl").split()[-1]
+    fa = git("show", "--name-only", "--format=", ra).split()
+    chk("XR13A registration commit contains no amended (c1a_) result or detector code", not any(("c1a_" in f or "c1_detect2" in f) for f in fa), ra[:8])
+    ctl = json.load(open(RESXR / "c1a_control.json"))
+    chk("C1-1 positive control (noiseless matched read) reaches DR >= 0.99, so the amended run is valid", ctl["noiseless_sigma0.02_w1"]["DR"] >= 0.99 and ctl["control_passes"], ctl["noiseless_sigma0.02_w1"]["DR"])
+    Za = np.load(RESXR / "c1a_primary_scores.npz")
+    na = len(Za["p"]); clear_a = 0
+    for i in range(na):
+        tau = max(np.percentile(Za["SU"][i], 95), np.percentile(Za["SS"][i], 95))
+        clear_a += np.mean((Za["Spos"][i] >= tau) & (Za["dist"][i] <= 120)) >= 0.95
+    SA = json.load(open(RESXR / "c1a_summary.json"))
+    Pa = SA["primary"]
+    chk("C1-1 amended run has >= 2000 draws and the SAME parameter draws as the registered run (paired)", na >= 2000 and np.allclose(Za["sigma"], Z["sigma"]) and np.allclose(Za["p"], Z["p"]))
+    chk("C1-1 P(gate cleared) recomputed independently equals the stored value", clear_a == Pa["n_clear"] and abs(clear_a / na - Pa["P"]) < 1e-12, f"{clear_a}/{na}")
+    flips_a = (Pa["ambiguity_bounds"][0] < 0.25) != (Pa["ambiguity_bounds"][1] < 0.25)
+    exp_a = "KILL" if clear_a / na < 0.25 else "SURVIVES"
+    chk("C1-1 verdict follows the registered rule (KILL iff P < 0.25)", Pa["verdict"] == ("NOISE-LIMITED (the ambiguity bounds straddle the 0.25 gate)" if flips_a else exp_a), Pa["verdict"])
+    H["C1A_P"] = round(Pa["P"], 4); H["C1A_n"] = na; H["C1A_verdict"] = Pa["verdict"]; H["C1A_wilson"] = [round(x, 4) for x in Pa["wilson95"]]; H["C1A_ambiguity"] = [round(x, 4) for x in Pa["ambiguity_bounds"]]
+    H["C1A_P_wide"] = round(SA["wide"]["P"], 4) if "wide" in SA else None; H["C1A_P_tight"] = round(SA["tight"]["P"], 4) if "tight" in SA else None
+    H["C1A_spearman"] = {k: round(v, 3) for k, v in Pa["spearman_with_DR"].items()}
+    H["C1A_survivors_box"] = {k: [round(x, 3) for x in v] for k, v in Pa["survivors_box"].items()} if Pa["survivors_box"] else None
+    H["C1A_P_presence_only"] = round(Pa["P_clear_presence_only"], 4); H["C1A_P_tol60"] = round(Pa["P_tol_60"], 4); H["C1A_P_tol150"] = round(Pa["P_tol_150"], 4)
+    H["C1A_control_DR"] = ctl["noiseless_sigma0.02_w1"]["DR"]; H["C1_registered_P"] = H["C1_P"]
     # ------------------------------------------------------------------ C2: recompute the gate from the raw rows
     rows = {}
     for f in (RESXR / "a1").glob("dn_*_c2*.json"):
